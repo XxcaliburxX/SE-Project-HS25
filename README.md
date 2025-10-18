@@ -1,9 +1,14 @@
-\# Rummikub Extreme!
+\#Rummikub Extreme!
 
 
 
-\## To-Dos:
+\##Deadlines:
 
 
 
-* SDS Submission: Friday, October 24th at 23:59 --> Final version by Wednesday Evening!
+* SDS Submission: Friday, October 24th at 23:59 --> Final version by Wednesday Evening! (pdf by Mail to Nicolas Klose)
+* Testing Schedule: Friday, November 28th at 23:59 (pdf by Mail to Nicolas Klose)
+* Full Version of Game: Sunday, December 14th at 23:59 (final git push to main branch)
+
+
+
