@@ -1,0 +1,65 @@
+# Generic
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+
+# Build directories
+/build/
+
+# CMake generated files (if someone generates them at repo root)
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+install_manifest.txt
+
+# Compile artifacts
+*.o
+*.obj
+*.lo
+*.la
+*.al
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Static analysis / coverage
+coverage/
+*.gcda
+*.gcno
+*.gcov
+
+# IDEs
+.vscode/
+.idea/
+*.code-workspace
+
+# Python virtualenvs
+venv/
+env/
+.venv/
+
+# Logs
+*.log
+
+# Dependency manager / caches
+# CPM typically places downloads/build artifacts inside the build folder, which is already ignored.
+
+# Compiled client/server binaries that might accidentally be created at repo root
+/client
+/server
+
+# Misc
+node_modules/
+.cache/
+
+# If you want to keep compile_commands.json tracked, remove the following line.
+/build/compile_commands.json
