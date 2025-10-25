@@ -5,6 +5,7 @@
 #include <optional>
 #include "gui.h"
 #include "client/soundmanager.h"
+#include "client/imagemanager.h"
 
 std::filesystem::path get_asset_path(int argc, char** argv){
     std::filesystem::path exePath;
@@ -36,6 +37,9 @@ Gui::Gui(const std::filesystem::path& assetPath){
     std::cout << "Initializing SoundManager..." << std::endl;
     soundManager.init(assetPath);
 
+    std::cout << "Initializing ImageManager..." << std::endl;
+    imageManager.init(assetPath);
+
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{800u, 600u}), "Rummikub Extreme!");
 
@@ -59,6 +63,18 @@ void Gui::loop(){
         }
 
         window.clear(sf::Color::Black);
+
+        //draw image
+        if (const sf::Texture* texture = imageManager.getTexture(imageManager.getIdFromFilename("meme.jpg"))) {
+            sf::Sprite sprite(*texture);
+
+            sf::Vector2f targetSize(500, 500);
+            sf::FloatRect bounds = sprite.getLocalBounds();
+            sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+            window.draw(sprite);
+        }
+
         window.display();
     }
 }
