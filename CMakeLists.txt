@@ -1,0 +1,93 @@
+# Specify the minimum required version of CMake for this project.
+# This ensures compatibility with the specified version and newer.
+cmake_minimum_required(VERSION 3.6)
+
+# Define the project name.
+project(Rummikub_Extreme)
+
+# Use C++20
+set(CMAKE_CXX_STANDARD 20)
+
+
+# ================================
+# CPM bootstrap (robust)
+# ================================
+# Download a known CPM version at configure time and include it.
+set(CPM_DOWNLOAD_VERSION 0.39.0)
+set(CPM_DOWNLOAD_LOCATION "${CMAKE_BINARY_DIR}/cmake/CPM.cmake")
+
+if(NOT EXISTS "${CPM_DOWNLOAD_LOCATION}")
+    message(STATUS "Downloading CPM.cmake v${CPM_DOWNLOAD_VERSION}...")
+    file(DOWNLOAD
+            https://github.com/cpm-cmake/CPM.cmake/releases/latest/download/CPM.cmake
+            "${CMAKE_BINARY_DIR}/CPM.cmake"
+    )
+endif()
+# Include CPM to allow adding external dependencies easily.
+include("${CMAKE_BINARY_DIR}/CPM.cmake")
+
+# --- Option ---
+
+# --- Dependencies ---
+
+# SFML
+include(FetchContent)
+
+FetchContent_Declare(
+    SFML
+    GIT_REPOSITORY https://github.com/SFML/SFML.git
+    GIT_TAG 3.0.2
+    GIT_SHALLOW ON
+    EXCLUDE_FROM_ALL
+    SYSTEM
+)
+FetchContent_MakeAvailable(SFML)
+
+
+# Add nlohmann/json for JSON parsing.
+CPMAddPackage(
+    NAME nlohmann_json
+    GITHUB_REPOSITORY nlohmann/json
+    VERSION 3.11.3
+)
+
+# sockpp
+CPMAddPackage(
+    NAME sockpp
+    GITHUB_REPOSITORY fpagliughi/sockpp
+    VERSION 1.0.0
+)
+
+
+# ================================
+# Executables
+# ================================
+
+# client
+file(GLOB CLIENT_SOURCES "${CMAKE_SOURCE_DIR}/src/client/*.cpp")
+add_executable(client ${CLIENT_SOURCES})
+# Link SFML, nlohmann_json, and sockpp to client
+target_link_libraries(client PRIVATE SFML::Graphics SFML::Window SFML::System SFML::Audio)
+target_link_libraries(client PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(client PRIVATE sockpp)
+
+# server
+file(GLOB SERVER_SOURCES "${CMAKE_SOURCE_DIR}/src/server/*.cpp")
+add_executable(server ${SERVER_SOURCES})
+# Link nlohmann_json and sockpp to server
+target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(server PRIVATE sockpp)
+
+# Common library (compile once and expose include dir)
+file(GLOB COMMON_SOURCES "${CMAKE_SOURCE_DIR}/src/common/*.cpp")
+add_library(CommonLib STATIC ${COMMON_SOURCES})
+target_include_directories(CommonLib PUBLIC ${CMAKE_SOURCE_DIR}/src)
+
+# Link common to executables that need it
+target_link_libraries(client PRIVATE CommonLib)
+target_link_libraries(server PRIVATE CommonLib)
+
+
+
+# Generate compile_commands.json automatically
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "" FORCE)
