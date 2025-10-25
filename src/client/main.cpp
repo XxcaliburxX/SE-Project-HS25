@@ -6,6 +6,7 @@
 #include "gui.h"
 #include <sockpp/tcp_connector.h>
 #include <sockpp/inet_address.h>
+#include "gui.h"
 
 std::filesystem::path foo(int argc, char** argv){
     std::filesystem::path exePath;
@@ -75,6 +76,7 @@ int main(int argc, char** argv){
     std::cout << "Hello, from Client!" << std::endl;
     std::filesystem::path assetPath = foo(argc, argv);
     say_hello_to_server();
-    createWindow(assetPath );
+    Gui gui(assetPath);
+    gui.loop();
     return 0;
 }

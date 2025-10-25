@@ -3,77 +3,62 @@
 #include <SFML/Audio.hpp>
 #include <filesystem>
 #include <optional>
-#include <algorithm>
+#include "gui.h"
+#include "client/soundmanager.h"
 
-void createWindow(const std::filesystem::path& assetDir) {
-    // SFML 3: VideoMode now takes a Vector2u for size
-    sf::RenderWindow window(sf::VideoMode(sf::Vector2u{800u, 600u}), "SFML Test Window");
+std::filesystem::path get_asset_path(int argc, char** argv){
+    std::filesystem::path exePath;
+    exePath = std::filesystem::absolute(argv[0]);
+    std::filesystem::path exeDir = exePath.parent_path();
 
-    // Image path (inside asset dir)
-    auto imagePath = assetDir / "images" / "meme.jpg";
-    // Audio path (inside asset dir)
-    auto musicPath = assetDir / "sounds" / "lobby-classic-game-halloween.mp3";
+    // Try several likely locations relative to the executable
+    std::vector<std::filesystem::path> candidates = {
+        exeDir / "assets",
+        exeDir.parent_path() / "assets",
+        exeDir / "../assets",
+        exeDir.parent_path().parent_path() / "assets",
+    };
 
-    // Load image asset
-    sf::Texture texture;
-    namespace fs = std::filesystem;
-    if (!imagePath.empty() && fs::exists(imagePath)) {
-        if (!texture.loadFromFile(imagePath.string())) {
-            std::cerr << "Warning: failed to load " << imagePath << std::endl;
+    std::filesystem::path assetPath;
+    for (int i=0;i<candidates.size();i++) {
+        if (std::filesystem::exists(candidates[i])) {
+            assetPath = std::filesystem::canonical(candidates[i]);
+            printf("Found asset at index %d: %s\n", i, assetPath.c_str());
+            break;
         }
-    } else {
-        std::cerr << "Warning: image not found at " << imagePath << std::endl;
     }
+    return assetPath;
+}
 
-    // Load music (streaming)
-    sf::Music music;
-    if (!musicPath.empty() && fs::exists(musicPath)) {
-        if (!music.openFromFile(musicPath.string())) {
-            std::cerr << "Warning: failed to open music " << musicPath << std::endl;
-        } else {
-            music.setLooping(true);
-            music.play();
-        }
-    } else {
-        std::cerr << "Warning: music not found at " << musicPath << std::endl;
-    }
+Gui::Gui(const std::filesystem::path& assetPath){
+    std::cout << "Starting GUI..." << std::endl;
+    
+    std::cout << "Initializing SoundManager..." << std::endl;
+    soundManager.init(assetPath);
 
-    bool haveTexture = (texture.getSize().x > 0 && texture.getSize().y > 0);
-    // Create sprite only if texture loaded
-    std::optional<sf::Sprite> spriteOpt;
-    if (haveTexture) {
-        sf::Vector2u texSize = texture.getSize();
-        sf::Vector2u winSize = window.getSize();
-        float scaleX = static_cast<float>(winSize.x) / static_cast<float>(texSize.x);
-        float scaleY = static_cast<float>(winSize.y) / static_cast<float>(texSize.y);
-        float scale = std::min(scaleX, scaleY);
+    std::cout << "Creating window..." << std::endl;
+    window.create(sf::VideoMode(sf::Vector2u{800u, 600u}), "Rummikub Extreme!");
 
-        spriteOpt.emplace(texture);
-        sf::Sprite& sprite = *spriteOpt;
-        // SFML 3: setScale takes a Vector2f
-        sprite.setScale(sf::Vector2f{scale, scale});
+    
 
-        // Center the sprite in the window (setPosition takes a Vector2f)
-        sf::Vector2f spriteSize(static_cast<float>(texSize.x) * scale,
-                                static_cast<float>(texSize.y) * scale);
-        sprite.setPosition(sf::Vector2f{(static_cast<float>(winSize.x) - spriteSize.x) / 2.f,
-                                        (static_cast<float>(winSize.y) - spriteSize.y) / 2.f});
-    }
+}
 
-    while (window.isOpen()) {
-        // SFML 3: pollEvent() returns std::optional<Event>
+/* window creation and event handling should occur in the main thread */
+void Gui::loop(){
+    soundManager.play(soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
+    std::cout << "Starting GUI loop..." << std::endl;
+    while(window.isOpen()){
         while (auto maybeEvent = window.pollEvent()) {
             const auto& event = *maybeEvent;
             // Check the event subtype using the new type-safe helpers
             if (event.is<sf::Event::Closed>())
                 window.close();
+            
+            if(event.is<sf::Event::KeyPressed>())
+                soundManager.play(soundManager.getIdFromFilename("pen-click.mp3"));
         }
 
         window.clear(sf::Color::Black);
-        // Draw the sprite if texture loaded
-        if (spriteOpt) {
-            window.draw(*spriteOpt);
-        }
         window.display();
     }
 }

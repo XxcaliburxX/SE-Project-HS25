@@ -1,10 +1,15 @@
-#include <iostream>
+#pragma once
+
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <filesystem>
-#include <vector>
-#include <optional>
-#include <algorithm>
+#include "client/soundmanager.h"
 
 
-void createWindow(const std::filesystem::path& assetDir);
+class Gui{
+    sf::RenderWindow window;
+    SoundManager soundManager;
+    public:
+        Gui(const std::filesystem::path& assetPath);
+        void loop();
+};

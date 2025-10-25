@@ -1,0 +1,48 @@
+#pragma once
+
+#include <SFML/Audio.hpp>
+#include <filesystem>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#define MAX_CONCURRENT_SOUNDS 32
+
+class SoundManager {
+public:
+    SoundManager();
+    
+    bool init(const std::filesystem::path& assetsDir);
+
+    int getIdFromFilename(const std::string& filename) const;
+    bool play(int id);
+    bool stopMusic(int id);
+    void stopAll();
+
+private:
+    enum class Type { Music, Buffer };
+
+    struct Entry {
+        Type type;
+        size_t index; // index into musics or buffers
+        std::string name; // basename
+    };
+
+    std::vector<Entry> entries;
+
+    // streamed tracks
+    std::vector<std::unique_ptr<sf::Music>> musics;
+
+    // short sounds
+    std::vector<sf::SoundBuffer> buffers;
+
+    // pool of sf::Sound (owned) for playing buffered sounds concurrently
+    std::vector<std::unique_ptr<sf::Sound>> soundPool;
+
+    // lookup by basename -> id
+    std::unordered_map<std::string, int> nameToId;
+
+    //init member function
+    bool init_read_in_audio_files(const std::filesystem::path& assetsDir);
+};
