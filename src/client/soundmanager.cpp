@@ -157,3 +157,7 @@ void SoundManager::stopAll() {
     for (auto &m : musics) if (m) m->stop();
     for (auto &s : soundPool) if (s && s->getStatus() != sf::Sound::Status::Stopped) s->stop();
 }
+
+void SoundManager::stopAllMusic(){
+    for (auto &m : musics) if (m) m->stop();
+}

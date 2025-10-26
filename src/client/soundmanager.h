@@ -19,6 +19,7 @@ public:
     bool play(int id);
     bool stopMusic(int id);
     void stopAll();
+    void stopAllMusic();
 
 private:
     enum class Type { Music, Buffer };

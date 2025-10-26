@@ -16,7 +16,7 @@ void Panel2::handle_event(const sf::Event& event) {
 }
 
 void Panel2::on_enter() {
-    uiController.soundManager.stopAll();
+    uiController.soundManager.stopAllMusic();
 }
 void Panel2::on_exit() {
     std::cout << "Exiting Panel2." << std::endl;
