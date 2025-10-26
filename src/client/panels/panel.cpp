@@ -16,7 +16,7 @@ void Panel::draw(sf::RenderWindow& window) {
     std::cout << "Drawing Panel Baseclass." << std::endl;
 }
 
-void Panel::handle_event(const sf::Event& event) {
+void Panel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     std::cout << "Event received in Panel Baseclass." << std::endl;
 }
 

@@ -87,6 +87,8 @@ bool SoundManager::init_read_in_audio_files(const std::filesystem::path& assetsD
 
 bool SoundManager::init(const std::filesystem::path& assetsDir) {
     
+    soundPool.reserve(MAX_CONCURRENT_SOUNDS);
+
     if (!init_read_in_audio_files(assetsDir)) {
         std::cerr << "SoundManager: failed to initialize audio files." << std::endl;
         return false;

@@ -53,10 +53,14 @@ int ImageManager::getIdFromFilename(const std::string& filename) const {
     auto key = to_lower(filename);
     auto it = nameToId.find(key);
     if (it != nameToId.end()) return it->second;
+    std::cerr << "ImageManager: filename not found: " << filename << std::endl;
     return -1;
 }
 
 const sf::Texture* ImageManager::getTexture(int id) const {
-    if (id < 0 || static_cast<size_t>(id) >= textures.size()) return nullptr;
+    if (id < 0 || static_cast<size_t>(id) >= textures.size()){
+        std::cerr << "ImageManager: invalid texture id=" << id << std::endl;
+        return nullptr;
+    }
     return &textures[id];
 }

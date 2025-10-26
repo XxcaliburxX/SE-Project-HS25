@@ -41,7 +41,7 @@ The main thread should handle event polling and window updates. => Call this met
 */
 void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
-    window.setFramerateLimit(60);
+    window.setVerticalSyncEnabled(true);
     while(window.isOpen()){
 
         //switch panels if requested
@@ -60,7 +60,7 @@ void UiController::loop(){
                 window.close();
             
             // Forward the event to the panel
-            currentPanel->handle_event(event);
+            currentPanel->handle_event(event, window);
         }
         currentPanel->tick();
         currentPanel->draw(window);

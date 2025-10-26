@@ -12,7 +12,7 @@ void Panel2::draw(sf::RenderWindow& window) {
     window.clear(sf::Color(colorValue,colorValue*2,colorValue*3));
 }
 
-void Panel2::handle_event(const sf::Event& event) {
+void Panel2::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if(event.is<sf::Event::MouseButtonPressed>()){
         uiController.switchToPanel("title");
     }

@@ -1,12 +1,19 @@
 #include "client/panels/titlePanel.h"
+#include "client/panels/button.h"
 #include "client/panels/panel.h"
 #include <iostream>
 #include "client/uiController.h"
 #include "client/soundmanager.h"
 
-TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {}
+
+TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
+    startbutton = std::make_unique<Button>(200, 400, 400, 50, "button.png", "pen-click.mp3", [&]() {
+        uiController.switchToPanel("panel2");
+    }, uiController);
+}
 
 void TitlePanel::tick(){
+    startbutton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 }
 void TitlePanel::on_enter() {
@@ -31,12 +38,15 @@ void TitlePanel::draw(sf::RenderWindow& window) {
 
         window.draw(sprite);
     }
+
+    startbutton->draw(window);
 }
 
-void TitlePanel::handle_event(const sf::Event& event) {
+void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if(event.is<sf::Event::KeyPressed>())
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
-    if(event.is<sf::Event::MouseButtonPressed>()){
-        uiController.switchToPanel("panel2");
-    }
+    // if(event.is<sf::Event::MouseButtonPressed>()){
+    //     uiController.switchToPanel("panel2");
+    // }
+    startbutton->handle_event(event, window);
 }
