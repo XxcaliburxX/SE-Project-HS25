@@ -1,9 +1,11 @@
 #pragma once
+#include "client/panels/button.h"
 #include "client/panels/panel.h"
 
 class Panel2 : public Panel {
 private:
     int colorValue;
+    std::unique_ptr<Button> returnbutton;
 public:
     Panel2(UiController& uiController);
     
