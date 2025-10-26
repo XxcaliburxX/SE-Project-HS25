@@ -56,11 +56,11 @@ UiController::UiController(const std::filesystem::path& assetPath){
 void UiController::loop(){
     //soundManager.play(soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
     std::cout << "Starting UiController loop..." << std::endl;
-    
+    window.setFramerateLimit(60);
     while(window.isOpen()){
         if (nextPanel != nullptr){
             soundManager.play(soundManager.getIdFromFilename("woosh.mp3"));
-            
+
             currentPanel->on_exit();
             currentPanel = nextPanel;
             nextPanel->on_enter();
