@@ -29,11 +29,14 @@ void Button::draw(sf::RenderWindow& window) {
 }
 
 void Button::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    // Handle button events
+    sf::View view = window.getView();
     if (event.is<sf::Event::MouseButtonPressed>()) {
-        sf::Vector2i mousePos = sf::Mouse::getPosition(window);
-        if (mousePos.x >= x && mousePos.x <= x + width &&
-            mousePos.y >= y && mousePos.y <= y + height) {
+        // Convert mouse position to world coordinates
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+
+        if (worldPos.x >= x && worldPos.x <= x + width &&
+            worldPos.y >= y && worldPos.y <= y + height) {
             uiController.soundManager.play(soundid);
             onClick();
         }

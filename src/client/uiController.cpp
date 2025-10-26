@@ -1,3 +1,6 @@
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Vector2.hpp>
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
@@ -29,13 +32,38 @@ UiController::UiController(const std::filesystem::path& assetPath){
     fontManager.init(assetPath);
 
     std::cout << "Creating window..." << std::endl;
-    window.create(sf::VideoMode(sf::Vector2u{800u, 600u}), "Rummikub Extreme!");
+    window.create(sf::VideoMode(sf::Vector2u{950u, 600u}), "Rummikub Extreme!");
 
     // Add panels
     panels["title"] = new TitlePanel(*this);
     panels["panel2"] = new Panel2(*this);
     currentPanel = panels["title"];
     currentPanel->on_enter();
+}
+
+void resizeView_fixed_ratio(sf::RenderWindow& window, sf::View& view) {
+    float windowRatio = float(window.getSize().x) / window.getSize().y;
+    float viewRatio = view.getSize().x / view.getSize().y;
+    float sizeX = 1.0f;
+    float sizeY = 1.0f;
+    float posX = 0.0f;
+    float posY = 0.0f;
+
+    if (windowRatio > viewRatio) {
+        // Window is wider: add black bars on sides
+        sizeX = viewRatio / windowRatio;
+        posX = (1.0f - sizeX) / 2.0f;
+    } else {
+        // Window is taller: add black bars on top/bottom
+        sizeY = windowRatio / viewRatio;
+        posY = (1.0f - sizeY) / 2.0f;
+    }
+
+    view.setViewport(sf::FloatRect(sf::Vector2f(posX, posY), sf::Vector2f(sizeX, sizeY)));
+}
+
+void resize_fixed(sf::RenderWindow& window, sf::View& view, unsigned int targetWidth, unsigned int targetHeight) {
+    view.setSize(sf::Vector2f(static_cast<float>(targetWidth), static_cast<float>(targetHeight)));
 }
 
 /*
@@ -46,6 +74,14 @@ void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
     window.setVerticalSyncEnabled(true);
     while(window.isOpen()){
+        sf::View view = window.getView();
+
+        //TODO what view do we wanna use?
+        resizeView_fixed_ratio(window, view);
+        //resize_fixed(window, view, 800, 600);
+        
+        
+        window.setView(view);
 
         //switch panels if requested
         if (nextPanel != nullptr){

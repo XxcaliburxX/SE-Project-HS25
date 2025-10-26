@@ -32,7 +32,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme.jpg"))) {
         sf::Sprite sprite(*texture);
 
-        sf::Vector2f targetSize(500, 500);
+        sf::Vector2f targetSize(950, 600);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
 
