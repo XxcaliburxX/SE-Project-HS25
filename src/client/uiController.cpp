@@ -25,6 +25,9 @@ UiController::UiController(const std::filesystem::path& assetPath){
     std::cout << "Initializing ImageManager..." << std::endl;
     imageManager.init(assetPath);
 
+    std::cout << "Initializing FontManager..." << std::endl;
+    fontManager.init(assetPath);
+
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{800u, 600u}), "Rummikub Extreme!");
 

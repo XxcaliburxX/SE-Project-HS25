@@ -7,6 +7,7 @@ class UiController;
 #include <filesystem>
 #include "client/soundmanager.h"
 #include "client/imagemanager.h"
+#include "client/fontmanager.h"
 #include "client/panels/panel.h"
 #include <map>
 
@@ -20,6 +21,7 @@ class UiController{
     public:
         SoundManager soundManager;
         ImageManager imageManager;
+        FontManager fontManager;
 
         void loop();
         UiController(const std::filesystem::path& assetPath);

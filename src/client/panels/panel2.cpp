@@ -1,4 +1,5 @@
 #include "client/panels/panel2.h"
+#include <SFML/System/Vector2.hpp>
 #include <iostream>
 #include "client/uiController.h"
 
@@ -16,6 +17,28 @@ void Panel2::tick(){
 void Panel2::draw(sf::RenderWindow& window) {
     window.clear(sf::Color(colorValue,colorValue*2,colorValue*3));
     returnbutton->draw(window);
+
+    //get font from font manager
+    const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("BlackDahlia.ttf"));
+
+    sf::Text text(*font); // a font is required to make a text object
+    text.setString("Hello world!");
+    text.setCharacterSize(50); // in pixels, not points!
+    text.setFillColor(sf::Color::Red);
+    text.setPosition(sf::Vector2f(100,100));
+    window.draw(text);
+
+    text.getGlobalBounds().size.x;
+    text.getGlobalBounds().size.y;
+    
+    //create a rectangle around the text
+    sf::RectangleShape rect;
+    rect.setSize(sf::Vector2f(text.getGlobalBounds().size.x, text.getGlobalBounds().size.y));
+    rect.setFillColor(sf::Color::Transparent);
+    rect.setOutlineColor(sf::Color::White);
+    rect.setOutlineThickness(2);
+    rect.setPosition(sf::Vector2f(100, 100));
+    window.draw(rect);
 }
 
 void Panel2::handle_event(const sf::Event& event, sf::RenderWindow& window) {
