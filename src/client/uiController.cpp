@@ -9,30 +9,13 @@
 #include "client/panels/titlePanel.h"
 #include "client/panels/panel2.h"
 
-std::filesystem::path get_asset_path(int argc, char** argv){
-    std::filesystem::path exePath;
-    exePath = std::filesystem::absolute(argv[0]);
-    std::filesystem::path exeDir = exePath.parent_path();
-
-    // Try several likely locations relative to the executable
-    std::vector<std::filesystem::path> candidates = {
-        exeDir / "assets",
-        exeDir.parent_path() / "assets",
-        exeDir / "../assets",
-        exeDir.parent_path().parent_path() / "assets",
-    };
-
-    std::filesystem::path assetPath;
-    for (int i=0;i<candidates.size();i++) {
-        if (std::filesystem::exists(candidates[i])) {
-            assetPath = std::filesystem::canonical(candidates[i]);
-            printf("Found asset at index %d: %s\n", i, assetPath.c_str());
-            break;
-        }
-    }
-    return assetPath;
-}
-
+/*
+The UiController exists only once per Client application, and manages 
+    -window
+    -sound manager
+    -image manager
+    -panels.
+*/
 UiController::UiController(const std::filesystem::path& assetPath){
     std::cout << "Starting uiController..." << std::endl;
     
@@ -52,12 +35,16 @@ UiController::UiController(const std::filesystem::path& assetPath){
     currentPanel->on_enter();
 }
 
-/* window creation and event handling should occur in the main thread */
+/*
+This method runs the main loop of the UI controller.
+The main thread should handle event polling and window updates. => Call this method only with the main thread.
+*/
 void UiController::loop(){
-    //soundManager.play(soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
     std::cout << "Starting UiController loop..." << std::endl;
     window.setFramerateLimit(60);
     while(window.isOpen()){
+
+        //switch panels if requested
         if (nextPanel != nullptr){
             soundManager.play(soundManager.getIdFromFilename("woosh.mp3"));
 
@@ -75,12 +62,14 @@ void UiController::loop(){
             // Forward the event to the panel
             currentPanel->handle_event(event);
         }
+        currentPanel->tick();
         currentPanel->draw(window);
 
         window.display();
     }
 }
 
+//set next panel to switch to (will switch at start of next loop)
 void UiController::switchToPanel(const std::string& panelName){
     auto it = panels.find(panelName);
     if(it != panels.end()){

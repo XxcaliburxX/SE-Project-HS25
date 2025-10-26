@@ -4,9 +4,12 @@
 
 Panel2::Panel2(UiController& uiController) : Panel(uiController) {}
 
+void Panel2::tick(){
+    colorValue++;
+}
 
 void Panel2::draw(sf::RenderWindow& window) {
-    window.clear(sf::Color::Green);
+    window.clear(sf::Color(colorValue,colorValue*2,colorValue*3));
 }
 
 void Panel2::handle_event(const sf::Event& event) {

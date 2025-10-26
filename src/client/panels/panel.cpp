@@ -1,9 +1,17 @@
 #include "panel.h"
 #include <iostream>
 
+/*
+This class serves as a baseclass for all panels in the UI.
+Switches between panels can be requested in the UiController.
+*/
+
 Panel::Panel(UiController& uiController) : uiController(uiController) {}
 Panel::~Panel() {}
 
+void Panel::tick() {
+    std::cout << "Ticking Panel Baseclass." << std::endl;
+}
 void Panel::draw(sf::RenderWindow& window) {
     std::cout << "Drawing Panel Baseclass." << std::endl;
 }

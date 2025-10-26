@@ -6,6 +6,9 @@
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {}
 
+void TitlePanel::tick(){
+    //std::cout << "Ticking TitlePanel." << std::endl;
+}
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
