@@ -1,0 +1,39 @@
+#include "client/panels/titlePanel.h"
+#include "client/panels/panel.h"
+#include <iostream>
+#include "client/uiController.h"
+#include "client/soundmanager.h"
+
+TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {}
+
+void TitlePanel::on_enter() {
+    std::cout << "Entering TitlePanel." << std::endl;
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
+}
+
+void TitlePanel::on_exit() {
+    std::cout << "Exiting TitlePanel." << std::endl;
+}
+
+void TitlePanel::draw(sf::RenderWindow& window) {
+    window.clear(sf::Color::Red);
+
+    //draw image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme.jpg"))) {
+        sf::Sprite sprite(*texture);
+
+        sf::Vector2f targetSize(500, 500);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        window.draw(sprite);
+    }
+}
+
+void TitlePanel::handle_event(const sf::Event& event) {
+    if(event.is<sf::Event::KeyPressed>())
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+    if(event.is<sf::Event::MouseButtonPressed>()){
+        uiController.switchToPanel("panel2");
+    }
+}

@@ -64,7 +64,8 @@ CPMAddPackage(
 # ================================
 
 # client
-file(GLOB CLIENT_SOURCES "${CMAKE_SOURCE_DIR}/src/client/*.cpp")
+
+file(GLOB_RECURSE CLIENT_SOURCES "${CMAKE_SOURCE_DIR}/src/client/*.cpp")
 add_executable(client ${CLIENT_SOURCES})
 # Link SFML, nlohmann_json, and sockpp to client
 target_link_libraries(client PRIVATE SFML::Graphics SFML::Window SFML::System SFML::Audio)
@@ -72,7 +73,7 @@ target_link_libraries(client PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(client PRIVATE sockpp)
 
 # server
-file(GLOB SERVER_SOURCES "${CMAKE_SOURCE_DIR}/src/server/*.cpp")
+file(GLOB_RECURSE SERVER_SOURCES "${CMAKE_SOURCE_DIR}/src/server/*.cpp")
 add_executable(server ${SERVER_SOURCES})
 # Link nlohmann_json and sockpp to server
 target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)

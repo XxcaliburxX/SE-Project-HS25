@@ -3,9 +3,11 @@
 #include <SFML/Audio.hpp>
 #include <filesystem>
 #include <optional>
-#include "gui.h"
+#include "uiController.h"
 #include "client/soundmanager.h"
 #include "client/imagemanager.h"
+#include "client/panels/titlePanel.h"
+#include "client/panels/panel2.h"
 
 std::filesystem::path get_asset_path(int argc, char** argv){
     std::filesystem::path exePath;
@@ -31,8 +33,8 @@ std::filesystem::path get_asset_path(int argc, char** argv){
     return assetPath;
 }
 
-Gui::Gui(const std::filesystem::path& assetPath){
-    std::cout << "Starting GUI..." << std::endl;
+UiController::UiController(const std::filesystem::path& assetPath){
+    std::cout << "Starting uiController..." << std::endl;
     
     std::cout << "Initializing SoundManager..." << std::endl;
     soundManager.init(assetPath);
@@ -43,38 +45,48 @@ Gui::Gui(const std::filesystem::path& assetPath){
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{800u, 600u}), "Rummikub Extreme!");
 
-    
-
+    // Add panels
+    panels["title"] = new TitlePanel(*this);
+    panels["panel2"] = new Panel2(*this);
+    currentPanel = panels["title"];
+    currentPanel->on_enter();
 }
 
 /* window creation and event handling should occur in the main thread */
-void Gui::loop(){
-    soundManager.play(soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
-    std::cout << "Starting GUI loop..." << std::endl;
+void UiController::loop(){
+    //soundManager.play(soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
+    std::cout << "Starting UiController loop..." << std::endl;
+    
     while(window.isOpen()){
+        if (nextPanel != nullptr){
+            soundManager.play(soundManager.getIdFromFilename("woosh.mp3"));
+            
+            currentPanel->on_exit();
+            currentPanel = nextPanel;
+            nextPanel->on_enter();
+            nextPanel = nullptr;
+        }
         while (auto maybeEvent = window.pollEvent()) {
             const auto& event = *maybeEvent;
-            // Check the event subtype using the new type-safe helpers
+
             if (event.is<sf::Event::Closed>())
                 window.close();
             
-            if(event.is<sf::Event::KeyPressed>())
-                soundManager.play(soundManager.getIdFromFilename("pen-click.mp3"));
+            // Forward the event to the panel
+            currentPanel->handle_event(event);
         }
-
-        window.clear(sf::Color::Black);
-
-        //draw image
-        if (const sf::Texture* texture = imageManager.getTexture(imageManager.getIdFromFilename("meme.jpg"))) {
-            sf::Sprite sprite(*texture);
-
-            sf::Vector2f targetSize(500, 500);
-            sf::FloatRect bounds = sprite.getLocalBounds();
-            sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
-
-            window.draw(sprite);
-        }
+        currentPanel->draw(window);
 
         window.display();
+    }
+}
+
+void UiController::switchToPanel(const std::string& panelName){
+    auto it = panels.find(panelName);
+    if(it != panels.end()){
+        nextPanel = it->second;
+        std::cout << "Switched to panel: " << panelName << std::endl;
+    } else {
+        std::cerr << "Panel not found: " << panelName << std::endl;
     }
 }
