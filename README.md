@@ -53,4 +53,8 @@ Usage:\
 * Full Version of Game: Sunday, December 14th at 23:59 (final git push to main branch)
 
 
+## Git Must-Knows:
 
+* Update your device with changes made to project: ```git pull```
+* Add all changed files to your commit: ```git commit -a -m "<Some pretty info you wish to share with the group>"```
+* Update the repository with your changes: ```git push```
