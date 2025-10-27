@@ -4,8 +4,8 @@
 #include <nlohmann/json.hpp>
 #include "customTypes.h"
 
-/* Defines the tile object that contains attributes to be able
- * to apply the game rules. Also contains JSON helpers.
+/* Defines the Tile object that contains information about the tile
+ * to be able to apply the game rules. Also contains JSON helpers.
  */
 
 namespace rummikub::common {
