@@ -4,11 +4,10 @@
 #include <cstdint>
 #include <nlohmann/json.hpp>
 
-/*
-This header defines all the custom types needed for the normal and extreme
-version of the game. It defines the namespace to be used and contains
-several JSON helpers.
-*/
+/* This header defines all the custom types needed for the normal and extreme
+ * version of the game. It defines the namespace to be used and contains
+ * several JSON helpers.
+ */
 
 namespace rummikub::common {
 
@@ -102,4 +101,5 @@ namespace rummikub::common {
     else if (s == "FINISHED") t = GameStatePhase::FINISHED;
     else t = GameStatePhase::LOBBY;
   }
+
 }
