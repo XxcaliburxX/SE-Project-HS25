@@ -1,8 +1,12 @@
-\#Rummikub Extreme!
+# Rummikub Extreme!
+
+## Running the Client
+You can build and run the client easily using the provided RunClient.sh script. This script handles creating the build directory, compiling the client, and running it.
+Usage:\
+```bash RunClient.sh```
 
 
-
-\##Deadlines:
+## Deadlines:
 
 
 
