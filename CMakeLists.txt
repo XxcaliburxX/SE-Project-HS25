@@ -88,7 +88,7 @@ target_link_libraries(server PRIVATE sockpp)
 # Common library (compile once and expose include dir)
 file(GLOB COMMON_SOURCES "${CMAKE_SOURCE_DIR}/src/common/*.cpp")
 add_library(CommonLib STATIC ${COMMON_SOURCES})
-target_include_directories(CommonLib PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_include_directories(CommonLib PUBLIC ${CMAKE_SOURCE_DIR}/src pthread)
 
 # Link common to executables that need it
 target_link_libraries(client PRIVATE CommonLib)
