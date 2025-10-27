@@ -68,7 +68,13 @@ CPMAddPackage(
 file(GLOB_RECURSE CLIENT_SOURCES "${CMAKE_SOURCE_DIR}/src/client/*.cpp")
 add_executable(client ${CLIENT_SOURCES})
 # Link SFML, nlohmann_json, and sockpp to client
-target_link_libraries(client PRIVATE SFML::Graphics SFML::Window SFML::System SFML::Audio)
+# target_link_libraries(client PRIVATE SFML::Graphics SFML::Window SFML::System SFML::Audio)
+target_link_libraries(client PRIVATE
+    sfml-graphics
+    sfml-window
+    sfml-system
+    sfml-audio
+)
 target_link_libraries(client PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(client PRIVATE sockpp)
 
