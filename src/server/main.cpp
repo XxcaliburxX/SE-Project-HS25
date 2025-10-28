@@ -1,5 +1,4 @@
 #include <iostream>
-#include "common/common_foo.h"
 #include <sockpp/tcp_acceptor.h>
 #include <sockpp/tcp_socket.h>
 #include <thread>
@@ -58,7 +57,6 @@ void wait_for_players(){
 
 int main(){
     std::cout << "Hello, from Server!" << std::endl;
-    foo();
     wait_for_players();
     wait_for_players();
     return 0;

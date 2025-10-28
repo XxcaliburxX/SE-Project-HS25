@@ -79,14 +79,21 @@ add_executable(server ${SERVER_SOURCES})
 target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(server PRIVATE sockpp)
 
-# Common library (compile once and expose include dir)
-file(GLOB COMMON_SOURCES "${CMAKE_SOURCE_DIR}/src/common/*.cpp")
-add_library(CommonLib STATIC ${COMMON_SOURCES})
-target_include_directories(CommonLib PUBLIC ${CMAKE_SOURCE_DIR}/src)
+# test
+file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/*.cpp")
+add_executable(test ${TEST_SOURCES})
+# Link nlohmann_json and sockpp to server
+target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(test PRIVATE sockpp)
+
+# Common library (header only)
+add_library(CommonLib INTERFACE)
+target_include_directories(CommonLib INTERFACE ${CMAKE_SOURCE_DIR}/src)
 
 # Link common to executables that need it
 target_link_libraries(client PRIVATE CommonLib)
 target_link_libraries(server PRIVATE CommonLib)
+target_link_libraries(test PRIVATE CommonLib)
 
 
 
