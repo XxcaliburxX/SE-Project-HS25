@@ -19,7 +19,7 @@ namespace rummikub::common {
     SpecialType specialType = SpecialType::NONE;
     int value = 0;          // number, 30 for joker, 15 for special
 
-    // constructor
+    // constructors
     Tile() = default;
 
     Tile(std::string id0, int number0, Color color0, bool isRack0 = false,

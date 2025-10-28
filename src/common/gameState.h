@@ -14,10 +14,10 @@
 namespace rummikub::common {
 
   struct GameState {
-    std::vector<TableSet> table;
-    std::vector<Tile> tilePool;
-    int currentPlayerId = -1;
-    std::int64_t timerEnds = 0;
+    std::vector<TableSet> table;      // groups/runs on the table
+    std::vector<Tile> tilePool;       // remaining tiles in pool
+    int currentPlayerId = -1;         // current player's turn
+    std::int64_t timerEnds = 0;       // timestamp when timer ends
     int turnNumber = 0;
     int roundNumber = 0;
     GameStatePhase state = GameStatePhase::LOBBY;

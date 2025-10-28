@@ -19,7 +19,7 @@ namespace rummikub::common {
     TableSetType type = TableSetType::GROUP;
     TableSetEffect effect = TableSetEffect::NONE;
 
-    // constructor
+    // constructors
     TableSet() = default;
 
     TableSet(std::string id0, std::vector<Tile> tiles0, int position0,

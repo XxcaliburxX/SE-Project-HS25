@@ -17,7 +17,7 @@ namespace rummikub::common {
     bool isReady = false;
     bool isHost = false;
 
-    // constructor
+    // constructors
     PlayerInfo() = default;
 
     PlayerInfo(int id0, std::string name0, int rackCount0 = 0,
