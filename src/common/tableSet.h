@@ -6,7 +6,7 @@
 #include "customTypes.h"
 #include "tile.h"
 
-/* Defines the TableSet object that contains information about the TableSet
+/* Defines the TableSet object that contains information about the group/run
  * to be able to apply the game rules. Also contains JSON helpers.
  */
 
