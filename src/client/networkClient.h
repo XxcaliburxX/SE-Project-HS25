@@ -6,7 +6,10 @@
 #include <mutex>
 #include <nlohmann/json.hpp>
 #include <sockpp/tcp_connector.h>
+#include "messageHandler.h"
 #include "common/message.h"
+
+class UiController;
 
 using rummikub::common::Message;
 
@@ -17,7 +20,7 @@ using rummikub::common::Message;
 
 class NetworkClient {
     public:
-        NetworkClient();    // constructor
+        explicit NetworkClient(UiController* uiController = nullptr);    // constructor
         ~NetworkClient();   // destructor
 
         // try to connect to server, return true on success
@@ -35,6 +38,8 @@ class NetworkClient {
         // check if the current connection is still active
         bool isConnected() const;
 
+        MessageHandler& getMessageHandler();
+
     private:
         // listener loop for incoming messages
         void messageListener();
@@ -42,7 +47,7 @@ class NetworkClient {
         //std::string serverAddress;
         //uint16_t serverPort;
         sockpp::tcp_connector connector;
-        uint64_t heartbeatInterval;
+        uint64_t heartbeatIntervalMs = 0;
         std::atomic<bool> active;
         MessageHandler messageHandler;
 

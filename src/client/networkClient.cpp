@@ -2,10 +2,13 @@
 #include <thread>
 #include <chrono>
 #include "client/networkClient.h"
+#include "uiController.h"
 
 using rummikub::common::Message;
 
-NetworkClient::NetworkClient() = default;
+NetworkClient::NetworkClient(UiController* uiController) : messageHandler(uiController) {
+    heartbeatIntervalMs = 2000;
+}
 
 NetworkClient::~NetworkClient() {
     disconnectServer();
@@ -98,7 +101,7 @@ void NetworkClient::messageListener() {
                     try {
                         nlohmann::json j = nlohmann::json::parse(line);
                         Message msg = j.get<Message>();
-                        messageHandler.handleMessage(msg);
+                        messageHandler.addMessage(msg);
                     } catch (const std::exception& e) {
                         std::cerr << "NetworkClient: message parse error: " << e.what() << "with line: " << line << std::endl;
                     }
@@ -119,4 +122,8 @@ void NetworkClient::messageListener() {
     std::lock_guard<std::mutex> lock(connectionMutex);
     if (connector.is_open()) connector.close();
     active = false;
+}
+
+MessageHandler& NetworkClient::getMessageHandler() {
+    return messageHandler;
 }
