@@ -1,5 +1,4 @@
 #include <iostream>
-#include "common/common_foo.h"
 #include <filesystem>
 #include <vector>
 
@@ -11,7 +10,7 @@
 /*
 This function attempts to locate the asset directory relative to the executable path.
 I (Ian) don't know what the clean way is to find out where the assets are.
-Apparantly some games have a launcher that sets this up but I don't know how we wanna do that.
+Apparently some games have a launcher that sets this up but I don't know how we wanna do that.
 */
 std::filesystem::path foo(int argc, char** argv){
     std::filesystem::path exePath;
