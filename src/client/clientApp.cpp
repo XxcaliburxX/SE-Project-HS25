@@ -1,3 +1,67 @@
-//
-// Created by samuel on 29.10.25.
-//
+#include <iostream>
+#include "clientApp.h"
+#include "uiController.h"
+#include "networkClient.h"
+
+ClientApp::ClientApp(const std::filesystem::path& assetsPath) : assetsPath(assetsPath) {}
+
+ClientApp::~ClientApp() {
+    stop();
+}
+
+int ClientApp::start() {
+    if (started) return 0;
+    started = true;
+
+    uiController = std::make_unique<UiController>(assetsPath, this);
+
+    networkClient = std::make_unique<NetworkClient>(uiController.get());
+
+    uiController->setNetworkClient(networkClient.get());
+
+    // run main ui loop
+    uiController->loop();
+
+    stop();
+
+    return 0;
+}
+
+void ClientApp::stop() {
+    if (!started) return;
+    started = false;
+
+    // disconnect and stop listener thread
+    if (networkClient)  {
+        networkClient->disconnectServer();
+        networkClient.reset();
+    }
+
+    if (uiController) {
+        uiController.reset();
+    }
+}
+
+void ClientApp::setLocalName(const std::string& name) {
+    localName = name;
+}
+
+const std::string& ClientApp::getLocalName() const {
+    return localName;
+}
+
+void ClientApp::setLocalId(int id) {
+    localId = id;
+}
+
+int ClientApp::getLocalId() const {
+    return localId;
+}
+
+void ClientApp::setGameState(const GameState& gs) {
+    gameState = gs;
+}
+
+const GameState& ClientApp::getGameState() const {
+    return gameState;
+}

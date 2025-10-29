@@ -2,6 +2,7 @@
 #include <filesystem>
 #include <vector>
 
+#include "clientApp.h"
 #include "uiController.h"
 #include <sockpp/tcp_connector.h>
 #include <sockpp/inet_address.h>
@@ -80,8 +81,8 @@ void say_hello_to_server(){
 int main(int argc, char** argv){
     std::cout << "Hello, from Client!" << std::endl;
     std::filesystem::path assetPath = foo(argc, argv);
-    say_hello_to_server();
-    UiController uiController(assetPath);
-    uiController.loop();
-    return 0;
+
+    // start main client app
+    ClientApp app(assetPath.string());
+    return app.start();
 }

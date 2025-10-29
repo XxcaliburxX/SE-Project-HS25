@@ -6,20 +6,19 @@
 #include <SFML/Audio.hpp>
 #include <filesystem>
 #include <optional>
+#include <chrono>
+#include <thread>
 #include "uiController.h"
+#include "networkClient.h"
+#include "clientApp.h"
 #include "client/soundmanager.h"
 #include "client/imagemanager.h"
 #include "client/panels/titlePanel.h"
 #include "client/panels/panel2.h"
 
-/*
-The UiController exists only once per Client application, and manages 
-    -window
-    -sound manager
-    -image manager
-    -panels.
-*/
-UiController::UiController(const std::filesystem::path& assetPath){
+
+UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
+    : clientApp(app), assetsPath(assetPath) {
     std::cout << "Starting uiController..." << std::endl;
     
     std::cout << "Initializing SoundManager..." << std::endl;
@@ -39,6 +38,19 @@ UiController::UiController(const std::filesystem::path& assetPath){
     panels["panel2"] = new Panel2(*this);
     currentPanel = panels["title"];
     currentPanel->on_enter();
+}
+
+UiController::~UiController() {
+    for (auto& panel : panels) {
+        if (panel.second) {
+            panel.second->on_exit();
+            delete panel.second;
+        }
+    }
+}
+
+void UiController::setNetworkClient(NetworkClient* client) {
+    networkClient = client;
 }
 
 void resizeView_fixed_ratio(sf::RenderWindow& window, sf::View& view) {
@@ -101,11 +113,40 @@ void UiController::loop(){
             // Forward the event to the panel
             currentPanel->handle_event(event, window);
         }
+
+        processMessages();
+
         currentPanel->tick();
         currentPanel->draw(window);
 
         window.display();
     }
+
+    if (networkClient) {
+        networkClient->disconnectServer();
+    }
+}
+
+void UiController::processMessages() const
+{
+    if (!networkClient) return;
+
+    networkClient->getMessageHandler().handleMessages();
+}
+
+// TODO: update panels based on game state
+void UiController::updateFromGameState(const GameState& gs) {
+
+}
+
+// TODO: update player data and panels based on private state
+void UiController::updateFromPrivateState(const nlohmann::json& ps) {
+
+}
+
+// TODO: display a text box on current panel
+void UiController::displayNotification(const std::string& text) {
+
 }
 
 //set next panel to switch to (will switch at start of next loop)

@@ -1,29 +1,65 @@
 #pragma once
 
-class UiController;
-
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include <filesystem>
-#include "client/soundmanager.h"
-#include "client/imagemanager.h"
-#include "client/fontmanager.h"
-#include "client/panels/panel.h"
 #include <map>
+#include <string>
+#include "soundmanager.h"
+#include "imagemanager.h"
+#include "fontmanager.h"
+#include "panels/panel.h"
+#include "common/gameState.h"
+#include "common/message.h"
+
+class NetworkClient;
+class Panel;
+class ClientApp;
+
+using rummikub::common::Message;
+using rummikub::common::GameState;
+
+/* This class defines the ui controller which manages the window, sound manager, image manager,
+ * font manager and the various ui panels.
+ */
 
 class UiController{
+    public:
+        UiController(const std::filesystem::path& assetPath, ClientApp* app);
+        ~UiController();
+
+        SoundManager soundManager;
+        ImageManager imageManager;
+        FontManager fontManager;
+
+        // main ui loop, runs until window is closed
+        void loop();
+
+        // set reference to network client
+        void setNetworkClient(NetworkClient* client);
+
+        // methods used by the message handler
+        void updateFromGameState(const GameState& gs);
+        void updateFromPrivateState(const nlohmann::json& ps);
+        void displayNotification(const std::string& text);
+
+        // panel control
+        void switchToPanel(const std::string& panelName);
+
+        // getters
+        NetworkClient* getNetworkClient() const {return networkClient;}
+        ClientApp* getClientApp() const {return clientApp;}
+
     private:
+        // calls handleMessages() from message handler
+        void processMessages() const;
+
         sf::RenderWindow window;
         std::map<std::string, Panel*> panels;
         Panel* currentPanel = nullptr;
         Panel* nextPanel = nullptr;
 
-    public:
-        SoundManager soundManager;
-        ImageManager imageManager;
-        FontManager fontManager;
-
-        void loop();
-        UiController(const std::filesystem::path& assetPath);
-        void switchToPanel(const std::string& panelName);
+        NetworkClient* networkClient = nullptr;
+        ClientApp* clientApp = nullptr;
+        std::filesystem::path assetsPath;
 };

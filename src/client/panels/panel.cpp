@@ -1,5 +1,6 @@
 #include "panel.h"
 #include <iostream>
+#include "client/uiController.h"
 
 /*
 This class serves as a baseclass for all panels in the UI.

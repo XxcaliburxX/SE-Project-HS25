@@ -1,7 +1,8 @@
 #pragma once
 class Panel;
 #include <SFML/Graphics.hpp>
-#include "client/uiController.h"
+
+class UiController;
 
 class Panel {
 public:

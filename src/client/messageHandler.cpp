@@ -33,4 +33,3 @@ void MessageHandler::handleMessages() {
         localQ.pop();
     }
 }
-
