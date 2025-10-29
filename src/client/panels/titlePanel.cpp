@@ -4,10 +4,10 @@
 #include <iostream>
 #include "client/uiController.h"
 #include "client/soundmanager.h"
-#include <numbers>
 #include <cmath>
 
-float twoPie = 2.0f * std::numbers::pi_v<float>;
+float twoPie = 6.28318530717958647692f;
+
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
