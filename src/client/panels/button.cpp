@@ -54,6 +54,7 @@ void Button::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
         sf::FloatRect spriteBounds = buttonSprite->getGlobalBounds();
 
+        // check if mouse within sprite bounds
         if (spriteBounds.contains(worldPos)) {
             uiController.soundManager.play(soundid);
             onClick();

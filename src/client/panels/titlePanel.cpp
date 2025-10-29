@@ -6,7 +6,7 @@
 #include "client/soundmanager.h"
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
-    startbutton = std::make_unique<Button>(960, 740, 0, 0, sf::Vector2f(0.5, 0.5), "title_button.png", "pen-click.mp3", [&]() {
+    startbutton = std::make_unique<Button>(960, 840, 0, 0, sf::Vector2f(0.5, 0.5), "title_button.png", "pen-click.mp3", [&]() {
         uiController.switchToPanel("panel2");
     }, uiController);
 }
@@ -27,8 +27,8 @@ void TitlePanel::on_exit() {
 void TitlePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
-    // draw flipi image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme.jpg"))) {
+    // draw meme image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme2.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
