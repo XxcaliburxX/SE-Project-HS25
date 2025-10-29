@@ -7,6 +7,15 @@ private:
     std::unique_ptr<Button> hostButton;
     std::unique_ptr<Button> joinButton;
     std::unique_ptr<Button> settingsButton;
+
+    sf::Clock logoClock;
+    float logoBaseScale = 0.9f;     // scale
+    float logoScaleAmp = 0.03f;     // scale oscillation
+    float logoScaleFreq = 0.4f;     // scale Hz
+
+    float logoRotAmp = 4.0f;        // rotation
+    float logoRotFreq = 0.4f;       // rotation Hz
+
 public:
     TitlePanel(UiController& uiController);
     

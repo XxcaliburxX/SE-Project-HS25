@@ -4,6 +4,10 @@
 #include <iostream>
 #include "client/uiController.h"
 #include "client/soundmanager.h"
+#include <numbers>
+#include <cmath>
+
+float twoPie = 2.0f * std::numbers::pi_v<float>;
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
@@ -20,6 +24,8 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         "pen-click.mp3", "Settings", [&]() {
         uiController.switchToPanel("panel2");
     }, uiController);
+
+    logoClock.restart();
 }
 
 void TitlePanel::tick(){
@@ -30,7 +36,8 @@ void TitlePanel::tick(){
 }
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-classic-game-halloween.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+    logoClock.restart();
 }
 
 void TitlePanel::on_exit() {
@@ -40,8 +47,8 @@ void TitlePanel::on_exit() {
 void TitlePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
-    // draw meme image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme2.png"))) {
+    // draw background image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -55,8 +62,16 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_logo.png"))) {
         sf::Sprite sprite(*texture);
         sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y / 2)});
-        sprite.setScale({0.90f, 0.90f});
         sprite.setPosition({960, 230});
+
+        float t = logoClock.getElapsedTime().asSeconds();
+
+        float rot = logoRotAmp * std::sinf(twoPie * logoRotFreq * t);
+
+        float scale = logoBaseScale + logoScaleAmp * std::sinf(twoPie * logoScaleFreq * t);
+
+        sprite.setRotation(sf::degrees(rot));
+        sprite.setScale({scale, scale});
 
         window.draw(sprite);
     }
