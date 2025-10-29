@@ -1,0 +1,8 @@
+//
+// Created by samuel on 29.10.25.
+//
+
+#ifndef RUMMIKUB_EXTREME_CLIENTAPP_H
+#define RUMMIKUB_EXTREME_CLIENTAPP_H
+
+#endif //RUMMIKUB_EXTREME_CLIENTAPP_H
