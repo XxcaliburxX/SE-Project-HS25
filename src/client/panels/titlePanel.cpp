@@ -5,9 +5,8 @@
 #include "client/uiController.h"
 #include "client/soundmanager.h"
 
-
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
-    startbutton = std::make_unique<Button>(200, 400, 400, 50, "button.png", "pen-click.mp3", [&]() {
+    startbutton = std::make_unique<Button>(960, 740, 0, 0, sf::Vector2f(0.5, 0.5), "title_button.png", "pen-click.mp3", [&]() {
         uiController.switchToPanel("panel2");
     }, uiController);
 }
@@ -26,15 +25,29 @@ void TitlePanel::on_exit() {
 }
 
 void TitlePanel::draw(sf::RenderWindow& window) {
-    window.clear(sf::Color::Red);
+    window.clear(sf::Color::Black);
 
-    //draw image
+    // draw flipi image
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme.jpg"))) {
         sf::Sprite sprite(*texture);
 
-        sf::Vector2f targetSize(950, 600);
+        sf::Vector2f targetSize(1920, 1080);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        window.draw(sprite);
+    }
+
+    // draw logo image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_logo.png"))) {
+        sf::Sprite sprite(*texture);
+        sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y / 2)});
+        sprite.setScale({0.8f, 0.8f});
+        sprite.setPosition({960, 300});
+
+        // sf::Vector2f targetSize(1920, 1080);
+        // sf::FloatRect bounds = sprite.getLocalBounds();
+        // sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
 
         window.draw(sprite);
     }

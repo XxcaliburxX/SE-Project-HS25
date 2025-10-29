@@ -11,7 +11,7 @@
 
 namespace rummikub::common {
 
-  enum class Color {RED, BLUE, ORANGE, BLACK, NONE};
+  enum class TileColor {RED, BLUE, ORANGE, BLACK, NONE};
   enum class TableSetType {GROUP, RUN};
   enum class TableSetEffect {LOCKED, POISONED, NONE};
   enum class SpecialType {SUBJOKER, LOCK, LOOP, GOLD, BOMB, POISON, NONE};
@@ -22,24 +22,24 @@ namespace rummikub::common {
   }
 
   // JSON helpers for string representation
-  inline void to_json(nlohmann::json& j, const Color& c) {
+  inline void to_json(nlohmann::json& j, const TileColor& c) {
     switch (c) {
-      case Color::RED: j = "RED"; break;
-      case Color::BLUE: j = "BLUE"; break;
-      case Color::ORANGE: j = "ORANGE"; break;
-      case Color::BLACK: j = "BLACK"; break;
+      case TileColor::RED: j = "RED"; break;
+      case TileColor::BLUE: j = "BLUE"; break;
+      case TileColor::ORANGE: j = "ORANGE"; break;
+      case TileColor::BLACK: j = "BLACK"; break;
       default: j = "NONE"; break;
     }
   }
 
-  inline void from_json(const nlohmann::json& j, Color& c) {
+  inline void from_json(const nlohmann::json& j, TileColor& c) {
     auto s = j.get<std::string>();
 
-    if (s == "RED") c = Color::RED;
-    else if (s == "BLUE") c = Color::BLUE;
-    else if (s == "ORANGE") c = Color::ORANGE;
-    else if (s == "BLACK") c = Color::BLACK;
-    else c = Color::NONE;
+    if (s == "RED") c = TileColor::RED;
+    else if (s == "BLUE") c = TileColor::BLUE;
+    else if (s == "ORANGE") c = TileColor::ORANGE;
+    else if (s == "BLACK") c = TileColor::BLACK;
+    else c = TileColor::NONE;
   }
 
   inline void to_json(nlohmann::json& j, const TableSetType& t) {

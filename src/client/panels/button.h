@@ -1,16 +1,19 @@
 #pragma once
 #include "client/uiController.h"
 #include <client/panels/guiElement.h>
+#include <SFML/System/Vector2.hpp>
 
 class Button: public GuiElement{
     private:
         int x, y, width, height;
+        sf::Vector2f scale;
+        std::optional<sf::Sprite> buttonSprite;
         int soundid;
         int imageid;
         UiController& uiController;
         std::function<void()> onClick;
     public:
-        Button(int x, int y, int width, int height, std::string imageName, std::string soundName, std::function<void()> onClick, UiController& uiController);
+        Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::function<void()> onClick, UiController& uiController);
         void tick() override;
         void draw(sf::RenderWindow& window) override;
         void handle_event(const sf::Event& event, sf::RenderWindow& window) override;

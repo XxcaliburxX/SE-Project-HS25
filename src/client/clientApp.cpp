@@ -9,6 +9,7 @@ ClientApp::~ClientApp() {
     stop();
 }
 
+// start app, create ui controller and network client, run main ui loop
 int ClientApp::start() {
     if (started) return 0;
     started = true;
@@ -27,6 +28,7 @@ int ClientApp::start() {
     return 0;
 }
 
+// stop app and cleanup
 void ClientApp::stop() {
     if (!started) return;
     started = false;

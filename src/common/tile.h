@@ -13,7 +13,7 @@ namespace rummikub::common {
   struct Tile {
     std::string id;         // unique tile identifier, e.g. "R1" or "BLU10"
     int number = 0;         // 1 to 13, 0 for special
-    Color color = Color::NONE;
+    TileColor color = TileColor::NONE;
     bool isRack = false;    // check if tile is on rack
     bool isJoker = false;   // check if tile is a joker
     SpecialType specialType = SpecialType::NONE;
@@ -22,7 +22,7 @@ namespace rummikub::common {
     // constructors
     Tile() = default;
 
-    Tile(std::string id0, int number0, Color color0, bool isRack0 = false,
+    Tile(std::string id0, int number0, TileColor color0, bool isRack0 = false,
       bool isJoker0 = false, SpecialType SpecialType0 = SpecialType::NONE,
       int value0 = 0)
     : id(std::move(id0)), number(number0), color(color0), isRack(isRack0),
