@@ -26,7 +26,7 @@ void MessageHandler::handleMessages() {
         }
 
         // TODO: add all message handling here
-
+        // Check emptiness, if okay move on to switch-case handling of messages
         try {
             if (msg.type.empty()) {
                 std::cerr << "Message Handling aborted. A type is missing in the message " << j_msg.dump() << std::endl;
