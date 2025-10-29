@@ -4,8 +4,8 @@
 #include <iostream>
 #include "client/uiController.h"
 #include "client/soundmanager.h"
-//#include <numbers>
-//#include <cmath>
+#include <numbers>
+#include <cmath>
 
 float twoPie = 2.0f * std::numbers::pi_v<float>;
 
