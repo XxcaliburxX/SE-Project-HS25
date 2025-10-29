@@ -31,7 +31,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     fontManager.init(assetPath);
 
     std::cout << "Creating window..." << std::endl;
-    window.create(sf::VideoMode(sf::Vector2u{950u, 600u}), "Rummikub Extreme!");
+    window.create(sf::VideoMode(sf::Vector2u{1920u, 1080u}), "Rummikub Extreme!");
 
     // Add panels
     panels["title"] = new TitlePanel(*this);

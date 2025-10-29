@@ -5,9 +5,10 @@
 #include "client/uiController.h"
 #include "client/soundmanager.h"
 
-
+1
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
-    startbutton = std::make_unique<Button>(200, 400, 400, 50, "button.png", "pen-click.mp3", [&]() {
+    // middle of screen for button of this size is x:760 and y:515
+    startbutton = std::make_unique<Button>(760, 715, 400, 50, "button.png", "pen-click.mp3", [&]() {
         uiController.switchToPanel("panel2");
     }, uiController);
 }
@@ -32,7 +33,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme.jpg"))) {
         sf::Sprite sprite(*texture);
 
-        sf::Vector2f targetSize(950, 600);
+        sf::Vector2f targetSize(1920, 1080);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
 
