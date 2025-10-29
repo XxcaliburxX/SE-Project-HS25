@@ -4,7 +4,8 @@
 #include "client/uiController.h"
 
 Panel2::Panel2(UiController& uiController) : Panel(uiController) {
-    returnbutton = std::make_unique<Button>(400, 200, 50, 50, sf::Vector2f(0, 0),"title_button.png", "pen-click.mp3", [&]() {
+    returnbutton = std::make_unique<Button>(400, 200, 50, 50, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
 }

@@ -1,16 +1,19 @@
 #include "client/panels/button.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Graphics.hpp>
 #include <iostream>
 
 // the button either gets scaled through scale (maintains image ratio) or through width and height. In each case the
 // other has to be set to 0
-Button::Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::function<void()> onClick, UiController& uiController) :
-    x(x), y(y), width(width), height(height), scale(scale), uiController(uiController),
+Button::Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController) :
+    x(x), y(y), width(width), height(height), scale(scale), label(label), uiController(uiController),
     onClick(std::move(onClick))
 {
     imageid = uiController.imageManager.getIdFromFilename(imageName);
     soundid = uiController.soundManager.getIdFromFilename(soundName);
+    font = "MuseoModerno-Bold.ttf";
 }
 
 void Button::tick() {
@@ -22,6 +25,7 @@ void Button::draw(sf::RenderWindow& window) {
     // buttonShape.setPosition(sf::Vector2f(x, y));
     // window.draw(buttonShape);
 
+    // draw sprite
     if (const sf::Texture* texture = uiController.imageManager.getTexture(imageid)) {
         buttonSprite = sf::Sprite(*texture);
         float textureX = static_cast<float>(texture->getSize().x);
@@ -42,6 +46,21 @@ void Button::draw(sf::RenderWindow& window) {
         }
 
         window.draw(*buttonSprite);
+    }
+
+    // draw label
+    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename(font))) {
+        sf::Text text(*ft); // a font is required to make a text object
+        text.setString(label);
+        text.setCharacterSize(60); // in pixels, not points!
+        text.setFillColor(sf::Color::Black);
+
+        sf::FloatRect textBounds = text.getLocalBounds();
+        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        text.setPosition(buttonSprite->getPosition());
+
+        window.draw(text);
     }
 }
 

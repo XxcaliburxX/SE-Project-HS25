@@ -6,13 +6,26 @@
 #include "client/soundmanager.h"
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
-    startbutton = std::make_unique<Button>(960, 840, 0, 0, sf::Vector2f(0.5, 0.5), "title_button.png", "pen-click.mp3", [&]() {
+    hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
+        "pen-click.mp3", "Host", [&]() {
+        uiController.switchToPanel("panel2");
+    }, uiController);
+
+    joinButton = std::make_unique<Button>(960, 750, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
+        "pen-click.mp3", "Join", [&]() {
+        uiController.switchToPanel("panel2");
+    }, uiController);
+
+    settingsButton = std::make_unique<Button>(960, 950, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
+        "pen-click.mp3", "Settings", [&]() {
         uiController.switchToPanel("panel2");
     }, uiController);
 }
 
 void TitlePanel::tick(){
-    startbutton->tick();
+    hostButton->tick();
+    joinButton->tick();
+    settingsButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 }
 void TitlePanel::on_enter() {
@@ -42,24 +55,24 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_logo.png"))) {
         sf::Sprite sprite(*texture);
         sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y / 2)});
-        sprite.setScale({0.8f, 0.8f});
-        sprite.setPosition({960, 300});
-
-        // sf::Vector2f targetSize(1920, 1080);
-        // sf::FloatRect bounds = sprite.getLocalBounds();
-        // sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+        sprite.setScale({0.90f, 0.90f});
+        sprite.setPosition({960, 230});
 
         window.draw(sprite);
     }
 
-    startbutton->draw(window);
+    // draw buttons
+    hostButton->draw(window);
+    joinButton->draw(window);
+    settingsButton->draw(window);
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    if(event.is<sf::Event::KeyPressed>())
+    if(event.is<sf::Event::KeyPressed>()) {
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
-    // if(event.is<sf::Event::MouseButtonPressed>()){
-    //     uiController.switchToPanel("panel2");
-    // }
-    startbutton->handle_event(event, window);
+    }
+
+    hostButton->handle_event(event, window);
+    joinButton->handle_event(event, window);
+    settingsButton->handle_event(event, window);
 }

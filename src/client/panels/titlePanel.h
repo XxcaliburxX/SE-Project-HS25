@@ -4,7 +4,9 @@
 
 class TitlePanel : public Panel {
 private:
-    std::unique_ptr<Button> startbutton;
+    std::unique_ptr<Button> hostButton;
+    std::unique_ptr<Button> joinButton;
+    std::unique_ptr<Button> settingsButton;
 public:
     TitlePanel(UiController& uiController);
     
