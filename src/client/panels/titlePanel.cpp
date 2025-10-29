@@ -66,9 +66,9 @@ void TitlePanel::draw(sf::RenderWindow& window) {
 
         float t = logoClock.getElapsedTime().asSeconds();
 
-        float rot = logoRotAmp * std::sinf(twoPie * logoRotFreq * t);
+        float rot = logoRotAmp * std::sin(twoPie * logoRotFreq * t);
 
-        float scale = logoBaseScale + logoScaleAmp * std::sinf(twoPie * logoScaleFreq * t);
+        float scale = logoBaseScale + logoScaleAmp * std::sin(twoPie * logoScaleFreq * t);
 
         sprite.setRotation(sf::degrees(rot));
         sprite.setScale({scale, scale});
