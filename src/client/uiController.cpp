@@ -127,6 +127,7 @@ void UiController::loop(){
     }
 }
 
+// tick to handle all messages in the message handler queue
 void UiController::processMessages() const
 {
     if (!networkClient) return;
