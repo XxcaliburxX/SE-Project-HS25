@@ -1,0 +1,102 @@
+#include "client/panels/switch.h"
+#include "SFML/Graphics/Sprite.hpp"
+#include "SFML/Graphics/Texture.hpp"
+#include "client/imagemanager.h"
+#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Graphics/Rect.hpp>
+#include <SFML/Graphics.hpp>
+#include <_stdlib.h>
+#include <iostream>
+#include <cstdint> 
+
+
+Switch::Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController) :
+    x(x), y(y), width(width), height(height), uiController(uiController),
+    onTurnOn(std::move(onTurnOn)), onTurnOff(std::move(onTurnOff))
+{
+    circleImageId = uiController.imageManager.getIdFromFilename(circleImageName);
+    onImageId = uiController.imageManager.getIdFromFilename(onImageName);
+    offImageId = uiController.imageManager.getIdFromFilename(offImageName);
+    onSoundId = uiController.soundManager.getIdFromFilename(onSoundName);
+    offSoundId = uiController.soundManager.getIdFromFilename(offSoundName);
+}
+
+void Switch::tick() {
+    float speed = 0.05f;
+    // Update switch state
+    if (turned_on && turned_on_progress < 1.0f) {
+        turned_on_progress += speed; // Adjust speed as needed
+        if (turned_on_progress > 1.0f) turned_on_progress = 1.0f;
+    } else if (!turned_on && turned_on_progress > 0.0f) {
+        turned_on_progress -= speed; // Adjust speed as needed
+        if (turned_on_progress < 0.0f) turned_on_progress = 0.0f;
+    }
+}
+
+void Switch::draw(sf::RenderWindow& window) {
+    //onImage
+    const sf::Texture* onTexture = uiController.imageManager.getTexture(onImageId);
+    const sf::Texture* offTexture = uiController.imageManager.getTexture(offImageId);
+    const sf::Texture* circleTexture = uiController.imageManager.getTexture(circleImageId);
+
+    sf::Sprite onSprite(*onTexture);
+    sf::Sprite offSprite(*offTexture);
+    sf::Sprite circleSprite(*circleTexture);
+
+    
+    sf::FloatRect onSpriteBounds = onSprite.getLocalBounds();
+    onSprite.setScale(sf::Vector2f(width / onSpriteBounds.size.x, height / onSpriteBounds.size.y));
+    onSprite.setPosition(sf::Vector2f(x, y));
+    onSprite.setColor(sf::Color(255, 255, 255, static_cast<uint8_t>((1-turned_on_progress) * 255)));
+    
+
+    sf::FloatRect offSpriteBounds = offSprite.getLocalBounds();
+    offSprite.setScale(sf::Vector2f(width / offSpriteBounds.size.x, height / offSpriteBounds.size.y));
+    offSprite.setPosition(sf::Vector2f(x, y));
+    offSprite.setColor(sf::Color(255, 255, 255, static_cast<uint8_t>((turned_on_progress) * 255)));
+
+
+    {
+        sf::FloatRect sliderBounds = circleSprite.getLocalBounds();
+        
+        float slider_width = sliderBounds.size.x * (float(height) / sliderBounds.size.y);
+        float slider_height = height;
+
+        circleSprite.setScale(sf::Vector2f(slider_width / sliderBounds.size.x, slider_height / sliderBounds.size.y));
+        float circleX = x + turned_on_progress * (width-slider_width);
+        circleSprite.setPosition(sf::Vector2f(circleX, y + (height - slider_height) / 2.0f));
+    }
+
+    window.draw(offSprite);
+    window.draw(onSprite);
+    window.draw(circleSprite);
+}
+
+void Switch::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    sf::View view = window.getView();
+    if (event.is<sf::Event::MouseButtonPressed>()) {
+        // Convert mouse position to world coordinates
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+
+        const sf::Texture* texture = uiController.imageManager.getTexture(onImageId);
+        sf::FloatRect spriteBounds = sf::Sprite(*texture).getLocalBounds();
+
+        // check if mouse within bounds
+         if (worldPos.x >= x && worldPos.x <= x + width &&
+            worldPos.y >= y && worldPos.y <= y + height) {
+            turned_on = !turned_on;
+            if (turned_on) {
+                uiController.soundManager.play(onSoundId);
+            } else {
+                uiController.soundManager.play(offSoundId);
+            }
+            if (turned_on) {
+                onTurnOn();
+            } else {
+                onTurnOff();
+            }
+        }
+    }
+}

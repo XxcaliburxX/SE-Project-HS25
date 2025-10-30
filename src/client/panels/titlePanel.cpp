@@ -2,6 +2,7 @@
 #include "client/panels/button.h"
 #include "client/panels/panel.h"
 #include <iostream>
+#include "client/panels/switch.h"
 #include "client/uiController.h"
 #include "client/soundmanager.h"
 #include <cmath>
@@ -25,6 +26,15 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("panel2");
     }, uiController);
 
+    fooSwitch = std::make_unique<Switch>(100, 100, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
+        []() {
+            std::cout << "Switch turned on!" << std::endl;
+        },
+        []() {
+            std::cout << "Switch turned off!" << std::endl;
+        }
+        , uiController);
+
     logoClock.restart();
 }
 
@@ -32,6 +42,7 @@ void TitlePanel::tick(){
     hostButton->tick();
     joinButton->tick();
     settingsButton->tick();
+    fooSwitch->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 }
 void TitlePanel::on_enter() {
@@ -80,6 +91,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     hostButton->draw(window);
     joinButton->draw(window);
     settingsButton->draw(window);
+    fooSwitch->draw(window);
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
@@ -90,4 +102,5 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     hostButton->handle_event(event, window);
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);
+    fooSwitch->handle_event(event, window);
 }

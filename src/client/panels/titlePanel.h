@@ -1,12 +1,15 @@
 #pragma once
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
+#include "client/panels/switch.h"
 
 class TitlePanel : public Panel {
 private:
     std::unique_ptr<Button> hostButton;
     std::unique_ptr<Button> joinButton;
     std::unique_ptr<Button> settingsButton;
+
+    std::unique_ptr<Switch> fooSwitch;
 
     sf::Clock logoClock;
     float logoBaseScale = 0.9f;     // scale
