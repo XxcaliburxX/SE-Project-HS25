@@ -20,6 +20,12 @@ Switch::Switch(int x, int y, int width, int height, std::string circleImageName,
     offImageId = uiController.imageManager.getIdFromFilename(offImageName);
     onSoundId = uiController.soundManager.getIdFromFilename(onSoundName);
     offSoundId = uiController.soundManager.getIdFromFilename(offSoundName);
+
+    if (initialState) {
+        turned_on_progress = 1.0f;
+    } else {
+        turned_on_progress = 0.0f;
+    }
 }
 
 void Switch::tick() {
