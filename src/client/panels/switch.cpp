@@ -6,7 +6,7 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics.hpp>
-#include <_stdlib.h>
+#include <stdlib.h>
 #include <iostream>
 #include <cstdint> 
 
