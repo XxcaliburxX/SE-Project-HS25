@@ -33,6 +33,11 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{1920u, 1080u}), "Rummikub Extreme!");
 
+    sf::View view;
+    view.setSize(sf::Vector2f(1920.f, 1080.f));
+    view.setCenter(sf::Vector2f(1920.f / 2.f, 1080.f / 2.f));
+    window.setView(view);
+
     // Add panels
     panels["title"] = new TitlePanel(*this);
     panels["panel2"] = new Panel2(*this);
