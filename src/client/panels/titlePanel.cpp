@@ -61,7 +61,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     // draw logo image
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_logo.png"))) {
         sf::Sprite sprite(*texture);
-        sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y / 2)});
+        sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y) / 2});
         sprite.setPosition({960, 230});
 
         float t = logoClock.getElapsedTime().asSeconds();
