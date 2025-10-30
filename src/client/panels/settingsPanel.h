@@ -2,6 +2,7 @@
 #include "client/panels/button.h"
 #include "client/panels/panel.h"
 #include "client/panels/switch.h"
+#include "client/panels/slider.h"
 
 class SettingsPanel : public Panel {
 private:
@@ -9,6 +10,8 @@ private:
     std::unique_ptr<Button> returnbutton;
 
     std::unique_ptr<Switch> musicSwitch;
+
+    std::unique_ptr<Slider> volumeSlider;
 public:
     SettingsPanel(UiController& uiController);
     
