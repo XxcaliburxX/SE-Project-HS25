@@ -11,9 +11,9 @@
 #include <cstdint> 
 
 
-Switch::Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController) :
+Switch::Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController, bool initialState) :
     x(x), y(y), width(width), height(height), uiController(uiController),
-    onTurnOn(std::move(onTurnOn)), onTurnOff(std::move(onTurnOff))
+    onTurnOn(std::move(onTurnOn)), onTurnOff(std::move(onTurnOff)), turned_on(initialState)
 {
     circleImageId = uiController.imageManager.getIdFromFilename(circleImageName);
     onImageId = uiController.imageManager.getIdFromFilename(onImageName);

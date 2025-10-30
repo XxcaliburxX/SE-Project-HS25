@@ -15,6 +15,7 @@
 #include "client/imagemanager.h"
 #include "client/panels/titlePanel.h"
 #include "client/panels/panel2.h"
+#include "client/panels/settingsPanel.h"
 
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
@@ -41,6 +42,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     // Add panels
     panels["title"] = new TitlePanel(*this);
     panels["panel2"] = new Panel2(*this);
+    panels["settings"] = new SettingsPanel(*this);
     currentPanel = panels["title"];
     currentPanel->on_enter();
 }

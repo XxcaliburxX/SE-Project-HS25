@@ -16,7 +16,7 @@ class Switch: public GuiElement{
         std::function<void()> onTurnOn;
         std::function<void()> onTurnOff;
     public:
-        Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController);
+        Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController, bool initialState = false);
         void tick() override;
         void draw(sf::RenderWindow& window) override;
         void handle_event(const sf::Event& event, sf::RenderWindow& window) override;

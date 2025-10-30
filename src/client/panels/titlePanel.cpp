@@ -23,31 +23,22 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
 
     settingsButton = std::make_unique<Button>(960, 950, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Settings", [&]() {
-        uiController.switchToPanel("panel2");
+        uiController.switchToPanel("settings");
     }, uiController);
 
-    fooSwitch = std::make_unique<Switch>(100, 100, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
-        []() {
-            std::cout << "Switch turned on!" << std::endl;
-        },
-        []() {
-            std::cout << "Switch turned off!" << std::endl;
-        }
-        , uiController);
-
     logoClock.restart();
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
 }
 
 void TitlePanel::tick(){
     hostButton->tick();
     joinButton->tick();
     settingsButton->tick();
-    fooSwitch->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 }
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+    //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
     logoClock.restart();
 }
 
@@ -91,7 +82,6 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     hostButton->draw(window);
     joinButton->draw(window);
     settingsButton->draw(window);
-    fooSwitch->draw(window);
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
@@ -102,5 +92,4 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     hostButton->handle_event(event, window);
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);
-    fooSwitch->handle_event(event, window);
 }

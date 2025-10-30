@@ -9,8 +9,6 @@ private:
     std::unique_ptr<Button> joinButton;
     std::unique_ptr<Button> settingsButton;
 
-    std::unique_ptr<Switch> fooSwitch;
-
     sf::Clock logoClock;
     float logoBaseScale = 0.9f;     // scale
     float logoScaleAmp = 0.03f;     // scale oscillation
