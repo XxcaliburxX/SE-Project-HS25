@@ -38,6 +38,7 @@ bool ImageManager::init(const std::filesystem::path& assetsDir) {
                 std::cerr << "ImageManager: failed to load texture: " << path << std::endl;
                 continue;
             }
+            tex.setSmooth(true);
 
             int id = static_cast<int>(textures.size());
             textures.push_back(std::move(tex));
