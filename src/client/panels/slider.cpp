@@ -6,8 +6,10 @@
 #include <SFML/Window/Mouse.hpp>
 // #include <iostream> // not used
 
-Slider::Slider(int x, int y, int width, int height, UiController& uiController, float initialValue, std::function<void(float)> onChange)
-    : x(x), y(y), width(width), height(height), value(initialValue), uiController(uiController), onChange(std::move(onChange))
+Slider::Slider(int x, int y, int width, int height, UiController& uiController,
+    float initialValue, std::function<void(float)> onChange, const std::string& knobTexture)
+    : x(x), y(y), width(width), height(height), value(initialValue), uiController(uiController),
+    onChange(std::move(onChange)), knobTexture(knobTexture)
 {
     if (value < 0.f) value = 0.f;
     if (value > 1.f) value = 1.f;
@@ -21,26 +23,46 @@ void Slider::draw(sf::RenderWindow& window) {
     // track
     sf::RectangleShape track(sf::Vector2f(static_cast<float>(width), static_cast<float>(height) * 0.25f));
     track.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y) + (height - track.getSize().y) / 2.f));
-    track.setFillColor(sf::Color(100, 100, 100));
+    track.setFillColor(sf::Color(255, 255, 255));
 
     // filled portion
     sf::RectangleShape filled(sf::Vector2f(track.getSize().x * value, track.getSize().y));
     filled.setPosition(track.getPosition());
-    filled.setFillColor(sf::Color(80, 160, 255));
+    filled.setFillColor(sf::Color(0, 0, 0));
 
     // knob
     float knobRadius = static_cast<float>(height) * 0.4f;
     float knobX = x + value * (width - knobRadius * 2.f);
     float knobY = static_cast<float>(y) + (height - knobRadius * 2.f) / 2.f;
-    sf::CircleShape knob(knobRadius);
-    knob.setPosition(sf::Vector2f(knobX, knobY));
-    knob.setFillColor(sf::Color(220, 220, 220));
-    knob.setOutlineThickness(2.f);
-    knob.setOutlineColor(sf::Color(120, 120, 120));
+    sf::Vector2f knobCenter(knobX + knobRadius, knobY + knobRadius);
 
     window.draw(track);
     window.draw(filled);
-    window.draw(knob);
+
+
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(knobTexture))) {
+        sf::Sprite knobSprite(*texture);
+
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        knobSprite.setOrigin({textureX / 2.5f, textureY / 2});
+
+        float scaleFactor = knobRadius * 2 / textureX;
+        knobSprite.setScale({scaleFactor, scaleFactor});
+
+        knobSprite.setPosition(knobCenter);
+        window.draw(knobSprite);
+    } else {
+        sf::CircleShape knob(knobRadius);
+        knob.setOrigin({knobRadius, knobRadius});
+        knob.setPosition(knobCenter);
+        knob.setFillColor(sf::Color(220, 220, 220));
+        knob.setOutlineThickness(2.f);
+        knob.setOutlineColor(sf::Color(120, 120, 120));
+        window.draw(knob);
+    }
 }
 
 void Slider::handle_event(const sf::Event& event, sf::RenderWindow& window) {

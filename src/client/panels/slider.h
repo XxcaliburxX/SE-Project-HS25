@@ -7,7 +7,8 @@ class UiController;
 
 class Slider : public GuiElement {
 public:
-    Slider(int x, int y, int width, int height, UiController& uiController, float initialValue = 0.5f, std::function<void(float)> onChange = {});
+    Slider(int x, int y, int width, int height, UiController& uiController, float initialValue = 0.5f,
+        std::function<void(float)> onChange = {}, const std::string& knobTexture = "");
 
     void tick() override;
     void draw(sf::RenderWindow& window) override;
@@ -22,4 +23,6 @@ private:
     bool dragging = false;
     UiController& uiController;
     std::function<void(float)> onChange;
+
+    std::string knobTexture;
 };

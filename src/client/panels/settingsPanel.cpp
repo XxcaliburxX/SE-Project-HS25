@@ -22,10 +22,10 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    volumeSlider = std::make_unique<Slider>(100, 250, 300, 40, uiController, 0.5f,
+    volumeSlider = std::make_unique<Slider>(100, 250, 300, 100, uiController, 0.5f,
         [&](float v) {
             std::cout << "Volume slider changed to: " << v << std::endl;
-        });
+        }, "Switch_Slider.png");
 }
 
 void SettingsPanel::tick(){
@@ -36,7 +36,37 @@ void SettingsPanel::tick(){
 }
 
 void SettingsPanel::draw(sf::RenderWindow& window) {
-    window.clear(sf::Color(50, colorValue % 256, 100));
+    window.clear(sf::Color::Black);
+
+    // draw background image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+        sf::Sprite sprite(*texture);
+
+        sf::Vector2f targetSize(1920, 1080);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        window.draw(sprite);
+    }
+
+    // draw background square
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_button.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sprite.setPosition(sf::Vector2f(static_cast<float>(960), static_cast<float>(440)));
+
+        sf::Vector2f targetSize(1536, 764);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        window.draw(sprite);
+    }
+
     returnbutton->draw(window);
     musicSwitch->draw(window);
     volumeSlider->draw(window);
