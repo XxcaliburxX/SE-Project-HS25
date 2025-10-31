@@ -22,8 +22,14 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    volumeSlider = std::make_unique<Slider>(100, 250, 350, 100, uiController, 0.5f,
+    volumeSlider = std::make_unique<Slider>(100, 250, 350, 100, uiController, 1.0f,
         [&](float v) {
+            int bgMusicId = uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3");
+
+            float percent = v * 100.f;
+
+            uiController.soundManager.setMusicVolume(bgMusicId, percent);
+
             std::cout << "Volume slider changed to: " << v << std::endl;
         }, "joker_tile.png");
 }
@@ -65,6 +71,21 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
 
         window.draw(sprite);
+    }
+
+    // draw volume text
+    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
+        sf::Text text(*ft); // a font is required to make a text object
+        text.setString("Volume: " + std::to_string(static_cast<int>(volumeSlider->getValue() * 100)) + "%");
+        text.setCharacterSize(60); // in pixels, not points!
+        text.setFillColor(sf::Color::Black);
+
+        sf::FloatRect textBounds = text.getLocalBounds();
+        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        text.setPosition({960, 540});
+
+        window.draw(text);
     }
 
     returnbutton->draw(window);

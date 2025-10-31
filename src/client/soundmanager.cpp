@@ -163,3 +163,18 @@ void SoundManager::stopAll() {
 void SoundManager::stopAllMusic(){
     for (auto &m : musics) if (m) m->stop();
 }
+
+bool SoundManager::setMusicVolume(int id, float volume) {
+    if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
+
+    const Entry &e = entries[id];
+
+    if (e.type != Type::Music) return false;
+    if (e.index >= musics.size()) return false;
+
+    sf::Music *m = musics[e.index].get();
+    if (!m) return false;
+
+    m->setVolume(std::clamp(volume, 0.f, 100.f));
+    return true;
+}

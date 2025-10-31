@@ -21,6 +21,8 @@ public:
     void stopAll();
     void stopAllMusic();
 
+    bool setMusicVolume(int id, float volume);
+
 private:
     enum class Type { Music, Buffer };
 
