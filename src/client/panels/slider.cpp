@@ -32,7 +32,7 @@ void Slider::draw(sf::RenderWindow& window) {
 
     // knob
     float knobRadius = static_cast<float>(height) * 0.4f;
-    float knobX = x + value * (width - knobRadius * 2.f);
+    float knobX = x + value * width - 30;
     float knobY = static_cast<float>(y) + (height - knobRadius * 2.f) / 2.f;
     sf::Vector2f knobCenter(knobX + knobRadius, knobY + knobRadius);
 

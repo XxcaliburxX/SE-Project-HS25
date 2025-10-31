@@ -22,10 +22,10 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    volumeSlider = std::make_unique<Slider>(100, 250, 300, 100, uiController, 0.5f,
+    volumeSlider = std::make_unique<Slider>(100, 250, 350, 100, uiController, 0.5f,
         [&](float v) {
             std::cout << "Volume slider changed to: " << v << std::endl;
-        }, "Switch_Slider.png");
+        }, "joker_tile.png");
 }
 
 void SettingsPanel::tick(){
