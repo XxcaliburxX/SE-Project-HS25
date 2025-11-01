@@ -11,7 +11,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("title");
     }, uiController);
 
-    musicSwitch = std::make_unique<Switch>(100, 100, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
+    musicSwitch = std::make_unique<Switch>(860, 500, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
         [&]() {
             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
             std::cout << "Switch turned on!" << std::endl;
@@ -22,7 +22,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    volumeSlider = std::make_unique<Slider>(100, 250, 350, 100, uiController, 1.0f,
+    volumeSlider = std::make_unique<Slider>(530, 200, 350, 100, uiController, 1.0f,
         [&](float v) {
             int bgMusicId = uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3");
 
@@ -83,7 +83,7 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
         sf::FloatRect textBounds = text.getLocalBounds();
         text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
                textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({960, 540});
+        text.setPosition({1230, 250});
 
         window.draw(text);
     }
