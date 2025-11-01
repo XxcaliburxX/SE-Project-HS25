@@ -14,6 +14,10 @@ class Button: public GuiElement{
         int imageid;
         UiController& uiController;
         std::function<void()> onClick;
+
+        bool mouseHovered = false;
+        float hoverState = 0.f;
+        float hoverSpeed = 8.f;
     public:
         Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController);
         void tick() override;

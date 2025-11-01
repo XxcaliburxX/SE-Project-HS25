@@ -17,7 +17,10 @@ Button::Button(int x, int y, int width, int height, sf::Vector2f scale, std::str
 }
 
 void Button::tick() {
-    // Update button state
+    // Update button highlight state
+    float target = mouseHovered ? 1.f : 0.f;
+    float factor = std::clamp(hoverSpeed * (1.f / 60.f), 0.f, 1.f);
+    hoverState += (target - hoverState) * factor;
 }
 
 void Button::draw(sf::RenderWindow& window) {
@@ -38,34 +41,72 @@ void Button::draw(sf::RenderWindow& window) {
 
         if (width != 0 && height != 0) {
             sf::Vector2f targetSize(static_cast<float>(width), static_cast<float>(height));
-            sf::FloatRect bounds = buttonSprite->getLocalBounds();
-            buttonSprite->setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+            sf::FloatRect localBounds = buttonSprite->getLocalBounds();
+            buttonSprite->setScale(sf::Vector2f(targetSize.x / localBounds.size.x, targetSize.y / localBounds.size.y));
         } else
         {
             buttonSprite->setScale(scale);
         }
 
         window.draw(*buttonSprite);
-    }
 
-    // draw label
-    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename(font))) {
-        sf::Text text(*ft); // a font is required to make a text object
-        text.setString(label);
-        text.setCharacterSize(60); // in pixels, not points!
-        text.setFillColor(sf::Color::Black);
 
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition(buttonSprite->getPosition());
+        // draw label
+        if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename(font))) {
+            sf::Text text(*ft); // a font is required to make a text object
+            text.setString(label);
+            text.setCharacterSize(60); // in pixels, not points!
+            text.setFillColor(sf::Color::Black);
 
-        window.draw(text);
+            sf::FloatRect textBounds = text.getLocalBounds();
+            text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+                   textBounds.position.y + textBounds.size.y / 2.f});
+            text.setPosition(buttonSprite->getPosition());
+
+            window.draw(text);
+        }
+
+
+        sf::FloatRect globalBounds = buttonSprite->getGlobalBounds();
+
+        // draw highlight
+        if (hoverState > 0.001f) {
+            float maxHighlight = 0.1f;
+            float highlightState = std::clamp(hoverState * maxHighlight, 0.f, 1.f);
+            auto alpha = static_cast<uint8_t>(highlightState * 255.f);
+
+            sf::Sprite highlightSprite(*buttonSprite);
+
+            //sf::RectangleShape whiteSquare(sf::Vector2f(globalBounds.size.x, globalBounds.size.y));
+            //whiteSquare.setPosition(globalBounds.position);
+            highlightSprite.setColor(sf::Color(255, 255, 255, alpha));
+
+            sf::RenderStates rs;
+            rs.blendMode = sf::BlendAdd;
+
+            window.draw(highlightSprite, rs);
+        }
     }
 }
 
 void Button::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     sf::View view = window.getView();
+
+    // check mouse hovering
+    if (event.is<sf::Event::MouseMoved>()) {
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+
+        sf::FloatRect spriteBounds = buttonSprite->getGlobalBounds();
+
+        if (spriteBounds.contains(worldPos) && !mouseHovered) {
+            mouseHovered = true;
+        } else if (!spriteBounds.contains(worldPos) && mouseHovered) {
+            mouseHovered = false;
+        }
+    }
+
+
     if (event.is<sf::Event::MouseButtonPressed>()) {
         // Convert mouse position to world coordinates
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
