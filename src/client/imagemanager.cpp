@@ -39,6 +39,7 @@ bool ImageManager::init(const std::filesystem::path& assetsDir) {
                 continue;
             }
             tex.setSmooth(true);
+            tex.generateMipmap();
 
             int id = static_cast<int>(textures.size());
             textures.push_back(std::move(tex));
