@@ -27,7 +27,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     }, uiController);
 
     logoClock.restart();
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-jazz1.mp3"));
 }
 
 void TitlePanel::tick(){
