@@ -48,6 +48,8 @@ void Panel2::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
 void Panel2::on_enter() {
     //uiController.soundManager.stopAllMusic();
+    std::cout << "Entering Panel2." << std::endl;
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-luxury-jazz1.mp3"));
 }
 void Panel2::on_exit() {
     std::cout << "Exiting Panel2." << std::endl;
