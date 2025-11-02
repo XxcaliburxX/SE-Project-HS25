@@ -6,4 +6,5 @@ struct ConnectionInfo {
     sockpp::tcp_socket clientSocket;
     std::string playerUsername;
     long lastHeartbeat;
+    std::string messageBuffer;
 };

@@ -1,26 +1,29 @@
 #pragma once
 
-#include <SFML/Network.hpp>
-#include <vector>
-#include <map>
+#include <queue>
+#include <mutex>
 #include "common/message.h"
-#include "sockpp/tcp_socket.h"
-#include "connectionInfo.h"
-#include "messageHandler.h"
-#include "reconnectManager.h"
-#include "message.h"
 
-class ServerApp;
+class UiController;
+
+using rummikub::common::Message;
+
+/* This class defines the message handler responsible for invoking other operations
+ * based on the type of message received. Messages are received from the network client
+ * and pushed into the queue. It goes through the queue dispatches operations via the
+ * ui controller.
+ */
 
 class MessageHandler {
     public:
-        MessageHandler(ServerApp& serverApp, std::queue<rummikub::common::Message> messageQueue); // constructor
-        ~MessageHandler(); // destructor
+        MessageHandler();
+        // called by listening thread from network client
+        void addMessage(const Message& msg);
 
-        // Operations
-        void handleMessages(rummikub::common::Message msg);
+        // called by ui controller main loop to process queued messages
+        void handleMessages();
 
     private:
-        ServerApp& serverApp;
-        std::queue<rummikub::common::Message> messageQueue;
+        std::queue<Message> queue;
+        std::mutex queueMutex;
 };
