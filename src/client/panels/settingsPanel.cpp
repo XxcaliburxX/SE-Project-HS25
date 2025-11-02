@@ -100,7 +100,11 @@ void SettingsPanel::handle_event(const sf::Event& event, sf::RenderWindow& windo
 }
 
 void SettingsPanel::on_enter() {
+    std::cout << "Entering Settings" << std::endl;
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
 }
+
 void SettingsPanel::on_exit() {
     std::cout << "Exiting Settings" << std::endl;
+    uiController.soundManager.stopAllMusic();
 }
