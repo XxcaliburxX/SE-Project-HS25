@@ -47,7 +47,7 @@ void Slider::draw(sf::RenderWindow& window) {
         float textureY = static_cast<float>(texture->getSize().y);
 
         // set origin to middle of texture
-        knobSprite.setOrigin({textureX / 2.5f, textureY / 2});
+        knobSprite.setOrigin({textureX / 2, textureY / 2});
 
         float scaleFactor = knobRadius * 2 / textureX;
         knobSprite.setScale({scaleFactor, scaleFactor});
