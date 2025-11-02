@@ -1,0 +1,258 @@
+#include "client/panels/creditsPanel.h"
+#include "SFML/Graphics/Color.hpp"
+#include "SFML/System/Angle.hpp"
+#include "client/panels/button.h"
+#include "client/soundmanager.h"
+#include "client/uiController.h"
+#include <_stdlib.h>
+#include <functional>
+#include <iostream>
+
+static const std::string names[] = {"Filip Cvijanović", "Lina De Windt", "Ian Ganz", "Samuel Gomes Lopes", "Lea Meissner", "Ricardo Monteiro Bastos"};
+static const std::string roles[] = {"Project Manager", "Lead Developer", "Game Designer", "Backend Developer", "Artist", "QA Tester"};
+static const std::string startmessages[] = {"Thank you for playing our game!", "We hope you enjoyed it!", "Credits to all involved!:"};
+
+struct Animation_state {
+    float x;
+    float y;
+    float rotation;
+    float size;
+    sf::Color color;
+};
+
+Animation_state static_animation(float t){
+    float x = 0.5;
+    float y = 0.5;
+    float rotation = 0;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+Animation_state rotation_animation(float t){
+    float x = 0.5;
+    float y = 0.5;
+    float rotation = t * 360;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+Animation_state sine_wave_animation(float t){
+    float x = (t*1.5)-0.25;                     // moves from left (0) to right (1)
+    float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 2); // sine wave in y
+    float rotation = 0;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+Animation_state pulsing_animation(float t){
+    float x = 0.5;
+    float y = 0.5;
+    float rotation = 0;
+    float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsates in size
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Circle moving in a circular path
+Animation_state circular_animation(float t){
+    float radius = 0.25;
+    float x = 0.5 + radius * cos(t * 2 * 3.14159);
+    float y = 0.5 + radius * sin(t * 2 * 3.14159);
+    float rotation = t * 360;       // rotates while moving
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Bouncing up and down
+Animation_state bouncing_animation(float t){
+    float x = 0.5;
+    float y = 0.5 + 0.25 * abs(sin(t * 2 * 3.14159 * 2)); // bounces up and down
+    float rotation = 0;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Rotating in place with color cycling
+Animation_state color_rotation_animation(float t){
+    float x = 0.5;
+    float y = 0.5;
+    float rotation = t * 360;
+    float size = 0.1;
+    unsigned char r = (unsigned char)(sin(t * 2 * 3.14159) * 127 + 128);
+    unsigned char g = (unsigned char)(sin(t * 2 * 3.14159 + 2.094) * 127 + 128);
+    unsigned char b = (unsigned char)(sin(t * 2 * 3.14159 + 4.188) * 127 + 128);
+    sf::Color color(r, g, b);
+    return {x, y, rotation, size, color};
+}
+
+// Zig-zag left to right
+Animation_state zigzag_animation(float t){
+    float x = t; // moves left to right
+    float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 4); // faster sine for zig-zag
+    float rotation = 0;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Shrinking and growing with rotation
+Animation_state pulse_rotate_animation(float t){
+    float x = 0.5;
+    float y = 0.5;
+    float rotation = t * 360;
+    float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsating
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Spiral moving out from center
+Animation_state spiral_animation(float t){
+    float angle = t * 2 * 3.14159 * 2;
+    float radius = 0.25 * t; // grows over time
+    float x = 0.5 + radius * cos(angle);
+    float y = 0.5 + radius * sin(angle);
+    float rotation = t * 720; // spins faster
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Random wiggly movement
+Animation_state wiggly_animation(float t){
+    float x = 0.7 + 0.2 * sin(t * 2 * 3.14159 * 3 + 1.0);
+    float y = 0.5 + 0.2 * sin(t * 2 * 3.14159 * 5 + 2.0);
+    float rotation = t * 180;
+    float size = 0.1 + 0.03 * sin(t * 2 * 3.14159 * 4);
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Simple parabolic jump from left to right
+Animation_state parabola_animation(float t){
+    float x = t;                    // left to right
+    float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25; // parabola peak at t=0.5
+    float rotation = 0;
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Parabola with rotation
+Animation_state parabola_rotate_animation(float t){
+    float x = t;
+    float y = 0.6 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
+    float rotation = t * 720;       // spins while flying
+    float size = 0.1;
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Parabola with pulsing size
+Animation_state parabola_pulse_animation(float t){
+    float x = t;
+    float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
+    float rotation = 0;
+    float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 4); // pulsing during flight
+    sf::Color color = sf::Color::Black;
+    return {x, y, rotation, size, color};
+}
+
+// Parabola with color shift
+Animation_state parabola_color_animation(float t){
+    float x = t;
+    float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
+    float rotation = 0;
+    float size = 0.1;
+    unsigned char r = (unsigned char)(sin(t * 2 * 3.14159) * 127 + 128);
+    unsigned char g = (unsigned char)(sin(t * 2 * 3.14159 + 2.094) * 127 + 128);
+    unsigned char b = (unsigned char)(sin(t * 2 * 3.14159 + 4.188) * 127 + 128);
+    sf::Color color(r, g, b);
+    return {x, y, rotation, size, color};
+}
+
+static const std::function<Animation_state(float)> animations[] = { static_animation, rotation_animation, sine_wave_animation, pulsing_animation, circular_animation, bouncing_animation, color_rotation_animation, zigzag_animation, pulse_rotate_animation, spiral_animation, wiggly_animation, parabola_animation, parabola_rotate_animation, parabola_pulse_animation, parabola_color_animation };
+size_t num_animations = sizeof(animations) / sizeof(animations[0]);
+
+
+CreditsPanel::CreditsPanel(UiController& uiController)
+    : Panel(uiController) {
+    returnButton = std::make_unique<Button>(130, 1000, 200, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "return", [&]() {
+        uiController.switchToPanel("title");
+    }, uiController);
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+}
+
+void CreditsPanel::tick() {
+    returnButton->tick();
+    unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+    
+    if(start_time_animation == 0){
+        start_time_animation = current_time;
+        text = startmessages[0];
+    }
+    
+    if (current_time - start_time_animation >= animation_duration) { // reset every 10 seconds
+        if (intro_text < 3) {
+            animation = 0;
+            text = startmessages[intro_text];
+            intro_text++;
+        } else {
+            animation = random() % num_animations;
+            text = roles[random() % 6] + "\n" + names[random() % 6];
+        }
+        start_time_animation = current_time;
+    }
+    animation_timer = ((float)(current_time - start_time_animation)) / (float)animation_duration;
+}
+
+void CreditsPanel::draw(sf::RenderWindow& window) {
+    window.clear(sf::Color::Black);
+
+    // draw background image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+        sf::Sprite sprite(*texture);
+
+        sf::Vector2f targetSize(1920, 1080);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        window.draw(sprite);
+    }
+
+    // Draw return button
+    returnButton->draw(window);
+
+
+    //get font from font manager
+    const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
+    sf::Text text(*font); // a font is required to make a text object
+    text.setString(this->text);
+
+
+    Animation_state state = animations[animation](animation_timer);
+    text.setCharacterSize(state.size * 1080);
+    text.setPosition(sf::Vector2f(1920 * state.x, 1080 * state.y));
+    text.setOrigin(sf::Vector2f(text.getGlobalBounds().size.x/2.f, text.getGlobalBounds().size.y/2.f));
+    text.setRotation(sf::degrees(state.rotation));
+    text.setFillColor(state.color);
+
+
+    window.draw(text);
+}
+void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    returnButton->handle_event(event, window);
+}
+void CreditsPanel::on_enter() {
+    uiController.soundManager.stopAllMusic();
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
+}
+void CreditsPanel::on_exit() {
+    // Any cleanup when exiting the credits panel
+    uiController.soundManager.stopAllMusic();
+}

@@ -6,6 +6,7 @@ class Panel2 : public Panel {
 private:
     int colorValue;
     std::unique_ptr<Button> returnbutton;
+    std::unique_ptr<Button> creditsButton;
 public:
     Panel2(UiController& uiController);
     

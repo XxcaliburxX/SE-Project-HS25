@@ -8,16 +8,23 @@ Panel2::Panel2(UiController& uiController) : Panel(uiController) {
         "pen-click.mp3", "", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
+
+    creditsButton = std::make_unique<Button>(400, 300, 50, 50, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Credits", [&]() {
+        uiController.switchToPanel("credits");
+    }, uiController);
 }
 
 void Panel2::tick(){
     colorValue++;
     returnbutton->tick();
+    creditsButton->tick();
 }
 
 void Panel2::draw(sf::RenderWindow& window) {
     window.clear(sf::Color(colorValue,colorValue*2,colorValue*3));
     returnbutton->draw(window);
+    creditsButton->draw(window);
 
     //get font from font manager
     const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("BlackDahlia.ttf"));
@@ -44,6 +51,7 @@ void Panel2::draw(sf::RenderWindow& window) {
 
 void Panel2::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnbutton->handle_event(event, window);
+    creditsButton->handle_event(event, window);
 }
 
 void Panel2::on_enter() {
