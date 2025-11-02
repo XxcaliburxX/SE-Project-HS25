@@ -38,12 +38,13 @@ void TitlePanel::tick(){
 }
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
-    //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-jazz1.mp3"));
     logoClock.restart();
 }
 
 void TitlePanel::on_exit() {
     std::cout << "Exiting TitlePanel." << std::endl;
+    uiController.soundManager.stopAllMusic();
 }
 
 void TitlePanel::draw(sf::RenderWindow& window) {
