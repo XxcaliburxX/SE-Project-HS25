@@ -23,7 +23,12 @@ void Panel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
 void Panel::on_enter() {
     std::cout << "Entering Panel Baseclass." << std::endl;
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("lobby-luxury-jazz2.mp3"));
 }
+
 void Panel::on_exit() {
     std::cout << "Exiting Panel Baseclass." << std::endl;
+    uiController.soundManager.stopAllMusic();
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
 }
