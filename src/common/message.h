@@ -43,6 +43,8 @@ namespace rummikub::common {
   }
 
   namespace MessageType {
+    inline constexpr char SERVERMESSAGE[] = "SERVERMESSAGE";//debug purpose TODO TODELETE
+
     inline constexpr char HOSTLOBBYREQUEST[] = "HOSTLOBBYREQUEST";
     inline constexpr char HOSTLOBBYDETAILS[] = "HOSTLOBBYDETAILS";
     inline constexpr char GETLOBBIESREQUEST[] = "GETLOBBIESREQUEST";

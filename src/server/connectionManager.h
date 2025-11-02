@@ -1,17 +1,21 @@
 #pragma once
+#include <mutex>
 #include <thread>
 #include <vector>
 #include <sockpp/inet_address.h>
+#include "common/message.h"
 #include "server/connectionInfo.h"
 #include <sockpp/tcp_acceptor.h>
 #include <poll.h>
 #include <server/messageHandler.h>
+#include <shared_mutex>
 
 class ConnectionManager {
 public:
 
     ConnectionManager(sockpp::inet_address address, MessageHandler& messageHandler);
     ~ConnectionManager();
+    bool send_to_client(int playerId, const Message& msg);
 
 private:
     int nextPlayerId = 1;
@@ -24,6 +28,7 @@ private:
     int pipefd[2];
     std::thread worker;
     std::atomic<bool> stopThread{false};
+    std::shared_mutex connectionsMutex;//used to protect connections and fds vectors (reader-writer lock)
 
     MessageHandler& messageHandler;
 
@@ -31,4 +36,5 @@ private:
     void handleEvents();
     void check_new_connections();
     bool check_incoming_messages(int i);
+    void flush_outgoing(size_t i);
 };

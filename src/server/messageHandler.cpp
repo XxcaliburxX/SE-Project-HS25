@@ -19,8 +19,12 @@ void MessageHandler::handleMessages() {
     while (!localQ.empty()) {
         Message msg = localQ.front();
 
+        //TODO add all message handling here
         if(msg.type == rummikub::common::MessageType::HEARTBEAT) {
             std::cout << "MessageHandler: received HEARTBEAT from " << msg.sender << std::endl;
+            //TODO handle heartbeat
+        } else if(msg.type == rummikub::common::MessageType::SERVERMESSAGE) {
+            std::cout << "MessageHandler: received SERVERMESSAGE from " << msg.sender << ": " << msg.payload["text"] << std::endl;
         } else {
             std::cout << "MessageHandler: received unknown message type: " << msg.type << std::endl;
         }
