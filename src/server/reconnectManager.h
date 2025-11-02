@@ -1,11 +1,12 @@
 #pragma once
 
-#include <SFML/Network.hpp>
+//#include <SFML/Network.hpp>
 #include <vector>
 #include <map>
 #include <string>
 #include "common/message.h"
 #include "sockpp/tcp_socket.h"
+#include "server/connectionInfo.h"
 
 class ReconnectManager {
     public:
@@ -14,7 +15,7 @@ class ReconnectManager {
 
         // Operations
         void registerDisconnect(int playerId, std::string lobbyId);
-        void applyReconnect(connectionInfo& ConnectionInfo, int playerId, std::string lobbyId);
+        void applyReconnect(ConnectionInfo& connectionInfo, int playerId, std::string lobbyId);
         void handleMissedReconnect();
 
     private:

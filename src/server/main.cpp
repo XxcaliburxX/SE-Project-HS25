@@ -2,11 +2,14 @@
 #include "common/message.h"
 #include "server/messageHandler.h"
 #include "server/connectionManager.h"
+#include "server/reconnectManager.h"
 
 int main(){
     std::cout << "Hello, from Server!" << std::endl;
     MessageHandler mh;
-    ConnectionManager cm(sockpp::inet_address("127.0.0.1", 12345), mh);
+    ReconnectManager rm(std::map<int, std::pair<long, std::string>>(), 5000);
+
+    ConnectionManager cm(sockpp::inet_address("127.0.0.1", 12345), 5000, mh, rm);
 
 
 

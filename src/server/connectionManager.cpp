@@ -11,7 +11,7 @@
 
 
 //constructor. Will start up the acceptor and worker thread
-ConnectionManager::ConnectionManager(sockpp::inet_address address, MessageHandler& messageHandler): address(address), messageHandler(messageHandler) {
+ConnectionManager::ConnectionManager(sockpp::inet_address address, long reconnectTimeoutMs, MessageHandler& messageHandler, ReconnectManager& reconnectManager): address(address), reconnectTimeoutMs(reconnectTimeoutMs), messageHandler(messageHandler), reconnectManager(reconnectManager) {
     pipe(pipefd);
     acceptor = sockpp::tcp_acceptor(address);
     if (!acceptor) throw std::runtime_error("Error creating acceptor: " + acceptor.last_error_str());

@@ -1,5 +1,6 @@
 #pragma once
 #include <mutex>
+#include <shared_mutex>
 #include <thread>
 #include <vector>
 #include <sockpp/inet_address.h>
@@ -7,13 +8,14 @@
 #include "server/connectionInfo.h"
 #include <sockpp/tcp_acceptor.h>
 #include <poll.h>
-#include <server/messageHandler.h>
-#include <shared_mutex>
+#include "server/messageHandler.h"
+#include "server/reconnectManager.h"
+
 
 class ConnectionManager {
 public:
 
-    ConnectionManager(sockpp::inet_address address, MessageHandler& messageHandler);
+    ConnectionManager(sockpp::inet_address address, long reconnectTimeoutMs, MessageHandler& messageHandler, ReconnectManager& reconnectManager);
     ~ConnectionManager();
     bool send_to_client(int playerId, const Message& msg);
 
@@ -31,6 +33,9 @@ private:
     std::shared_mutex connectionsMutex;//used to protect connections and fds vectors (reader-writer lock)
 
     MessageHandler& messageHandler;
+    ReconnectManager& reconnectManager;
+
+    long reconnectTimeoutMs;
 
     void waitForEvents();
     void handleEvents();

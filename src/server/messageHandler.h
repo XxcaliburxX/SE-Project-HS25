@@ -26,4 +26,6 @@ class MessageHandler {
     private:
         std::queue<Message> queue;
         std::mutex queueMutex;
+
+        //ServerApp& serverApp;
 };
