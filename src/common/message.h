@@ -42,4 +42,104 @@ namespace rummikub::common {
     j.at("timestamp").get_to(m.timestamp);
   }
 
+  namespace MessageType {
+    inline constexpr char HOSTLOBBYREQUEST[] = "HOSTLOBBYREQUEST";
+    inline constexpr char HOSTLOBBYDETAILS[] = "HOSTLOBBYDETAILS";
+    inline constexpr char GETLOBBIESREQUEST[] = "GETLOBBIESREQUEST";
+    inline constexpr char LOBBIESDETAILS[] = "LOBBIESDETAILS";
+    inline constexpr char JOINLOBBYREQUEST[] = "JOINLOBBYREQUEST";
+    inline constexpr char JOINLOBBYDETAILS[] = "JOINLOBBYDETAILS";
+    inline constexpr char HEARTBEAT[] = "HEARTBEAT";
+    inline constexpr char READYSTATUS[] = "READYSTATUS";
+    inline constexpr char BROADCASTREADYSTATUS[] = "BROADCASTREADYSTATUS";
+    inline constexpr char NOTIFYREADYUP[] = "NOTIFYREADYUP";
+    inline constexpr char BROADCASTREADYUP[] = "BROADCASTREADYUP";
+    inline constexpr char UPDATESETTINGS[] = "UPDATESETTINGS";
+    inline constexpr char BROADCASTSETTINGS[] = "BROADCASTSETTINGS";
+    inline constexpr char REMOVEPLAYER[] = "REMOVEPLAYER";
+    inline constexpr char GOTKICKED[] = "GOTKICKED";
+    inline constexpr char SENDLEAVELOBBY[] = "SENDLEAVELOBBY";
+    inline constexpr char GETLEADERBOARD[] = "GETLEADERBOARD";
+    inline constexpr char BROADCASTLEADERBOARD[] = "BROADCASTLEADERBOARD";
+    inline constexpr char GETPLAYERSREQUEST[] = "GETPLAYERSREQUEST";
+    inline constexpr char BROADCASTPLAYERS[] = "BROADCASTPLAYERS";
+    inline constexpr char GAMESTART[] = "GAMESTART";
+    inline constexpr char BROADCASTGAMESTART[] = "BROADCASTGAMESTART";
+    inline constexpr char GETGAMESTATE[] = "GETGAMESTATE";
+    inline constexpr char BROADCASTGAMESTATE[] = "BROADCASTGAMESTATE";
+    inline constexpr char BROADCASTPRIVATESTATE[] = "BROADCASTPRIVATESTATE";
+    inline constexpr char SENDTABLESTATE[] = "SENDTABLESTATE";
+    inline constexpr char BROADCASTTABLESTATE[] = "BROADCASTTABLESTATE";
+    inline constexpr char ENDTURN[] = "ENDTURN";
+    inline constexpr char BROADCASTVALIDATION[] = "BROADCASTVALIDATION";
+    inline constexpr char BROADCASTNEWTILE[] = "BROADCASTNEWTILE";
+    inline constexpr char BROADCASTNEWTURN[] = "BROADCASTNEWTURN";
+    inline constexpr char SENDTIMERENDED[] = "SENDTIMERENDED";
+    inline constexpr char SENDTABLERESET[] = "SENDTABLERESET";
+    inline constexpr char BROADCASTTABLERESET[] = "BROADCASTTABLERESET";
+    inline constexpr char SENDCHATMESSAGE[] = "SENDCHATMESSAGE";
+    inline constexpr char BROADCASTCHATMESSAGE[] = "BROADCASTCHATMESSAGE";
+    inline constexpr char SENDREACTION[] = "SENDREACTION";
+    inline constexpr char BROADCASTREACTION[] = "BROADCASTREACTION";
+    inline constexpr char BROADCASTENDROUND[] = "BROADCASTENDROUND";
+    inline constexpr char BROADCASTRETURNLOBBY[] = "BROADCASTRETURNLOBBY";
+    inline constexpr char BROADCASTENDOFGAME[] = "BROADCASTENDOFGAME";
+    inline constexpr char BROADCASTDISCONNECT[] = "BROADCASTDISCONNECT";
+    inline constexpr char BROADCASTPAUSEGAME[] = "BROADCASTPAUSEGAME";
+    inline constexpr char REJOINLOBBYREQUEST[] = "REJOINLOBBYREQUEST";
+    inline constexpr char BROADCASTFAILEDRECONNECT[] = "BROADCASTFAILEDRECONNECT";
+    inline constexpr char BROADCASTRESUMEGAME[] = "BROADCASTRESUMEGAME";
+    inline constexpr char BROADCASTSHUTDOWN[] = "BROADCASTSHUTDOWN";
+  }
+
+  // enum MessageType {
+  //   HOSTLOBBYREQUEST = 1,
+  //   HOSTLOBBYDETAILS = 2,
+  //   GETLOBBIESREQUEST = 3,
+  //   LOBBIESDETAILS = 4,
+  //   JOINLOBBYREQUEST = 5,
+  //   JOINLOBBYDETAILS = 6,
+  //   HEARTBEAT = 7,
+  //   READYSTATUS = 8,
+  //   BROADCASTREADYSTATUS = 9,
+  //   NOTIFYREADYUP = 10,
+  //   BROADCASTREADYUP = 11,
+  //   UPDATESETTINGS = 12,
+  //   BROADCASTSETTINGS = 13,
+  //   REMOVEPLAYER = 14,
+  //   GOTKICKED = 15,
+  //   SENDLEAVELOBBY = 16,
+  //   GETLEADERBOARD = 17,
+  //   BROADCASTLEADERBOARD = 18,
+  //   GETPLAYERSREQUEST = 19,
+  //   BROADCASTPLAYERS = 20,
+  //   GAMESTART = 21,
+  //   BROADCASTGAMESTART = 22,
+  //   GETGAMESTATE = 23,
+  //   BROADCASTGAMESTATE = 24,
+  //   BROADCASTPRIVATESTATE = 25,
+  //   SENDTABLESTATE = 26,
+  //   BROADCASTTABLESTATE = 27,
+  //   ENDTURN = 28,
+  //   BROADCASTVALIDATION = 29,
+  //   BROADCASTNEWTILE = 30,
+  //   BROADCASTNEWTURN = 31,
+  //   SENDTIMERENDED = 32,
+  //   SENDTABLERESET = 33,
+  //   BROADCASTTABLERESET = 34,
+  //   SENDCHATMESSAGE = 35,
+  //   BROADCASTCHATMESSAGE = 36,
+  //   SENDREACTION = 37,
+  //   BROADCASTREACTION = 38,
+  //   BROADCASTENDROUND = 39,
+  //   BROADCASTRETURNLOBBY = 40,
+  //   BROADCASTENDOFGAME = 41,
+  //   BROADCASTDISCONNECT = 42,
+  //   BROADCASTPAUSEGAME = 43,
+  //   REJOINLOBBYREQUEST = 44,
+  //   BROADCASTFAILEDRECONNECT = 45,
+  //   BROADCASTRESUMEGAME = 46,
+  //   BROADCASTSHUTDOWN = 47
+  // };
+
 }

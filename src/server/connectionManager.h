@@ -1,33 +1,21 @@
 #pragma once
-
-#include <SFML/Network.hpp>
 #include <vector>
-#include <map>
-#include "common/message.h"
-#include "sockpp/tcp_socket.h"
-#include "connectionInfo.h"
-#include "messageHandler.h"
-#include "reconnectManager.h"
-#include "message.h"
+#include <sockpp/inet_address.h>
+#include "server/connectionInfo.h"
+#include <sockpp/tcp_acceptor.h>
+
 
 class ConnectionManager {
-    public:
-        ConnectionManager(sockpp::tcp_socket listenerSocket, std::map<int, ConnectionInfo> connections,
-                            long heartbeatTimeoutMs, MessageHandler messageHandler, ReconnectManager reconnectManager,
-                            int nextPlayerIdCounter); // constructor
-        ~ConnectionManager(); // destructor
+public:
 
-        // Operations
-        void createConnection();
-        void closeConnection(std::string playerId);
-        MessageHandler messageListener();
-        void broadcastToConnectionList(std::vector<std::string> playerIds, const rummikub::common::Message& msg);
+    ConnectionManager(sockpp::inet_address address);
+    ~ConnectionManager();
 
-    private:
-        sockpp::tcp_socket listenerSocket;
-        std::map<int, ConnectionInfo> connections; // key: playerId, value: ConnectionInfo
-        long heartbeatTimeoutMs; // timeout duration for heartbeat
-        MessageHandler messageHandler;
-        ReconnectManager reconnectManager;
-        int nextPlayerIdCounter; // counter for assigning new player IDs
+private:
+    sockpp::inet_address address;
+    sockpp::tcp_acceptor acceptor;
+    std::vector<ConnectionInfo> connections;
+    void waitForEvent();
+    void check_new_connections();
+    void check_incoming_messages();
 };
