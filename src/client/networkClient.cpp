@@ -2,11 +2,11 @@
 #include <thread>
 #include <chrono>
 #include "client/networkClient.h"
-#include "uiController.h"
+#include "clientApp.h"
 
 using rummikub::common::Message;
 
-NetworkClient::NetworkClient(UiController* uiController) : messageHandler(uiController) {
+NetworkClient::NetworkClient(ClientApp* app) : messageHandler(app) {
     heartbeatIntervalMs = 2000;
 }
 

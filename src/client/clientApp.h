@@ -34,6 +34,8 @@ class ClientApp {
         void setGameState(const GameState& gs);
         const GameState& getGameState() const;
 
+        UiController* getUiController() const {return uiController.get();}
+
     private:
         std::string localName;          // player username
         int localId = -1;               // player id

@@ -20,7 +20,7 @@ using rummikub::common::Message;
 
 class NetworkClient {
     public:
-        explicit NetworkClient(UiController* uiController = nullptr);    // constructor
+        explicit NetworkClient(ClientApp* app = nullptr);    // constructor
         ~NetworkClient();   // destructor
 
         // try to connect to server, return true on success
