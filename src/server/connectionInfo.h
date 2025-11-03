@@ -1,5 +1,6 @@
 #pragma once
 #include <sockpp/tcp_socket.h>
+#include <deque>
 
 struct ConnectionInfo {
     int playerId;
