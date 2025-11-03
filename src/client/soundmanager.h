@@ -22,9 +22,12 @@ public:
     void stopAllMusic();
 
     bool setMusicVolume(int id, float volume);
+    void setAllMusicVolume(float volume);
 
 private:
     enum class Type { Music, Buffer };
+
+    float globalVolume = 100.f;
 
     struct Entry {
         Type type;

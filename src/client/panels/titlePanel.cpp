@@ -38,13 +38,19 @@ void TitlePanel::tick(){
 }
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+
+    if (!uiController.inSettings) {
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
+    } else {
+        uiController.inSettings = false;
+    }
+
     logoClock.restart();
 }
 
 void TitlePanel::on_exit() {
     std::cout << "Exiting TitlePanel." << std::endl;
-    uiController.soundManager.stopAllMusic();
+    //uiController.soundManager.stopAllMusic();
 }
 
 void TitlePanel::draw(sf::RenderWindow& window) {

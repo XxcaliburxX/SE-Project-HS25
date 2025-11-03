@@ -130,6 +130,7 @@ bool SoundManager::play(int id) {
         
         m->stop();
         m->setLooping(true);
+        m->setVolume(globalVolume);
         m->play();
         return true;
     } else {
@@ -177,4 +178,14 @@ bool SoundManager::setMusicVolume(int id, float volume) {
 
     m->setVolume(std::clamp(volume, 0.f, 100.f));
     return true;
+}
+
+void SoundManager::setAllMusicVolume(float volume) {
+    globalVolume = std::clamp(volume, 0.f, 100.f);
+
+    for (auto& m : musics) {
+        if (m) {
+            m->setVolume(globalVolume);
+        }
+    }
 }

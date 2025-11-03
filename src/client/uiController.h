@@ -32,6 +32,8 @@ class UiController{
         ImageManager imageManager;
         FontManager fontManager;
 
+        bool inSettings = false;
+
         // main ui loop, runs until window is closed
         void loop();
 
