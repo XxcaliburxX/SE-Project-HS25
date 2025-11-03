@@ -157,7 +157,7 @@ bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
     for (size_t i = 0; i < connections.size(); ++i) {
         auto& conn = connections[i];
         if (conn.playerId == playerId) {
-            std::lock_guard<std::mutex> lock(conn.outgoingMutex);
+            std::lock_guard<std::mutex> lockO(conn.outgoingMutex);
             nlohmann::json j = msg;
             conn.outgoingQueue.push_back(j.dump() + "\n");
             conn.needsWrite = true;
