@@ -13,6 +13,7 @@ private:
     std::unique_ptr<Button> joinButton;
     std::unique_ptr<Button> settingsButton;
     std::unique_ptr<Button> creditsButton;
+    std::unique_ptr<Button> gameButton;
 
     sf::Clock logoClock;
     float logoBaseScale = 0.9f;     // scale
