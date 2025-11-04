@@ -23,7 +23,8 @@ bool NetworkClient::connectServer(const std::string& address, uint16_t port)
 
     sockpp::inet_address addr(address.c_str(), port);
 
-    if (!connector.connect(addr)) {
+    constexpr  auto timeout = std::chrono::seconds(3);
+    if (!connector.connect(addr, timeout)) {
         std::cerr << "NetworkClient: failed to connect to server. Error: " << connector.last_error_str() << std::endl;
         return false;
     }

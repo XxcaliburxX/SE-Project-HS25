@@ -3,11 +3,16 @@
 #include "client/panels/button.h"
 #include "client/panels/switch.h"
 
+/* Defines the main title screen of the game. Contains options to host or join a lobby
+ * as well as adjusting in-game settings. It is the first panel to be displayed on startup.
+ */
+
 class TitlePanel : public Panel {
 private:
     std::unique_ptr<Button> hostButton;
     std::unique_ptr<Button> joinButton;
     std::unique_ptr<Button> settingsButton;
+    std::unique_ptr<Button> creditsButton;
 
     sf::Clock logoClock;
     float logoBaseScale = 0.9f;     // scale

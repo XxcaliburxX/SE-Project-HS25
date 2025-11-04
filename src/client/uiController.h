@@ -47,6 +47,7 @@ class UiController{
 
         // panel control
         void switchToPanel(const std::string& panelName);
+        Panel* getPanel(const std::string& panelName);
 
         // getters
         NetworkClient* getNetworkClient() const {return networkClient;}
@@ -64,4 +65,11 @@ class UiController{
         NetworkClient* networkClient = nullptr;
         ClientApp* clientApp = nullptr;
         std::filesystem::path assetsPath;
+
+        std::string notificationText;
+        sf::Clock clock;
+        bool notificationShown = false;
+        float notificationDuration = 4.f;
+
+        void drawNotification(sf::RenderWindow& window);
 };

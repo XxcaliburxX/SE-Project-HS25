@@ -4,6 +4,11 @@
 #include "client/panels/button.h"
 #include <SFML/Graphics.hpp>
 
+/* Defines the connection panel which is displayed when either attempting to host or
+ * join a lobby. Contains all necessary input fields to create a lobby or request the
+ * current active lobby list.
+ */
+
 class ConnectionPanel : public Panel {
     public:
         ConnectionPanel(UiController& uiController);

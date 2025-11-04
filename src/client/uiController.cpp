@@ -17,6 +17,7 @@
 #include "client/panels/panel2.h"
 #include "client/panels/settingsPanel.h"
 #include "client/panels/creditsPanel.h"
+#include "panels/connectionPanel.h"
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
@@ -41,6 +42,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
 
     // Add panels
     panels["title"] = new TitlePanel(*this);
+    panels["connection"] = new ConnectionPanel(*this);
     panels["panel2"] = new Panel2(*this);
     panels["settings"] = new SettingsPanel(*this);
     panels["credits"] = new CreditsPanel(*this);
@@ -126,6 +128,7 @@ void UiController::loop(){
 
         currentPanel->tick();
         currentPanel->draw(window);
+        drawNotification(window);
 
         window.display();
     }
@@ -155,8 +158,45 @@ void UiController::updateFromPrivateState(const nlohmann::json& ps) {
 
 // TODO: display a text box on current panel
 void UiController::displayNotification(const std::string& text) {
-
+    notificationText = text;
+    clock.restart();
+    notificationShown = true;
 }
+
+void UiController::drawNotification(sf::RenderWindow& window) {
+    if (!notificationShown) return;
+
+    float time = clock.getElapsedTime().asSeconds();
+
+    if (time > notificationDuration)
+    {
+        notificationShown = false;
+        return;
+    }
+
+    // draw notifcation
+    if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
+        sf::Text text(*ft); // a font is required to make a text object
+        text.setString(notificationText);
+        text.setCharacterSize(36); // in pixels, not points!
+        text.setFillColor(sf::Color::Red);
+
+        sf::FloatRect textBounds = text.getLocalBounds();
+        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        //float x = (window.getView().getSize().x - textBounds.size.x) / 2.f - textBounds.position.x;
+        text.setPosition({960, 80});
+
+        // fade out
+        float alpha = 255.f * std::max(0.f, 1.f - (time / notificationDuration));
+        sf::Color c = text.getFillColor();
+        c.a = static_cast<uint8_t>(alpha);
+        text.setFillColor(c);
+
+        window.draw(text);
+    }
+}
+
 
 //set next panel to switch to (will switch at start of next loop)
 void UiController::switchToPanel(const std::string& panelName){
@@ -167,4 +207,13 @@ void UiController::switchToPanel(const std::string& panelName){
     } else {
         std::cerr << "Panel not found: " << panelName << std::endl;
     }
+}
+
+Panel* UiController::getPanel(const std::string& panelName) {
+    auto it = panels.find(panelName);
+
+    if(it != panels.end()) {
+        return it->second;
+    }
+    return nullptr;
 }
