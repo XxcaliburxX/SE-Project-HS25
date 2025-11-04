@@ -2,6 +2,7 @@
 #include "server/connectionInfo.h"
 #include <mutex>
 #include <poll.h>
+#include <string>
 #include <sys/poll.h>
 #include <sockpp/tcp_socket.h>
 #include <sockpp/socket.h>
@@ -89,7 +90,21 @@ bool ConnectionManager::check_incoming_messages(int i) {
     }
 
     if (!conn.messageBuffer.empty()) {
-        std::cout << "Received message from player " << conn.playerId << ": " << conn.messageBuffer << " (needs handling)" << std::endl;
+        // When there's a new line the massage is complete
+        size_t pos;
+        while ((pos = conn.messageBuffer.find('\n')) != std::string::npos) {
+            std::string line = conn.messageBuffer.substr(0, pos);
+            conn.messageBuffer.erase(0, pos + 1);
+            nlohmann::json j = nlohmann::json::parse(line, nullptr, false);
+            if (j.is_discarded()) {
+                std::cerr << "Invalid JSON received from player " << conn.playerId << ": " << line << std::endl;
+            }else{
+                Message msg = j;
+                msg.sender = std::to_string(conn.playerId);
+                messageHandler.addMessage(msg);
+            }
+        }
+
         //TODO
     }
 
