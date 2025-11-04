@@ -34,7 +34,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("settings");
     }, uiController);
 
-    creditsButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+    creditsButton = std::make_unique<Button>(1770, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Credits", [&]() {
         uiController.switchToPanel("credits");
     }, uiController);

@@ -177,7 +177,7 @@ void UiController::drawNotification(sf::RenderWindow& window) {
     if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString(notificationText);
-        text.setCharacterSize(36); // in pixels, not points!
+        text.setCharacterSize(50); // in pixels, not points!
         text.setFillColor(sf::Color::Red);
 
         sf::FloatRect textBounds = text.getLocalBounds();

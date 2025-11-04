@@ -198,7 +198,7 @@ size_t num_animations = sizeof(animations) / sizeof(animations[0]);
 
 CreditsPanel::CreditsPanel(UiController& uiController)
     : Panel(uiController) {
-    returnButton = std::make_unique<Button>(130, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
@@ -272,6 +272,11 @@ void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
+
+    start_time_animation = 0;
+    intro_text = 0;
+    animation = 0;
+    animation_timer = 0.0f;
 }
 void CreditsPanel::on_exit() {
     // Any cleanup when exiting the credits panel
