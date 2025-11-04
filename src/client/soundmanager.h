@@ -24,10 +24,13 @@ public:
     bool setMusicVolume(int id, float volume);
     void setAllMusicVolume(float volume);
 
+    void setGlobalMusicON(bool on);
+
 private:
     enum class Type { Music, Buffer };
 
     float globalVolume = 100.f;
+    bool globalMusicON = true;
 
     struct Entry {
         Type type;

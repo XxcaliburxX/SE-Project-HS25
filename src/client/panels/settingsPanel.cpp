@@ -13,11 +13,12 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
 
     musicSwitch = std::make_unique<Switch>(860, 500, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
         [&]() {
+            uiController.soundManager.setGlobalMusicON(true);
             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
             std::cout << "Switch turned on!" << std::endl;
         },
         [&]() {
-            uiController.soundManager.stopAllMusic();
+            uiController.soundManager.setGlobalMusicON(false);
             std::cout << "Switch turned off!" << std::endl;
         }
         , uiController, true);
