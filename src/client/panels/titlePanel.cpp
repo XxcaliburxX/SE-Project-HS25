@@ -7,23 +7,36 @@
 #include "client/soundmanager.h"
 #include <cmath>
 
+#include "connectionPanel.h"
+
 float twoPie = 6.28318530717958647692f;
 
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Host", [&]() {
-        uiController.switchToPanel("panel2");
+        auto cp = dynamic_cast<ConnectionPanel*>(uiController.getPanel("connection"));
+            if (cp) cp->toggleHost();
+
+        uiController.switchToPanel("connection");
     }, uiController);
 
     joinButton = std::make_unique<Button>(960, 750, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Join", [&]() {
-        uiController.switchToPanel("panel2");
+            auto cp = dynamic_cast<ConnectionPanel*>(uiController.getPanel("connection"));
+                if (cp) cp->toggleJoin();
+
+            uiController.switchToPanel("connection");
     }, uiController);
 
     settingsButton = std::make_unique<Button>(960, 950, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Settings", [&]() {
         uiController.switchToPanel("settings");
+    }, uiController);
+
+    creditsButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Credits", [&]() {
+        uiController.switchToPanel("credits");
     }, uiController);
 
     logoClock.restart();
@@ -34,6 +47,7 @@ void TitlePanel::tick(){
     hostButton->tick();
     joinButton->tick();
     settingsButton->tick();
+    creditsButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 }
 void TitlePanel::on_enter() {
@@ -89,6 +103,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     hostButton->draw(window);
     joinButton->draw(window);
     settingsButton->draw(window);
+    creditsButton->draw(window);
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
@@ -99,4 +114,5 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     hostButton->handle_event(event, window);
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);
+    creditsButton->handle_event(event, window);
 }
