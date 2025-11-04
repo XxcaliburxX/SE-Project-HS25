@@ -156,7 +156,6 @@ void UiController::updateFromPrivateState(const nlohmann::json& ps) {
 
 }
 
-// TODO: display a text box on current panel
 void UiController::displayNotification(const std::string& text) {
     notificationText = text;
     clock.restart();
