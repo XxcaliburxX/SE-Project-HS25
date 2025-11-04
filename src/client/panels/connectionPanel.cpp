@@ -19,6 +19,17 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
     backButton = std::make_unique<Button>(960, 1000, 0, 0, sf::Vector2f(0.3, 0.3), "title_button.png",
         "pen-click.mp3", "Back", [&]() {
+            NetworkClient* nc = uiController.getNetworkClient();
+
+            if (nc) {
+                if (nc->isConnected()) {
+                    nc->disconnectServer();
+                    uiController.displayNotification("Disconnected from server");
+                }
+            }
+
+            isConnecting = false;
+            focusField = -1;
         uiController.switchToPanel("title");
     }, uiController);
 
@@ -296,6 +307,7 @@ void ConnectionPanel::handleConnect() {
 
     uiController.displayNotification("Successfully connected to server!");
 
+    // TODO: add this after client and server message handlers are completed
     if (mode == Mode::HOST) {
         Message msg;
         msg.type = rummikub::common::MessageType::HOSTLOBBYREQUEST;
