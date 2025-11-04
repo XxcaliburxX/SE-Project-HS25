@@ -10,6 +10,7 @@ private:
     std::unique_ptr<Button> returnbutton;
 
     std::unique_ptr<Switch> musicSwitch;
+    std::unique_ptr<Switch> soundSwitch;
 
     std::unique_ptr<Slider> volumeSlider;
 public:

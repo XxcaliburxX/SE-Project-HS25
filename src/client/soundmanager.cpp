@@ -135,6 +135,7 @@ bool SoundManager::play(int id) {
         m->play();
         return true;
     } else {
+        if(!globalSoundEffectsON) return true;
         if (e.index >= buffers.size()) return false;
         // find a stopped sound in pool
         for (auto &s : soundPool) {
@@ -195,4 +196,8 @@ void SoundManager::setAllMusicVolume(float volume) {
 void SoundManager::setGlobalMusicON(bool on){
     stopAllMusic();
     globalMusicON = on;
+}
+
+void SoundManager::setGlobalSoundEffects(bool on){
+    globalSoundEffectsON = on;
 }
