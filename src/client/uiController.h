@@ -53,6 +53,8 @@ class UiController{
         NetworkClient* getNetworkClient() const {return networkClient;}
         ClientApp* getClientApp() const {return clientApp;}
 
+        void setNotificationColor(sf::Color color);
+
     private:
         // calls handleMessages() from message handler
         void processMessages() const;
@@ -70,6 +72,7 @@ class UiController{
         sf::Clock clock;
         bool notificationShown = false;
         float notificationDuration = 4.f;
+        sf::Color notificationColor = sf::Color::White;
 
         void drawNotification(sf::RenderWindow& window);
 };

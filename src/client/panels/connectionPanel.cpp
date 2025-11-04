@@ -24,6 +24,7 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
             if (nc) {
                 if (nc->isConnected()) {
                     nc->disconnectServer();
+                    uiController.setNotificationColor(sf::Color::Red);
                     uiController.displayNotification("Disconnected from server");
                 }
             }
@@ -223,12 +224,14 @@ void ConnectionPanel::toggleJoin() {
 
 void ConnectionPanel::handleConnect() {
     if (addressField.empty() || portField.empty() || nameField.empty()) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("All fields are required!");
         return;
     }
 
     if (mode == Mode::HOST) {
         if (lobbyField.empty() ||  lobbyPasswordField.empty()) {
+            uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("All fields are required!");
             return;
         }
@@ -250,17 +253,20 @@ void ConnectionPanel::handleConnect() {
         long p = std::stol(portField, &idx);
 
         if (idx != portField.size()) {
+            uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Port must be numeric!");
             return;
         }
 
         if (p <= 0 || p > 60000) {
+            uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Port must be between 1 and 60000!");
             return;
         }
 
         port = static_cast<int>(p);
     } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("Invalid port number!");
         return;
     }
@@ -270,6 +276,7 @@ void ConnectionPanel::handleConnect() {
                                 [](unsigned char c) {return std::isdigit(c);});
 
     if (addressNumeric) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("Invalid address format: address looks numeric");
         isConnecting = false;
         return;
@@ -280,6 +287,7 @@ void ConnectionPanel::handleConnect() {
     NetworkClient* nc = uiController.getNetworkClient();
 
     if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("No network client!");
         isConnecting = false;
         return;
@@ -290,21 +298,25 @@ void ConnectionPanel::handleConnect() {
     try {
         successful = nc->connectServer(addressField, static_cast<uint16_t>(port));
     } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification(std::string("Could not connect to server: ") + e.what());
         isConnecting = false;
         return;
     } catch (...) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("Could not connect to server (unkown error)");
         isConnecting = false;
         return;
     }
 
     if (!successful) {
+        uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("Server does not exist!");
         isConnecting = false;
         return;
     }
 
+    uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Successfully connected to server!");
 
     // TODO: add this after client and server message handlers are completed
@@ -320,6 +332,7 @@ void ConnectionPanel::handleConnect() {
         try {
             nc->sendMessage(msg);
         } catch (const std::exception& e) {
+            uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
     } else {
@@ -330,6 +343,7 @@ void ConnectionPanel::handleConnect() {
         try {
             nc->sendMessage(msg);
         } catch (const std::exception& e) {
+            uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
     }

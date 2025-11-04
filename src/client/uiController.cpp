@@ -178,7 +178,7 @@ void UiController::drawNotification(sf::RenderWindow& window) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString(notificationText);
         text.setCharacterSize(50); // in pixels, not points!
-        text.setFillColor(sf::Color::Red);
+        text.setFillColor(notificationColor);
 
         sf::FloatRect textBounds = text.getLocalBounds();
         text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
@@ -195,6 +195,11 @@ void UiController::drawNotification(sf::RenderWindow& window) {
         window.draw(text);
     }
 }
+
+void UiController::setNotificationColor(sf::Color color) {
+    notificationColor = color;
+}
+
 
 
 //set next panel to switch to (will switch at start of next loop)
