@@ -1,20 +1,23 @@
 #include <iostream>
+#include "server/serverApp.h"
 #include "common/message.h"
 #include "server/messageHandler.h"
 #include "server/connectionManager.h"
 #include "server/reconnectManager.h"
 
-int main(){
+int main(int argc, char** argv) {
     std::cout << "Hello, from Server!" << std::endl;
-    MessageHandler mh;
-    ReconnectManager rm(std::map<int, std::pair<long, std::string>>(), 5000);
 
-    ConnectionManager cm(sockpp::inet_address("127.0.0.1", 12345), 5000, mh, rm);
+    std::string serverAddress = "127.0.0.1";
+    uint16_t serverPort = 12345;
+    int reconnectTimeoutMs = 10000;
 
-
+    if (argc >= 2) serverAddress = argv[1];
+    if (argc >= 3) serverPort = static_cast<uint16_t>(std::stoi(argv[2]));
+    if (argc >= 4) reconnectTimeoutMs = std::stoi(argv[3]);
 
     //simple loop to send messages to clients by id for testing.
-    while (true) {
+    /*while (true) {
         int id;
         std::string message;
         std::string line;
@@ -30,6 +33,8 @@ int main(){
         if(!resul){
             std::cout << "Failed to send message to client... maybe client doesn't exist" << id << std::endl;
         }
-    }
-    return 0;
+    }*/
+
+    ServerApp app(serverAddress, serverPort, reconnectTimeoutMs);
+    return app.start();
 }

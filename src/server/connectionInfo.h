@@ -1,15 +1,15 @@
 #pragma once
 #include <sockpp/tcp_socket.h>
 #include <mutex>
+#include <deque>
 
 struct ConnectionInfo {
     int playerId;
     sockpp::tcp_socket clientSocket;
     std::string playerUsername;
-    long lastHeartbeat;
-    
+    long lastHeartbeat;                         
     std::string messageBuffer;//this is needed, because if we read partial messages we need to store the rest for next time
-    
+
     std::mutex outgoingMutex;//protects outgoingQueue
     std::deque<std::string> outgoingQueue;//queue of outgoing messages to be sent to client
     bool needsWrite = false;//indicates if there is data to write to client
@@ -17,7 +17,6 @@ struct ConnectionInfo {
 
     //constructors
     ConnectionInfo() = default;
-
     ConnectionInfo(ConnectionInfo&& other) noexcept : playerId(other.playerId), needsWrite(other.needsWrite),
           clientSocket(std::move(other.clientSocket)),
           playerUsername(std::move(other.playerUsername)),

@@ -10,7 +10,7 @@ private:
     int animation = 0;
     float animation_timer = 0;
     unsigned long start_time_animation = 0;
-    int animation_duration = 3000;//ms
+    int animation_duration = 4000;//ms
 
 public:
     CreditsPanel(UiController& uiController);

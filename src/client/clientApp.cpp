@@ -16,7 +16,7 @@ int ClientApp::start() {
 
     uiController = std::make_unique<UiController>(assetsPath, this);
 
-    networkClient = std::make_unique<NetworkClient>(uiController.get());
+    networkClient = std::make_unique<NetworkClient>(this);
 
     uiController->setNetworkClient(networkClient.get());
 

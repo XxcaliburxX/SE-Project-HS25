@@ -1,12 +1,15 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <cerrno>
 #include "client/networkClient.h"
-#include "uiController.h"
+#include "clientApp.h"
 
 using rummikub::common::Message;
 
-NetworkClient::NetworkClient(UiController* uiController) : messageHandler(uiController) {
+NetworkClient::NetworkClient(ClientApp* app) : messageHandler(app) {
     heartbeatIntervalMs = 2000;
 }
 
@@ -23,9 +26,23 @@ bool NetworkClient::connectServer(const std::string& address, uint16_t port)
 
     sockpp::inet_address addr(address.c_str(), port);
 
-    if (!connector.connect(addr)) {
+    constexpr  auto timeout = std::chrono::seconds(3);
+    if (!connector.connect(addr, timeout)) {
         std::cerr << "NetworkClient: failed to connect to server. Error: " << connector.last_error_str() << std::endl;
         return false;
+    }
+
+    // timeout logic to avoid blocking read()
+    timeval tv;
+    tv.tv_sec = 0;
+    tv.tv_usec = 500 * 1000; // 500 ms timeout
+
+    int sockfd = connector.handle();
+
+    if (sockfd >= 0) {
+        if (setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, (const char*)&tv, sizeof(tv)) != 0) {
+            std::cerr << "NetworkClient: setsockopt failed: " << strerror(errno) << std::endl;
+        }
     }
 
     active = true;
@@ -45,6 +62,8 @@ void NetworkClient::disconnectServer() {
     }
 
     if (messageListenerThread.joinable()) messageListenerThread.join();
+
+    std::cout << "NetworkClient: disconnected from server." << std::endl;
 }
 
 // serialize message and send to server
@@ -87,8 +106,9 @@ void NetworkClient::messageListener() {
         {
             std::lock_guard<std::mutex> lock(connectionMutex);
             if (!connector.is_open()) break;
-            bytesReceived = connector.read(buffer, sizeof(buffer));
         }
+
+        bytesReceived = connector.read(buffer, sizeof(buffer));
 
         if (bytesReceived > 0) {
             readBuffer.append(buffer, buffer + bytesReceived);

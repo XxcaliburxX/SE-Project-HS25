@@ -32,6 +32,8 @@ class UiController{
         ImageManager imageManager;
         FontManager fontManager;
 
+        bool inSettings = false;
+
         // main ui loop, runs until window is closed
         void loop();
 
@@ -45,10 +47,13 @@ class UiController{
 
         // panel control
         void switchToPanel(const std::string& panelName);
+        Panel* getPanel(const std::string& panelName);
 
         // getters
         NetworkClient* getNetworkClient() const {return networkClient;}
         ClientApp* getClientApp() const {return clientApp;}
+
+        void setNotificationColor(sf::Color color);
 
     private:
         // calls handleMessages() from message handler
@@ -62,4 +67,12 @@ class UiController{
         NetworkClient* networkClient = nullptr;
         ClientApp* clientApp = nullptr;
         std::filesystem::path assetsPath;
+
+        std::string notificationText;
+        sf::Clock clock;
+        bool notificationShown = false;
+        float notificationDuration = 4.f;
+        sf::Color notificationColor = sf::Color::White;
+
+        void drawNotification(sf::RenderWindow& window);
 };

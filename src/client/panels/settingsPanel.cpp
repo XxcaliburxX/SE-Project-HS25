@@ -13,22 +13,30 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
 
     musicSwitch = std::make_unique<Switch>(860, 500, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
         [&]() {
+            uiController.soundManager.setGlobalMusicON(true);
             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
             std::cout << "Switch turned on!" << std::endl;
         },
         [&]() {
-            uiController.soundManager.stopAllMusic();
+            uiController.soundManager.setGlobalMusicON(false);
             std::cout << "Switch turned off!" << std::endl;
+        }
+        , uiController, true);
+
+    soundSwitch = std::make_unique<Switch>(860, 600, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
+        [&]() {
+            uiController.soundManager.setGlobalSoundEffects(true);
+        },
+        [&]() {
+            uiController.soundManager.setGlobalSoundEffects(false);
         }
         , uiController, true);
 
     volumeSlider = std::make_unique<Slider>(530, 200, 350, 100, uiController, 1.0f,
         [&](float v) {
-            int bgMusicId = uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3");
-
             float percent = v * 100.f;
 
-            uiController.soundManager.setMusicVolume(bgMusicId, percent);
+            uiController.soundManager.setAllMusicVolume(percent);
 
             std::cout << "Volume slider changed to: " << v << std::endl;
         }, "joker_tile.png");
@@ -39,6 +47,7 @@ void SettingsPanel::tick(){
     returnbutton->tick();
     musicSwitch->tick();
     volumeSlider->tick();
+    soundSwitch->tick();
 }
 
 void SettingsPanel::draw(sf::RenderWindow& window) {
@@ -91,20 +100,23 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
     returnbutton->draw(window);
     musicSwitch->draw(window);
     volumeSlider->draw(window);
+    soundSwitch->draw(window);
 }
 
 void SettingsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnbutton->handle_event(event, window);
     musicSwitch->handle_event(event, window);
     volumeSlider->handle_event(event, window);
+    soundSwitch->handle_event(event, window);
 }
 
 void SettingsPanel::on_enter() {
     std::cout << "Entering Settings" << std::endl;
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.inSettings = true;
 }
 
 void SettingsPanel::on_exit() {
     std::cout << "Exiting Settings" << std::endl;
-    uiController.soundManager.stopAllMusic();
+    //uiController.soundManager.stopAllMusic();
 }

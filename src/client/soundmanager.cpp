@@ -125,14 +125,17 @@ bool SoundManager::play(int id) {
 
     const Entry &e = entries[id];
     if (e.type == Type::Music) {
+        if(!globalMusicON) return true;
         if (e.index >= musics.size()) return false;
         sf::Music *m = musics[e.index].get();
         
         m->stop();
         m->setLooping(true);
+        m->setVolume(globalVolume);
         m->play();
         return true;
     } else {
+        if(!globalSoundEffectsON) return true;
         if (e.index >= buffers.size()) return false;
         // find a stopped sound in pool
         for (auto &s : soundPool) {
@@ -177,4 +180,24 @@ bool SoundManager::setMusicVolume(int id, float volume) {
 
     m->setVolume(std::clamp(volume, 0.f, 100.f));
     return true;
+}
+
+void SoundManager::setAllMusicVolume(float volume) {
+    globalVolume = std::clamp(volume, 0.f, 100.f);
+
+    for (auto& m : musics) {
+        if (m) {
+            m->setVolume(globalVolume);
+        }
+    }
+
+}
+
+void SoundManager::setGlobalMusicON(bool on){
+    stopAllMusic();
+    globalMusicON = on;
+}
+
+void SoundManager::setGlobalSoundEffects(bool on){
+    globalSoundEffectsON = on;
 }

@@ -4,7 +4,7 @@
 #include <mutex>
 #include "common/message.h"
 
-class UiController;
+class ClientApp;
 
 using rummikub::common::Message;
 
@@ -16,7 +16,7 @@ using rummikub::common::Message;
 
 class MessageHandler {
     public:
-        MessageHandler(UiController* uiC);
+        explicit MessageHandler(ClientApp* app);
 
         // called by listening thread from network client
         void addMessage(const Message& msg);
@@ -25,7 +25,7 @@ class MessageHandler {
         void handleMessages();
 
     private:
-        UiController* uiController;
+        ClientApp* clientApp = nullptr;
         std::queue<Message> queue;
         std::mutex queueMutex;
 };

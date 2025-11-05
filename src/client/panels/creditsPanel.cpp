@@ -7,10 +7,29 @@
 #include <stdlib.h>
 #include <functional>
 #include <iostream>
+#include <sstream>
+#include <vector>
+#include <algorithm>
+#include <cmath>
 
-static const std::string names[] = {"Filip Cvijanović", "Lina De Windt", "Ian Ganz", "Samuel Gomes Lopes", "Lea Meissner", "Ricardo Monteiro Bastos"};
+static const std::string names[] = {"Filip Cvijanovic", "Lina De Windt", "Ian Ganz", "Samuel Gomes Lopes", "Lea Meissner", "Ricardo Monteiro Bastos"};
 static const std::string roles[] = {"Project Manager", "Lead Developer", "Game Designer", "Backend Developer", "Artist", "QA Tester"};
-static const std::string startmessages[] = {"Thank you for playing our game!", "We hope you enjoyed it!", "Credits to all involved!:"};
+static const std::string startmessages[] = {"Thank you for playing our game!", "We hope you enjoyed it!",
+    "Hear it from the experts:", "PixelPulse, 9 out of 10: \n A dazzling achievement in \n tile design and atmosphere.",
+    "GameBeacon, 95 out of 100: \n An unforgettable journey that \n raises the bar for \n tile-based games.",
+    "PlayScope, 5 out of 5: \n Utterly immersive; \n every tile feels handcrafted.",
+    "NextLevel Reviews, 10 out of 10: \n A modern classic that \n will be remembered for years.",
+    "Arcadia Herald, A+: \n Stunning tile visuals \n and near-perfect pacing.",
+    "Controller Chronicle, 4.5 out of 5: \n Sharp, clever, and \n exceptionally polished tiles.",
+    "IndieForge, 9.5 out of 10: \n Ambitious, heartfelt, and \n remarkably original tiles.",
+    "Questline Quarterly, 92 out of 100: \n A masterclass in \n player-driven tile storytelling.",
+    "RetroGrid, 8.8 out of 10: \n Bold tile design choices \n that pay off beautifully.",
+    "FrameRate Faculty, 4 out of 4: \n An artistic triumph \n from tile to tile.",
+    "Binary Bazaar, 94 out of 100: \n A technical and emotional \n high point for the tile community.",
+    "Lantern Play, Editors Choice: \n A luminous, essential experience \n for any tile lovers.",
+
+
+    "Credits to all involved!"};
 
 struct Animation_state {
     float x;
@@ -179,8 +198,8 @@ size_t num_animations = sizeof(animations) / sizeof(animations[0]);
 
 CreditsPanel::CreditsPanel(UiController& uiController)
     : Panel(uiController) {
-    returnButton = std::make_unique<Button>(130, 1000, 200, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "return", [&]() {
+    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
@@ -191,14 +210,14 @@ void CreditsPanel::tick() {
     unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
-    
+
     if(start_time_animation == 0){
         start_time_animation = current_time;
         text = startmessages[0];
     }
-    
+
     if (current_time - start_time_animation >= animation_duration) { // reset every 10 seconds
-        if (intro_text < 3) {
+        if (intro_text < 16) {
             animation = 0;
             text = startmessages[intro_text];
             intro_text++;
@@ -242,6 +261,8 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
     text.setRotation(sf::degrees(state.rotation));
     text.setFillColor(state.color);
 
+    text.setOutlineColor(sf::Color::White);
+    text.setOutlineThickness(10.f);
 
     window.draw(text);
 }
@@ -251,6 +272,11 @@ void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
+
+    start_time_animation = 0;
+    intro_text = 0;
+    animation = 0;
+    animation_timer = 0.0f;
 }
 void CreditsPanel::on_exit() {
     // Any cleanup when exiting the credits panel

@@ -80,7 +80,7 @@ void say_hello_to_server(){
 
 int main(int argc, char** argv){
     std::cout << "Hello, from Client!" << std::endl;
-    say_hello_to_server(); //TODELETE
+    //say_hello_to_server(); //TODELETE
     std::filesystem::path assetPath = foo(argc, argv);
 
     // start main client app

@@ -22,9 +22,17 @@ public:
     void stopAllMusic();
 
     bool setMusicVolume(int id, float volume);
+    void setAllMusicVolume(float volume);
+
+    void setGlobalMusicON(bool on);
+    void setGlobalSoundEffects(bool on);
 
 private:
     enum class Type { Music, Buffer };
+
+    float globalVolume = 100.f;
+    bool globalMusicON = true;
+    bool globalSoundEffectsON = true;
 
     struct Entry {
         Type type;

@@ -1,14 +1,16 @@
 #include <iostream>
-#include "messageHandler.h"
+#include "client/messageHandler.h"
+#include "clientApp.h"
 #include "uiController.h"
 
-MessageHandler::MessageHandler(UiController* uiC) : uiController(uiC) {}
+MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
 void MessageHandler::addMessage(const Message& msg) {
     std::lock_guard<std::mutex> lock(queueMutex);
     queue.push(msg);
 }
 
+// called in the main loop of ui controller
 void MessageHandler::handleMessages() {
     std::queue<Message> localQ;
 
@@ -20,7 +22,7 @@ void MessageHandler::handleMessages() {
     while (!localQ.empty()) {
         Message msg = localQ.front();
 
-        if (!uiController) {
+        if (!clientApp) {
             localQ.pop();
             continue;
         }
