@@ -39,6 +39,11 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("credits");
     }, uiController);
 
+    gameButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Debug", [&]() {
+        uiController.switchToPanel("game");
+    }, uiController);
+
     logoClock.restart();
     //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
 }
@@ -48,6 +53,7 @@ void TitlePanel::tick(){
     joinButton->tick();
     settingsButton->tick();
     creditsButton->tick();
+    gameButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 
 
@@ -121,6 +127,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     joinButton->draw(window);
     settingsButton->draw(window);
     creditsButton->draw(window);
+    gameButton->draw(window);
 
     //draw filip
     long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
