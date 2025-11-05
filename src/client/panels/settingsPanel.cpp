@@ -39,7 +39,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
             uiController.soundManager.setAllMusicVolume(percent);
 
             std::cout << "Volume slider changed to: " << v << std::endl;
-        }, "joker_tile.png");
+        }, "tile_joker_red.png");
 }
 
 void SettingsPanel::tick(){
