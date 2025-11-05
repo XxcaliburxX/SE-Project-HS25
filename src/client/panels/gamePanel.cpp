@@ -44,6 +44,21 @@ void GamePanel::tick() {
     recomputeSize();
 }
 
+static inline float adjustTileSize(const sf::Texture* texture, float slotSize) {
+    if (!texture) return 1.f;
+
+    float width = static_cast<float>(texture->getSize().x);
+    float height = static_cast<float>(texture->getSize().y);
+
+    if (width <= 0.f || height <= 0.f) return 1.f;
+
+    float occupied  = slotSize * 0.9f;
+    float newX = occupied / width;
+    float newY = occupied / height;
+
+    return std::min(newX, newY);
+}
+
 void GamePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -139,7 +154,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
             if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
                 sf::Sprite tileSprite(*texture);
 
-                tileSprite.setScale({0.1f, 0.1f});
+                float scale = adjustTileSize(texture, slotSize);
+                tileSprite.setScale({scale, scale});
 
                 sf::FloatRect spriteGb = tileSprite.getGlobalBounds();
 
@@ -165,6 +181,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
     // spawn tile
     {
         if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+            float scale = adjustTileSize(texture, slotSize);
             sf::Sprite spawnSprite(*texture);
 
             float textureX = static_cast<float>(texture->getSize().x);
@@ -173,7 +190,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
             // set origin to middle of texture
             spawnSprite.setOrigin({textureX / 2.f, textureY / 2.f});
 
-            spawnSprite.setScale({0.1f, 0.1f});
+            spawnSprite.setScale({scale, scale});
 
             sf::FloatRect spriteGb = spawnSprite.getGlobalBounds();
 
@@ -220,13 +237,17 @@ int GamePanel::getTableSetIndexAt(int row, int col, int &outIndexInSet) const {
     return -1;
 }
 
+static void sortTableSets(std::vector<rummikub::common::TableSet> &sets) {
+    std::sort(sets.begin(), sets.end(), [](const rummikub::common::TableSet &a, const rummikub::common::TableSet &b) {
+        return a.position < b.position;
+    });
+}
+
 void GamePanel::removeTileFromSet(int setIdx, int indexInSet) {
     if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
     if (indexInSet < 0 || indexInSet >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
 
     auto currTs = tableSets[setIdx];
-
-    rummikub::common::Tile removedTile = currTs.tiles[indexInSet];
 
     std::vector<rummikub::common::Tile> leftTiles(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
     std::vector<rummikub::common::Tile> rightTiles;
@@ -257,8 +278,81 @@ void GamePanel::removeTileFromSet(int setIdx, int indexInSet) {
         int insertP = std::min(setIdx + 1, static_cast<int>(tableSets.size()));
         tableSets.insert(tableSets.begin() + insertP, rightTs);
     }
+
+    sortTableSets(tableSets);
 }
 
+static inline bool doIntersect(int a1, int a2, int b1, int b2) {
+    return !(a2 < b1 || b2 < a1);
+}
+
+// shift tablesets recursively in the same row
+static void shiftRightSets(std::vector<rummikub::common::TableSet> &sets, int idxTs, int amount) {
+    if (amount <= 0) return;
+    if (idxTs < 0 || idxTs >= static_cast<int>(sets.size())) return;
+
+    int row = sets[idxTs].position / 100000;
+    int startCol = sets[idxTs].position % 100000;
+    int size = static_cast<int>(sets[idxTs].tiles.size());
+    int newStartCol = startCol + amount;
+    int newEndCol = newStartCol + size - 1;
+
+    // check for overlaps and shift them too
+    for (int i = 0; i < static_cast<int>(sets.size()); i++) {
+        if (i == idxTs) continue;
+
+        if (sets[i].position / 100000 != row) continue;
+
+        int currStart = sets[i].position % 100000;
+        int currSize = static_cast<int>(sets[i].tiles.size());
+        int currEnd =  currStart + currSize - 1;
+
+        if (doIntersect(newStartCol, newEndCol, currStart, currEnd) || currStart <= newEndCol + 1) {
+            int minStart = newEndCol + 2;
+            int shiftAmount = minStart - currStart;
+
+            if (shiftAmount > 0) {
+                shiftRightSets(sets, i, shiftAmount);
+            }
+        }
+    }
+
+    sets[idxTs].position = row * 100000 + newStartCol;
+}
+
+static void shiftLeftSets(std::vector<rummikub::common::TableSet> &sets, int idxTs, int amount) {
+    if (amount <= 0) return;
+    if (idxTs < 0 || idxTs >= static_cast<int>(sets.size())) return;
+
+    int row = sets[idxTs].position / 100000;
+    int startCol = sets[idxTs].position % 100000;
+    int size = static_cast<int>(sets[idxTs].tiles.size());
+    int newStartCol = std::max(0, startCol - amount);
+    int newEndCol = newStartCol + size - 1;
+
+    // check for overlaps and shift them too
+    for (int i = 0; i < static_cast<int>(sets.size()); i++) {
+        if (i == idxTs) continue;
+
+        if (sets[i].position / 100000 != row) continue;
+
+        int currStart = sets[i].position % 100000;
+        int currSize = static_cast<int>(sets[i].tiles.size());
+        int currEnd =  currStart + currSize - 1;
+
+        if (doIntersect(newStartCol, newEndCol, currStart, currEnd) || currEnd >= newStartCol - 1) {
+            int minEnd = newStartCol - 2;
+
+            int shiftAmount = currEnd - minEnd;
+
+            if (shiftAmount > 0) {
+                shiftLeftSets(sets, i, shiftAmount);
+            }
+        }
+    }
+
+    sets[idxTs].position = row * 100000 + newStartCol;
+}
 
 
 void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile) {
@@ -298,35 +392,27 @@ void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile
             tableSets[rightTs].tiles.insert(tableSets[rightTs].tiles.begin(), tile);
 
             // adjust new table set position
-            int rowTs = tableSets[rightTs].position / 100000;
-            tableSets[rightTs].position = rowTs * 100000 + col;
+            int rightRow = tableSets[rightTs].position / 100000;
+            tableSets[rightTs].position = rightRow * 100000 + col;
         }
 
         // 4) there are both left and right neighbors
         else {
-            int leftRow = tableSets[leftTs].position / 100000;
-            int rightRow = tableSets[rightTs].position / 100000;
-
-            int leftCol = tableSets[leftTs].position % 100000;
-            int rightCol = tableSets[rightTs].position % 100000;
-
             // move neighbors away
-            int newLeftCol = std::max(0, leftCol - 1);
-            tableSets[leftTs].position = leftRow * 100000 + newLeftCol;
+            shiftLeftSets(tableSets, leftTs, 1);
+            shiftRightSets(tableSets, rightTs, 1);
 
-            int newRightCol = rightCol + 1;
-            tableSets[rightTs].position = rightRow * 100000 + newRightCol;
-
-            rummikub::common::TableSet newTs;
-            newTs.id = "set_" + tile.id;
-            newTs.tiles = {tile};
-            newTs.position = row * 100000 + col;
-            newTs.type = rummikub::common::TableSetType::GROUP;
-            tableSets.push_back(newTs);
+            rummikub::common::TableSet midTs;
+            midTs.id = "set_" + tile.id;
+            midTs.tiles = {tile};
+            midTs.position = row * 100000 + col;
+            midTs.type = rummikub::common::TableSetType::GROUP;
+            tableSets.push_back(midTs);
         }
 
         ensureSpace(col + 1);
         shrinkSpace();
+        sortTableSets(tableSets);
         return;
     }
 
@@ -343,22 +429,50 @@ void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile
         int rowTs = currTs.position / 100000;
         int colTs = currTs.position % 100000;
 
-        int n = static_cast<int>(currTs.tiles.size());
-
         std::vector<rummikub::common::Tile> leftTiles;
-        if (indexInSet > 0) leftTiles = std::vector<rummikub::common::Tile>(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
+        if (indexInSet > 0) leftTiles.assign(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
 
-        std::vector<rummikub::common::Tile> rightTiles;
-        if (indexInSet > 0) rightTiles = std::vector<rummikub::common::Tile>(currTs.tiles.begin() + indexInSet, currTs.tiles.end());
+        std::vector<rummikub::common::Tile> rightTiles(currTs.tiles.begin() + indexInSet, currTs.tiles.end());
 
-        int newLeftCol = std::max(0, colTs - 1);
-        int newRightCol = colTs + indexInSet + 2;
+        int leftSize = static_cast<int>(leftTiles.size());
+        int rightSize = static_cast<int>(rightTiles.size());
+
+        int newLeftCol = std::max(0, colTs - 1);    // move left by 1
+        int newRightCol = colTs + indexInSet + 2;         // move right by 2
 
         // split current table set and create 3 new ones
         tableSets.erase(tableSets.begin() + idxTs);
 
-        int insertP = std::min(idxTs, static_cast<int>(tableSets.size()));
 
+        if (leftSize > 0) {
+            for (int i = 0; i < static_cast<int>(tableSets.size()); i++) {
+                if (tableSets[i].position / 100000 != rowTs) continue;
+
+                int currStart = tableSets[i].position % 100000;
+                int currSize = static_cast<int>(tableSets[i].tiles.size());
+
+                if (doIntersect(newLeftCol, newLeftCol + leftSize - 1, currStart, currStart + currSize - 1)) {
+                    shiftLeftSets(tableSets, i, leftSize);
+                }
+            }
+        }
+
+        if (rightSize > 0) {
+            for (int i = 0; i < static_cast<int>(tableSets.size()); i++) {
+                if (tableSets[i].position / 100000 != rowTs) continue;
+
+                int currStart = tableSets[i].position % 100000;
+                int currSize = static_cast<int>(tableSets[i].tiles.size());
+
+                if (doIntersect(newRightCol, newRightCol + rightSize - 1, currStart, currStart + currSize - 1)) {
+                    shiftRightSets(tableSets, i, rightSize);
+                }
+            }
+        }
+
+        int insertP = static_cast<int>(tableSets.size());
+
+        // insert left table set
         if (!leftTiles.empty()) {
             rummikub::common::TableSet leftTs;
             leftTs.id = currTs.id + "_l";
@@ -370,6 +484,7 @@ void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile
             insertP++;
         }
 
+        // insert middle table set (new tile)
         rummikub::common::TableSet midTs;
         midTs.id = "set_" + tile.id;
         midTs.tiles = {tile};
@@ -379,6 +494,7 @@ void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile
         tableSets.insert(tableSets.begin() + insertP, midTs);
         insertP++;
 
+        // insert right table set
         if (!rightTiles.empty()) {
             rummikub::common::TableSet rightTs;
             rightTs.id = currTs.id + "_r";
@@ -389,8 +505,9 @@ void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile
             tableSets.insert(tableSets.begin() + insertP, rightTs);
         }
 
-        ensureSpace(newRightCol + static_cast<int>(rightTiles.size()) + 1);
+        ensureSpace(newRightCol + rightSize + 2);
         shrinkSpace();
+        sortTableSets(tableSets);
     }
 }
 
@@ -450,8 +567,9 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                 // spawn tile at spawn slot
                 if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+                    float scale = adjustTileSize(texture, slotSize);
                     movingSprite.emplace(*texture);
-                    movingSprite->setScale({0.1f, 0.1f});
+                    movingSprite->setScale({scale, scale});
 
                     sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
 
@@ -488,8 +606,9 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                             movingTile = t;
 
                             if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+                                float scale = adjustTileSize(texture, slotSize);
                                 movingSprite.emplace(*texture);
-                                movingSprite->setScale({0.1f, 0.1f});
+                                movingSprite->setScale({scale, scale});
 
                                 sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
 
