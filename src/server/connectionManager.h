@@ -3,6 +3,8 @@
 #include <shared_mutex>
 #include <thread>
 #include <vector>
+#include <atomic>
+#include <memory>
 #include <sockpp/inet_address.h>
 #include "common/message.h"
 #include "server/connectionInfo.h"
