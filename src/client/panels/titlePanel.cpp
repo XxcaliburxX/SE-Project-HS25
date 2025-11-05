@@ -49,6 +49,23 @@ void TitlePanel::tick(){
     settingsButton->tick();
     creditsButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
+
+
+
+    //filip
+    unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+
+    if(current_time > filipTime + 10000){
+        filipTime = current_time + random() % 100000;
+        laughed = false;
+    }
+
+    if(current_time > filipTime && !laughed){
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("man-scream.mp3"));
+        laughed = true;
+    }
 }
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
@@ -104,6 +121,24 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     joinButton->draw(window);
     settingsButton->draw(window);
     creditsButton->draw(window);
+
+    //draw filip
+    long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+
+    if(current_time > filipTime && current_time < filipTime + 4000){
+        float progress = (current_time - filipTime) / 4000.f;
+        //draw Filip
+        if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("Filip.png"))) {
+            sf::Sprite sprite(*texture);
+            sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y) / 2});
+            sprite.setPosition({1700, 1400 - sin(progress * 3.14159f) * 500.f});
+            float scale = 0.3f;
+            sprite.setScale({scale, scale});
+            window.draw(sprite);
+        }
+    }
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {

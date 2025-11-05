@@ -22,6 +22,9 @@ private:
     float logoRotAmp = 4.0f;        // rotation
     float logoRotFreq = 0.4f;       // rotation Hz
 
+    long filipTime;
+    bool laughed = true;
+
 public:
     TitlePanel(UiController& uiController);
     
