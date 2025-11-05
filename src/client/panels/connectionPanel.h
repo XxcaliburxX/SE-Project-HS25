@@ -27,11 +27,11 @@ class ConnectionPanel : public Panel {
     private:
         Mode mode = Mode::HOST; // defaults to host view
 
-        std::string addressField;
-        std::string portField;
-        std::string lobbyField;
-        std::string lobbyPasswordField;
-        std::string nameField;
+        std::string addressField = "127.0.0.1";
+        std::string portField = "12345";
+        std::string lobbyField = "super Lobby";
+        std::string lobbyPasswordField = "1234";
+        std::string nameField = "Fipsi03";
 
         bool isConnecting = false;
 
