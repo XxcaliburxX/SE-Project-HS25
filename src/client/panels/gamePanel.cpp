@@ -11,6 +11,353 @@
 
 #include "client/uiController.h"
 
+///// HELPER FUNCTIONS AND STRUCTS /////
+
+struct RowNode {
+    std::string id;
+    std::vector<rummikub::common::Tile> tiles;
+    int start;
+    int row;
+};
+
+sf::Vector2i GamePanel::getSlot(const sf::Vector2f& p) const {
+    sf::Vector2f localPos = p - gridPos;
+
+    int col = int(std::floor(localPos.x / slotSize));
+    int row = int(std::floor(localPos.y / slotSize));
+
+    return sf::Vector2i(row, col);
+}
+
+sf::FloatRect GamePanel::slotBounds(int row, int col) const {
+    float width = slotSize;
+    float height = slotSize;
+
+    return sf::FloatRect({gridPos.x + col * slotSize, gridPos.y + row * slotSize}, {width, height});
+}
+
+int GamePanel::getTableSetIndex(int row, int col, int &outIndexInSet) const {
+    for (size_t i = 0; i < tableSets.size(); i++) {
+        const auto &currTs = tableSets[i];
+        int rowTs = currTs.position / 100000;
+        int colTs = currTs.position % 100000;
+        if (row == rowTs && col >= colTs && col < colTs + static_cast<int>(currTs.tiles.size())) {
+            outIndexInSet = col - colTs;
+            return static_cast<int>(i);
+        }
+    }
+
+    outIndexInSet = -1;
+    return -1;
+}
+
+static void sortTableSets(std::vector<rummikub::common::TableSet> &sets) {
+    std::sort(sets.begin(), sets.end(), [](const rummikub::common::TableSet &a, const rummikub::common::TableSet &b) {
+        return a.position < b.position;
+    });
+}
+
+static void normalizeRowNodes(std::vector<RowNode> &nodes) {
+    // sort by start
+    std::sort(nodes.begin(), nodes.end(), [](const RowNode &a, const RowNode &b){
+        return a.start < b.start;
+    });
+
+    if (!nodes.empty()) {
+        nodes[0].start = std::max(0, nodes[0].start);
+    }
+
+    // ensure at least one empty slot between nodes
+    for (size_t i = 1; i < nodes.size(); ++i) {
+        int prevEnd = nodes[i-1].start + static_cast<int>(nodes[i-1].tiles.size()) - 1;
+        int minStart = prevEnd + 2;
+        if (nodes[i].start < minStart) {
+            nodes[i].start = minStart;
+        }
+    }
+}
+
+void GamePanel::ensureSpace(int col) {
+    if (col >= cols) {
+        cols = col + 1;
+    }
+
+    float needCols = cols * slotSize;
+
+    if (needCols > gridSize.x) {
+        float newSlotSize = gridSize.x / cols;
+        if (newSlotSize >= minSlotSize) slotSize = newSlotSize;
+        else slotSize = minSlotSize;
+    }
+}
+
+void GamePanel::shrinkSpace() {
+    int maxUsed = -1;
+
+    for (auto &ts: tableSets){
+        //int rowTs = ts.position / 100000;
+        int colTs = ts.position % 100000;
+        maxUsed = std::max(maxUsed, colTs + static_cast<int>(ts.tiles.size()));
+    }
+    if (maxUsed < cols - 3 && cols > 13) {
+        cols = std::max(13, maxUsed + 3);
+        float newSlotSize = gridSize.x / cols;
+        if (newSlotSize >= minSlotSize) slotSize = newSlotSize;
+    }
+}
+
+void GamePanel::recomputeSize() {
+    float newSlotSize = gridSize.x / cols;
+    if (newSlotSize >= minSlotSize) {
+        slotSize = newSlotSize;
+    } else {
+        slotSize = minSlotSize;
+    }
+}
+
+static inline float adjustTileSize(const sf::Texture* texture, float slotSize) {
+    if (!texture) return 1.f;
+
+    float width = static_cast<float>(texture->getSize().x);
+    float height = static_cast<float>(texture->getSize().y);
+
+    if (width <= 0.f || height <= 0.f) return 1.f;
+
+    float occupied  = slotSize * 0.99f;
+    float newX = occupied / width;
+    float newY = occupied / height;
+
+    return std::min(newX, newY);
+}
+
+
+void GamePanel::removeTile(int setIdx, int indexInSet) {
+    if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
+    if (indexInSet < 0 || indexInSet >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
+
+    auto currTs = tableSets[setIdx];
+
+    std::vector<rummikub::common::Tile> leftTiles(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
+    std::vector<rummikub::common::Tile> rightTiles;
+
+    if (indexInSet + 1 <= static_cast<int>(currTs.tiles.size()) - 1) {
+        rightTiles = std::vector<rummikub::common::Tile>(currTs.tiles.begin() + indexInSet + 1, currTs.tiles.end());
+    }
+
+    int rowTs = currTs.position / 100000;
+    int colTs = currTs.position % 100000;
+
+    // split left
+    if (!leftTiles.empty()) {
+        tableSets[setIdx].tiles = leftTiles;
+    } else {
+        tableSets.erase(tableSets.begin() + setIdx);
+    }
+
+    // split right
+    if (!rightTiles.empty()) {
+        rummikub::common::TableSet rightTs;
+
+        rightTs.id = currTs.id + "_r";
+        rightTs.tiles = rightTiles;
+        rightTs.position = rowTs * 100000 + (colTs + indexInSet + 1);
+        rightTs.type = currTs.type;
+
+        int insertP = std::min(setIdx + 1, static_cast<int>(tableSets.size()));
+        tableSets.insert(tableSets.begin() + insertP, rightTs);
+    }
+
+    sortTableSets(tableSets);
+}
+
+void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
+    if (row < 0 || row >= rows) return;
+    if (col < 0) col = 0;
+
+    ensureSpace(col + 8);
+
+    // build nodes that belong to this row from current table set
+    std::vector<RowNode> nodes;
+    for (const auto &ts : tableSets) {
+        int r = ts.position / 100000;
+        if (r != row) continue;
+
+        RowNode n;
+        n.id = ts.id;
+        n.tiles = ts.tiles;
+        n.start = ts.position % 100000;
+        n.row = r;
+
+        nodes.push_back(std::move(n));
+    }
+
+    std::sort(nodes.begin(), nodes.end(), [](const RowNode &a, const RowNode &b){
+        return a.start < b.start;
+    });
+
+    int containingIdx = -1;
+
+    for (size_t i = 0; i < nodes.size(); i++) {
+        int s = nodes[i].start;
+        int e = s + static_cast<int>(nodes[i].tiles.size()) - 1;
+
+        if (col >= s && col <= e) {
+            containingIdx = static_cast<int>(i);
+            break;
+        }
+    }
+
+    auto findLeftNeighborIdx = [&](int atCol)->int {
+        for (int i = static_cast<int>(nodes.size()) - 1; i >= 0; i--) {
+            int s = nodes[i].start;
+            int e = s + static_cast<int>(nodes[i].tiles.size()) - 1;
+
+            if (e == atCol - 1) return i;
+            if (e < atCol - 1) break; // nodes sorted - no need to continue left
+        }
+        return -1;
+    };
+
+    auto findRightNeighborIdx = [&](int atCol)->int {
+        for (size_t i = 0; i < nodes.size(); ++i) {
+            int s = nodes[i].start;
+            if (s == atCol + 1) return static_cast<int>(i);
+            if (s > atCol + 1) break;
+        }
+        return -1;
+    };
+
+    // scenario 1: slot is empty
+    if (containingIdx < 0) {
+        int leftIdx = findLeftNeighborIdx(col);
+        int rightIdx = findRightNeighborIdx(col);
+
+        // no neighbors
+        if (leftIdx < 0 && rightIdx < 0) {
+            RowNode newNode;
+            newNode.id = "set_" + tile.id;
+            newNode.tiles = {tile};
+            newNode.start = col;
+            newNode.row = row;
+            nodes.push_back(std::move(newNode));
+        }
+        // left neighbor
+        else if (leftIdx >= 0 && rightIdx < 0) {
+            nodes[leftIdx].tiles.push_back(tile);
+        }
+        // right neighbor
+        else if (leftIdx < 0 && rightIdx >= 0) {
+            nodes[rightIdx].tiles.insert(nodes[rightIdx].tiles.begin(), tile);
+            nodes[rightIdx].start = col;
+        }
+        // both neighbors, move them away
+        else {
+            nodes[leftIdx].start = std::max(0, nodes[leftIdx].start - 1);
+            nodes[rightIdx].start = nodes[rightIdx].start + 1;
+
+            RowNode mid;
+            mid.id = "set_" + tile.id;
+            mid.tiles = {tile};
+            mid.start = col;
+            mid.row = row;
+            nodes.push_back(std::move(mid));
+        }
+
+
+        normalizeRowNodes(nodes);
+
+        // rebuild table
+        std::vector<rummikub::common::TableSet> remaining;
+        for (const auto &ts : tableSets) {
+            int r = ts.position / 100000;
+            if (r != row) remaining.push_back(ts);
+        }
+
+        for (const auto &n : nodes) {
+            rummikub::common::TableSet ts;
+            ts.id = n.id;
+            ts.tiles = n.tiles;
+            ts.position = n.row * 100000 + n.start;
+            ts.type = rummikub::common::TableSetType::GROUP;
+            remaining.push_back(ts);
+        }
+
+        tableSets.swap(remaining);
+        ensureSpace(col + 1);
+        shrinkSpace();
+        sortTableSets(tableSets);
+        return;
+    }
+
+    // scenario 2: slot is occupied
+    RowNode orig = nodes[containingIdx];
+
+    int localIndex = col - orig.start;
+    if (localIndex < 0) localIndex = 0;
+    if (localIndex >= static_cast<int>(orig.tiles.size())) localIndex = static_cast<int>(orig.tiles.size()) - 1;
+
+    std::vector<rummikub::common::Tile> leftTiles;
+    if (localIndex > 0) leftTiles.assign(orig.tiles.begin(), orig.tiles.begin() + localIndex);
+
+    std::vector<rummikub::common::Tile> rightTiles;
+    rightTiles.assign(orig.tiles.begin() + localIndex, orig.tiles.end());
+
+    std::vector<RowNode> newNodes;
+    for (size_t i = 0; i < nodes.size(); i++) {
+        if (static_cast<int>(i) == containingIdx) continue; // skip original
+        newNodes.push_back(nodes[i]);
+    }
+
+    if (!leftTiles.empty()) {
+        RowNode leftN;
+        leftN.id = orig.id + "_l";
+        leftN.tiles = leftTiles;
+        leftN.start = std::max(0, orig.start - 1);
+        leftN.row = row;
+        newNodes.push_back(std::move(leftN));
+    }
+
+    RowNode midN;
+    midN.id = "set_" + tile.id;
+    midN.tiles = {tile};
+    midN.start = col;
+    midN.row = row;
+    newNodes.push_back(std::move(midN));
+
+    if (!rightTiles.empty()) {
+        RowNode rightN;
+        rightN.id = orig.id + "_r";
+        rightN.tiles = rightTiles;
+        rightN.start = col + 2;
+        rightN.row = row;
+        newNodes.push_back(std::move(rightN));
+    }
+
+    normalizeRowNodes(newNodes);
+
+    // rebuild table
+    std::vector<rummikub::common::TableSet> remaining;
+    for (const auto &ts : tableSets) {
+        int r = ts.position / 100000;
+        if (r != row) remaining.push_back(ts);
+    }
+
+    for (const auto &n : newNodes) {
+        rummikub::common::TableSet ts;
+        ts.id = n.id;
+        ts.tiles = n.tiles;
+        ts.position = n.row * 100000 + n.start;
+        ts.type = rummikub::common::TableSetType::GROUP;
+        remaining.push_back(ts);
+    }
+
+    tableSets.swap(remaining);
+    ensureSpace(col + 1);
+    shrinkSpace();
+    sortTableSets(tableSets);
+}
+
+///// END OF HELPER SECTION /////
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
@@ -21,7 +368,7 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     gridSize = sf::Vector2f(1200.f, 300.f);
     gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f );
     cols = 13;
-    rows = 6;
+    rows = 8;
     slotSize = 96.f;
     minSlotSize = 48.f;
     spawnSlot = sf::Vector2f(gridPos.x - 200.f, gridPos.y + 20.f);
@@ -42,21 +389,6 @@ void GamePanel::tick() {
     returnButton->tick();
 
     recomputeSize();
-}
-
-static inline float adjustTileSize(const sf::Texture* texture, float slotSize) {
-    if (!texture) return 1.f;
-
-    float width = static_cast<float>(texture->getSize().x);
-    float height = static_cast<float>(texture->getSize().y);
-
-    if (width <= 0.f || height <= 0.f) return 1.f;
-
-    float occupied  = slotSize * 0.9f;
-    float newX = occupied / width;
-    float newY = occupied / height;
-
-    return std::min(newX, newY);
 }
 
 void GamePanel::draw(sf::RenderWindow& window) {
@@ -206,349 +538,6 @@ void GamePanel::draw(sf::RenderWindow& window) {
     }
 }
 
-sf::Vector2i GamePanel::getSlot(const sf::Vector2f& p) const {
-    sf::Vector2f localPos = p - gridPos;
-
-    int col = int(std::floor(localPos.x / slotSize));
-    int row = int(std::floor(localPos.y / slotSize));
-
-    return sf::Vector2i(row, col);
-}
-
-sf::FloatRect GamePanel::slotBounds(int row, int col) const {
-    float width = slotSize;
-    float height = slotSize;
-
-    return sf::FloatRect({gridPos.x + col * slotSize, gridPos.y + row * slotSize}, {width, height});
-}
-
-int GamePanel::getTableSetIndexAt(int row, int col, int &outIndexInSet) const {
-    for (size_t i = 0; i < tableSets.size(); i++) {
-        const auto &currTs = tableSets[i];
-        int rowTs = currTs.position / 100000;
-        int colTs = currTs.position % 100000;
-        if (row == rowTs && col >= colTs && col < colTs + static_cast<int>(currTs.tiles.size())) {
-            outIndexInSet = col - colTs;
-            return static_cast<int>(i);
-        }
-    }
-
-    outIndexInSet = -1;
-    return -1;
-}
-
-static void sortTableSets(std::vector<rummikub::common::TableSet> &sets) {
-    std::sort(sets.begin(), sets.end(), [](const rummikub::common::TableSet &a, const rummikub::common::TableSet &b) {
-        return a.position < b.position;
-    });
-}
-
-void GamePanel::removeTileFromSet(int setIdx, int indexInSet) {
-    if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
-    if (indexInSet < 0 || indexInSet >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
-
-    auto currTs = tableSets[setIdx];
-
-    std::vector<rummikub::common::Tile> leftTiles(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
-    std::vector<rummikub::common::Tile> rightTiles;
-
-    if (indexInSet + 1 <= static_cast<int>(currTs.tiles.size()) - 1) {
-        rightTiles = std::vector<rummikub::common::Tile>(currTs.tiles.begin() + indexInSet + 1, currTs.tiles.end());
-    }
-
-    int rowTs = currTs.position / 100000;
-    int colTs = currTs.position % 100000;
-
-    // split left
-    if (!leftTiles.empty()) {
-        tableSets[setIdx].tiles = leftTiles;
-    } else {
-        tableSets.erase(tableSets.begin() + setIdx);
-    }
-
-    // split right
-    if (!rightTiles.empty()) {
-        rummikub::common::TableSet rightTs;
-
-        rightTs.id = currTs.id + "_r";
-        rightTs.tiles = rightTiles;
-        rightTs.position = rowTs * 100000 + (colTs + indexInSet + 1);
-        rightTs.type = currTs.type;
-
-        int insertP = std::min(setIdx + 1, static_cast<int>(tableSets.size()));
-        tableSets.insert(tableSets.begin() + insertP, rightTs);
-    }
-
-    sortTableSets(tableSets);
-}
-
-static inline bool doIntersect(int a1, int a2, int b1, int b2) {
-    return !(a2 < b1 || b2 < a1);
-}
-
-// shift tablesets recursively in the same row
-static void shiftRightSets(std::vector<rummikub::common::TableSet> &sets, int idxTs, int amount) {
-    if (amount <= 0) return;
-    if (idxTs < 0 || idxTs >= static_cast<int>(sets.size())) return;
-
-    int row = sets[idxTs].position / 100000;
-    int startCol = sets[idxTs].position % 100000;
-    int size = static_cast<int>(sets[idxTs].tiles.size());
-    int newStartCol = startCol + amount;
-    int newEndCol = newStartCol + size - 1;
-
-    // check for overlaps and shift them too
-    for (int i = 0; i < static_cast<int>(sets.size()); i++) {
-        if (i == idxTs) continue;
-
-        if (sets[i].position / 100000 != row) continue;
-
-        int currStart = sets[i].position % 100000;
-        int currSize = static_cast<int>(sets[i].tiles.size());
-        int currEnd =  currStart + currSize - 1;
-
-        if (doIntersect(newStartCol, newEndCol, currStart, currEnd) || currStart <= newEndCol + 1) {
-            int minStart = newEndCol + 2;
-            int shiftAmount = minStart - currStart;
-
-            if (shiftAmount > 0) {
-                shiftRightSets(sets, i, shiftAmount);
-            }
-        }
-    }
-
-    sets[idxTs].position = row * 100000 + newStartCol;
-}
-
-static void shiftLeftSets(std::vector<rummikub::common::TableSet> &sets, int idxTs, int amount) {
-    if (amount <= 0) return;
-    if (idxTs < 0 || idxTs >= static_cast<int>(sets.size())) return;
-
-    int row = sets[idxTs].position / 100000;
-    int startCol = sets[idxTs].position % 100000;
-    int size = static_cast<int>(sets[idxTs].tiles.size());
-    int newStartCol = std::max(0, startCol - amount);
-    int newEndCol = newStartCol + size - 1;
-
-    // check for overlaps and shift them too
-    for (int i = 0; i < static_cast<int>(sets.size()); i++) {
-        if (i == idxTs) continue;
-
-        if (sets[i].position / 100000 != row) continue;
-
-        int currStart = sets[i].position % 100000;
-        int currSize = static_cast<int>(sets[i].tiles.size());
-        int currEnd =  currStart + currSize - 1;
-
-        if (doIntersect(newStartCol, newEndCol, currStart, currEnd) || currEnd >= newStartCol - 1) {
-            int minEnd = newStartCol - 2;
-
-            int shiftAmount = currEnd - minEnd;
-
-            if (shiftAmount > 0) {
-                shiftLeftSets(sets, i, shiftAmount);
-            }
-        }
-    }
-
-    sets[idxTs].position = row * 100000 + newStartCol;
-}
-
-
-void GamePanel::placeTileAt(int row, int col, const rummikub::common::Tile& tile) {
-    if (row < 0 || row >= rows) return;
-    if (col < 0) col = 0;
-
-    ensureSpace(col + 3); // ensure enough space for worst case split and shift scenario
-
-    int indexInSet = -1;
-    int idxTs = getTableSetIndexAt(row, col, indexInSet);
-
-    // first scenario: slot is free
-    if (idxTs < 0) {
-        int leftIdx = -1;
-        int leftTs = getTableSetIndexAt(row, col - 1, leftIdx);
-
-        int rightIdx = -1;
-        int rightTs = getTableSetIndexAt(row, col + 1, rightIdx);
-
-        // 1) no neighbors, simply place tile as new table set
-        if (leftTs < 0 && rightTs < 0) {
-            rummikub::common::TableSet newTs;
-            newTs.id = "set_" + tile.id;
-            newTs.tiles = {tile};
-            newTs.position = row * 100000 + col;
-            newTs.type = rummikub::common::TableSetType::GROUP;
-            tableSets.push_back(newTs);
-        }
-
-        // 2) there is a left neighbor
-        else if (leftTs >= 0 && rightTs < 0) {
-            tableSets[leftTs].tiles.push_back(tile);
-        }
-
-        // 3) there is a right neighbour
-        else if (leftTs < 0 && rightTs >= 0) {
-            tableSets[rightTs].tiles.insert(tableSets[rightTs].tiles.begin(), tile);
-
-            // adjust new table set position
-            int rightRow = tableSets[rightTs].position / 100000;
-            tableSets[rightTs].position = rightRow * 100000 + col;
-        }
-
-        // 4) there are both left and right neighbors
-        else {
-            // move neighbors away
-            shiftLeftSets(tableSets, leftTs, 1);
-            shiftRightSets(tableSets, rightTs, 1);
-
-            rummikub::common::TableSet midTs;
-            midTs.id = "set_" + tile.id;
-            midTs.tiles = {tile};
-            midTs.position = row * 100000 + col;
-            midTs.type = rummikub::common::TableSetType::GROUP;
-            tableSets.push_back(midTs);
-        }
-
-        ensureSpace(col + 1);
-        shrinkSpace();
-        sortTableSets(tableSets);
-        return;
-    }
-
-
-    // second scenario: slot is occupied
-    if (idxTs >= 0) {
-        if (indexInSet < 0) indexInSet = 0;
-
-        if (indexInSet >= static_cast<int>(tableSets.size())) {
-            indexInSet = static_cast<int>(tableSets.size()) - 1;
-        }
-
-        auto currTs = tableSets[idxTs];
-        int rowTs = currTs.position / 100000;
-        int colTs = currTs.position % 100000;
-
-        std::vector<rummikub::common::Tile> leftTiles;
-        if (indexInSet > 0) leftTiles.assign(currTs.tiles.begin(), currTs.tiles.begin() + indexInSet);
-
-        std::vector<rummikub::common::Tile> rightTiles(currTs.tiles.begin() + indexInSet, currTs.tiles.end());
-
-        int leftSize = static_cast<int>(leftTiles.size());
-        int rightSize = static_cast<int>(rightTiles.size());
-
-        int newLeftCol = std::max(0, colTs - 1);    // move left by 1
-        int newRightCol = colTs + indexInSet + 2;         // move right by 2
-
-        // split current table set and create 3 new ones
-        tableSets.erase(tableSets.begin() + idxTs);
-
-
-        if (leftSize > 0) {
-            for (int i = 0; i < static_cast<int>(tableSets.size()); i++) {
-                if (tableSets[i].position / 100000 != rowTs) continue;
-
-                int currStart = tableSets[i].position % 100000;
-                int currSize = static_cast<int>(tableSets[i].tiles.size());
-
-                if (doIntersect(newLeftCol, newLeftCol + leftSize - 1, currStart, currStart + currSize - 1)) {
-                    shiftLeftSets(tableSets, i, leftSize);
-                }
-            }
-        }
-
-        if (rightSize > 0) {
-            for (int i = 0; i < static_cast<int>(tableSets.size()); i++) {
-                if (tableSets[i].position / 100000 != rowTs) continue;
-
-                int currStart = tableSets[i].position % 100000;
-                int currSize = static_cast<int>(tableSets[i].tiles.size());
-
-                if (doIntersect(newRightCol, newRightCol + rightSize - 1, currStart, currStart + currSize - 1)) {
-                    shiftRightSets(tableSets, i, rightSize);
-                }
-            }
-        }
-
-        int insertP = static_cast<int>(tableSets.size());
-
-        // insert left table set
-        if (!leftTiles.empty()) {
-            rummikub::common::TableSet leftTs;
-            leftTs.id = currTs.id + "_l";
-            leftTs.tiles = leftTiles;
-            leftTs.position = rowTs * 100000 + newLeftCol;
-            leftTs.type = currTs.type;
-
-            tableSets.insert(tableSets.begin() + insertP, leftTs);
-            insertP++;
-        }
-
-        // insert middle table set (new tile)
-        rummikub::common::TableSet midTs;
-        midTs.id = "set_" + tile.id;
-        midTs.tiles = {tile};
-        midTs.position = row * 100000 + col;
-        midTs.type = rummikub::common::TableSetType::GROUP;
-
-        tableSets.insert(tableSets.begin() + insertP, midTs);
-        insertP++;
-
-        // insert right table set
-        if (!rightTiles.empty()) {
-            rummikub::common::TableSet rightTs;
-            rightTs.id = currTs.id + "_r";
-            rightTs.tiles = rightTiles;
-            rightTs.position = rowTs * 100000 + newRightCol;
-            rightTs.type = currTs.type;
-
-            tableSets.insert(tableSets.begin() + insertP, rightTs);
-        }
-
-        ensureSpace(newRightCol + rightSize + 2);
-        shrinkSpace();
-        sortTableSets(tableSets);
-    }
-}
-
-void GamePanel::ensureSpace(int col) {
-    if (col >= cols) {
-        cols = col + 1;
-    }
-
-    float needCols = cols * slotSize;
-
-    if (needCols > gridSize.x) {
-        float newSlotSize = gridSize.x / cols;
-        if (newSlotSize >= minSlotSize) slotSize = newSlotSize;
-        else slotSize = minSlotSize;
-    }
-}
-
-void GamePanel::shrinkSpace() {
-    int maxUsed = -1;
-
-    for (auto &ts: tableSets){
-        //int rowTs = ts.position / 100000;
-        int colTs = ts.position % 100000;
-        maxUsed = std::max(maxUsed, colTs + static_cast<int>(ts.tiles.size()));
-    }
-    if (maxUsed < cols - 3 && cols > 13) {
-        cols = std::max(13, maxUsed + 3);
-        float newSlotSize = gridSize.x / cols;
-        if (newSlotSize >= minSlotSize) slotSize = newSlotSize;
-    }
-}
-
-void GamePanel::recomputeSize() {
-    float newSlotSize = gridSize.x / cols;
-    if (newSlotSize >= minSlotSize) {
-        slotSize = newSlotSize;
-    } else {
-        slotSize = minSlotSize;
-    }
-}
-
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
@@ -599,7 +588,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                             // pick up tile, remove from set and move
                             rummikub::common::Tile t = currTs.tiles[j];
 
-                            removeTileFromSet(static_cast<int>(i), static_cast<int>(j));
+                            removeTile(static_cast<int>(i), static_cast<int>(j));
 
                             moving = true;
 
@@ -684,7 +673,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                     if (col < 0) col = 0;
 
-                    placeTileAt(row, col, movingTile);
+                    placeTile(row, col, movingTile);
                 } else {
                     // dropped outside grid, do nothing
                 }

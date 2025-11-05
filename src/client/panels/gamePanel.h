@@ -2,7 +2,6 @@
 
 #include <vector>
 #include <optional>
-#include <algorithm>
 #include "panel.h"
 #include "common/tableSet.h"
 #include "common/tile.h"
@@ -14,8 +13,8 @@
 
 class GamePanel : public Panel {
     public:
-        GamePanel(UiController& uiController);
-        virtual ~GamePanel();
+        explicit GamePanel(UiController& uiController);
+        ~GamePanel() override;
 
         void tick() override;
         void draw(sf::RenderWindow& window) override;
@@ -45,13 +44,12 @@ class GamePanel : public Panel {
 
         sf::Vector2i getSlot(const sf::Vector2f& p) const;
         sf::FloatRect slotBounds(int row, int col) const;
+        int getTableSetIndex(int row, int col, int &outIndexInSet) const;
 
         void recomputeSize();
-
-        int getTableSetIndexAt(int row, int col, int &outIndexInSet) const;
-        void placeTileAt(int row, int col, const rummikub::common::Tile& tile);
-        void removeTileFromSet(int setIdx, int indexInSet);
-
         void ensureSpace(int col);
         void shrinkSpace();
+
+        void placeTile(int row, int col, const rummikub::common::Tile& tile);
+        void removeTile(int setIdx, int indexInSet);
 };
