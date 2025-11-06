@@ -33,8 +33,16 @@ class GamePanel : public Panel {
         sf::Vector2f gridSize;
         int cols = 6;
         int rows = 13;
+
+        // square slots
         float slotSize = 96.f;
         float minSlotSize = 48.f;
+
+        // dynamic slots
+        float slotPadding = 8.f;
+        float slotWidth = slotSize;
+        float slotHeight = slotSize;
+        float tileScale = 1.f;
 
 
         bool moving = false;
@@ -55,6 +63,7 @@ class GamePanel : public Panel {
             int row;
         };
 
+        void computeDimensions();
 
         sf::Vector2i getSlot(const sf::Vector2f& p) const;
         sf::FloatRect slotBounds(int row, int col) const;
@@ -78,8 +87,4 @@ class GamePanel : public Panel {
 
         void ensureSpace(int col);
         void shrinkSpace();
-        void recomputeSlotSize();
-
-        //????????????????????????????
-        //int getTableSetIndex(int row, int col, int &outIndexInSet) const;
 };
