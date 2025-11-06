@@ -368,7 +368,7 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     gridSize = sf::Vector2f(1200.f, 300.f);
     gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f );
     cols = 13;
-    rows = 8;
+    rows = 6;
     slotSize = 96.f;
     minSlotSize = 48.f;
     spawnSlot = sf::Vector2f(gridPos.x - 200.f, gridPos.y + 20.f);
@@ -483,7 +483,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
         int colTs = currTs.position % 100000;
 
         for (size_t j = 0; j < currTs.tiles.size(); j++) {
-            if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+            if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
                 sf::Sprite tileSprite(*texture);
 
                 float scale = adjustTileSize(texture, slotSize);
@@ -512,7 +512,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     // spawn tile
     {
-        if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+        if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
             float scale = adjustTileSize(texture, slotSize);
             sf::Sprite spawnSprite(*texture);
 
@@ -555,7 +555,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                 movingTile = t;
 
                 // spawn tile at spawn slot
-                if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+                if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
                     float scale = adjustTileSize(texture, slotSize);
                     movingSprite.emplace(*texture);
                     movingSprite->setScale({scale, scale});
@@ -594,7 +594,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                             movingTile = t;
 
-                            if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("joker_tile.png"))) {
+                            if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
                                 float scale = adjustTileSize(texture, slotSize);
                                 movingSprite.emplace(*texture);
                                 movingSprite->setScale({scale, scale});

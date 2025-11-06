@@ -140,7 +140,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
         if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("Filip.png"))) {
             sf::Sprite sprite(*texture);
             sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y) / 2});
-            sprite.setPosition({1700, 1400 - sin(progress * 3.14159f) * 500.f});
+            sprite.setPosition({1700.f, 1400.f - static_cast<float>(sin(progress * 3.14159f)) * 500.f});
             float scale = 0.3f;
             sprite.setScale({scale, scale});
             window.draw(sprite);
@@ -157,4 +157,5 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);
     creditsButton->handle_event(event, window);
+    gameButton->handle_event(event, window);
 }
