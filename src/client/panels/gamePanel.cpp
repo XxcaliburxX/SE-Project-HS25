@@ -2,6 +2,8 @@
 #include <cmath>
 #include <cstdlib>
 #include <algorithm>
+#include <random>
+#include <sstream>
 
 #include "client/panels/gamePanel.h"
 #include "client/panels/button.h"
@@ -9,12 +11,10 @@
 #include "client/uiController.h"
 
 /* IDEAS (IGNORE):
- * - improve UI of table: slots fit to tile sprite, more distance between rows and so on
- * - also resize rows not just cols, we can fit more with more rows than with more cols
- * - add area for rack, can move tiles between rack and table
  * - create tile pool and generate 13 random tiles from pool onto rack (tile id -> texture)
  */
 static constexpr int POS_MULT = 100000; // pos encoding
+static constexpr float ROW_DIST = 8.f;    // vertical padding multiplier
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
@@ -22,18 +22,29 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
         uiController.switchToPanel("title");
     }, uiController);
 
-    gridSize = sf::Vector2f(1200.f, 600.f);
-    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f );
-    cols = 16; // if changed, manually change check in shrink space
+    gridSize = sf::Vector2f(1200.f, 900.f);
+    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 80.f);
+    cols = 16;
+    minCols = 16;
     rows = 6;
 
     slotSize = 96.f;
     minSlotSize = 48.f;
 
-    slotPadding = 8.f;
+    slotPadding = 2.f;
     slotWidth = slotSize;
     slotHeight = slotSize;
     tileScale = 1.f;
+
+    rackRows = 2;
+    rackCols = 8;
+    rackMinCols = 8;
+    rackSlotPadding = slotPadding;
+    rackSlotWidth = slotSize;
+    rackSlotHeight = slotSize;
+    rackTileScale = 1.f;
+    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
+    rackMargin = 150.f;
 
     spawnSlot = sf::Vector2f(gridPos.x - 150.f, gridPos.y + 20.f);
 
@@ -46,6 +57,25 @@ GamePanel::~GamePanel() = default;
 void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+
+    tableSets.clear();
+
+    moving = false;
+    movingFromTable = false;
+    movingFromRack = false;
+    movingPrevRow = -1;
+    movingPrevCol = -1;
+    movingPrevRackRow = -1;
+    movingPrevRackCol = -1;
+    movingSprite.reset();
+
+    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
+
+    std::vector<rummikub::common::Tile> tilePool = buildTilePool();
+
+    dealInitialTiles(tilePool, 14);
+
+    computeDimensions();
 }
 
 void GamePanel::on_exit() {
@@ -58,6 +88,129 @@ void GamePanel::tick() {
     computeDimensions();
 }
 
+/* build tile pool locally for now, might need to be shifted to
+ * server and only keep mapping (id -> tile/texture) client side
+ */
+std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
+    std::vector<rummikub::common::Tile> tilePool;
+    tilePool.reserve(106);
+
+    using TC = rummikub::common::TileColor;
+
+    auto addTwo = [&](TC color, int number) {
+        for (int i = 0; i < 2; i++) {
+            rummikub::common::Tile t;
+            std::ostringstream os;
+
+            char prefix = 'b';
+
+            switch (color) {
+            case TC::BLACK: prefix = 'b'; break;
+            case TC::BLUE: prefix = 'u'; break; // u for blue
+            case TC::RED: prefix = 'r'; break;
+            case TC::YELLOW: prefix = 'y'; break;
+            default: prefix = 'x'; break;
+            }
+
+            os << prefix << "_" << number << "_" << i;
+            t.id = os.str();
+            t.number = number;
+            t.color = color;
+            t.isRack = false;
+            t.isJoker = false;
+            t.value = number;
+            tilePool.push_back(std::move(t));
+        }
+    };
+
+    // fill pool with normal tiles
+    for (int i = 1; i <= 13; i++) {
+        addTwo(TC::BLACK, i);
+        addTwo(TC::BLUE, i);
+        addTwo(TC::RED, i);
+        addTwo(TC::YELLOW, i);
+    }
+
+    rummikub::common::Tile jokerBlack;
+    jokerBlack.id = "joker_black";
+    jokerBlack.number = 0;
+    jokerBlack.color = TC::NONE;
+    jokerBlack.isRack = false;
+    jokerBlack.isJoker = true;
+    jokerBlack.value = 30;
+    tilePool.push_back(std::move(jokerBlack));
+
+    rummikub::common::Tile jokerRed;
+    jokerRed.id = "joker_red";
+    jokerRed.number = 0;
+    jokerRed.color = TC::NONE;
+    jokerRed.isRack = false;
+    jokerRed.isJoker = true;
+    jokerRed.value = 30;
+    tilePool.push_back(std::move(jokerRed));
+
+    return tilePool;
+}
+
+const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub::common::Tile& t) {
+    if (t.isJoker) {
+        if (t.id.find("red") != std::string::npos) {
+            return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_red.png"));
+        }
+        return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_black.png"));
+    }
+
+    std::string fileName;
+
+    switch (t.color) {
+    case rummikub::common::TileColor::BLACK:
+        fileName = "tile_b" + std::to_string(t.number) + ".png";
+        break;
+    case rummikub::common::TileColor::BLUE:
+        fileName = "tile_blue" + std::to_string(t.number) + ".png";
+        break;
+    case rummikub::common::TileColor::RED:
+        fileName = "tile_r" + std::to_string(t.number) + ".png";
+        break;
+    case rummikub::common::TileColor::YELLOW:
+        fileName = "tile_y" + std::to_string(t.number) + ".png";
+        break;
+    default:
+        fileName = "tile_joker_black.png";
+        break;
+    }
+
+    return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename(fileName));
+}
+
+void GamePanel::dealInitialTiles(std::vector<rummikub::common::Tile>& tilePool, int n) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(tilePool.begin(), tilePool.end(), gen);
+
+    for (int r = 0; r < rackRows; r++) {
+        if (static_cast<int>(rackTiles[r].size()) < rackMinCols) {
+            rackTiles[r].resize(rackMinCols, std::nullopt);
+        }
+    }
+
+    int perRow = (n + rackRows - 1) / rackRows;
+    int tilesPlaced = 0;
+
+    for (int r = 0; r < rackRows && tilesPlaced < n; r++) {
+        for (int c = 0; c < perRow && tilesPlaced < n; c++) {
+            if (tilePool.empty()) break;
+
+            rummikub::common::Tile t = tilePool.back();
+            tilePool.pop_back();
+
+            t.isRack = true;
+
+            placeRackTile(r, c, t);
+            tilesPlaced++;
+        }
+    }
+}
 
 void GamePanel::computeDimensions() {
     slotWidth = gridSize.x / static_cast<float>(cols);
@@ -65,6 +218,9 @@ void GamePanel::computeDimensions() {
 
     slotWidth = std::max(slotWidth, minSlotSize);
     slotHeight = std::max(slotHeight, minSlotSize);
+
+    float horizontalPadding = slotPadding;
+    float verticalPadding = slotPadding * ROW_DIST;
 
     const sf::Texture* texture = uiController.imageManager.getTexture(
         uiController.imageManager.getIdFromFilename("tile_joker_black.png"));
@@ -74,20 +230,123 @@ void GamePanel::computeDimensions() {
     float texWidth = static_cast<float>(texture->getSize().x);
     float texHeight = static_cast<float>(texture->getSize().y);
 
-    // square slots if texture no size
     if (texWidth <= 0.f || texHeight <= 0.f) return;
 
-    float innerWidth = std::max(1.f, slotWidth  - slotPadding);
-    float innerHeight = std::max(1.f, slotHeight - slotPadding);
+    float innerWidth = std::max(1.f, slotWidth  - horizontalPadding);
+    float innerHeight = std::max(1.f, slotHeight - verticalPadding);
 
-    float scaleW = innerWidth / texWidth;
-    float scaleH = innerHeight / texHeight;
+    float scaleWidth = innerWidth / texWidth;
+    float scaleHeight = innerHeight / texHeight;
 
-    tileScale = std::min(scaleW, scaleH);
+    tileScale = std::min(scaleWidth, scaleHeight);
 
     if (tileScale <= 0.f) tileScale = 1.f;
+
+    slotWidth = texWidth * tileScale + horizontalPadding;
+    slotHeight = texHeight * tileScale + verticalPadding;
+
+    if (slotWidth < minSlotSize) slotWidth = minSlotSize;
+    if (slotHeight < minSlotSize) slotHeight = minSlotSize;
+
+    computeRackDimensions();
+    computeRackPos();
 }
 
+void GamePanel::computeRackDimensions() {
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+    int currCols = std::clamp(rackCols, 1, maxCols);
+
+    rackSlotWidth = gridSize.x / static_cast<float>(currCols);
+    rackSlotWidth = std::max(rackSlotWidth, minSlotSize);
+
+    float rackHeight = 300.f;
+    rackSlotHeight = rackHeight / static_cast<float>(rackRows);
+    rackSlotHeight = std::max(rackSlotHeight, minSlotSize);
+
+    float horizontalPadding = rackSlotPadding;
+    float verticalPadding = rackSlotPadding * ROW_DIST;
+
+    const sf::Texture* texture = uiController.imageManager.getTexture(
+        uiController.imageManager.getIdFromFilename("tile_joker_black.png"));
+
+    if (!texture) return;
+
+    float texWidth = static_cast<float>(texture->getSize().x);
+    float texHeight = static_cast<float>(texture->getSize().y);
+
+    if (texWidth <= 0.f || texHeight <= 0.f) return;
+
+    float innerWidth = std::max(1.f, rackSlotWidth  - horizontalPadding);
+    float innerHeight = std::max(1.f, rackSlotHeight - verticalPadding);
+
+    float scaleWidth = innerWidth / texWidth;
+    float scaleHeight = innerHeight / texHeight;
+
+    rackTileScale = std::min(scaleWidth, scaleHeight);
+
+    if (rackTileScale <= 0.f) rackTileScale = 1.f;
+
+    rackSlotWidth = texWidth * rackTileScale + horizontalPadding;
+    rackSlotHeight = texHeight * rackTileScale + verticalPadding;
+
+    if (rackSlotWidth * static_cast<float>(currCols) > gridSize.x) {
+        float newInnerWidth = std::max(1.f, (gridSize.x / static_cast<float>(currCols)) - horizontalPadding);
+        float newScale = std::max(1e-6f, newInnerWidth / texWidth);
+        rackTileScale = std::min(rackTileScale, newScale);
+        rackSlotWidth = texWidth * rackTileScale + horizontalPadding;
+    }
+
+    float maxHeight = rackHeight / static_cast<float>(rackRows);
+
+    if (rackSlotHeight > maxHeight) {
+        float newInnerHeight = std::max(1.f, maxHeight - verticalPadding);
+        float newScale = std::max(1e-6f, newInnerHeight / texHeight);
+        rackTileScale = std::min(rackTileScale, newScale);
+        rackSlotHeight = texHeight * rackTileScale + verticalPadding;
+        rackSlotWidth = texWidth * rackTileScale + horizontalPadding;
+    }
+
+    rackSlotWidth  = std::max(rackSlotWidth, minSlotSize);
+    rackSlotHeight = std::max(rackSlotHeight, minSlotSize);
+}
+
+
+void GamePanel::computeRackPos() {
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    int neededCols = rackMinCols;
+    for (int r = 0; r < rackRows; r++) {
+        int lastOccupied = -1;
+        for (int c = static_cast<int>(rackTiles[r].size()) - 1; c >= 0; c--) {
+            if (rackTiles[r][c].has_value()) {
+                lastOccupied = c;
+                break;
+            }
+        }
+
+        int wantCols = std::max(rackMinCols, lastOccupied + 2);
+
+        wantCols = std::min(wantCols, maxCols);
+
+        if (static_cast<int>(rackTiles[r].size()) > wantCols) {
+            rackTiles[r].resize(wantCols);
+        } else if (static_cast<int>(rackTiles[r].size()) < wantCols) {
+            rackTiles[r].resize(wantCols, std::nullopt);
+        }
+
+        neededCols = std::max(neededCols, wantCols);
+    }
+
+    rackCols = std::clamp(neededCols, rackMinCols, maxCols);
+
+    float rackWidth = static_cast<float>(rackCols) * rackSlotWidth;
+
+    float rackX = gridPos.x + (gridSize.x - rackWidth) / 2.f;
+
+    float rackY = gridPos.y + gridSize.y - static_cast<float>(rackRows) * rackSlotHeight + rackMargin;
+
+    rackPos = {rackX, rackY};
+}
 
 // draw helpers
 sf::Vector2i GamePanel::getSlot(const sf::Vector2f& p) const {
@@ -103,6 +362,19 @@ sf::FloatRect GamePanel::slotBounds(int row, int col) const {
     return {{gridPos.x + static_cast<float>(col) * slotWidth, gridPos.y + static_cast<float>(row) * slotHeight}, {slotWidth, slotHeight}};
 }
 
+sf::Vector2i GamePanel::getRackSlot(const sf::Vector2f& p) const {
+    sf::Vector2f localPos = p - rackPos;
+
+    int col = static_cast<int>(std::floor(localPos.x / rackSlotWidth));
+    int row = static_cast<int>(std::floor(localPos.y / rackSlotHeight));
+
+    return {row, col};
+}
+
+sf::FloatRect GamePanel::rackSlotBounds(int row, int col) const {
+    return {{rackPos.x + static_cast<float>(col) * rackSlotWidth, rackPos.y + static_cast<float>(row) * rackSlotHeight}, {rackSlotWidth, rackSlotHeight}};
+}
+
 float GamePanel::adjustTileScale(const sf::Texture* texture) const {
     if (!texture) return tileScale;
 
@@ -111,8 +383,31 @@ float GamePanel::adjustTileScale(const sf::Texture* texture) const {
 
     if (texWidth <= 0.f || texHeight <= 0.f) return tileScale;
 
-    float targetWidth = std::max(1.f, slotWidth - slotPadding);
-    float targetHeight = std::max(1.f, slotHeight - slotPadding);
+    float horizontalPadding = slotPadding;
+    float verticalPadding = slotPadding * ROW_DIST;
+
+    float targetWidth = std::max(1.f, slotWidth - horizontalPadding);
+    float targetHeight = std::max(1.f, slotHeight - verticalPadding);
+
+    float newX = targetWidth / texWidth;
+    float newY = targetHeight / texHeight;
+
+    return std::min(newX, newY);
+}
+
+float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
+    if (!texture) return rackTileScale;
+
+    float texWidth = static_cast<float>(texture->getSize().x);
+    float texHeight = static_cast<float>(texture->getSize().y);
+
+    if (texWidth <= 0.f || texHeight <= 0.f) return rackTileScale;
+
+    float horizontalPadding = rackSlotPadding;
+    float verticalPadding = rackSlotPadding * ROW_DIST;
+
+    float targetWidth = std::max(1.f, rackSlotWidth - horizontalPadding);
+    float targetHeight = std::max(1.f, rackSlotHeight - verticalPadding);
 
     float newX = targetWidth / texWidth;
     float newY = targetHeight / texHeight;
@@ -132,17 +427,24 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
     }
 }
 
+// draw table background and slots
 void GamePanel::drawGrid(sf::RenderWindow& window) {
     sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
 
     sf::RectangleShape bgGrid(renderGridSize);
     bgGrid.setPosition(gridPos);
     bgGrid.setFillColor(sf::Color(255, 255, 255, 10));
+    bgGrid.setOutlineColor(sf::Color(255, 255, 255, 50));
+    bgGrid.setOutlineThickness(5.f);
     window.draw(bgGrid);
 
-    float innerOff = slotPadding * 0.5f;
-    float innerWidth = std::max(1.f, slotWidth - slotPadding);
-    float innerHeight = std::max(1.f, slotHeight - slotPadding);
+    float horizontalPadding = slotPadding;
+    float verticalPadding = slotPadding * ROW_DIST;
+
+    float innerOffX = horizontalPadding * 0.5f;
+    float innerOffY = verticalPadding * 0.5f;
+    float innerWidth = std::max(1.f, slotWidth - horizontalPadding);
+    float innerHeight = std::max(1.f, slotHeight - verticalPadding);
 
     // draw slots
     for (int r = 0; r < rows; r++) {
@@ -150,22 +452,23 @@ void GamePanel::drawGrid(sf::RenderWindow& window) {
             sf::FloatRect sb = slotBounds(r, c);
 
             sf::RectangleShape slotSquare({innerWidth, innerHeight});
-            slotSquare.setPosition({sb.position.x + innerOff, sb.position.y + innerOff});
-            slotSquare.setFillColor(sf::Color(255, 255, 255, 30));
+            slotSquare.setPosition({sb.position.x + innerOffX, sb.position.y + innerOffY});
+            slotSquare.setFillColor(sf::Color(255, 255, 255, 10));
             window.draw(slotSquare);
         }
     }
 }
 
+// draw table tiles
 void GamePanel::drawTable(sf::RenderWindow& window) {
-    const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"));
-
     for (const auto &ts : tableSets) {
         // encode position
         int rowTs = ts.position / POS_MULT;
         int colTs = ts.position % POS_MULT;
 
         for (size_t i = 0; i < ts.tiles.size(); i++) {
+            const rummikub::common::Tile& t = ts.tiles[i];
+            const sf::Texture* texture = tileTexture(uiController, t);
             if (!texture) continue;
 
             sf::Sprite tileSprite(*texture);
@@ -185,6 +488,66 @@ void GamePanel::drawTable(sf::RenderWindow& window) {
     }
 }
 
+// draw rack background, slots and tiles
+void GamePanel::drawRack(sf::RenderWindow& window) {
+    int currCols = std::max(1, rackCols);
+
+    sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
+
+    sf::RectangleShape bgRack({renderRackSize});
+    bgRack.setPosition(rackPos);
+    bgRack.setFillColor(sf::Color(255, 255, 255, 10));
+    bgRack.setOutlineColor(sf::Color(255, 255, 255, 50));
+    bgRack.setOutlineThickness(5.f);
+    window.draw(bgRack);
+
+    float horizontalPadding = rackSlotPadding;
+    float verticalPadding = rackSlotPadding * ROW_DIST;
+
+    float innerOffX = horizontalPadding * 0.5f;
+    float innerOffY = verticalPadding * 0.5f;
+    float innerWidth = std::max(1.f, rackSlotWidth - horizontalPadding);
+    float innerHeight = std::max(1.f, rackSlotHeight - verticalPadding);
+
+    // draw slots
+    for (int r = 0; r < rackRows; r++) {
+        for (int c = 0; c < currCols; c++) {
+            sf::FloatRect sb = rackSlotBounds(r, c);
+
+            sf::RectangleShape slotSquare({innerWidth, innerHeight});
+            slotSquare.setPosition({sb.position.x + innerOffX, sb.position.y + innerOffY});
+            slotSquare.setFillColor(sf::Color(255, 255, 255, 10));
+            window.draw(slotSquare);
+        }
+    }
+
+    // draw tiles
+    for (int r = 0; r < rackRows; ++r) {
+        for (int c = 0; c < static_cast<int>(rackTiles[r].size()); c++) {
+            if (!rackTiles[r][c].has_value()) continue;
+
+            const rummikub::common::Tile& t = *rackTiles[r][c];
+            const sf::Texture* texture = tileTexture(uiController, t);
+            if (!texture) continue;
+
+            sf::Sprite tileSprite(*texture);
+            float currScale = adjustRackTileScale(texture);
+            tileSprite.setScale({currScale, currScale});
+
+            sf::FloatRect spriteGb = tileSprite.getGlobalBounds();
+
+            sf::FloatRect sb = rackSlotBounds(r, static_cast<int>(c));
+
+            float px = sb.position.x + (sb.size.x - spriteGb.size.x) / 2.f;
+            float py = sb.position.y + (sb.size.y - spriteGb.size.y) / 2.f;
+            tileSprite.setPosition({px, py});
+
+            window.draw(tileSprite);
+        }
+    }
+}
+
+
 void GamePanel::drawHighlight(sf::RenderWindow& window) {
     if (moving && movingSprite.has_value()) {
         sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
@@ -193,41 +556,71 @@ void GamePanel::drawHighlight(sf::RenderWindow& window) {
         sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
         sf::FloatRect gridSquare(gridPos, renderGridSize);
 
-        // do not show highlights if sprite outside table
-        if (!gridSquare.contains(spriteCenterP)) return;
+        // show highlights if sprite inside table
+        if (gridSquare.contains(spriteCenterP)) {
+            auto nearestSlotP = getSlot(spriteCenterP);
+            int slotRow = std::clamp(nearestSlotP.x, 0, rows - 1);
+            int slotCol = std::clamp(nearestSlotP.y, 0, cols - 1);
 
-        auto nearestSlotP = getSlot(spriteCenterP);
-        int slotRow = std::clamp(nearestSlotP.x, 0, rows - 1);
-        int slotCol = std::clamp(nearestSlotP.y, 0, cols - 1);
+            float horizontalPadding = slotPadding;
+            float verticalPadding = slotPadding * ROW_DIST;
 
-        // draw center highlight
-        sf::FloatRect centerSlot = slotBounds(slotRow, slotCol);
+            float innerOffX = horizontalPadding * 0.5f;
+            float innerOffY = verticalPadding * 0.5f;
+            float innerWidth = std::max(1.f, slotWidth - horizontalPadding);
+            float innerHeight = std::max(1.f, slotHeight - verticalPadding);
 
-        float innerOff = slotPadding * 0.5f;
-        float innerWidth = std::max(1.f, slotWidth - slotPadding);
-        float innerHeight = std::max(1.f, slotHeight - slotPadding);
+            sf::FloatRect centerSlot = slotBounds(slotRow, slotCol);
+            sf::RectangleShape centerSlotSquare({innerWidth, innerHeight});
+            centerSlotSquare.setPosition({centerSlot.position.x + innerOffX, centerSlot.position.y + innerOffY});
+            centerSlotSquare.setFillColor(sf::Color(255, 255, 255, 200));
+            window.draw(centerSlotSquare);
 
-        sf::RectangleShape centerSlotSquare({innerWidth, innerHeight});
-        centerSlotSquare.setPosition({centerSlot.position.x + innerOff, centerSlot.position.y + innerOff});
-        centerSlotSquare.setFillColor(sf::Color(255, 255, 255, 200));
-        window.draw(centerSlotSquare);
+            const int rOffset[4] = {-1, 1, 0, 0};
+            const int cOffset[4] = {0, 0, -1, 1};
 
-        const int rOffset[4] = {-1, 1, 0, 0};
-        const int cOffset[4] = {0, 0, -1, 1};
+            // draw offset highlights
+            for (int i = 0; i < 4; i++) {
+                int currRow = slotRow + rOffset[i];
+                int currCol = slotCol + cOffset[i];
 
-        // draw offset highlights
-        for (int i = 0; i < 4; i++) {
-            int currRow = slotRow + rOffset[i];
-            int currCol = slotCol + cOffset[i];
+                if (currRow >= 0 && currRow < rows && currCol >= 0 && currCol < cols) {
+                    sf::FloatRect currSlot = slotBounds(currRow, currCol);
 
-            if (currRow >= 0 && currRow < rows && currCol >= 0 && currCol < cols) {
-                sf::FloatRect currSlot = slotBounds(currRow, currCol);
-
-                sf::RectangleShape slotSquare({innerWidth, innerHeight});
-                slotSquare.setPosition({currSlot.position.x + innerOff, currSlot.position.y + innerOff});
-                slotSquare.setFillColor(sf::Color(255, 255, 255, 90));
-                window.draw(slotSquare);
+                    sf::RectangleShape slotSquare({innerWidth, innerHeight});
+                    slotSquare.setPosition({currSlot.position.x + innerOffX, currSlot.position.y + innerOffY});
+                    slotSquare.setFillColor(sf::Color(255, 255, 255, 90));
+                    window.draw(slotSquare);
+                }
             }
+
+            return;
+        }
+
+        // calculate same for rack
+        int currCols = std::max(1, rackCols);
+
+        sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
+        sf::FloatRect rackSquare(rackPos, renderRackSize);
+
+        if (rackSquare.contains(spriteCenterP)) {
+            auto nearestSlotP = getRackSlot(spriteCenterP);
+            int slotRow = std::clamp(nearestSlotP.x, 0, rackRows - 1);
+            int slotCol = std::max(0, nearestSlotP.y);
+
+            float horizontalPadding = rackSlotPadding;
+            float verticalPadding = rackSlotPadding * ROW_DIST;
+
+            float innerOffX = horizontalPadding * 0.5f;
+            float innerOffY = verticalPadding * 0.5f;
+            float innerWidth = std::max(1.f, rackSlotWidth - horizontalPadding);
+            float innerHeight = std::max(1.f, rackSlotHeight - verticalPadding);
+
+            sf::FloatRect centerSlot = rackSlotBounds(slotRow, slotCol);
+            sf::RectangleShape centerSlotSquare({innerWidth, innerHeight});
+            centerSlotSquare.setPosition({centerSlot.position.x + innerOffX, centerSlot.position.y + innerOffY});
+            centerSlotSquare.setFillColor(sf::Color(255, 255, 255, 200));
+            window.draw(centerSlotSquare);
         }
     }
 }
@@ -244,6 +637,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawHighlight(window);
 
     drawTable(window);
+
+    drawRack(window);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {
@@ -501,31 +896,105 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     sortTableSets(tableSets);
 }
 
+void GamePanel::removeRackTile(int row, int col) {
+    if (row < 0 || row >= rackRows) return;
+    if (col < 0 || col >= static_cast<int>(rackTiles[row].size())) return;
+
+    rackTiles[row][col] = std::nullopt;
+
+    computeRackDimensions();
+    computeRackPos();
+}
+
+void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& tile) {
+    if (row < 0 || row >= rackRows) return;
+    if (col < 0) col = 0;
+
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    if (col >= static_cast<int>(rackTiles[row].size())) {
+        int newSize = std::min(col + 1, maxCols);
+        rackTiles[row].resize(newSize, std::nullopt);
+        rackTiles[row][col] = tile;
+    } else {
+        // if slot empty
+        if (!rackTiles[row][col].has_value()) {
+            rackTiles[row][col] = tile;
+        } else {
+            int emptyIdx = -1;
+            int searchLimit = std::min(maxCols, std::max(static_cast<int>(rackTiles[row].size()), col + 1));
+            for (int i = col + 1; i < searchLimit; ++i) {
+                if (i >= static_cast<int>(rackTiles[row].size())) {
+                    emptyIdx = i;
+                    break;
+                }
+                if (!rackTiles[row][i].has_value()) {
+                    emptyIdx = i;
+                    break;
+                }
+            }
+
+            if (emptyIdx != -1) {
+                if (emptyIdx >= static_cast<int>(rackTiles[row].size())) {
+                    rackTiles[row].resize(emptyIdx + 1, std::nullopt);
+                }
+                for (int i = emptyIdx; i > col; --i) {
+                    rackTiles[row][i] = rackTiles[row][i - 1];
+                }
+                rackTiles[row][col] = tile;
+            } else {
+                rackTiles[row].insert(rackTiles[row].begin() + col, std::make_optional(tile));
+                if (static_cast<int>(rackTiles[row].size()) > maxCols) {
+                    rackTiles[row].pop_back();
+                }
+            }
+        }
+    }
+
+    if (static_cast<int>(rackTiles[row].size()) < rackMinCols) {
+        rackTiles[row].resize(rackMinCols, std::nullopt);
+    }
+
+    computeRackDimensions();
+    computeRackPos();
+}
+
+
+
 void GamePanel::ensureSpace(int col) {
     if (col < 0) return;
 
     if (col < cols) return;
 
-    int newCols = col + 1;
+    int neededCols = col + 1;
 
-    float candidateWidth = gridSize.x / static_cast<float>(newCols);
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
 
-    if (candidateWidth >= minSlotSize) {
-        cols = newCols;
-        slotWidth  = candidateWidth;
+    int newCols = std::min(neededCols, maxCols);
+
+    if (newCols == cols) {
+        slotWidth  = gridSize.x / static_cast<float>(cols);
         slotHeight = gridSize.y / static_cast<float>(rows);
 
-        if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
-            tileScale = adjustTileScale(tex);
-        }
-    } else {
-        cols = newCols;
-        slotWidth = minSlotSize;
-        slotHeight = std::max(minSlotSize, gridSize.y / static_cast<float>(rows));
+        slotWidth  = std::max(slotWidth, minSlotSize);
+        slotHeight = std::max(slotHeight, minSlotSize);
 
         if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
             tileScale = adjustTileScale(tex);
         }
+        return;
+    }
+
+    cols = newCols;
+
+    slotWidth  = gridSize.x / static_cast<float>(cols);
+    slotHeight = gridSize.y / static_cast<float>(rows);
+
+    slotWidth  = std::max(slotWidth, minSlotSize);
+    slotHeight = std::max(slotHeight, minSlotSize);
+
+    if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
+        tileScale = adjustTileScale(tex);
     }
 }
 
@@ -537,9 +1006,10 @@ void GamePanel::shrinkSpace() {
         maxUsed = std::max(maxUsed, colTs + static_cast<int>(ts.tiles.size()));
     }
 
+    int newCols = std::max(minCols, maxUsed + 1);
 
-    if (maxUsed < cols - 3 && cols > 16) {
-        cols = std::max(16, maxUsed + 3);
+    if (newCols < cols) {
+        cols = newCols;
 
         slotWidth  = gridSize.x / static_cast<float>(cols);
         slotHeight = gridSize.y / static_cast<float>(rows);
@@ -547,16 +1017,17 @@ void GamePanel::shrinkSpace() {
         slotWidth  = std::max(slotWidth, minSlotSize);
         slotHeight = std::max(slotHeight, minSlotSize);
 
-
         if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
             tileScale = adjustTileScale(tex);
         }
+
+        computeRackPos();
     }
 }
 
 
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    if (event.is<sf::Event::KeyPressed>()) {
+    /*if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Space) {
                 // spawn new tile
@@ -588,7 +1059,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                 }
             }
         }
-    } else if (event.is<sf::Event::MouseButtonPressed>()) {
+    } else */if (event.is<sf::Event::MouseButtonPressed>()) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonPressed>()) {
             if (key->button == sf::Mouse::Button::Left) {
                 sf::View view = window.getView();
@@ -610,6 +1081,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                             rummikub::common::Tile t = currTs.tiles[j];
 
                             movingFromTable = true;
+                            movingFromRack = false;
                             movingPrevRow = rowTs;
                             movingPrevCol = colTs + static_cast<int>(j);
 
@@ -619,7 +1091,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                             movingTile = t;
 
-                            if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
+                            if (const sf::Texture* texture = tileTexture(uiController, t)) {
                                 float scale = adjustTileScale(texture);
                                 movingSprite.emplace(*texture);
                                 movingSprite->setScale({scale, scale});
@@ -632,6 +1104,46 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                             picked = true;
                             break;
+                        }
+                    }
+                }
+
+                if (!picked) {
+                    int currCols = std::max(1, rackCols);
+
+                    sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
+                    sf::FloatRect rackSquare(rackPos, renderRackSize);
+
+                    if (rackSquare.contains(mousePos)) {
+                        auto currSlot = getRackSlot(mousePos);
+                        int rowT = std::clamp(currSlot.x, 0, rackRows - 1);
+                        int colT = currSlot.y;
+
+                        if (colT >= 0 && colT < static_cast<int>(rackTiles[rowT].size()) && rackTiles[rowT][colT].has_value()) {
+                            rummikub::common::Tile t = *rackTiles[rowT][colT];
+
+                            removeRackTile(rowT, colT);
+
+                            movingFromTable = false;
+                            movingFromRack = true;
+                            movingPrevRackRow = rowT;
+                            movingPrevRackCol = colT;
+
+                            moving = true;
+                            movingTile = t;
+
+                            if (const sf::Texture* texture = tileTexture(uiController, t)) {
+                                float scale = adjustRackTileScale(texture);
+                                movingSprite.emplace(*texture);
+                                movingSprite->setScale({scale, scale});
+
+                                sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
+
+                                movingSprite->setPosition(mousePos - sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f));
+                                movingOffset = mousePos - movingSprite->getPosition();
+                            }
+
+                            picked = true;
                         }
                     }
                 }
@@ -654,6 +1166,11 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                 sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
                 sf::FloatRect gridSquare(gridPos, renderGridSize);
 
+                // same for rack
+                int currCols = std::max(1, rackCols);
+                sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
+                sf::FloatRect rackSquare(rackPos, renderRackSize);
+
                 sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
                 sf::Vector2f spriteCenter = movingSprite->getPosition() + sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f);
 
@@ -663,14 +1180,34 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     int col = std::max(0, nearestSlot.y);
 
                     placeTile(row, col, movingTile);
+                } else if (rackSquare.contains(spriteCenter)) {
+                    auto nearestSlot = getRackSlot(spriteCenter);
+                    int row = std::clamp(nearestSlot.x, 0, rackRows - 1);
+                    int col = std::max(0, nearestSlot.y);
+
+                    placeRackTile(row, col, movingTile);
                 } else {
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                         placeTile(movingPrevRow, movingPrevCol, movingTile);
+                    } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
+                        int currPrevCol = movingPrevRackCol;
+                        if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
+
+                        placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
+                    } else {
+                        placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                     }
                 }
 
                 moving = false;
                 movingSprite.reset();
+
+                movingFromTable = false;
+                movingFromRack = false;
+                movingPrevRow = -1;
+                movingPrevCol = -1;
+                movingPrevRackRow = -1;
+                movingPrevRackCol = -1;
             }
         }
     }
