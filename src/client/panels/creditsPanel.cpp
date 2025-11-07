@@ -202,11 +202,18 @@ CreditsPanel::CreditsPanel(UiController& uiController)
         "pen-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
+
+    testButton = std::make_unique<Button>(1670, 1000, 440, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Do not enter", [&]() {
+        uiController.switchToPanel("video");
+    }, uiController);
+
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 }
 
 void CreditsPanel::tick() {
     returnButton->tick();
+    testButton->tick();
     unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
@@ -246,6 +253,7 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
 
     // Draw return button
     returnButton->draw(window);
+    testButton->draw(window);
 
 
     //get font from font manager
@@ -268,6 +276,7 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
 }
 void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
+    testButton->handle_event(event, window);
 }
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
