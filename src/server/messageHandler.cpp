@@ -24,6 +24,13 @@ void MessageHandler::handleMessages() {
 
     while (!localQ.empty()) {
         Message msg = localQ.front();
+        
+        //Check message payload
+        if(msg.payload.is_null()) {
+            std::cout << "MessageHandler: received message with null payload from " << msg.sender << std::endl;
+            localQ.pop();
+            continue;
+        }
 
         //TODO add all message handling here (Client --> Server)
         if(msg.type == rummikub::common::MessageType::HEARTBEAT) {
