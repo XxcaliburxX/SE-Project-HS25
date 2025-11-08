@@ -39,6 +39,11 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("credits");
     }, uiController);
 
+    gameButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Debug", [&]() {
+        uiController.switchToPanel("game");
+    }, uiController);
+
     logoClock.restart();
     //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
 }
@@ -48,6 +53,7 @@ void TitlePanel::tick(){
     joinButton->tick();
     settingsButton->tick();
     creditsButton->tick();
+    gameButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
 
 
@@ -121,6 +127,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     joinButton->draw(window);
     settingsButton->draw(window);
     creditsButton->draw(window);
+    gameButton->draw(window);
 
     //draw filip
     long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -133,7 +140,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
         if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("Filip.png"))) {
             sf::Sprite sprite(*texture);
             sprite.setOrigin({static_cast<float>(texture->getSize().x) / 2, static_cast<float>(texture->getSize().y) / 2});
-            sprite.setPosition({1700, 1400 - sin(progress * 3.14159f) * 500.f});
+            sprite.setPosition({1700.f, 1400.f - static_cast<float>(sin(progress * 3.14159f)) * 500.f});
             float scale = 0.3f;
             sprite.setScale({scale, scale});
             window.draw(sprite);
@@ -150,4 +157,5 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);
     creditsButton->handle_event(event, window);
+    gameButton->handle_event(event, window);
 }

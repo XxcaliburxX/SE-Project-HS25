@@ -18,6 +18,8 @@
 #include "client/panels/settingsPanel.h"
 #include "client/panels/creditsPanel.h"
 #include "panels/connectionPanel.h"
+#include "panels/gamePanel.h"
+#include "panels/videoPanel.h"
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
@@ -46,6 +48,8 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     panels["panel2"] = new Panel2(*this);
     panels["settings"] = new SettingsPanel(*this);
     panels["credits"] = new CreditsPanel(*this);
+    panels["game"] = new GamePanel(*this);
+    panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
     currentPanel = panels["title"];
     currentPanel->on_enter();
 }
