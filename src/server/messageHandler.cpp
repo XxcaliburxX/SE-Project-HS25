@@ -11,6 +11,7 @@ void MessageHandler::addMessage(const Message& msg) {
     }
     
     // TODO For demonstration we call handle message here.
+    //test
     handleMessages();
 }
 
