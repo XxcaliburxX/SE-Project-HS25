@@ -5,6 +5,7 @@
 class CreditsPanel : public Panel {
 private:
     std::unique_ptr<Button> returnButton;
+    std::unique_ptr<Button> testButton;
     int intro_text = 0;
     std::string text;
     int animation = 0;

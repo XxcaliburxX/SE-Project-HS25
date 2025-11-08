@@ -1179,22 +1179,32 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     int row = std::clamp(nearestSlot.x, 0, rows - 1);
                     int col = std::max(0, nearestSlot.y);
 
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
                     placeTile(row, col, movingTile);
                 } else if (rackSquare.contains(spriteCenter)) {
                     auto nearestSlot = getRackSlot(spriteCenter);
                     int row = std::clamp(nearestSlot.x, 0, rackRows - 1);
                     int col = std::max(0, nearestSlot.y);
 
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
                     placeRackTile(row, col, movingTile);
                 } else {
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
                         placeTile(movingPrevRow, movingPrevCol, movingTile);
                     } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
                         int currPrevCol = movingPrevRackCol;
                         if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
                         placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                     } else {
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
                         placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                     }
                 }
