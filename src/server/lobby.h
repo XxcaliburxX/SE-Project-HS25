@@ -4,40 +4,62 @@
 #include <vector>
 #include <map>
 #include <tuple>
+#include "playerServerInfo.h"
+#include "game.h"
+#include "gameState.h"
 
-#include <vector>
-#include <map>
-#include "tableSet.h"
-#include "tile.h"
 
-class TableSet;
-class Tile;
 class PlayerServerInfo;
+class Game;
+class GameState;
 
+// Attributes: settings, chatMessages, leaderboardEEntries (roundscore) might be wrong
 
 class Lobby{
-    public:
-        Lobby(std::string lobbyId,  std::string lobbyName,  std::string lobbyPassword, hostId, players, Game gameInstance,
-          GameState currentGameSate);
-        ~Lobby(); 
+  private:
 
-        //Unsure about the arguments
-        bool validateMeld(const std::vector<PlayerServerInfo>& rack, const std::vector<TableSet>& proposedSets) const;
-        bool validateTable(const std::vector<PlayerServerInfo>& rack, const std::vector<TableSet>& table) const;
-        bool isValidRun(const TableSet& set) const;
-        bool isValidGroup(const TableSet& set) const;
-        bool computeScores();
-        void applySpecialTileRules();
+    struct RoundScore {
+        int roundNumber;
+        int points;
+    };
+    
+    struct leaderboardEntry {
+        std::string playerId;
+        std::string playerName;
+        std::vector<RoundScore> roundScore;
+        int totalScore;
+    };
 
-    private:
-        std::string lobbyId;
-        std::string lobbyName;
-        std::string lobbyPassword;
-        std::string hostId;
-        std::map<std::string, PlayerServerInfo> players;
-
-
-        State initialState
-        Game gameInstance;
-        GameState currentGameSate;
+  public:
+    Lobby(std::string lobbyId,  std::string lobbyName,  std::string lobbyPassword, int hostId, std::map<std::string,
+      PlayerServerInfo> players, std::tuple<int, int, bool> settings, std::vector<std::string> chatMessages,
+      std::vector<leaderboardEntry> leaderboardEntries, enum state, Game* gameInstance,
+      GameState* currentGameState); // constructor
+    ~Lobby(); // destructor
+    
+    //Operations
+    void addPlayer(int playerId, std::string playerName);
+    void removePlayer(int playerId);
+    void setReady(int playerId, bool ready);
+    void updateSettings(int hostId, std::tuple<int, int, bool> settings);
+    void onReadyUp(int hostId);
+    void onLeaderboard(int playerId);
+    void onPlayers(int playerId);
+    void startGame(int hostId);
+    void toggleState();
+    void updateGameState(int playerId);
+    void sendPrivateState(std::string playerId);
+  
+  private:  
+    std::string lobbyId;
+    std::string lobbyName;
+    std::string lobbyPassword;
+    int hostId;
+    std::map<std::string, PlayerServerInfo> players;
+    std::tuple<int, int, bool> settings;
+    std::vector<std::string> chatMessages;
+    std::vector<leaderboardEntry> leaderboardEntries;
+    enum state;
+    Game* gameInstance;
+    GameState* currentGameState; 
 }
