@@ -17,10 +17,20 @@ static constexpr int POS_MULT = 100000; // pos encoding
 static constexpr float ROW_DIST = 8.f;    // vertical padding multiplier
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
-    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Return", [&]() {
+    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
+        "title_button.png", "pen-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
+
+    sortNumberButton = std::make_unique<Button>(1750, 500, 290, 100, sf::Vector2f(0,0),
+        "title_button.png", "pen-click.mp3", "Number", [&]() {
+            sortRackByNumber();
+        }, uiController);
+
+    sortColorButton = std::make_unique<Button>(1750, 650, 290, 100, sf::Vector2f(0,0),
+        "title_button.png", "pen-click.mp3", "Color", [&]() {
+            sortRackByColor();
+        }, uiController);
 
     gridSize = sf::Vector2f(1200.f, 900.f);
     gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 80.f);
@@ -84,6 +94,8 @@ void GamePanel::on_exit() {
 
 void GamePanel::tick() {
     returnButton->tick();
+    sortNumberButton->tick();
+    sortColorButton->tick();
 
     computeDimensions();
 }
@@ -631,6 +643,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawBackground(window);
 
     returnButton->draw(window);
+    sortNumberButton->draw(window);
+    sortColorButton->draw(window);
 
     drawGrid(window);
 
@@ -1026,40 +1040,168 @@ void GamePanel::shrinkSpace() {
 }
 
 
-void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    /*if (event.is<sf::Event::KeyPressed>()) {
-        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
-            if (key->code == sf::Keyboard::Key::Space) {
-                // spawn new tile
-                rummikub::common::Tile t;
-                t.id = "j_" + std::to_string(std::rand());
-                t.number = 0;
-                t.color = rummikub::common::TileColor::NONE;
-                t.isRack = true;
-                t.isJoker = true;
-                t.value = 30;
+static int colorOrdering(rummikub::common::TileColor c) {
+    using TC = rummikub::common::TileColor;
 
-                moving = true;
-                movingTile = t;
+    switch (c) {
+        case TC::BLACK: return 0;
+        case TC::RED:  return 1;
+        case TC::BLUE: return 2;
+        case TC::YELLOW: return 3;
+        default: return 4;
+    }
+}
 
-                movingFromTable = false;
-                movingPrevRow = -1;
-                movingPrevCol = -1;
+void GamePanel::sortRackByNumber() {
+    std::vector<rummikub::common::Tile> tiles;
 
-                // spawn tile at spawn slot
-                if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
-                    float scale = adjustTileScale(texture);
-                    movingSprite.emplace(*texture);
-                    movingSprite->setScale({scale, scale});
+    for (int r = 0; r < rackRows; r++) {
+        for (auto &c : rackTiles[r]) {
+            if (c.has_value()) tiles.push_back(*c);
+        }
+    }
 
-                    sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
+    // sort normal tiles first, special tiles at the end
+    auto compareTiles = [](const rummikub::common::Tile &a, const rummikub::common::Tile &b) {
+        if (a.isJoker != b.isJoker) return !a.isJoker;
 
-                    movingSprite->setPosition({ spawnSlot.x - spriteGb.size.x / 2.f, spawnSlot.y - spriteGb.size.y / 2.f });
-                    movingOffset = sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f);
-                }
+        if (!a.isJoker) {
+            if (a.number != b.number) return a.number < b.number;
+
+            int orderA = colorOrdering(a.color);
+            int orderB = colorOrdering(b.color);
+
+            return orderA < orderB;
+        }
+
+        bool isABlack = a.id.find("black") != std::string::npos;
+        bool isBBlack = b.id.find("black") != std::string::npos;
+
+        // black joker before red joker
+        if (isABlack != isBBlack) return isABlack;
+
+        return a.id < b.id;
+    };
+
+    std::sort(tiles.begin(), tiles.end(), compareTiles);
+
+    // distribute tiles evenly
+    int totalTiles = static_cast<int>(tiles.size());
+    int totalRow = totalTiles / rackRows;
+    int remTiles = totalTiles % rackRows;
+
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    int currIdx = 0;
+
+    for (int r = 0; r < rackRows; r++) {
+        int wantTiles = totalRow + (r < remTiles ? 1 : 0);
+
+        int newCols = std::max(rackMinCols, wantTiles + 1);
+        newCols = std::min(newCols, maxCols);
+
+        rackTiles[r].assign(newCols, std::nullopt);
+
+        int limit = std::max(0, newCols - 1);
+
+        for (int c = 0; c < limit && currIdx < totalTiles; c++) {
+            rackTiles[r][c] = tiles[currIdx++];
+        }
+
+        if (!rackTiles[r].empty()) rackTiles[r].back() = std::nullopt;
+    }
+
+    // extra check for any left
+    for (int r = 0; r < rackRows && currIdx < totalTiles; r++) {
+        int limit = std::max(0, static_cast<int>(rackTiles[r].size()) - 1);
+        for (int c = 0; c < limit && currIdx < totalTiles; c++) {
+            if (!rackTiles[r][c].has_value()) {
+                rackTiles[r][c] = tiles[currIdx++];
             }
         }
-    } else */if (event.is<sf::Event::MouseButtonPressed>()) {
+    }
+
+    computeRackDimensions();
+    computeRackPos();
+}
+
+
+void GamePanel::sortRackByColor() {
+    std::vector<rummikub::common::Tile> tiles;
+
+    for (int r = 0; r < rackRows; r++) {
+        for (auto &c : rackTiles[r]) {
+            if (c.has_value()) tiles.push_back(*c);
+        }
+    }
+
+    // sort normal tiles first, special tiles at the end
+    auto compareTiles = [](const rummikub::common::Tile &a, const rummikub::common::Tile &b) {
+        if (a.isJoker != b.isJoker) return !a.isJoker;
+
+        if (!a.isJoker) {
+            int orderA = colorOrdering(a.color);
+            int orderB = colorOrdering(b.color);
+
+            if (orderA != orderB) return orderA < orderB;
+
+            return a.number < b.number;
+        }
+
+        bool isABlack = a.id.find("black") != std::string::npos;
+        bool isBBlack = b.id.find("black") != std::string::npos;
+
+        // black joker before red joker
+        if (isABlack != isBBlack) return isABlack;
+
+        return a.id < b.id;
+    };
+
+    std::sort(tiles.begin(), tiles.end(), compareTiles);
+
+    // distribute tiles evenly
+    int totalTiles = static_cast<int>(tiles.size());
+    int totalRow = totalTiles / rackRows;
+    int remTiles = totalTiles % rackRows;
+
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    int currIdx = 0;
+
+    for (int r = 0; r < rackRows; r++) {
+        int wantTiles = totalRow + (r < remTiles ? 1 : 0);
+
+        int newCols = std::max(rackMinCols, wantTiles + 1);
+        newCols = std::min(newCols, maxCols);
+
+        rackTiles[r].assign(newCols, std::nullopt);
+
+        int limit = std::max(0, newCols - 1);
+
+        for (int c = 0; c < limit && currIdx < totalTiles; c++) {
+            rackTiles[r][c] = tiles[currIdx++];
+        }
+
+        if (!rackTiles[r].empty()) rackTiles[r].back() = std::nullopt;
+    }
+
+    // extra check for any left
+    for (int r = 0; r < rackRows && currIdx < totalTiles; r++) {
+        int limit = std::max(0, static_cast<int>(rackTiles[r].size()) - 1);
+        for (int c = 0; c < limit && currIdx < totalTiles; c++) {
+            if (!rackTiles[r][c].has_value()) {
+                rackTiles[r][c] = tiles[currIdx++];
+            }
+        }
+    }
+
+    computeRackDimensions();
+    computeRackPos();
+}
+
+
+void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    if (event.is<sf::Event::MouseButtonPressed>()) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonPressed>()) {
             if (key->button == sf::Mouse::Button::Left) {
                 sf::View view = window.getView();
@@ -1223,4 +1365,6 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     }
 
     returnButton->handle_event(event, window);
+    sortNumberButton->handle_event(event, window);
+    sortColorButton->handle_event(event, window);
 }
