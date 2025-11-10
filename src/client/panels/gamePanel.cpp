@@ -154,10 +154,10 @@ std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
 
 const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub::common::Tile& t) {
     if (t.isJoker) {
-        if (t.id.find("red") != std::string::npos) {
-            return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_red.png"));
+        if (t.id.find("joker_r") != std::string::npos) {
+            return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_r.png"));
         }
-        return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_black.png"));
+        return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename("tile_joker_b.png"));
     }
 
     std::string fileName;
@@ -167,7 +167,7 @@ const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub
         fileName = "tile_b" + std::to_string(t.number) + ".png";
         break;
     case rummikub::common::TileColor::BLUE:
-        fileName = "tile_blue" + std::to_string(t.number) + ".png";
+        fileName = "tile_c" + std::to_string(t.number) + ".png";
         break;
     case rummikub::common::TileColor::RED:
         fileName = "tile_r" + std::to_string(t.number) + ".png";
@@ -176,7 +176,7 @@ const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub
         fileName = "tile_y" + std::to_string(t.number) + ".png";
         break;
     default:
-        fileName = "tile_joker_black.png";
+        fileName = "tile_joker_b.png";
         break;
     }
 
@@ -223,7 +223,7 @@ void GamePanel::computeDimensions() {
     float verticalPadding = slotPadding * ROW_DIST;
 
     const sf::Texture* texture = uiController.imageManager.getTexture(
-        uiController.imageManager.getIdFromFilename("tile_joker_black.png"));
+        uiController.imageManager.getIdFromFilename("tile_joker_b.png"));
 
     if (!texture) return;
 
@@ -267,7 +267,7 @@ void GamePanel::computeRackDimensions() {
     float verticalPadding = rackSlotPadding * ROW_DIST;
 
     const sf::Texture* texture = uiController.imageManager.getTexture(
-        uiController.imageManager.getIdFromFilename("tile_joker_black.png"));
+        uiController.imageManager.getIdFromFilename("tile_joker_b.png"));
 
     if (!texture) return;
 
@@ -979,7 +979,7 @@ void GamePanel::ensureSpace(int col) {
         slotWidth  = std::max(slotWidth, minSlotSize);
         slotHeight = std::max(slotHeight, minSlotSize);
 
-        if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
+        if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_b.png"))) {
             tileScale = adjustTileScale(tex);
         }
         return;
@@ -993,7 +993,7 @@ void GamePanel::ensureSpace(int col) {
     slotWidth  = std::max(slotWidth, minSlotSize);
     slotHeight = std::max(slotHeight, minSlotSize);
 
-    if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
+    if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_b.png"))) {
         tileScale = adjustTileScale(tex);
     }
 }
@@ -1017,7 +1017,7 @@ void GamePanel::shrinkSpace() {
         slotWidth  = std::max(slotWidth, minSlotSize);
         slotHeight = std::max(slotHeight, minSlotSize);
 
-        if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_black.png"))) {
+        if (const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("tile_joker_b.png"))) {
             tileScale = adjustTileScale(tex);
         }
 
