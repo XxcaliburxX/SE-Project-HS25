@@ -26,6 +26,8 @@ class GamePanel : public Panel {
 
     private:
         std::unique_ptr<Button> returnButton;
+        std::unique_ptr<Button> sortNumberButton;
+        std::unique_ptr<Button> sortColorButton;
 
         std::vector<rummikub::common::TableSet> tableSets;
 
@@ -116,4 +118,7 @@ class GamePanel : public Panel {
 
         void ensureSpace(int col);
         void shrinkSpace();
+
+        void sortRackByNumber();
+        void sortRackByColor();
 };
