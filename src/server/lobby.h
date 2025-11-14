@@ -4,62 +4,79 @@
 #include <vector>
 #include <map>
 #include <tuple>
-#include "playerServerInfo.h"
-#include "game.h"
-#include "gameState.h"
+#include <mutex>
+#include <functional>
 
-
-class PlayerServerInfo;
-class Game;
-class GameState;
+#include "server/playerServerInfo.h"
+#include "common/message.h"
 
 // Attributes: settings, chatMessages, leaderboardEEntries (roundscore) might be wrong
+// (samuel) adjusted lobby header (not final), need to add description
 
-class Lobby{
-  private:
+class Lobby {
+public:
+    using BroadcasterFn = std::function<void(const rummikub::common::Message& msg, const std::vector<int>& broadcastList)>;
 
-    struct RoundScore {
-        int roundNumber;
-        int points;
+    enum class State {
+        WAITING,
+        RUNNING,
+        FINISHED
     };
-    
+
     struct leaderboardEntry {
         std::string playerId;
         std::string playerName;
-        std::vector<RoundScore> roundScore;
+        std::vector<int> roundScores;
         int totalScore;
     };
 
-  public:
-    Lobby(std::string lobbyId,  std::string lobbyName,  std::string lobbyPassword, int hostId, std::map<std::string,
-      PlayerServerInfo> players, std::tuple<int, int, bool> settings, std::vector<std::string> chatMessages,
-      std::vector<leaderboardEntry> leaderboardEntries, enum state, Game* gameInstance,
-      GameState* currentGameState); // constructor
-    ~Lobby(); // destructor
-    
-    //Operations
-    void addPlayer(int playerId, std::string playerName);
-    void removePlayer(int playerId);
+    Lobby(const std::string& id, const std::string& name, const std::string& password,
+            int hostId);
+
+    ~Lobby();
+
+    void addHostPlayer(const PlayerServerInfo& hostInfo);
+    bool addPlayer(const PlayerServerInfo& playerInfo, const std::string& password, std::string& errorTxt);
+    bool removePlayer(int playerId);
+    bool kickPlayer(int senderId, int targetPlayerId, const std::string& reason, std::string& errorTxt);
+
     void setReady(int playerId, bool ready);
-    void updateSettings(int hostId, std::tuple<int, int, bool> settings);
-    void onReadyUp(int hostId);
-    void onLeaderboard(int playerId);
-    void onPlayers(int playerId);
-    void startGame(int hostId);
-    void toggleState();
+    void onReadyUp(int senderId);
+
+    void onLeaderBoard(int playerId);
+    void broadcastPlayers();
+
+    void startGame(int senderId);
     void updateGameState(int playerId);
-    void sendPrivateState(std::string playerId);
-  
-  private:  
+    void sendPrivateState(int playerId);
+
+    std::tuple<int, int, bool> getSettings() const {std::lock_guard<std::mutex> lock(lobbyMutex); return settings;};
+    void updateSettings(int senderId, std::tuple<int, int, bool> newSettings);
+    void broadcastSettings();
+
+    std::string getId() const {return lobbyId;};
+    std::string getName() const {return lobbyName;}
+    std::string getPassword() const {return lobbyPassword;}
+    State getState() const {std::lock_guard<std::mutex> lock(lobbyMutex); return lobbyState;};
+    int getHostId() const {std::lock_guard<std::mutex> lock(lobbyMutex); return hostId;}
+    std::map<int, PlayerServerInfo> getPlayers() const {std::lock_guard<std::mutex> lock(lobbyMutex); return players;}
+
+    void setBroadcaster(BroadcasterFn fn);
+
+private:
     std::string lobbyId;
     std::string lobbyName;
     std::string lobbyPassword;
     int hostId;
-    std::map<std::string, PlayerServerInfo> players;
-    std::tuple<int, int, bool> settings;
-    std::vector<std::string> chatMessages;
+
+    std::map<int, PlayerServerInfo> players;
+    std::tuple<int, int, bool> settings {5, 120, false};
+
     std::vector<leaderboardEntry> leaderboardEntries;
-    enum state;
-    Game* gameInstance;
-    GameState* currentGameState; 
-}
+
+    State lobbyState = State::WAITING;
+
+    BroadcasterFn broadcaster;
+
+    mutable std::mutex lobbyMutex;
+};

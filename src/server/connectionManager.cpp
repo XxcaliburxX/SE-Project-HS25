@@ -100,7 +100,7 @@ bool ConnectionManager::check_incoming_messages(int i) {
                 std::cerr << "Invalid JSON received from player " << conn.playerId << ": " << line << std::endl;
             }else{
                 Message msg = j;
-                msg.sender = std::to_string(conn.playerId);
+                msg.sender = conn.playerId;
                 messageHandler.addMessage(msg);
             }
         }

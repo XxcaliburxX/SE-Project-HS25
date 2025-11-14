@@ -375,7 +375,6 @@ void ConnectionPanel::handleConnect() {
     uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Successfully connected to server!");
 
-    // TODO: add this after client and server message handlers are completed
     if (mode == Mode::HOST) {
         Message msg;
         msg.type = rummikub::common::MessageType::HOSTLOBBYREQUEST;

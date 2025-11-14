@@ -9,6 +9,7 @@
 #include "server/connectionManager.h"
 #include "server/messageHandler.h"
 #include "server/reconnectManager.h"
+#include "server/lobbyManager.h"
 
 /* This class defines the server app which is the high-level server application object.
  * It boots and manages all main server services.
@@ -38,4 +39,5 @@ class ServerApp {
         std::unique_ptr<ConnectionManager> connectionManager;
         std::unique_ptr<MessageHandler> messageHandler;
         std::unique_ptr<ReconnectManager> reconnectManager;
+        std::unique_ptr<LobbyManager> lobbyManager;
 };
