@@ -35,6 +35,7 @@ int ServerApp::start() {
 
     messageHandler = std::make_unique<MessageHandler>();
     reconnectManager = std::make_unique<ReconnectManager>(std::map<int, std::pair<long, std::string>>(), 10000);
+    lobbyManager = std::make_unique<LobbyManager>(1);
 
     try {
         sockpp::inet_address addr(serverAddress.c_str(), serverPort);
@@ -46,6 +47,25 @@ int ServerApp::start() {
         stop();
         return 1;
     }
+
+    messageHandler->setLobbyManager(lobbyManager.get());
+
+    // define broadcast function to be used for calling connection manager to send messages
+    messageHandler->setBroadcastFunction([this](const rummikub::common::Message& msg, const std::vector<int>& broadcastList) {
+        if (!connectionManager) {
+            std::cerr << "ServerApp: connection manager does not exist" << std::endl;
+            return;
+        }
+
+        for (const auto& playerId : broadcastList) {
+            bool success = connectionManager->send_to_client(playerId, msg);
+
+            if (!success) {
+                std::cerr << "ServerApp: broadcaster failed to send message to player " << playerId << playerId << std::endl;
+            }
+        }
+    });
+
 
     std::cout << "ServerApp: server started. Press Ctrl+C to stop." << std::endl;
 
@@ -79,6 +99,10 @@ void ServerApp::stop() {
 
     if (messageHandler) {
         messageHandler.reset();
+    }
+
+    if (lobbyManager) {
+        lobbyManager.reset();
     }
 
     std::cout << "ServerApp: stopped." << std::endl;

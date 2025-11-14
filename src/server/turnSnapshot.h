@@ -1,6 +1,5 @@
 #pragma once
 
-#include <SFML/Network.hpp>
 #include <string>
 #include <vector>
 #include "common/tableSet.h"

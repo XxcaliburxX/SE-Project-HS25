@@ -1,23 +1,41 @@
 #pragma once
+
+#include <string>
 #include <map>
-#include "lobby.h"
+#include <functional>
+#include <memory>
+#include <mutex>
+
+#include "common/message.h"
+#include "server/playerServerInfo.h"
 
 class Lobby;
 
-//Unsure about mapping lobbyid to lobby
+using rummikub::common::Message;
 
-class LobbyManager{
-    public:
-        LobbyManager(lobbies, int nextLobbyIdCounter); // constructor
-        ~LobbyManager(); // destructor
+class LobbyManager {
+public:
+    using BroadcasterFn = std::function<void(const rummikub::common::Message& msg, const std::vector<int>& broadcastList)>;
 
-        void createLobby(int hostPlayerId, std::string hostPlayerName, std::string lobbyName, std::string lobbyPassword);
-        void closeLobby(std::string);
-        getLobby(std::string lobbyId);
-        void broadcastLobbyList(int playerId);
+    LobbyManager(int nextLobbyIdCounter = 0);
+    ~LobbyManager();
 
+    void setBroadcaster(BroadcasterFn fn);
 
-    private:
-        std::map<std::string, Lobby> lobbies;
-        int nextLobbyIdCounter;
-}
+    std::string createLobby(int hostPlayerId, const std::string& hostPlayerName,
+        const std::string& lobbyName, const std::string& lobbyPassword);
+
+    void closeLobby(const std::string& lobbyId);
+
+    Lobby* getLobby(const std::string& lobbyId);
+
+    void broadcastLobbyList(const std::vector<int>& broadcastList);
+
+private:
+    std::map<std::string, std::unique_ptr<Lobby>> lobbies;
+    int nextLobbyIdCounter;
+    mutable std::mutex mutex;
+    BroadcasterFn broadcaster;
+
+    std::string createLobbyId();
+};
