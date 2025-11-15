@@ -26,33 +26,51 @@ class GamePanel : public Panel {
 
     private:
         std::unique_ptr<Button> returnButton;
+        std::unique_ptr<Button> sortNumberButton;
+        std::unique_ptr<Button> sortColorButton;
 
         std::vector<rummikub::common::TableSet> tableSets;
 
+        std::vector<std::vector<std::optional<rummikub::common::Tile>>> rackTiles;
+        int rackRows = 2;
+        int rackCols = 10;
+        sf::Vector2f rackPos;
+        float rackMargin = 10.f;
+
         sf::Vector2f gridPos;
         sf::Vector2f gridSize;
-        int cols = 6;
-        int rows = 13;
+        int cols = 16;
+        int minCols = 16;
+        int rackMinCols = 10;
+        int rows = 6;
 
         // square slots
         float slotSize = 96.f;
         float minSlotSize = 48.f;
 
         // dynamic slots
-        float slotPadding = 8.f;
+        float slotPadding = 4.f;
         float slotWidth = slotSize;
         float slotHeight = slotSize;
         float tileScale = 1.f;
+
+        float rackSlotPadding = 4.f;
+        float rackSlotWidth = slotSize;
+        float rackSlotHeight = slotSize;
+        float rackTileScale = 1.f;
 
 
         bool moving = false;
         bool movingFromTable = false;
         int movingPrevRow = -1;
         int movingPrevCol = -1;
+        bool movingFromRack = false;
+        int movingPrevRackRow = -1;
+        int movingPrevRackCol = -1;
+
         rummikub::common::Tile movingTile;
         std::optional<sf::Sprite> movingSprite;
         sf::Vector2f movingOffset;
-
 
         sf::Vector2f spawnSlot;
 
@@ -63,15 +81,25 @@ class GamePanel : public Panel {
             int row;
         };
 
+        std::vector<rummikub::common::Tile> buildTilePool();
+        const sf::Texture* tileTexture(const UiController& ui, const rummikub::common::Tile& t);
+        void dealInitialTiles(std::vector<rummikub::common::Tile>& tilePool, int n = 14);
+
         void computeDimensions();
+        void computeRackDimensions();
+        void computeRackPos();
 
         sf::Vector2i getSlot(const sf::Vector2f& p) const;
         sf::FloatRect slotBounds(int row, int col) const;
+        sf::Vector2i getRackSlot(const sf::Vector2f& p) const;
+        sf::FloatRect rackSlotBounds(int row, int col) const;
         float adjustTileScale(const sf::Texture* texture) const;
+        float adjustRackTileScale(const sf::Texture* texture) const;
 
         void drawBackground(sf::RenderWindow& window);
         void drawGrid(sf::RenderWindow& window);
         void drawTable(sf::RenderWindow& window);
+        void drawRack(sf::RenderWindow& window);
         void drawHighlight(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
@@ -85,6 +113,12 @@ class GamePanel : public Panel {
         void removeTile(int setIdx, int indexInTs);
         void placeTile(int row, int col, const rummikub::common::Tile& tile);
 
+        void removeRackTile(int row, int col);
+        void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
+
         void ensureSpace(int col);
         void shrinkSpace();
+
+        void sortRackByNumber();
+        void sortRackByColor();
 };

@@ -11,7 +11,7 @@
 
 namespace rummikub::common {
 
-  enum class TileColor {RED, BLUE, ORANGE, BLACK, NONE};
+  enum class TileColor {RED, BLUE, YELLOW, BLACK, NONE};
   enum class TableSetType {GROUP, RUN};
   enum class TableSetEffect {LOCKED, POISONED, NONE};
   enum class SpecialType {SUBJOKER, LOCK, LOOP, GOLD, BOMB, POISON, NONE};
@@ -26,7 +26,7 @@ namespace rummikub::common {
     switch (c) {
       case TileColor::RED: j = "RED"; break;
       case TileColor::BLUE: j = "BLUE"; break;
-      case TileColor::ORANGE: j = "ORANGE"; break;
+      case TileColor::YELLOW: j = "ORANGE"; break;
       case TileColor::BLACK: j = "BLACK"; break;
       default: j = "NONE"; break;
     }
@@ -37,7 +37,7 @@ namespace rummikub::common {
 
     if (s == "RED") c = TileColor::RED;
     else if (s == "BLUE") c = TileColor::BLUE;
-    else if (s == "ORANGE") c = TileColor::ORANGE;
+    else if (s == "ORANGE") c = TileColor::YELLOW;
     else if (s == "BLACK") c = TileColor::BLACK;
     else c = TileColor::NONE;
   }

@@ -1,0 +1,82 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include <map>
+#include <tuple>
+#include <mutex>
+#include <functional>
+
+#include "server/playerServerInfo.h"
+#include "common/message.h"
+
+// Attributes: settings, chatMessages, leaderboardEEntries (roundscore) might be wrong
+// (samuel) adjusted lobby header (not final), need to add description
+
+class Lobby {
+public:
+    using BroadcasterFn = std::function<void(const rummikub::common::Message& msg, const std::vector<int>& broadcastList)>;
+
+    enum class State {
+        WAITING,
+        RUNNING,
+        FINISHED
+    };
+
+    struct leaderboardEntry {
+        std::string playerId;
+        std::string playerName;
+        std::vector<int> roundScores;
+        int totalScore;
+    };
+
+    Lobby(const std::string& id, const std::string& name, const std::string& password,
+            int hostId);
+
+    ~Lobby();
+
+    void addHostPlayer(const PlayerServerInfo& hostInfo);
+    bool addPlayer(const PlayerServerInfo& playerInfo, const std::string& password, std::string& errorTxt);
+    bool removePlayer(int playerId);
+    bool kickPlayer(int senderId, int targetPlayerId, const std::string& reason, std::string& errorTxt);
+
+    void setReady(int playerId, bool ready);
+    void onReadyUp(int senderId);
+
+    void onLeaderBoard(int playerId);
+    void broadcastPlayers();
+
+    void startGame(int senderId);
+    void updateGameState(int playerId);
+    void sendPrivateState(int playerId);
+
+    std::tuple<int, int, bool> getSettings() const {std::lock_guard<std::mutex> lock(lobbyMutex); return settings;};
+    void updateSettings(int senderId, std::tuple<int, int, bool> newSettings);
+    void broadcastSettings();
+
+    std::string getId() const {return lobbyId;};
+    std::string getName() const {return lobbyName;}
+    std::string getPassword() const {return lobbyPassword;}
+    State getState() const {std::lock_guard<std::mutex> lock(lobbyMutex); return lobbyState;};
+    int getHostId() const {std::lock_guard<std::mutex> lock(lobbyMutex); return hostId;}
+    std::map<int, PlayerServerInfo> getPlayers() const {std::lock_guard<std::mutex> lock(lobbyMutex); return players;}
+
+    void setBroadcaster(BroadcasterFn fn);
+
+private:
+    std::string lobbyId;
+    std::string lobbyName;
+    std::string lobbyPassword;
+    int hostId;
+
+    std::map<int, PlayerServerInfo> players;
+    std::tuple<int, int, bool> settings {5, 120, false};
+
+    std::vector<leaderboardEntry> leaderboardEntries;
+
+    State lobbyState = State::WAITING;
+
+    BroadcasterFn broadcaster;
+
+    mutable std::mutex lobbyMutex;
+};

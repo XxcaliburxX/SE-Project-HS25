@@ -11,7 +11,7 @@ int main() {
   // create basic message
   PlayerInfo p(42, "Flipi", 14);
   nlohmann::json payload = {{"player", p}};
-  Message m("sendPlayerInfo", payload, "Flipi");
+  Message m("sendPlayerInfo", payload, 42);
 
   nlohmann::json j = m;
 

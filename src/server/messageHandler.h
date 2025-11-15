@@ -2,30 +2,42 @@
 
 #include <queue>
 #include <mutex>
+#include <memory>
+#include <functional>
+
 #include "common/message.h"
 
-class UiController;
+class LobbyManager;
 
 using rummikub::common::Message;
 
 /* This class defines the message handler responsible for invoking other operations
- * based on the type of message received. Messages are received from the network client
- * and pushed into the queue. It goes through the queue dispatches operations via the
- * ui controller.
+ * based on the type of message received. Messages are received from the connection
+ * manager and pushed into the queue. It goes through the queue and dispatches operations.
  */
 
 class MessageHandler {
     public:
         MessageHandler();
+        ~MessageHandler();
+
         // called by listening thread from network client
         void addMessage(const Message& msg);
 
-        // called by ui controller main loop to process queued messages
+        // called by main loop to process queued messages
         void handleMessages();
+
+        using BroadcasterFn = std::function<void(const Message& msg, const std::vector<int>& broadcastList)>;
+        void setBroadcastFunction(BroadcasterFn fn);
+
+        void setLobbyManager(LobbyManager* lm);
 
     private:
         std::queue<Message> queue;
         std::mutex queueMutex;
 
-        //ServerApp& serverApp;
+        BroadcasterFn broadcaster;
+        LobbyManager* lobbyManager = nullptr;
+
+        void sendToClients(const Message& msg, const std::vector<int>& broadcastList);
 };

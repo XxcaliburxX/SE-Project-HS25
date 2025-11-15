@@ -14,14 +14,14 @@ namespace rummikub::common {
   struct Message {
     std::string type;             // unique message type identifier
     nlohmann::json payload;       // arbitrary message data
-    std::string sender;           // player username
+    int sender;           // player username
     std::int64_t timestamp = 0;
 
     // constructors
     Message() = default;
 
     Message(std::string type0, nlohmann::json payload0 = {},
-      std::string sender0 = "")
+      int sender0 = -1)
     : type(std::move(type0)), payload(std::move(payload0)),
       sender(std::move(sender0)), timestamp(unixTimestamp()) {}
   };

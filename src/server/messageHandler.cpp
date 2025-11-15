@@ -1,8 +1,25 @@
 #include <iostream>
-#include "messageHandler.h"
-#include "common/message.h"
+#include <nlohmann/json.hpp>
+#include "server/messageHandler.h"
+#include "server/lobbyManager.h"
+#include "server/lobby.h"
+#include "server/playerServerInfo.h"
 
-MessageHandler::MessageHandler(){}
+MessageHandler::MessageHandler() = default;
+MessageHandler::~MessageHandler() = default;
+
+void MessageHandler::setBroadcastFunction(BroadcasterFn fn) {
+    broadcaster = std::move(fn);
+
+    if (lobbyManager && broadcaster) lobbyManager->setBroadcaster(broadcaster);
+}
+
+void MessageHandler::setLobbyManager(LobbyManager* lm) {
+    lobbyManager = lm;
+
+    if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
+}
+
 
 void MessageHandler::addMessage(const Message& msg) {
     {
@@ -11,8 +28,19 @@ void MessageHandler::addMessage(const Message& msg) {
     }
     
     // TODO For demonstration we call handle message here.
+    //test
     handleMessages();
 }
+
+void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& broadcastList) {
+    if (!broadcaster) {
+        std::cerr << "MessageHandler: broadcaster does not exist, cannot send messages!" << std::endl;
+        return;
+    }
+
+    broadcaster(msg, broadcastList);
+}
+
 
 void MessageHandler::handleMessages() {
     std::queue<Message> localQ;
@@ -24,20 +52,358 @@ void MessageHandler::handleMessages() {
 
     while (!localQ.empty()) {
         Message msg = localQ.front();
+        
+        //Check message payload
+        if(msg.payload.is_null()) {
+            std::cout << "MessageHandler: received message with null payload from " << msg.sender << std::endl;
+            localQ.pop();
+            continue;
+        }
 
-        //TODO add all message handling here
+        //TODO add all message handling here (Client --> Server)
         if(msg.type == rummikub::common::MessageType::HEARTBEAT) {
-            std::cout << "MessageHandler: received HEARTBEAT from " << msg.sender << std::endl;
+            std::cout << "MessageHandler: received HEARTBEAT from player " << msg.sender << std::endl;
             //TODO handle heartbeat
         } else if(msg.type == rummikub::common::MessageType::SERVERMESSAGE) {
-            std::cout << "MessageHandler: received SERVERMESSAGE from " << msg.sender << ": " << msg.payload["text"] << std::endl;
+            std::cout << "MessageHandler: received SERVERMESSAGE from player " << msg.sender << ": " << msg.payload["text"] << std::endl;
         } else if(msg.type == rummikub::common::MessageType::JOINLOBBYREQUEST) {
-            std::cout << "MessageHandler: received JOINLOBBYREQUEST from " << msg.sender << std::endl;
-            //TODO handle join lobby request
+            std::cout << "MessageHandler: received JOINLOBBYREQUEST from player " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            std::string playerName = msg.payload.value("playerName", std::string("player"));
+            std::string lobbyPassword = msg.payload.value("password", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    PlayerServerInfo newPlayer(msg.sender, playerName, false, false, true, false);
+                    std::string errorTxt;
+
+                    bool success = l->addPlayer(newPlayer, lobbyPassword, errorTxt);
+                    if (!success) {
+                        Message errorMsg;
+                        errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                        errorMsg.payload = nlohmann::json::object();
+                        errorMsg.payload["text"] = errorTxt;
+                        sendToClients(errorMsg, std::vector<int>{msg.sender});
+                    } else {
+                        std::cout << "MessageHandler: player " << msg.sender << " joined lobby " << lobbyId << std::endl;
+                    }
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::HOSTLOBBYREQUEST) {
-            std::cout << "MessageHandler: received HOSTLOBBYREQUEST from " << msg.sender << std::endl;
-            //TODO handle host lobby request
-        } else {
+            std::cout << "MessageHandler: received HOSTLOBBYREQUEST from player " << msg.sender << std::endl;
+
+            std::string username = msg.payload.value("username", std::string("player"));
+            std::string lobbyName = msg.payload.value("name", std::string("Lobby"));
+            std::string lobbyPassword = msg.payload.value("password", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword);
+                std::cout << "MessageHandler: created lobby " << lobbyId << " for player " << msg.sender << std::endl;
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::GETLOBBIESREQUEST) {
+            std::cout << "MessageHandler: received GETLOBBIESREQUEST from player " << msg.sender << std::endl;
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                lobbyManager->broadcastLobbyList(std::vector<int>{msg.sender});
+                std::cout << "MessageHandler: broadcasting lobby list to player " << msg.sender << std::endl;
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::READYSTATUS) {
+            std::cout << "MessageHandler: received READYSTATUS from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            bool ready = msg.payload.value("ready", false);
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->setReady(msg.sender, ready);
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::NOTIFYREADYUP) {
+            std::cout << "MessageHandler: received NOTIFYREADYUP from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->onReadyUp(msg.sender);
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::UPDATESETTINGS) {
+            std::cout << "MessageHandler: received UPDATESETTINGS from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int rounds = msg.payload.value("settingsRound", 5);
+            int timer = msg.payload.value("settingsTimer", 120);
+            bool extreme = msg.payload.value("settingsExtreme", false);
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->updateSettings(msg.sender, std::make_tuple(rounds, timer, extreme));
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::REMOVEPLAYER) {
+            std::cout << "MessageHandler: received REMOVEPLAYER from player " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int targetId = msg.payload.value("playerId", -1);
+            std::string reason = msg.payload.value("reason", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    std::string errorTxt;
+                    bool success = l->kickPlayer(msg.sender, targetId, reason, errorTxt);
+                    if (!success) {
+                        Message errorMsg;
+                        errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                        errorMsg.payload = nlohmann::json::object();
+                        errorMsg.payload["text"] = errorTxt;
+                        sendToClients(errorMsg, std::vector<int>{msg.sender});
+                    }
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::SENDLEAVELOBBY) {
+            std::cout << "MessageHandler: received SENDLEAVELOBBY from player " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    bool isEmptyNow = l->removePlayer(msg.sender);
+                    if (isEmptyNow) {
+                        lobbyManager->closeLobby(lobbyId);
+                        std::cout << "MessageHandler: lobby " << lobbyId << " deleted, no more players" << std::endl;
+                    }
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::GETLEADERBOARD) {
+            std::cout << "MessageHandler: received GETLEADERBOARD from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->onLeaderBoard(msg.sender);
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::GETPLAYERSREQUEST) {
+            std::cout << "MessageHandler: received GETPLAYERSREQUEST from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->broadcastPlayers();
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::GAMESTART) {
+            std::cout << "MessageHandler: received GAMESTART from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->startGame(msg.sender);
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::GETGAMESTATE) {
+            std::cout << "MessageHandler: received GETGAMESTATE from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    l->updateGameState(msg.sender);
+                }
+            }
+
+        } else if(msg.type == rummikub::common::MessageType::SENDTABLESTATE) {
+            std::cout << "MessageHandler: received SENDTABLESTATE from " << msg.sender << std::endl;
+            //TODO handle send table state
+        } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
+            std::cout << "MessageHandler: received ENDTURN from " << msg.sender << std::endl;
+            //TODO handle end turn
+        } else if(msg.type == rummikub::common::MessageType::SENDTIMERENDED) {
+            std::cout << "MessageHandler: received SENDTIMERENDED from " << msg.sender << std::endl;
+            //TODO handle send timer ended
+        } else if(msg.type == rummikub::common::MessageType::SENDTABLERESET) {
+            std::cout << "MessageHandler: received SENDTABLERESET from " << msg.sender << std::endl;
+            //TODO handle send table reset
+        } else if(msg.type == rummikub::common::MessageType::SENDCHATMESSAGE) {
+            std::cout << "MessageHandler: received SENDCHATMESSAGE from " << msg.sender << std::endl;
+            //TODO handle send chat message
+        } else if(msg.type == rummikub::common::MessageType::SENDREACTION) {
+            std::cout << "MessageHandler: received SENDREACTION from " << msg.sender << std::endl;
+            //TODO handle send reaction
+        } else if(msg.type == rummikub::common::MessageType::REJOINLOBBYREQUEST) {
+            std::cout << "MessageHandler: received REJOINLOBBYREQUEST from " << msg.sender << std::endl;
+            //TODO handle rejoin lobby request, only happens when player disconnects during active game
+        }
+        //TODO handle other message types        
+        else {
             std::cout << "MessageHandler: received unknown message type: " << msg.type << std::endl;
         }
 
