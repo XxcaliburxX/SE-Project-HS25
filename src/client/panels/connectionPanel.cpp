@@ -168,6 +168,7 @@ auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const s
     txt.setString(display);
     txt.setCharacterSize(24);
     txt.setPosition(sf::Vector2f(x + 24.f, y + 8.f));
+    txt.setFillColor(sf::Color::Black);
     window.draw(txt);
 };
 
