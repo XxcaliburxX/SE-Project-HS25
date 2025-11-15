@@ -150,16 +150,16 @@ auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const s
     float w = size.x;
     float h = size.y;
 
-    float padding = 4.f;
+    float padding = 6.f;
 
     // Outer rectangle (black outline, no fill needed again since outline draws on edges)
-    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(0, 0, 0, 200), focused);
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(175, 75, 0), focused);
 
     // Middle rectangle (creamy yellow)
-    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(200, 200, 175, 255) : sf::Color(255, 253, 208, 255), focused);
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(200, 185, 30) : sf::Color(255, 253, 208, 255), focused);
 
     // Inner rectangle (lighter creamy)
-    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(225, 225, 190, 255) : sf::Color(255, 248, 220, 255), focused);
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(225, 225, 190) : sf::Color(255, 248, 220, 255), focused);
 
     // Label
     sf::Text lab(*font);
