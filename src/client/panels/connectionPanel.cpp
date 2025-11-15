@@ -36,9 +36,9 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
     addressFieldSquare = sf::FloatRect({600, 300}, {720, 50});
     portFieldSquare = sf::FloatRect({600, 410}, {720, 50});
-    lobbyFieldSquare = sf::FloatRect({600, 520}, {720, 50});
-    lobbyPasswordFieldSquare = sf::FloatRect({600, 630}, {720, 50});
-    nameFieldSquare = sf::FloatRect({600, 740}, {720, 50});
+    lobbyFieldSquare = sf::FloatRect({600, 630}, {720, 50});
+    lobbyPasswordFieldSquare = sf::FloatRect({600, 740}, {720, 50});
+    nameFieldSquare = sf::FloatRect({600, 520}, {720, 50});
 
 }
 
@@ -66,7 +66,7 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme2.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradient.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -86,15 +86,15 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
                    titleBounds.position.y + titleBounds.size.y / 2.f});
     title.setPosition({960, 150});
-    title.setFillColor(sf::Color::Black);
-    title.setOutlineColor(sf::Color::White);
-    title.setOutlineThickness(5.f);
+    title.setFillColor(sf::Color(74, 36, 22));
+    title.setOutlineColor(sf::Color(74, 36, 22));
+    title.setOutlineThickness(2.f);
     window.draw(title);
 
     // input box
     sf::RectangleShape box;
     box.setFillColor(sf::Color(30, 30, 30, 200));
-    box.setOutlineColor(sf::Color::White);
+    box.setOutlineColor(sf::Color::Red);
     box.setOutlineThickness(2.f);
 
 
@@ -128,16 +128,6 @@ auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool 
     sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
     sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
 
-    // Draw outlines - corners
-    //sf::CircleShape tlOutline(radius); tlOutline.setFillColor(sf::Color::Transparent); tlOutline.setOutlineColor(outlineColor); tlOutline.setOutlineThickness(thickness); tlOutline.setPosition(sf::Vector2f(x - thickness / 2, y - thickness / 2)); window.draw(tlOutline);
-    //sf::CircleShape trOutline(radius); trOutline.setFillColor(sf::Color::Transparent); trOutline.setOutlineColor(outlineColor); trOutline.setOutlineThickness(thickness); trOutline.setPosition(sf::Vector2f(x + w - 2 * radius - thickness / 2, y - thickness / 2)); window.draw(trOutline);
-    //sf::CircleShape blOutline(radius); blOutline.setFillColor(sf::Color::Transparent); blOutline.setOutlineColor(outlineColor); blOutline.setOutlineThickness(thickness); blOutline.setPosition(sf::Vector2f(x - thickness / 2, y + h - 2 * radius - thickness / 2)); window.draw(blOutline);
-    //sf::CircleShape brOutline(radius); brOutline.setFillColor(sf::Color::Transparent); brOutline.setOutlineColor(outlineColor); brOutline.setOutlineThickness(thickness); brOutline.setPosition(sf::Vector2f(x + w - 2 * radius - thickness / 2, y + h - 2 * radius - thickness / 2)); window.draw(brOutline);
-
-    // Outline sides
-    //sf::RectangleShape topOutline(sf::Vector2f(w - 2 * radius, thickness)); topOutline.setFillColor(outlineColor); topOutline.setPosition(sf::Vector2f(x + radius, y - thickness / 2)); window.draw(topOutline);
-    //sf::RectangleShape bottomOutline(sf::Vector2f(w - 2 * radius, thickness)); bottomOutline.setFillColor(outlineColor); bottomOutline.setPosition(sf::Vector2f(x + radius, y + h - thickness / 2)); window.draw(bottomOutline);
-    //sf::RectangleShape leftOutline(sf::Vector2f(thickness, h - 2 * radius)); leftOutline.setFillColor(outlineColor); leftOutline.setPosition(sf::Vector2f(x - thickness / 2, y + radius)); window.draw(leftOutline);
     //sf::RectangleShape rightOutline(sf::Vector2f(thickness, h - 2 * radius)); rightOutline.setFillColor(outlineColor); rightOutline.setPosition(sf::Vector2f(x + w - thickness / 2, y + radius)); window.draw(rightOutline);
 };
 
@@ -153,13 +143,13 @@ auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const s
     float padding = 6.f;
 
     // Outer rectangle (black outline, no fill needed again since outline draws on edges)
-    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(175, 75, 0), focused);
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
 
     // Middle rectangle (creamy yellow)
-    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(200, 185, 30) : sf::Color(255, 253, 208, 255), focused);
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
 
     // Inner rectangle (lighter creamy)
-    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(225, 225, 190) : sf::Color(255, 248, 220, 255), focused);
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
 
     // Label
     sf::Text lab(*font);
