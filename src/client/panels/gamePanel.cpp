@@ -97,6 +97,18 @@ void GamePanel::tick() {
     sortNumberButton->tick();
     sortColorButton->tick();
 
+    // update shockwaves
+    for (auto it = shockwaves.begin(); it != shockwaves.end();) {
+        float elapsedSeconds = it->clock.getElapsedTime().asSeconds();
+        float currRadius = elapsedSeconds * it->speed;
+
+        if (currRadius > it->maxRadius + it->thickness + it->fade) {
+            it = shockwaves.erase(it);
+        } else {
+            ++it;
+        }
+    }
+
     computeDimensions();
 }
 
@@ -428,7 +440,7 @@ float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
 }
 
 void GamePanel::drawBackground(sf::RenderWindow& window) {
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("backgroundgame1.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -470,6 +482,68 @@ void GamePanel::drawGrid(sf::RenderWindow& window) {
         }
     }
 }
+
+void GamePanel::drawShockwave(sf::RenderWindow& window) {
+    if (shockwaves.empty()) return;
+
+    float horizontalPadding = slotPadding;
+    float verticalPadding = slotPadding * ROW_DIST;
+
+    float innerOffX = horizontalPadding * 0.5f;
+    float innerOffY = verticalPadding * 0.5f;
+    float innerWidth = std::max(1.f, slotWidth - horizontalPadding);
+    float innerHeight = std::max(1.f, slotHeight - verticalPadding);
+
+
+    for (const auto& sw : shockwaves) {
+        float elapsedSeconds = sw.clock.getElapsedTime().asSeconds();
+        float currRadius = elapsedSeconds * sw.speed;
+
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                float distanceX = static_cast<float>(c - sw.originCol);
+                float distanceY = static_cast<float>(r - sw.originRow);
+                float distance = std::sqrt(distanceX * distanceX + distanceY * distanceY);
+
+                float difference = std::abs(distance - currRadius);
+
+                float halfThickness = sw.thickness * 0.5f;
+                float range = halfThickness + sw.fade;
+
+                if (difference <= range) {
+                    float sigma = std::max(0.001f, range * 0.45f);
+
+                    float influence = std::exp(-(difference * difference) / (2.f * sigma * sigma));
+
+                    float progress = 0.f;
+                    if (sw.maxRadius > 0.f) {
+                        progress = std::clamp(currRadius / sw.maxRadius, 0.f, 1.f);
+                    }
+
+                    float attenuation = 1.f - progress;
+
+                    influence *= attenuation;
+
+                    float contribution = sw.peakAlpha * influence;
+                    if (contribution <= 0.5f) continue;
+
+                    int alpha = static_cast<int>(std::round(std::min(255.f, contribution)));
+
+                    sf::FloatRect sb = slotBounds(r, c);
+
+                    sf::RectangleShape ringSquare({innerWidth, innerHeight});
+                    ringSquare.setPosition({sb.position.x + innerOffX, sb.position.y + innerOffY});
+
+                    sf::Color currColor = sw.color;
+                    currColor.a = alpha;
+                    ringSquare.setFillColor(currColor);
+                    window.draw(ringSquare);
+                }
+            }
+        }
+    }
+}
+
 
 // draw table tiles
 void GamePanel::drawTable(sf::RenderWindow& window) {
@@ -647,6 +721,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     sortColorButton->draw(window);
 
     drawGrid(window);
+
+    drawShockwave(window);
 
     drawHighlight(window);
 
@@ -856,6 +932,7 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
         ensureSpace(col + 1);
         shrinkSpace();
         sortTableSets(tableSets);
+        createShockwave(row, col, tile.color);
         return;
     }
 
@@ -908,6 +985,7 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     ensureSpace(col + 1);
     shrinkSpace();
     sortTableSets(tableSets);
+    createShockwave(row, col, tile.color);
 }
 
 void GamePanel::removeRackTile(int row, int col) {
@@ -1199,6 +1277,36 @@ void GamePanel::sortRackByColor() {
     computeRackPos();
 }
 
+static sf::Color tileToShockwaveColor(rummikub::common::TileColor &c) {
+    using TC = rummikub::common::TileColor;
+
+    switch (c) {
+        case TC::BLACK: return {150, 150, 150, 255};
+        case TC::RED:  return {220,  60,  60, 255};
+        case TC::BLUE: return { 80, 140, 220, 255};
+        case TC::YELLOW: return {240, 210,  90, 255};
+        default: return {200, 200, 200, 255};
+    }
+}
+
+void GamePanel::createShockwave(int row, int col, rummikub::common::TileColor tileColor) {
+    Shockwave sw;
+    sw.originRow = row;
+    sw.originCol = col;
+
+    float maxDistRow = std::max(static_cast<float>(row), static_cast<float>(rows - 1 - row));
+    float maxDistCol = std::max(static_cast<float>(col), static_cast<float>(cols - 1 - col));
+    float maxRadius = std::sqrt(maxDistRow * maxDistRow + maxDistCol * maxDistCol);
+
+    sw.maxRadius = maxRadius - 4.f;
+
+    sw.color = tileToShockwaveColor(tileColor);
+
+    sw.clock.restart();
+
+    shockwaves.push_back(sw);
+}
+
 
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::MouseButtonPressed>()) {
@@ -1321,7 +1429,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     int row = std::clamp(nearestSlot.x, 0, rows - 1);
                     int col = std::max(0, nearestSlot.y);
 
-                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
                     placeTile(row, col, movingTile);
                 } else if (rackSquare.contains(spriteCenter)) {
@@ -1334,7 +1442,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     placeRackTile(row, col, movingTile);
                 } else {
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
                         placeTile(movingPrevRow, movingPrevCol, movingTile);
                     } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
