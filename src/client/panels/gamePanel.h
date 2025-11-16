@@ -98,6 +98,7 @@ class GamePanel : public Panel {
 
         void drawBackground(sf::RenderWindow& window);
         void drawGrid(sf::RenderWindow& window);
+        void drawShockwave(sf::RenderWindow& window);
         void drawTable(sf::RenderWindow& window);
         void drawRack(sf::RenderWindow& window);
         void drawHighlight(sf::RenderWindow& window);
@@ -121,4 +122,20 @@ class GamePanel : public Panel {
 
         void sortRackByNumber();
         void sortRackByColor();
+
+        struct Shockwave {
+            int originRow = 0;
+            int originCol = 0;
+            float speed = 10.f;
+            float thickness = 0.6f;
+            float fade = 1.f;
+            float peakAlpha = 120.f;
+            float maxRadius = 0.f;
+            sf::Clock clock;
+            sf::Color color = sf::Color::White;
+        };
+
+    std::vector<Shockwave> shockwaves;
+
+    void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
 };
