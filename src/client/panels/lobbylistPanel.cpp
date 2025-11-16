@@ -13,27 +13,16 @@ using rummikub::common::Message;
 
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
-    //CONNECTBUTTON MISSING 
+    // TODO Connectionbutton
+    // TODO RefreshButton
 
-    backButton = std::make_unique<Button>(960, 1002, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Back", [&]() {
-            NetworkClient* nc = uiController.getNetworkClient();
-
-            if (nc) {
-                if (nc->isConnected()) {
-                    nc->disconnectServer();
-                    uiController.setNotificationColor(sf::Color::Red);
-                    uiController.displayNotification("Disconnected from server");
-                }
-            }
-
-            isConnecting = false;
-            focusField = -1;
         uiController.switchToPanel("connection");
     }, uiController);
 }
 
-void CreditsPanel::tick() {
+void LobbylistPanel::tick() {
     returnButton->tick();
 }
 
@@ -58,6 +47,9 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         window.draw(sprite);
     }
 
+    //returnButton
+    returnButton->draw(window);
+
     // draw title text
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
     sf::Text title(*font); // a font is required to make a text object
@@ -72,63 +64,16 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     title.setOutlineColor(sf::Color::White);
     title.setOutlineThickness(5.f);
     window.draw(title);
-
-    //returnButton
-    returnButton->draw(window);
-
-    // input box
-    sf::RectangleShape box;
-    box.setFillColor(sf::Color(30, 30, 30, 200));
-    box.setOutlineColor(sf::Color::White);
-    box.setOutlineThickness(2.f);
-
-    // inline function to draw input fields
-    auto drawField = [&] (const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
-        box.setPosition(sf::Vector2f(rec.position.x, rec.position.y));
-        box.setSize(sf::Vector2f(rec.size.x, rec.size.y));
-
-        if (focused) {
-            box.setOutlineColor(sf::Color(240,200,0));
-        } else {
-            box.setOutlineColor(sf::Color::White);
-        }
-
-        window.draw(box);
-
-        // box label
-        sf::Text lab(*font);
-        lab.setString(label);
-        lab.setCharacterSize(40);
-        lab.setPosition(sf::Vector2f(rec.position.x, rec.position.y - 55.f));
-        lab.setFillColor(sf::Color::Black);
-        lab.setOutlineColor(sf::Color::White);
-        lab .setOutlineThickness(5.f);
-        window.draw(lab);
-
-        std::string display = value;
-
-        if (focused && showCursor) display.push_back('|');
-
-        // box input
-        sf::Text txt(*font);
-        txt.setString(display);
-        txt.setCharacterSize(24);
-        txt.setPosition(sf::Vector2f(rec.position.x + 24.f, rec.position.y + 8.f));
-        window.draw(txt);
-    };
-
-    drawField(lobbyNameSquare, "Lobby Name", addressField, focusField == 0);
-    drawField(lobbyPasswordFieldSquare, "Lobby Password", lobbyPasswordField, focusField == 1);
 }
 
-void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
 }
 
-void LobbylistPanel::show() {}
-void LobbylistPanel::hide() {}
-void LobbylistPanel::refresh() {}
-void LobbylistPanel::onLobbiesInfo() {}
-void LobbylistPanel::selectLobby(lobbyId) {}
-void LobbylistPanel::joinLobby() {}
-void LobbylistPanel::onJoinLobbySuccess() {}
+//void LobbylistPanel::show() {}
+//void LobbylistPanel::hide() {}
+//void LobbylistPanel::refresh() {}
+//void LobbylistPanel::onLobbiesInfo() {}
+//void LobbylistPanel::selectLobby(lobbyId) {}
+//void LobbylistPanel::joinLobby() {}
+//void LobbylistPanel::onJoinLobbySuccess() {}

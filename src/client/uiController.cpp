@@ -14,6 +14,7 @@
 #include "client/soundmanager.h"
 #include "client/imagemanager.h"
 #include "client/panels/titlePanel.h"
+#include "client/panels/lobbylistPanel.h"
 #include "client/panels/panel2.h"
 #include "client/panels/settingsPanel.h"
 #include "client/panels/creditsPanel.h"
@@ -45,12 +46,13 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     // Add panels
     panels["title"] = new TitlePanel(*this);
     panels["connection"] = new ConnectionPanel(*this);
+    panels["lobblylist"] = new LobbylistPanel(*this);
     panels["panel2"] = new Panel2(*this);
     panels["settings"] = new SettingsPanel(*this);
     panels["credits"] = new CreditsPanel(*this);
     panels["game"] = new GamePanel(*this);
     panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
-    currentPanel = panels["title"];
+    currentPanel = panels["lobblylist"];
     currentPanel->on_enter();
 }
 
