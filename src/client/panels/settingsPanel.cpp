@@ -83,7 +83,7 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
     }
 
     // draw volume text
-    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
+    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString("Volume: " + std::to_string(static_cast<int>(volumeSlider->getValue() * 100)) + "%");
         text.setCharacterSize(60); // in pixels, not points!
