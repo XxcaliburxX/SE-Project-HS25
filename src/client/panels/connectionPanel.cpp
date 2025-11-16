@@ -104,7 +104,7 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     /////////////////////////    
 
     
-    // Adapted roundedRectangle to accept fillColor
+ // Adapted roundedRectangle to accept fillColor
 auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
     sf::Vector2f position = rec.position;
     sf::Vector2f size = rec.size;
