@@ -36,9 +36,10 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
     addressFieldSquare = sf::FloatRect({600, 300}, {720, 50});
     portFieldSquare = sf::FloatRect({600, 410}, {720, 50});
-    lobbyFieldSquare = sf::FloatRect({600, 520}, {720, 50});
-    lobbyPasswordFieldSquare = sf::FloatRect({600, 630}, {720, 50});
-    nameFieldSquare = sf::FloatRect({600, 740}, {720, 50});
+    lobbyFieldSquare = sf::FloatRect({600, 630}, {720, 50});
+    lobbyPasswordFieldSquare = sf::FloatRect({600, 740}, {720, 50});
+    nameFieldSquare = sf::FloatRect({600, 520}, {720, 50});
+
 }
 
 void ConnectionPanel::on_enter() {
@@ -65,7 +66,7 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("meme2.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradient.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -85,51 +86,97 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
                    titleBounds.position.y + titleBounds.size.y / 2.f});
     title.setPosition({960, 150});
-    title.setFillColor(sf::Color::Black);
-    title.setOutlineColor(sf::Color::White);
-    title.setOutlineThickness(5.f);
+    title.setFillColor(sf::Color(74, 36, 22));
+    title.setOutlineColor(sf::Color(74, 36, 22));
+    title.setOutlineThickness(2.f);
     window.draw(title);
 
     // input box
     sf::RectangleShape box;
     box.setFillColor(sf::Color(30, 30, 30, 200));
-    box.setOutlineColor(sf::Color::White);
+    box.setOutlineColor(sf::Color::Red);
     box.setOutlineThickness(2.f);
 
-    // inline function to draw input fields
-    auto drawField = [&] (const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
-        box.setPosition(sf::Vector2f(rec.position.x, rec.position.y));
-        box.setSize(sf::Vector2f(rec.size.x, rec.size.y));
 
-        if (focused) {
-            box.setOutlineColor(sf::Color(240,200,0));
-        } else {
-            box.setOutlineColor(sf::Color::White);
-        }
 
-        window.draw(box);
+    //////////////////
+    
+    /////////////////////////    
 
-        // box label
-        sf::Text lab(*font);
-        lab.setString(label);
-        lab.setCharacterSize(40);
-        lab.setPosition(sf::Vector2f(rec.position.x, rec.position.y - 55.f));
-        lab.setFillColor(sf::Color::Black);
-        lab.setOutlineColor(sf::Color::White);
-        lab .setOutlineThickness(5.f);
-        window.draw(lab);
+    
+    // Adapted roundedRectangle to accept fillColor
+auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+    sf::Vector2f position = rec.position;
+    sf::Vector2f size = rec.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+    float radius = h / 2.f;
+    sf::Color outlineColor = sf::Color::Black;
+    float thickness = focused ? 4.0f : 2.0f;
 
-        std::string display = value;
+    // Draw filled part first - corners
+    sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+    sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+    sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+    sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
 
-        if (focused && showCursor) display.push_back('|');
+    // Fill sides
+    sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+    sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+    sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+    sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
 
-        // box input
-        sf::Text txt(*font);
-        txt.setString(display);
-        txt.setCharacterSize(24);
-        txt.setPosition(sf::Vector2f(rec.position.x + 24.f, rec.position.y + 8.f));
-        window.draw(txt);
-    };
+    //sf::RectangleShape rightOutline(sf::Vector2f(thickness, h - 2 * radius)); rightOutline.setFillColor(outlineColor); rightOutline.setPosition(sf::Vector2f(x + w - thickness / 2, y + radius)); window.draw(rightOutline);
+};
+
+// Adapted drawField with nested calls
+auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
+    sf::Vector2f position = rec.position;
+    sf::Vector2f size = rec.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+    float padding = 6.f;
+
+    // Outer rectangle (black outline, no fill needed again since outline draws on edges)
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
+
+    // Middle rectangle (creamy yellow)
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
+
+    // Inner rectangle (lighter creamy)
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
+
+    // Label
+    sf::Text lab(*font);
+    lab.setString(label);
+    lab.setCharacterSize(40);
+    lab.setPosition(sf::Vector2f(x, y - 55.f));
+    lab.setFillColor(sf::Color::Black);
+    lab.setOutlineColor(sf::Color::White);
+    lab.setOutlineThickness(5.f);
+    window.draw(lab);
+
+    // Input text
+    std::string display = value;
+    if (focused && showCursor) display.push_back('|');
+    sf::Text txt(*font);
+    txt.setString(display);
+    txt.setCharacterSize(24);
+    txt.setPosition(sf::Vector2f(x + 24.f, y + 8.f));
+    txt.setFillColor(sf::Color::Black);
+    window.draw(txt);
+};
+
+
+
+
+
+
 
     drawField(addressFieldSquare, "Server Address", addressField, focusField == 0);
     drawField(portFieldSquare, "Server Port", portField, focusField == 1);
