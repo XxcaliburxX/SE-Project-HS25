@@ -4,16 +4,17 @@
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics.hpp>
 #include <iostream>
+#include <utility>
 
 // the button either gets scaled through scale (maintains image ratio) or through width and height. In each case the
 // other has to be set to 0
-Button::Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController) :
-    x(x), y(y), width(width), height(height), scale(scale), label(label), uiController(uiController),
+Button::Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController, int fontSize) :
+    x(x), y(y), width(width), height(height), scale(scale), label(std::move(label)), fontSize(fontSize), uiController(uiController),
     onClick(std::move(onClick))
 {
     imageid = uiController.imageManager.getIdFromFilename(imageName);
     soundid = uiController.soundManager.getIdFromFilename(soundName);
-    font = "MuseoModerno-Bold.ttf";
+    font = "PassionOne-Regular.ttf";
 }
 
 void Button::tick() {
@@ -55,8 +56,10 @@ void Button::draw(sf::RenderWindow& window) {
         if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename(font))) {
             sf::Text text(*ft); // a font is required to make a text object
             text.setString(label);
-            text.setCharacterSize(60); // in pixels, not points!
+            text.setCharacterSize(fontSize); // in pixels, not points!
             text.setFillColor(sf::Color::Black);
+            text.setOutlineColor(sf::Color(255, 255, 255));
+            text.setOutlineThickness(5.f);
 
             sf::FloatRect textBounds = text.getLocalBounds();
             text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,

@@ -10,6 +10,7 @@ class Button: public GuiElement{
         std::optional<sf::Sprite> buttonSprite;
         std::string label;
         std::string font;
+        int fontSize;
         int soundid;
         int imageid;
         UiController& uiController;
@@ -19,7 +20,7 @@ class Button: public GuiElement{
         float hoverState = 0.f;
         float hoverSpeed = 8.f;
     public:
-        Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController);
+        Button(int x, int y, int width, int height, sf::Vector2f scale, std::string imageName, std::string soundName, std::string label, std::function<void()> onClick, UiController& uiController, int fontSize = 70);
         void tick() override;
         void draw(sf::RenderWindow& window) override;
         void handle_event(const sf::Event& event, sf::RenderWindow& window) override;

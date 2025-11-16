@@ -19,7 +19,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
             if (cp) cp->toggleHost();
 
         uiController.switchToPanel("connection");
-    }, uiController);
+    }, uiController, 90);
 
     joinButton = std::make_unique<Button>(960, 750, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Join", [&]() {
@@ -27,12 +27,12 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
                 if (cp) cp->toggleJoin();
 
             uiController.switchToPanel("connection");
-    }, uiController);
+    }, uiController, 90);
 
     settingsButton = std::make_unique<Button>(960, 950, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "pen-click.mp3", "Settings", [&]() {
         uiController.switchToPanel("settings");
-    }, uiController);
+    }, uiController, 90);
 
     creditsButton = std::make_unique<Button>(1770, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Credits", [&]() {

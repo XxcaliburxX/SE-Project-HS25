@@ -257,7 +257,7 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
 
 
     //get font from font manager
-    const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
+    const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     sf::Text text(*font); // a font is required to make a text object
     text.setString(this->text);
 

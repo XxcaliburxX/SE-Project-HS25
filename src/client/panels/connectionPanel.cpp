@@ -77,18 +77,18 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     }
 
     // draw title text
-    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     sf::Text title(*font); // a font is required to make a text object
     title.setString("Connect to server");
-    title.setCharacterSize(60);
+    title.setCharacterSize(90);
 
     sf::FloatRect titleBounds = title.getLocalBounds();
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
                    titleBounds.position.y + titleBounds.size.y / 2.f});
     title.setPosition({960, 150});
     title.setFillColor(sf::Color(74, 36, 22));
-    title.setOutlineColor(sf::Color(74, 36, 22));
-    title.setOutlineThickness(2.f);
+    title.setOutlineColor(sf::Color(255, 255, 255));
+    title.setOutlineThickness(5.f);
     window.draw(title);
 
     // input box
