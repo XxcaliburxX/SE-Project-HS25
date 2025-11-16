@@ -1,5 +1,6 @@
 #pragma once
 
+#include "client/panels/lobbyInfo.h"
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
 #include <SFML/Graphics.hpp>
@@ -15,6 +16,12 @@ class LobbylistPanel: public Panel {
         void on_enter() override;
         void on_exit() override;
 
+        void onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies);
+
     private:
         std::unique_ptr<Button> returnButton;
+
+        bool isLoading = false;
+
+        std::vector<LobbyInfo> lobbies;
 };
