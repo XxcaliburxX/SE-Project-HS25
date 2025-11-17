@@ -24,14 +24,29 @@ class GamePanel : public Panel {
         void on_enter() override;
         void on_exit() override;
 
+        void setCurrentTurn(int t) {currentTurn = t;}
+
     private:
         std::unique_ptr<Button> returnButton;
         std::unique_ptr<Button> sortNumberButton;
         std::unique_ptr<Button> sortColorButton;
+        std::unique_ptr<Button> endTurnButton;
+        std::unique_ptr<Button> resetTableButton;
 
         std::vector<rummikub::common::TableSet> tableSets;
 
         std::vector<std::vector<std::optional<rummikub::common::Tile>>> rackTiles;
+
+        int currentTurn = 1;
+        sf::FloatRect turnIndicator;
+        void drawTurnIndicator(sf::RenderWindow& window);
+
+        float turnTimeRemaining = 0.f;
+        sf::FloatRect turnTimeIndicator;
+        sf::Clock turnTimeClock;
+        bool turnTimeRunning = false;
+        void drawTurnTimeIndicator(sf::RenderWindow& window);
+
         int rackRows = 2;
         int rackCols = 10;
         sf::Vector2f rackPos;
@@ -71,8 +86,6 @@ class GamePanel : public Panel {
         rummikub::common::Tile movingTile;
         std::optional<sf::Sprite> movingSprite;
         sf::Vector2f movingOffset;
-
-        sf::Vector2f spawnSlot;
 
         struct RowTs {
             std::string id;
