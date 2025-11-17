@@ -178,7 +178,7 @@ void UiController::drawNotification(sf::RenderWindow& window) {
     }
 
     // draw notifcation
-    if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
+    if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString(notificationText);
         text.setCharacterSize(50); // in pixels, not points!

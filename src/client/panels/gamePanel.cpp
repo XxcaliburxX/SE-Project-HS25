@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <cmath>
 #include <cstdlib>
 #include <algorithm>
@@ -22,14 +23,26 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
         uiController.switchToPanel("title");
     }, uiController);
 
-    sortNumberButton = std::make_unique<Button>(1750, 500, 290, 100, sf::Vector2f(0,0),
+    sortNumberButton = std::make_unique<Button>(1745, 850, 290, 100, sf::Vector2f(0,0),
         "title_button.png", "pen-click.mp3", "Number", [&]() {
             sortRackByNumber();
         }, uiController);
 
-    sortColorButton = std::make_unique<Button>(1750, 650, 290, 100, sf::Vector2f(0,0),
+    sortColorButton = std::make_unique<Button>(1745, 980, 290, 100, sf::Vector2f(0,0),
         "title_button.png", "pen-click.mp3", "Color", [&]() {
             sortRackByColor();
+        }, uiController);
+
+    endTurnButton = std::make_unique<Button>(1745, 610, 0, 0, sf::Vector2f(0.20,0.20),
+        "checkmark.png", "pen-click.mp3", "", [&]() {
+            uiController.setNotificationColor(sf::Color::Green);
+            uiController.displayNotification("I want to end turn");
+        }, uiController);
+
+    resetTableButton = std::make_unique<Button>(1745, 400, 0, 0, sf::Vector2f(0.20,0.20),
+        "return.png", "pen-click.mp3", "", [&]() {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("I want to reset table");
         }, uiController);
 
     gridSize = sf::Vector2f(1200.f, 900.f);
@@ -56,9 +69,17 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
     rackMargin = 150.f;
 
-    spawnSlot = sf::Vector2f(gridPos.x - 150.f, gridPos.y + 20.f);
-
     computeDimensions();
+
+    turnIndicator.size = {280, 80};
+    sf::Vector2f indicatorCenter(1745, 80);
+    turnIndicator.position.x = indicatorCenter.x - turnIndicator.size.x * 0.5f;
+    turnIndicator.position.y = indicatorCenter.y - turnIndicator.size.y * 0.5f;
+
+    turnTimeIndicator.size = {280, 80};
+    sf::Vector2f timeIndicatorCenter(1745, 200);
+    turnTimeIndicator.position.x = timeIndicatorCenter.x - turnTimeIndicator.size.x * 0.5f;
+    turnTimeIndicator.position.y = timeIndicatorCenter.y - turnTimeIndicator.size.y * 0.5f;
 }
 
 GamePanel::~GamePanel() = default;
@@ -86,6 +107,10 @@ void GamePanel::on_enter() {
     dealInitialTiles(tilePool, 14);
 
     computeDimensions();
+
+    turnTimeRemaining = 70.f;
+    turnTimeClock.restart();
+    turnTimeRunning = true;
 }
 
 void GamePanel::on_exit() {
@@ -96,6 +121,8 @@ void GamePanel::tick() {
     returnButton->tick();
     sortNumberButton->tick();
     sortColorButton->tick();
+    endTurnButton->tick();
+    resetTableButton->tick();
 
     // update shockwaves
     for (auto it = shockwaves.begin(); it != shockwaves.end();) {
@@ -106,6 +133,15 @@ void GamePanel::tick() {
             it = shockwaves.erase(it);
         } else {
             ++it;
+        }
+    }
+
+    // update timer
+    float timeSeconds = turnTimeClock.restart().asSeconds();
+    if (turnTimeRunning && turnTimeRemaining > 0.f) {
+        turnTimeRemaining = std::max(0.f, turnTimeRemaining - timeSeconds);
+        if (turnTimeRemaining <= 0.f) {
+            turnTimeRunning = false;
         }
     }
 
@@ -711,6 +747,137 @@ void GamePanel::drawHighlight(sf::RenderWindow& window) {
     }
 }
 
+void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+        sf::Color outlineColor = sf::Color::Black;
+        float thickness = focused ? 4.0f : 2.0f;
+
+        // Draw filled part first - corners
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
+
+        // Fill sides
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
+    };
+
+    sf::Vector2f position = turnIndicator.position;
+    sf::Vector2f size = turnIndicator.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+    float padding = 6.f;
+
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
+
+    // Middle rectangle (creamy yellow)
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
+
+    // Inner rectangle (lighter creamy)
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    std::ostringstream os;
+    os << "Turn " << currentTurn;
+
+    sf::Text txt(*font);
+    txt.setString(os.str());
+    txt.setCharacterSize(50);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({x + w / 2.f, y + h / 2.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+    window.draw(txt);
+}
+
+void GamePanel::drawTurnTimeIndicator(sf::RenderWindow& window) {
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+        sf::Color outlineColor = sf::Color::Black;
+        float thickness = focused ? 4.0f : 2.0f;
+
+        // Draw filled part first - corners
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
+
+        // Fill sides
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
+    };
+
+    sf::Vector2f position = turnTimeIndicator.position;
+    sf::Vector2f size = turnTimeIndicator.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+    float padding = 6.f;
+
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
+
+    // Middle rectangle (creamy yellow)
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
+
+    // Inner rectangle (lighter creamy)
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    int totalSeconds = static_cast<int>(std::ceil(turnTimeRemaining)); // round up so 69.2s shows as 1:09
+    if (totalSeconds < 0) totalSeconds = 0;
+    int minutes = totalSeconds / 60;
+    int seconds = totalSeconds % 60;
+
+    std::ostringstream os;
+    os << minutes << ":" << std::setw(2) << std::setfill('0') << seconds;
+
+    sf::Text txt(*font);
+    txt.setString(os.str());
+    txt.setCharacterSize(50);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({x + w / 2.f, y + h / 2.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+    window.draw(txt);
+}
+
+
+
 void GamePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -719,6 +886,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     returnButton->draw(window);
     sortNumberButton->draw(window);
     sortColorButton->draw(window);
+    endTurnButton->draw(window);
+    resetTableButton->draw(window);
 
     drawGrid(window);
 
@@ -729,6 +898,10 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawTable(window);
 
     drawRack(window);
+
+    drawTurnIndicator(window);
+
+    drawTurnTimeIndicator(window);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {
@@ -1475,4 +1648,6 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     sortNumberButton->handle_event(event, window);
     sortColorButton->handle_event(event, window);
+    endTurnButton->handle_event(event, window);
+    resetTableButton->handle_event(event, window);
 }
