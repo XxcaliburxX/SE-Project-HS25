@@ -182,8 +182,11 @@ bool SoundManager::setMusicVolume(int id, float volume) {
     return true;
 }
 
+// should only be called by settings panel
 void SoundManager::setAllMusicVolume(float volume) {
     globalVolume = std::clamp(volume, 0.f, 100.f);
+
+    settingsVolume = volume;
 
     for (auto& m : musics) {
         if (m) {

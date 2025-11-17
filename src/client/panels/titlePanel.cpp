@@ -77,6 +77,8 @@ void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
 
     if (!uiController.inSettings) {
+        uiController.soundManager.stopAllMusic();
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
     } else {
         uiController.inSettings = false;

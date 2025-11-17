@@ -69,9 +69,16 @@ void Switch::draw(sf::RenderWindow& window) {
         float slider_width = sliderBounds.size.x * (float(height) / sliderBounds.size.y);
         float slider_height = height;
 
-        circleSprite.setScale(sf::Vector2f(slider_width / sliderBounds.size.x, slider_height / sliderBounds.size.y));
-        float circleX = x + turned_on_progress * (width-slider_width);
-        circleSprite.setPosition(sf::Vector2f(circleX, y + (height - slider_height) / 2.0f));
+        // set origin to middle of texture
+        circleSprite.setOrigin({sliderBounds.size.x / 2.f, sliderBounds.size.y / 2.f});
+
+        circleSprite.setScale(sf::Vector2f(slider_width / sliderBounds.size.x - 0.03f, slider_height / sliderBounds.size.y - 0.03f));
+        float circleX = x + turned_on_progress * (width - slider_width) + slider_width / 2.f - 5.f;
+
+        if (!turned_on) {
+            circleX = x + turned_on_progress * (width - slider_width) + slider_width / 2.f + 5.f;
+        }
+        circleSprite.setPosition(sf::Vector2f(circleX, y + height / 2.0f));
     }
 
     window.draw(offSprite);

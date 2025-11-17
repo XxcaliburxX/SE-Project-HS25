@@ -7,7 +7,7 @@
 class SettingsPanel : public Panel {
 private:
     int colorValue;
-    std::unique_ptr<Button> returnbutton;
+    std::unique_ptr<Button> returnButton;
 
     std::unique_ptr<Switch> musicSwitch;
     std::unique_ptr<Switch> soundSwitch;

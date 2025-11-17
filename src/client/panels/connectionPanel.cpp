@@ -43,7 +43,9 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 }
 
 void ConnectionPanel::on_enter() {
+    uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
 }
 
 void ConnectionPanel::on_exit() {
