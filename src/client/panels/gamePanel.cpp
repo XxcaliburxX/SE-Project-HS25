@@ -931,6 +931,140 @@ void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+void GamePanel::drawAvatars(sf::RenderWindow& window) {
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    // draw avatar 1
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+        sf::Sprite sprite(*texture);
+
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+        sprite.setScale({0.35f, 0.35f});
+        sprite.setPosition({180, 200});
+
+        window.draw(sprite);
+
+        // draw username
+        sf::Text txt(*font);
+        txt.setString("Flipi03");
+        txt.setCharacterSize(50);
+
+        sf::FloatRect textBounds = txt.getLocalBounds();
+        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
+        txt.setFillColor(sf::Color::Black);
+        txt.setOutlineColor(sf::Color::White);
+        txt.setOutlineThickness(3.f);
+        window.draw(txt);
+
+        // draw rack count
+        sf::Text txt2(*font);
+        txt2.setString("7");
+        txt2.setCharacterSize(80);
+
+        sf::FloatRect textBounds2 = txt2.getLocalBounds();
+        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
+               textBounds2.position.y + textBounds2.size.y / 2.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setFillColor(sf::Color::Black);
+        txt2.setOutlineColor(sf::Color::White);
+        txt2.setOutlineThickness(3.f);
+        window.draw(txt2);
+    }
+
+    // draw avatar 2
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+        sf::Sprite sprite(*texture);
+
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+        sprite.setScale({0.35f, 0.35f});
+        sprite.setPosition({180, 500});
+
+        window.draw(sprite);
+
+        // draw username
+        sf::Text txt(*font);
+        txt.setString("Rici666615");
+        txt.setCharacterSize(50);
+
+        sf::FloatRect textBounds = txt.getLocalBounds();
+        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
+        txt.setFillColor(sf::Color::Black);
+        txt.setOutlineColor(sf::Color::White);
+        txt.setOutlineThickness(3.f);
+        window.draw(txt);
+
+        // draw rack count
+        sf::Text txt2(*font);
+        txt2.setString("12");
+        txt2.setCharacterSize(80);
+
+        sf::FloatRect textBounds2 = txt2.getLocalBounds();
+        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
+               textBounds2.position.y + textBounds2.size.y / 2.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setFillColor(sf::Color::Black);
+        txt2.setOutlineColor(sf::Color::White);
+        txt2.setOutlineThickness(3.f);
+        window.draw(txt2);
+    }
+
+    // draw avatar 3
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+        sf::Sprite sprite(*texture);
+
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+        sprite.setScale({0.35f, 0.35f});
+        sprite.setPosition({180, 800});
+
+        window.draw(sprite);
+
+        // draw username
+        sf::Text txt(*font);
+        txt.setString("Jeff");
+        txt.setCharacterSize(50);
+
+        sf::FloatRect textBounds = txt.getLocalBounds();
+        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
+        txt.setFillColor(sf::Color::Black);
+        txt.setOutlineColor(sf::Color::White);
+        txt.setOutlineThickness(3.f);
+        window.draw(txt);
+
+        // draw rack count
+        sf::Text txt2(*font);
+        txt2.setString("99");
+        txt2.setCharacterSize(80);
+
+        sf::FloatRect textBounds2 = txt2.getLocalBounds();
+        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
+               textBounds2.position.y + textBounds2.size.y / 2.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setFillColor(sf::Color::Black);
+        txt2.setOutlineColor(sf::Color::White);
+        txt2.setOutlineThickness(3.f);
+        window.draw(txt2);
+    }
+}
+
 
 
 void GamePanel::draw(sf::RenderWindow& window) {
@@ -957,6 +1091,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawTurnIndicator(window);
 
     drawTimerIndicator(window);
+
+    drawAvatars(window);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {

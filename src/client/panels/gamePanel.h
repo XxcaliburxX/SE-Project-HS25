@@ -52,6 +52,8 @@ class GamePanel : public Panel {
         int gameMusicId = -1;
         void drawTimerIndicator(sf::RenderWindow& window);
 
+        void drawAvatars(sf::RenderWindow& window);
+
         int rackRows = 2;
         int rackCols = 10;
         sf::Vector2f rackPos;
