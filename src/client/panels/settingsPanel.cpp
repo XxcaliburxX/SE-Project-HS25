@@ -6,12 +6,13 @@
 #include "client/panels/slider.h"
 
 SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
-    returnbutton = std::make_unique<Button>(960, 950, 0,0, sf::Vector2f(0.6, 0.4),"title_button.png",
-        "pen-click.mp3", "Return to Menu", [&]() {
+    returnButton = std::make_unique<Button>(960, 982, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Back", [&]() {
+
         uiController.switchToPanel("title");
     }, uiController);
 
-    musicSwitch = std::make_unique<Switch>(860, 500, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
+    musicSwitch = std::make_unique<Switch>(860, 480, 200, 80, "tile_joker_b.png", "switchOff.png", "switchOn.png", "switch_on.mp3", "switch_off.mp3",
         [&]() {
             uiController.soundManager.setGlobalMusicON(true);
             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
@@ -23,7 +24,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    soundSwitch = std::make_unique<Switch>(860, 600, 200, 80, "Switch_Slider.png", "button.png", "button2.png", "switch_on.mp3", "switch_off.mp3",
+    soundSwitch = std::make_unique<Switch>(860, 700, 200, 80, "tile_joker_b.png", "switchOff.png", "switchOn.png", "switch_on.mp3", "switch_off.mp3",
         [&]() {
             uiController.soundManager.setGlobalSoundEffects(true);
         },
@@ -32,7 +33,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }
         , uiController, true);
 
-    volumeSlider = std::make_unique<Slider>(530, 200, 350, 100, uiController, 1.0f,
+    volumeSlider = std::make_unique<Slider>(785, 250, 350, 100, uiController, 1.0f,
         [&](float v) {
             float percent = v * 100.f;
 
@@ -44,7 +45,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
 
 void SettingsPanel::tick(){
     colorValue++;
-    returnbutton->tick();
+    returnButton->tick();
     musicSwitch->tick();
     volumeSlider->tick();
     soundSwitch->tick();
@@ -64,8 +65,8 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
         window.draw(sprite);
     }
 
-    // draw background square
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_button.png"))) {
+    // draw settings window
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("settingsWindow.png"))) {
         sf::Sprite sprite(*texture);
         float textureX = static_cast<float>(texture->getSize().x);
         float textureY = static_cast<float>(texture->getSize().y);
@@ -73,11 +74,9 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
 
-        sprite.setPosition(sf::Vector2f(static_cast<float>(960), static_cast<float>(440)));
+        sprite.setPosition(sf::Vector2f(static_cast<float>(960), static_cast<float>(460)));
 
-        sf::Vector2f targetSize(1536, 764);
-        sf::FloatRect bounds = sprite.getLocalBounds();
-        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+        sprite.setScale({0.98, 0.98});
 
         window.draw(sprite);
     }
@@ -88,23 +87,73 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
         text.setString("Volume: " + std::to_string(static_cast<int>(volumeSlider->getValue() * 100)) + "%");
         text.setCharacterSize(60); // in pixels, not points!
         text.setFillColor(sf::Color::Black);
+        text.setOutlineColor(sf::Color::White);
+        text.setOutlineThickness(3.f);
 
         sf::FloatRect textBounds = text.getLocalBounds();
         text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
                textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({1230, 250});
+        text.setPosition({960, 200});
 
         window.draw(text);
     }
 
-    returnbutton->draw(window);
+    // draw music switch text
+    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
+        sf::Text text(*ft); // a font is required to make a text object
+
+        if (musicSwitch->turned_on) {
+            text.setString("Toggle Music: On");
+        } else {
+            text.setString("Toggle Music: Off");
+        }
+
+        text.setCharacterSize(60);
+        text.setFillColor(sf::Color::Black);
+        text.setOutlineColor(sf::Color::White);
+        text.setOutlineThickness(3.f);
+
+        sf::FloatRect textBounds = text.getLocalBounds();
+        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        text.setPosition({960, 430});
+
+        window.draw(text);
+    }
+
+    // draw sound switch text
+    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
+        sf::Text text(*ft); // a font is required to make a text object
+
+        if (soundSwitch->turned_on) {
+            text.setString("Toggle Sound: On");
+        } else {
+            text.setString("Toggle Sound: Off");
+        }
+
+        text.setCharacterSize(60);
+        text.setFillColor(sf::Color::Black);
+        text.setOutlineColor(sf::Color::White);
+        text.setOutlineThickness(3.f);
+
+        sf::FloatRect textBounds = text.getLocalBounds();
+        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+               textBounds.position.y + textBounds.size.y / 2.f});
+        text.setPosition({960, 650});
+
+        window.draw(text);
+    }
+
+
+
+    returnButton->draw(window);
     musicSwitch->draw(window);
     volumeSlider->draw(window);
     soundSwitch->draw(window);
 }
 
 void SettingsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    returnbutton->handle_event(event, window);
+    returnButton->handle_event(event, window);
     musicSwitch->handle_event(event, window);
     volumeSlider->handle_event(event, window);
     soundSwitch->handle_event(event, window);

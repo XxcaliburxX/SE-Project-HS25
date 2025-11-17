@@ -76,10 +76,10 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     turnIndicator.position.x = indicatorCenter.x - turnIndicator.size.x * 0.5f;
     turnIndicator.position.y = indicatorCenter.y - turnIndicator.size.y * 0.5f;
 
-    turnTimeIndicator.size = {280, 80};
+    timerIndicator.size = {280, 80};
     sf::Vector2f timeIndicatorCenter(1745, 200);
-    turnTimeIndicator.position.x = timeIndicatorCenter.x - turnTimeIndicator.size.x * 0.5f;
-    turnTimeIndicator.position.y = timeIndicatorCenter.y - turnTimeIndicator.size.y * 0.5f;
+    timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
+    timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
 }
 
 GamePanel::~GamePanel() = default;
@@ -87,7 +87,16 @@ GamePanel::~GamePanel() = default;
 
 void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
+    uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("gameMusic.mp3"));
+
+    lowTimerMusicId = uiController.soundManager.getIdFromFilename("lowTimer.mp3");
+    gameMusicId = uiController.soundManager.getIdFromFilename("gameMusic.mp3");
+
+    lowTimerActive = false;
+    blinkOn = false;
+    blinkTimer = 0.f;
 
     tableSets.clear();
 
@@ -108,9 +117,9 @@ void GamePanel::on_enter() {
 
     computeDimensions();
 
-    turnTimeRemaining = 70.f;
-    turnTimeClock.restart();
-    turnTimeRunning = true;
+    timerRemaining = 70.f;
+    timerClock.restart();
+    timerRunning = true;
 }
 
 void GamePanel::on_exit() {
@@ -137,11 +146,47 @@ void GamePanel::tick() {
     }
 
     // update timer
-    float timeSeconds = turnTimeClock.restart().asSeconds();
-    if (turnTimeRunning && turnTimeRemaining > 0.f) {
-        turnTimeRemaining = std::max(0.f, turnTimeRemaining - timeSeconds);
-        if (turnTimeRemaining <= 0.f) {
-            turnTimeRunning = false;
+    float timeSeconds = timerClock.restart().asSeconds();
+    if (timerRunning && timerRemaining > 0.f) {
+        timerRemaining = std::max(0.f, timerRemaining - timeSeconds);
+        if (timerRemaining <= 0.f) {
+            timerRunning = false;
+        }
+    }
+
+    // start low timer behaviour
+    if (!lowTimerActive && timerRemaining > 0.f && timerRemaining <= 20.f) {
+        lowTimerActive = true;
+        blinkTimer = 0.f;
+        blinkOn = true;
+
+        if (lowTimerMusicId >= 0) {
+            uiController.soundManager.play(lowTimerMusicId);
+            uiController.soundManager.setMusicVolume(lowTimerMusicId, uiController.soundManager.settingsVolume);
+        }
+
+        uiController.soundManager.setMusicVolume(gameMusicId, 10.f);
+    }
+
+    // update blink behaviour and end low timer
+    if (lowTimerActive) {
+        blinkTimer += timeSeconds;
+
+        if (blinkTimer >= 0.33f) {
+            blinkOn = !blinkOn;
+            blinkTimer = 0.f;
+        }
+
+        if (timerRemaining <= 0.f) {
+            lowTimerActive = false;
+            blinkOn = false;
+            blinkTimer = 0.f;
+
+            if (lowTimerMusicId >= 0) {
+                uiController.soundManager.stopMusic(lowTimerMusicId);
+            }
+
+            uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
         }
     }
 
@@ -809,7 +854,7 @@ void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
-void GamePanel::drawTurnTimeIndicator(sf::RenderWindow& window) {
+void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
     auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
         sf::Vector2f position = rec.position;
         sf::Vector2f size = rec.size;
@@ -834,8 +879,8 @@ void GamePanel::drawTurnTimeIndicator(sf::RenderWindow& window) {
         sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
     };
 
-    sf::Vector2f position = turnTimeIndicator.position;
-    sf::Vector2f size = turnTimeIndicator.size;
+    sf::Vector2f position = timerIndicator.position;
+    sf::Vector2f size = timerIndicator.size;
     float x = position.x;
     float y = position.y;
     float w = size.x;
@@ -854,7 +899,7 @@ void GamePanel::drawTurnTimeIndicator(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
-    int totalSeconds = static_cast<int>(std::ceil(turnTimeRemaining)); // round up so 69.2s shows as 1:09
+    int totalSeconds = static_cast<int>(std::ceil(timerRemaining)); // round up so 69.2s shows as 1:09
     if (totalSeconds < 0) totalSeconds = 0;
     int minutes = totalSeconds / 60;
     int seconds = totalSeconds % 60;
@@ -870,7 +915,17 @@ void GamePanel::drawTurnTimeIndicator(sf::RenderWindow& window) {
     txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
            textBounds.position.y + textBounds.size.y / 2.f});
     txt.setPosition({x + w / 2.f, y + h / 2.f});
-    txt.setFillColor(sf::Color::Black);
+
+    if (lowTimerActive) {
+        if (blinkOn) {
+            txt.setFillColor(sf::Color::Red);
+        } else {
+            txt.setFillColor(sf::Color::Black);
+        }
+    } else {
+        txt.setFillColor(sf::Color::Black);
+    }
+
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(5.f);
     window.draw(txt);
@@ -901,7 +956,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     drawTurnIndicator(window);
 
-    drawTurnTimeIndicator(window);
+    drawTimerIndicator(window);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {

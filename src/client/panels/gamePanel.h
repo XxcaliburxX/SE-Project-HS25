@@ -41,11 +41,16 @@ class GamePanel : public Panel {
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
 
-        float turnTimeRemaining = 0.f;
-        sf::FloatRect turnTimeIndicator;
-        sf::Clock turnTimeClock;
-        bool turnTimeRunning = false;
-        void drawTurnTimeIndicator(sf::RenderWindow& window);
+        float timerRemaining = 0.f;
+        sf::FloatRect timerIndicator;
+        sf::Clock timerClock;
+        bool timerRunning = false;
+        bool lowTimerActive = false;
+        bool blinkOn = false;
+        float blinkTimer = 0.f;
+        int lowTimerMusicId = -1;
+        int gameMusicId = -1;
+        void drawTimerIndicator(sf::RenderWindow& window);
 
         int rackRows = 2;
         int rackCols = 10;
