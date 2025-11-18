@@ -27,6 +27,8 @@ public:
     void setGlobalMusicON(bool on);
     void setGlobalSoundEffects(bool on);
 
+    float settingsVolume = 100.f;
+
 private:
     enum class Type { Music, Buffer };
 

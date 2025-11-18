@@ -9,13 +9,13 @@ class Switch: public GuiElement{
         int onSoundId, offSoundId;
         int circleImageId, onImageId, offImageId;
 
-        bool turned_on = false;
         float turned_on_progress = 0;
 
         UiController& uiController;
         std::function<void()> onTurnOn;
         std::function<void()> onTurnOff;
     public:
+        bool turned_on = false;
         Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController, bool initialState = false);
         void tick() override;
         void draw(sf::RenderWindow& window) override;

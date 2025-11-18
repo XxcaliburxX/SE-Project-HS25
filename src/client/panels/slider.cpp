@@ -23,12 +23,14 @@ void Slider::draw(sf::RenderWindow& window) {
     // track
     sf::RectangleShape track(sf::Vector2f(static_cast<float>(width), static_cast<float>(height) * 0.25f));
     track.setPosition(sf::Vector2f(static_cast<float>(x), static_cast<float>(y) + (height - track.getSize().y) / 2.f));
-    track.setFillColor(sf::Color(255, 255, 255));
+    track.setFillColor(sf::Color(254, 189, 59));
+    track.setOutlineColor(sf::Color(254, 189, 59));
+    track.setOutlineThickness(5.f);
 
     // filled portion
     sf::RectangleShape filled(sf::Vector2f(track.getSize().x * value, track.getSize().y));
     filled.setPosition(track.getPosition());
-    filled.setFillColor(sf::Color(0, 0, 0));
+    filled.setFillColor(sf::Color(74, 36, 22));
 
     // knob
     float knobRadius = static_cast<float>(height) * 0.4f;
