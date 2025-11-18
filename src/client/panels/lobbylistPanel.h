@@ -24,4 +24,5 @@ class LobbylistPanel: public Panel {
         bool isLoading = false;
 
         std::vector<LobbyInfo> lobbies;
+        std::vector<LobbyInfo> testlobbies;
 };

@@ -46,13 +46,13 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     // Add panels
     panels["title"] = new TitlePanel(*this);
     panels["connection"] = new ConnectionPanel(*this);
-    panels["lobblylist"] = new LobbylistPanel(*this);
+    panels["lobbylist"] = new LobbylistPanel(*this);
     panels["panel2"] = new Panel2(*this);
     panels["settings"] = new SettingsPanel(*this);
     panels["credits"] = new CreditsPanel(*this);
     panels["game"] = new GamePanel(*this);
     panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
-    currentPanel = panels["lobblylist"];
+    currentPanel = panels["lobbylist"];
     currentPanel->on_enter();
 }
 
