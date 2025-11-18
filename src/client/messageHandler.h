@@ -4,6 +4,7 @@
 #include <mutex>
 #include "common/message.h"
 
+class ClientApp;
 class LobbylistPanel;
 
 using rummikub::common::Message;
@@ -26,8 +27,8 @@ class MessageHandler {
 
     private:
         ClientApp* clientApp = nullptr;
-        
         LobbylistPanel* lobbylistPanel = nullptr;
+
         std::queue<Message> queue;
         std::mutex queueMutex;
 };

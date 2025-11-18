@@ -137,7 +137,7 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 //void LobbylistPanel::hide() {}
 //void LobbylistPanel::refresh(lobbies.empty()) {}
 void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
-    this->lobbies = newLobbies;
+    this->lobbies = newLobbies;  // stored 
     this->isLoading = false;
 }
 //void LobbylistPanel::selectLobby(lobbyId) {}
