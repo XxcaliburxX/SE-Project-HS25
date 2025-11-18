@@ -1,10 +1,10 @@
 #include <iostream>
 #include "client/messageHandler.h"
 #include "clientApp.h"
+#include "client/panels/lobbylistPanel.h"
 #include "uiController.h"
 #include "common/message.h"
 #include "client/panels/lobbyInfo.h"
-
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -43,7 +43,6 @@ void MessageHandler::handleMessages() {
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             // TODO handle host lobby details
-
         }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;
@@ -59,8 +58,7 @@ void MessageHandler::handleMessages() {
                     if (lobby.contains("id") && lobby["id"].is_string() &&
                         lobby.contains("name") && lobby["name"].is_string() &&
                         lobby.contains("players") && lobby["players"].is_number_integer() &&
-                        lobby.contains("state") && lobby["state"].is_string()) 
-                    {
+                        lobby.contains("state") && lobby["state"].is_string()) {
                         // Extract the details
                         std::string id = lobby["id"].get<std::string>();
                         std::string name = lobby["name"].get<std::string>();
@@ -76,18 +74,11 @@ void MessageHandler::handleMessages() {
             
                         // Add the new LobbyInfo object to the vector
                         newLobbyList.push_back(info);
-
-                    } else {
-                        std::cerr << "Error: Lobby entry is missing required fields or has incorrect types." << std::endl;
                     }
                 }
-            } else {
-                std::cerr << "Error: Payload does not contain a valid 'lobbies' array." << std::endl;
             }
-            if (this->LobbylistPanel_) {
-                this->LobbylistPanel_->onLobbiesInfo(newLobbyList);
-            } else {
-                std::cerr << "Error: LobbylistPanel not found" << std::endl;
+            if (this->lobbylistPanel) {
+                this->lobbylistPanel->onLobbiesInfo(newLobbyList);
             }
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {
