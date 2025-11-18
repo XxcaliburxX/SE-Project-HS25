@@ -22,6 +22,30 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
         "pen-click.mp3", "Back", [&]() {
         uiController.switchToPanel("connection");
     }, uiController);
+
+    // Test Lobby 1 (should appear at lobbyPositions[0])
+    this->testlobbies.push_back({
+        "TESTID01",        // id
+        "Test Lobby One",  // name
+        2,                 // players (2/4)
+        "WAITING"          // state
+    });
+
+    // Test Lobby 2 (should appear at lobbyPositions[1])
+    this->testlobbies.push_back({
+        "TESTID02",
+        "The Full Lobby Game",
+        4,                 // players (4/4)
+        "WAITING"          // state
+    });
+    
+    // Test Lobby 3 (should appear at lobbyPositions[2])
+    this->testlobbies.push_back({
+        "TESTID03",
+        "A Third Test",
+        1,
+        "WAITING"
+    });
 }
 
 void LobbylistPanel::tick() {
@@ -66,67 +90,50 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     title.setOutlineColor(sf::Color::White);
     title.setOutlineThickness(5.f);
     window.draw(title);
-
-    // draw lobby1 text
-    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
-        sf::Text text(*ft); // a font is required to make a text object
-        text.setString("Lobby Name #1");
-        text.setCharacterSize(60); // in pixels, not points!
-        text.setFillColor(sf::Color::Black);
-        text.setOutlineColor(sf::Color::White);
-
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({500, 250});
-
-        window.draw(text);
-    }
+    
+    // Lobby Display Positions 
+    const std::vector<sf::Vector2f> lobbyPositions = {
+        {500, 250},
+        {1400, 250},
+        {500, 630},
+        {1400, 630}
+    };
 
     if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
-        sf::Text text(*ft); // a font is required to make a text object
-        text.setString("Lobby Name #2");
-        text.setCharacterSize(60); // in pixels, not points!
-        text.setFillColor(sf::Color::Black);
-        text.setOutlineColor(sf::Color::White);
+        
+        // Lobby iteration: CHANGE to lobbies for real run!!!!
+        size_t count = 0;
+        for (const auto& lobby : this->testlobbies) {
 
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({1400, 250});
+            if (count >= lobbyPositions.size()) {
+                break; 
+            }
 
-        window.draw(text);
+            // Create and configure the SFML Text object
+            sf::Text text(*ft);
+            
+            // Set the lobby name as the string to draw
+            text.setString(lobby.name);
+            
+            text.setCharacterSize(60);
+            text.setFillColor(sf::Color::Black);
+            text.setOutlineColor(sf::Color::White);
+            text.setOutlineThickness(2.f); // Added a small outline for better visibility
+
+            // Center the origin
+            sf::FloatRect textBounds = text.getLocalBounds();
+            text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+                            textBounds.position.y + textBounds.size.y / 2.f});
+
+            // Set the position from the predefined list
+            text.setPosition(lobbyPositions[count]);
+
+            // Draw the text
+            window.draw(text);
+
+            count++; // Move to the next position for the next lobby
+        }
     }
-
-    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
-        sf::Text text(*ft); // a font is required to make a text object
-        text.setString("Leame");
-        text.setCharacterSize(60); // in pixels, not points!
-        text.setFillColor(sf::Color::Black);
-        text.setOutlineColor(sf::Color::White);
-
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({500, 630});
-
-        window.draw(text);
-    }
-
-    if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
-        sf::Text text(*ft); // a font is required to make a text object
-        text.setString("Lobby Name #4");
-        text.setCharacterSize(60); // in pixels, not points!
-        text.setFillColor(sf::Color::Black);
-
-        sf::FloatRect textBounds = text.getLocalBounds();
-        text.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        text.setPosition({1400, 630});
-
-        window.draw(text);
-    }
-
 }
 
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {

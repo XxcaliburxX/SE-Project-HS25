@@ -2,6 +2,7 @@
 #include <sstream>
 #include <cstdlib>
 #include "client/panels/connectionPanel.h"
+#include "client/panels/lobbylistPanel.h"
 
 #include <sys/stat.h>
 
@@ -382,6 +383,7 @@ void ConnectionPanel::handleConnect() {
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
     } else {
+        uiController.switchToPanel("lobbylist");
         Message msg;
         msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
         msg.payload = nlohmann::json::object();
