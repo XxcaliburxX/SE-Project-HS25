@@ -17,9 +17,11 @@ class LobbylistPanel: public Panel {
         void on_exit() override;
 
         void onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies);
+        void refresh();
 
     private:
         std::unique_ptr<Button> returnButton;
+        std::unique_ptr<Button> refreshButton;
 
         bool isLoading = false;
 

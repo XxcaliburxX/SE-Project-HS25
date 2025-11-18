@@ -15,8 +15,16 @@ using rummikub::common::Message;
 
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
-    // TODO Connectionbutton
-    // TODO RefreshButton
+    refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Refresh", [&]() {
+        
+        // Not working :(
+        [&]() {
+        // Call the refresh function on the current LobbylistPanel instance
+        this->refresh(); 
+        };
+
+    }, uiController);
 
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Back", [&]() {
@@ -50,6 +58,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
 void LobbylistPanel::tick() {
     returnButton->tick();
+    refreshButton->tick();
 }
 
 void LobbylistPanel::on_enter() {
@@ -75,6 +84,7 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 
     //returnButton
     returnButton->draw(window);
+    refreshButton->draw(window);
 
     // draw title text
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
@@ -138,11 +148,38 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
+    refreshButton->handle_event(event, window);
 }
 
 //void LobbylistPanel::show() {}
 //void LobbylistPanel::hide() {}
-//void LobbylistPanel::refresh(lobbies.empty()) {}
+void LobbylistPanel::refresh() {
+    isLoading = true;
+    uiController.setNotificationColor(sf::Color::Black);
+    uiController.displayNotification("is Loading...");
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+     if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client!");
+        return;
+        }
+
+        Message msg;
+        msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
+        msg.payload = nlohmann::json::object();
+
+        try {
+            nc->sendMessage(msg);
+            uiController.setNotificationColor(sf::Color::Green);
+            uiController.displayNotification("Request sended");
+        } catch (const std::exception& e) {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification(std::string("Send failed: ") + e.what());
+        }
+}
+
 void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     this->lobbies = newLobbies;  // stored 
     this->isLoading = false;

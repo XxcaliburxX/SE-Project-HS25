@@ -383,17 +383,18 @@ void ConnectionPanel::handleConnect() {
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
     } else {
-        uiController.switchToPanel("lobbylist");
         Message msg;
         msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
         msg.payload = nlohmann::json::object();
 
         try {
             nc->sendMessage(msg);
+            uiController.displayNotification(std::string("Sended "));
         } catch (const std::exception& e) {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
+        uiController.switchToPanel("lobbylist");
     }
 
     isConnecting = false;
