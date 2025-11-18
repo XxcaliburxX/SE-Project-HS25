@@ -1,8 +1,8 @@
 #pragma once
 
 #include <vector>
-#include "tableSet.h"
-#include "tile.h"
+#include "common/tableSet.h"
+#include "common/tile.h"
 #include "playerServerInfo.h"
 
 class TableSet;
@@ -26,4 +26,4 @@ class RuleEngine{
     private:
         int minMeldPoints = 30;
         bool extremeMode;
-}
+};
