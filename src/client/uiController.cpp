@@ -52,7 +52,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     panels["credits"] = new CreditsPanel(*this);
     panels["game"] = new GamePanel(*this);
     panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
-    currentPanel = panels["lobbylist"];
+    currentPanel = panels["title"];
     currentPanel->on_enter();
 }
 
