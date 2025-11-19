@@ -1,8 +1,10 @@
 #include <iostream>
 #include "client/messageHandler.h"
 #include "clientApp.h"
+#include "client/panels/lobbylistPanel.h"
 #include "uiController.h"
 #include "common/message.h"
+#include "client/panels/lobbyInfo.h"
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -44,7 +46,40 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;
-            // TODO handle lobbies details
+            std::vector<LobbyInfo> newLobbyList;
+            const auto& payload = msg.payload;
+
+            // Check if the payload contains the "lobbies" array
+            if (msg.payload.contains("lobbies") && msg.payload["lobbies"].is_array()) {
+                
+                // Iterate over the array of lobbies
+                for (const auto& lobby : msg.payload["lobbies"]) {
+                    // Check if all required fields exist and have the correct type
+                    if (lobby.contains("id") && lobby["id"].is_string() &&
+                        lobby.contains("name") && lobby["name"].is_string() &&
+                        lobby.contains("players") && lobby["players"].is_number_integer() &&
+                        lobby.contains("state") && lobby["state"].is_string()) {
+                        // Extract the details
+                        std::string id = lobby["id"].get<std::string>();
+                        std::string name = lobby["name"].get<std::string>();
+                        int players = lobby["players"].get<int>();
+                        std::string state = lobby["state"].get<std::string>();
+
+                        LobbyInfo info = {
+                            id,      // Assuming LobbyInfo has members: id, name, players, state
+                            name,
+                            players,
+                            state
+                        };
+            
+                        // Add the new LobbyInfo object to the vector
+                        newLobbyList.push_back(info);
+                    }
+                }
+            }
+            if (this->lobbylistPanel) {
+                this->lobbylistPanel->onLobbiesInfo(newLobbyList);
+            }
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {
             std::cout << "MessageHandler: received JOINLOBBYDETAILS from " << msg.sender << std::endl;
