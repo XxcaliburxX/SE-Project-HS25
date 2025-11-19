@@ -77,8 +77,18 @@ void MessageHandler::handleMessages() {
                     }
                 }
             }
-            if (this->lobbylistPanel) {
-                this->lobbylistPanel->onLobbiesInfo(newLobbyList);
+
+            Panel* panel = clientApp->getUiController()->getPanel("lobbylist");
+
+            if (panel) {
+                auto* lobbyListPanel = dynamic_cast<LobbylistPanel*>(panel);
+
+                if (lobbyListPanel) {
+                    lobbyListPanel->onLobbiesInfo(newLobbyList);
+                    clientApp->getUiController()->switchToPanel("lobbylist");
+                } else {
+                    std::cerr << "MessageHandler: lobbylist panel exists but has wrong type" << std::endl;
+                }
             }
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {

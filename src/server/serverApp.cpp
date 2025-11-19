@@ -70,7 +70,9 @@ int ServerApp::start() {
     std::cout << "ServerApp: server started. Press Ctrl+C to stop." << std::endl;
 
     while (running && !terminate.load()) {
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        if (messageHandler) messageHandler->handleMessages();
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(25));
     }
 
     if (terminate.load()) {

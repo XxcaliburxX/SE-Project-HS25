@@ -59,7 +59,7 @@ void ConnectionManager::check_new_connections(){
         // add to connections
         fds.push_back(pollfd{connections.back().clientSocket.handle(), POLLIN, 0});
         
-        std::cout << "New connection accepted" << std::endl;
+        std::cout << "New connection accepted, assigned player: " << connections.back().playerId << std::endl;
     }
 }
 
