@@ -18,25 +18,28 @@ void Lobby::setBroadcaster(BroadcasterFn fn) {
 }
 
 void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
-
-    players.emplace(hostInfo.getPlayerId(), hostInfo);
-
-    hostId = hostInfo.getPlayerId();
-
     Message msg;
-    msg.type = rummikub::common::MessageType::HOSTLOBBYDETAILS;
-    nlohmann::json payload;
-    payload["lobbyId"] = lobbyId;
-    payload["lobbyName"] = lobbyName;
 
-    payload["settings"] = {
-        {"settingsRound", std::get<0>(settings)},
-        {"settingsTimer", std::get<1>(settings)},
-        {"settingsExtreme", std::get<2>(settings)},
-    };
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
 
-    msg.payload = payload;
+        players.emplace(hostInfo.getPlayerId(), hostInfo);
+
+        hostId = hostInfo.getPlayerId();
+
+        msg.type = rummikub::common::MessageType::HOSTLOBBYDETAILS;
+        nlohmann::json payload;
+        payload["lobbyId"] = lobbyId;
+        payload["lobbyName"] = lobbyName;
+
+        payload["settings"] = {
+            {"settingsRound", std::get<0>(settings)},
+            {"settingsTimer", std::get<1>(settings)},
+            {"settingsExtreme", std::get<2>(settings)},
+        };
+
+        msg.payload = payload;
+    }
 
     if (broadcaster) {
         broadcaster(msg, std::vector<int>{hostInfo.getPlayerId()});
@@ -48,24 +51,26 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
 }
 
 bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& password, std::string& errorTxt) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
 
-    if (!lobbyPassword.empty() && lobbyPassword != password) {
-        errorTxt = "Lobby: invalid password!";
-        return false;
+        if (!lobbyPassword.empty() && lobbyPassword != password) {
+            errorTxt = "Lobby: invalid password!";
+            return false;
+        }
+
+        if (players.contains(playerInfo.getPlayerId())) {
+            errorTxt = "Lobby: player already in lobby!";
+            return false;
+        }
+
+        if (static_cast<int>(players.size()) == 6) {
+            errorTxt = "Lobby: already full!";
+            return false;
+        }
+
+        players.emplace(playerInfo.getPlayerId(), playerInfo);
     }
-
-    if (players.contains(playerInfo.getPlayerId())) {
-        errorTxt = "Lobby: player already in lobby!";
-        return false;
-    }
-
-    if (static_cast<int>(players.size()) == 6) {
-        errorTxt = "Lobby: already full!";
-        return false;
-    }
-
-    players.emplace(playerInfo.getPlayerId(), playerInfo);
 
     Message msg;
     msg.type = rummikub::common::MessageType::JOINLOBBYDETAILS;
@@ -74,17 +79,21 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
     payload["lobbyName"] = lobbyName;
     nlohmann::json playerDetails = nlohmann::json::array();
 
-    for (const auto& player : players) {
-        const PlayerServerInfo& currInfo = player.second;
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
 
-        playerDetails.push_back({
-        {"playerId", currInfo.getPlayerId()},
-        {"playerName", currInfo.getPlayerName()},
-        {"isHost", currInfo.isHost},
-        {"isReady", currInfo.isReady},
-        {"isConnected", currInfo.isConnected},
-        {"isAI", currInfo.isAI}
-        });
+        for (const auto& player : players) {
+            const PlayerServerInfo& currInfo = player.second;
+
+            playerDetails.push_back({
+            {"playerId", currInfo.getPlayerId()},
+            {"playerName", currInfo.getPlayerName()},
+            {"isHost", currInfo.isHost},
+            {"isReady", currInfo.isReady},
+            {"isConnected", currInfo.isConnected},
+            {"isAI", currInfo.isAI}
+            });
+        }
     }
 
     payload["players"] = playerDetails;
@@ -105,40 +114,45 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
         std::cerr << "Lobby: addPlayer, broadcaster does not exist!" << std::endl;
     }
 
+    std::cout << "Added player " << playerInfo.getPlayerId() << " as a player to lobby " << lobbyId << std::endl;
+
     return true;
 }
 
 bool Lobby::removePlayer(int playerId) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
+    std::vector<int> broadcastList;
+    bool isEmpty = false;
 
-    auto it = players.find(playerId);
-    if (it == players.end()) return players.empty();
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
 
-    bool wasHost = it->second.isHost;
-    players.erase(it);
+        auto it = players.find(playerId);
+        if (it == players.end()) return players.empty();
 
-    // TODO: not sure if it is actually accessing the object or if we need to
-    // work on a copy and assign the copy to it
-    if (wasHost && !players.empty()) {
-        auto nextPlayer = players.begin();
-        nextPlayer->second.isHost = true;
-        hostId = nextPlayer->first;
+        bool wasHost = it->second.isHost;
+        players.erase(it);
+
+        // TODO: not sure if it is actually accessing the object or if we need to
+        // work on a copy and assign the copy to it
+        if (wasHost && !players.empty()) {
+            auto nextPlayer = players.begin();
+            nextPlayer->second.isHost = true;
+            hostId = nextPlayer->first;
+        }
+
+        for (auto& player : players) broadcastList.push_back(player.first);
+        isEmpty = players.empty();
     }
 
     broadcastPlayers();
 
-    if (broadcaster) {
+    if (broadcaster && !broadcastList.empty()) {
         Message msg;
         msg.type = rummikub::common::MessageType::SERVERMESSAGE;
         nlohmann::json payload;
         payload["notification"] = "Player " + std::to_string(playerId) + " left the lobby";
 
         msg.payload = payload;
-
-        std::vector<int> broadcastList;
-        for (const auto& player : players) {
-            broadcastList.push_back(player.first);
-        }
 
         broadcaster(msg, broadcastList);
     }
@@ -147,26 +161,29 @@ bool Lobby::removePlayer(int playerId) {
 }
 
 bool Lobby::kickPlayer(int senderId, int targetPlayerId, const std::string& reason, std::string& errorTxt) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
-
-    if (senderId != hostId) {
-        errorTxt = "Lobby: only the host can kick players!";
-        return false;
-    }
-
-    auto it = players.find(targetPlayerId);
-    if (it == players.end()) {
-        errorTxt = "Lobby: player not in lobby, cannot kick!";
-        return false;
-    }
-
-    players.erase(it);
-
     Message msg;
-    msg.type = rummikub::common::MessageType::GOTKICKED;
-    nlohmann::json payload;
-    payload["reason"] = reason;
-    msg.payload = payload;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        if (senderId != hostId) {
+            errorTxt = "Lobby: only the host can kick players!";
+            return false;
+        }
+
+        auto it = players.find(targetPlayerId);
+        if (it == players.end()) {
+            errorTxt = "Lobby: player not in lobby, cannot kick!";
+            return false;
+        }
+
+        players.erase(it);
+
+        msg.type = rummikub::common::MessageType::GOTKICKED;
+        nlohmann::json payload;
+        payload["reason"] = reason;
+        msg.payload = payload;
+    }
 
     if (broadcaster) broadcaster(msg, std::vector<int>{targetPlayerId});
 
@@ -270,54 +287,62 @@ void Lobby::setReady(int playerId, bool ready) {
 }
 
 void Lobby::onReadyUp(int senderId) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
-
-    if (senderId != hostId) return;
-
-    Message msg;
-    msg.type = rummikub::common::MessageType::BROADCASTREADYUP;
-    nlohmann::json payload;
-    payload["lobbyId"] = lobbyId;
-    msg.payload = payload;
-
     std::vector<int> broadcastList;
+    bool isHost = false;
 
-    for (const auto& player : players) {
-        broadcastList.push_back(player.first);
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+        if (senderId != hostId) return;
+        isHost = true;
+
+        for (const auto& player : players) {
+            broadcastList.push_back(player.first);
+        }
     }
 
-    if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
+    if (isHost && broadcaster && !broadcastList.empty()) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::BROADCASTREADYUP;
+        nlohmann::json payload;
+        payload["lobbyId"] = lobbyId;
+        msg.payload = payload;
+
+        broadcaster(msg, broadcastList);
+    }
+
 }
 
 void Lobby::onLeaderBoard(int playerId) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
-
-    if (leaderboardEntries.empty()) return;
-
-    Message msg;
-    msg.type = rummikub::common::MessageType::BROADCASTLEADERBOARD;
-    nlohmann::json payload;
-    nlohmann::json leaderboard = nlohmann::json::array();
-
-    for (const auto& entry : leaderboardEntries) {
-        leaderboard.push_back({
-            {"playerId", entry.playerId},
-            {"playerName", entry.playerName},
-            {"roundScores", entry.roundScores},
-            {"totalScore", entry.totalScore}
-        });
-    }
-
-    payload["leaderboard"] = leaderboard;
-    msg.payload = payload;
-
     std::vector<int> broadcastList;
 
-    for (const auto& player : players) {
-        broadcastList.push_back(player.first);
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+        if (leaderboardEntries.empty()) return;
+        for (const auto& player : players) {
+            broadcastList.push_back(player.first);
+        }
     }
 
-    if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
+    if (broadcaster && !broadcastList.empty()) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::BROADCASTLEADERBOARD;
+        nlohmann::json payload;
+        nlohmann::json leaderboard = nlohmann::json::array();
+
+        for (const auto& entry : leaderboardEntries) {
+            leaderboard.push_back({
+                {"playerId", entry.playerId},
+                {"playerName", entry.playerName},
+                {"roundScores", entry.roundScores},
+                {"totalScore", entry.totalScore}
+            });
+        }
+
+        payload["leaderboard"] = leaderboard;
+        msg.payload = payload;
+
+        broadcaster(msg, broadcastList);
+    }
 }
 
 // TODO: update lobby state to running, initialize game and notify players to switch to gamepanel
@@ -330,10 +355,14 @@ void Lobby::updateGameState(int playerId) {}
 void Lobby::sendPrivateState(int playerId) {}
 
 void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings) {
-    std::lock_guard<std::mutex> lock(lobbyMutex);
+    bool isHost = false;
 
-    if (senderId != hostId) return;
-    settings = newSettings;
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+        if (senderId != hostId) return;
+        settings = newSettings;
+        isHost = true;
+    }
 
-    broadcastSettings();
+    if (isHost) broadcastSettings();
 }

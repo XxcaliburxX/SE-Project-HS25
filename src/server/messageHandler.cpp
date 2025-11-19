@@ -26,10 +26,6 @@ void MessageHandler::addMessage(const Message& msg) {
         std::lock_guard<std::mutex> lock(queueMutex);
         queue.push(msg);
     }
-    
-    // TODO For demonstration we call handle message here.
-    //test
-    handleMessages();
 }
 
 void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& broadcastList) {

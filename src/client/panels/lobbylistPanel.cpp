@@ -175,10 +175,10 @@ void LobbylistPanel::refresh() {
         try {
             nc->sendMessage(msg);
             uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Request sended");
+            uiController.displayNotification("Refresh request sent");
         } catch (const std::exception& e) {
             uiController.setNotificationColor(sf::Color::Red);
-            uiController.displayNotification(std::string("Send failed: ") + e.what());
+            uiController.displayNotification(std::string("Refresh failed: ") + e.what());
         }
 }
 

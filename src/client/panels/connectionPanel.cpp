@@ -379,7 +379,13 @@ void ConnectionPanel::handleConnect() {
         };
 
         try {
-            nc->sendMessage(msg);
+            bool success = nc->sendMessage(msg);
+
+            if (!success) {
+                std::cout << "Could not send message of type: " << msg.type << std::endl;
+            } else {
+                std::cout << "Sent message of type: " << msg.type << std::endl;
+            }
         } catch (const std::exception& e) {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());
@@ -394,9 +400,9 @@ void ConnectionPanel::handleConnect() {
 
             if (!success) {
                 std::cout << "Could not send message" << std::endl;
-                uiController.displayNotification(std::string("works "));
+            } else {
+                std::cout << "Sent message of type: " << msg.type << std::endl;
             }
-        uiController.switchToPanel("lobbylist");   
         } catch (const std::exception& e) {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());

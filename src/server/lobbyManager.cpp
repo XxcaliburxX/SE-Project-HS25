@@ -14,12 +14,21 @@ LobbyManager::LobbyManager(int nextLobbyIdCounter)
 LobbyManager::~LobbyManager() = default;
 
 void LobbyManager::setBroadcaster(BroadcasterFn fn) {
-    std::lock_guard<std::mutex> lock(mutex);
+    std::vector<Lobby*> lobbyList;
 
-    broadcaster = std::move(fn);
+    {
+        std::lock_guard<std::mutex> lock(mutex);
 
-    for (auto& l : lobbies) {
-         if (l.second) l.second->setBroadcaster(broadcaster);
+        broadcaster = std::move(fn);
+
+        for (auto& l : lobbies) {
+            if (l.second) lobbyList.push_back(l.second.get());
+        }
+    }
+
+
+    for (auto& l : lobbyList) {
+         l->setBroadcaster(broadcaster);
     }
 }
 
@@ -37,21 +46,30 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
     {
         std::lock_guard<std::mutex> lock(mutex);
         lobbies.emplace(id, std::make_unique<Lobby>(id, lobbyName, lobbyPassword, hostPlayerId));
-
-        if (broadcaster) {
-            lobbies.at(id)->setBroadcaster(broadcaster);
-        }
     }
 
-    PlayerServerInfo hostInfo(hostPlayerId, hostPlayerName, true, false, true, false);
+    Lobby* newLobby = nullptr;
 
     {
         std::lock_guard<std::mutex> lock(mutex);
         auto it = lobbies.find(id);
-        if (it != lobbies.end()) {
-            it->second->addHostPlayer(hostInfo);
-        }
+        if (it != lobbies.end()) newLobby = it->second.get();
     }
+
+    if (!newLobby) {
+        std::cerr << "LobbyManager failed to find newly created lobby" << std::endl;
+        return id;
+    }
+
+    if (broadcaster) {
+        newLobby->setBroadcaster(broadcaster);
+    }
+
+    PlayerServerInfo hostInfo(hostPlayerId, hostPlayerName, true, false, true, false);
+
+    newLobby->addHostPlayer(hostInfo);
+
+    std::cout << "Added player " << hostInfo.getPlayerId() << " as a host to lobby " << newLobby->getId() << std::endl;
 
     return id;
 }
