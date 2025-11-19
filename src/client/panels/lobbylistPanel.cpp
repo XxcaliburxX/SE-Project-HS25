@@ -17,12 +17,14 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
     refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Refresh", [&]() {
+
         
-        // Not working :(
-        [&]() {
-        // Call the refresh function on the current LobbylistPanel instance
-        this->refresh(); 
-        };
+        
+        // // Not working :(
+        // [&]() {
+        // // Call the refresh function on the current LobbylistPanel instance
+        // this->refresh(); 
+        // };
 
     }, uiController);
 
@@ -34,7 +36,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     // Test Lobby 1 (should appear at lobbyPositions[0])
     this->testlobbies.push_back({
         "TESTID01",        // id
-        "Test Lobby One",  // name
+        "Lobby One",  // name
         2,                 // players (2/4)
         "WAITING"          // state
     });
@@ -42,7 +44,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     // Test Lobby 2 (should appear at lobbyPositions[1])
     this->testlobbies.push_back({
         "TESTID02",
-        "The Full Lobby Game",
+        "super Rummikub",
         4,                 // players (4/4)
         "WAITING"          // state
     });
@@ -50,7 +52,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     // Test Lobby 3 (should appear at lobbyPositions[2])
     this->testlobbies.push_back({
         "TESTID03",
-        "A Third Test",
+        "Jen's Lobby",
         1,
         "WAITING"
     });
@@ -113,7 +115,7 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         
         // Lobby iteration: CHANGE to lobbies for real run!!!!
         size_t count = 0;
-        for (const auto& lobby : this->testlobbies) {
+        for (const auto& lobby : this->lobbies) {
 
             if (count >= lobbyPositions.size()) {
                 break; 

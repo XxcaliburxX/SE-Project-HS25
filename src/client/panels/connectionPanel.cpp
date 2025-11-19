@@ -388,13 +388,17 @@ void ConnectionPanel::handleConnect() {
         msg.payload = nlohmann::json::object();
 
         try {
-            nc->sendMessage(msg);
-            uiController.displayNotification(std::string("Sended "));
+            bool success = nc->sendMessage(msg);
+
+            if (!success) {
+                std::cout << "Could not send message" << std::endl;
+                uiController.displayNotification(std::string("works "));
+            }
+        uiController.switchToPanel("lobbylist");   
         } catch (const std::exception& e) {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification(std::string("Send failed: ") + e.what());
         }
-        uiController.switchToPanel("lobbylist");
     }
 
     isConnecting = false;
