@@ -7,9 +7,13 @@
 #include <sstream>
 
 #include "client/panels/gamePanel.h"
+
+#include "client/clientApp.h"
 #include "client/panels/button.h"
 #include "client/soundmanager.h"
 #include "client/uiController.h"
+#include "client/networkClient.h"
+#include <nlohmann/json.hpp>
 
 /* IDEAS (IGNORE):
  * - create tile pool and generate 13 random tiles from pool onto rack (tile id -> texture)
@@ -35,14 +39,12 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
 
     endTurnButton = std::make_unique<Button>(1745, 610, 0, 0, sf::Vector2f(0.20,0.20),
         "checkmark.png", "pen-click.mp3", "", [&]() {
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("I want to end turn");
+            this->onEndTurn();
         }, uiController);
 
     resetTableButton = std::make_unique<Button>(1745, 400, 0, 0, sf::Vector2f(0.20,0.20),
         "return.png", "pen-click.mp3", "", [&]() {
-            uiController.setNotificationColor(sf::Color::Red);
-            uiController.displayNotification("I want to reset table");
+            this->onResetTable();
         }, uiController);
 
     gridSize = sf::Vector2f(1200.f, 900.f);
@@ -120,6 +122,7 @@ void GamePanel::on_enter() {
     timerRemaining = 70.f;
     timerClock.restart();
     timerRunning = true;
+    sentTimerEnded = false;
 }
 
 void GamePanel::on_exit() {
@@ -151,6 +154,11 @@ void GamePanel::tick() {
         timerRemaining = std::max(0.f, timerRemaining - timeSeconds);
         if (timerRemaining <= 0.f) {
             timerRunning = false;
+
+            if (!sentTimerEnded) {
+                onTimerEnded();
+                sentTimerEnded = true;
+            }
         }
     }
 
@@ -192,6 +200,227 @@ void GamePanel::tick() {
 
     computeDimensions();
 }
+
+bool GamePanel::isPlayerTurn() {
+    return uiController.getClientApp()->getLocalId() == currentPlayerIdTurn;
+}
+
+void GamePanel::onEndTurn() {
+    if (!isPlayerTurn()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not your turn dumbass");
+        return;
+    }
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (!nc->isConnected()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+        return;
+    }
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::ENDTURN;
+    msg.payload = nlohmann::json::object();
+
+    nlohmann::json tableArray = nlohmann::json::array();
+
+    for (const auto& ts : tableSets) {
+        nlohmann::json currTs;
+        currTs["id"] = ts.id;
+        currTs["position"] = ts.position;
+        currTs["tiles"] = nlohmann::json::array();
+
+        for (const auto& t : ts.tiles) {
+            currTs["tiles"].push_back(t);
+        }
+
+        tableArray.push_back(currTs);
+    }
+
+    msg.payload["table"] = tableArray;
+
+    nlohmann::json rackArray = nlohmann::json::array();
+
+    for (const auto& r : rackTiles) {
+        nlohmann::json currRow = nlohmann::json::array();
+
+        for (const auto& t : r) {
+            if (t.has_value()) {
+                currRow.push_back(*t);
+            } else {
+                currRow.push_back(nullptr);
+            }
+        }
+
+        rackArray.push_back(currRow);
+    }
+
+    msg.payload["rack"] = rackArray;
+
+    try {
+        bool success = nc->sendMessage(msg);
+
+        if (success) {
+            uiController.setNotificationColor(sf::Color::Green);
+            uiController.displayNotification("Ending turn...");
+        } else {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("Failed to end turn");
+        }
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Sending failed: ") + e.what());
+    }
+}
+
+void GamePanel::onResetTable() {
+    if (!isPlayerTurn()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not your turn dumbass");
+        return;
+    }
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (!nc->isConnected()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+        return;
+    }
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::SENDTABLERESET;
+    msg.payload = nlohmann::json::object();
+
+    try {
+        bool success = nc->sendMessage(msg);
+
+        if (success) {
+            uiController.setNotificationColor(sf::Color::Green);
+            uiController.displayNotification("Resetting table...");
+        } else {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("Failed to reset table");
+        }
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Sending failed: ") + e.what());
+    }
+}
+
+void GamePanel::onTimerEnded() {
+    if (!isPlayerTurn()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not your turn dumbass");
+        return;
+    }
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (!nc->isConnected()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+        return;
+    }
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::SENDTIMERENDED;
+    msg.payload = nlohmann::json::object();
+
+    try {
+        bool success = nc->sendMessage(msg);
+
+        if (success) {
+            uiController.setNotificationColor(sf::Color::Yellow);
+            uiController.displayNotification("Timer ended!");
+        } else {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("Failed to send end of timer");
+        }
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Sending failed: ") + e.what());
+    }
+}
+
+void GamePanel::sendTableState() {
+    if (!isPlayerTurn()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not your turn dumbass");
+        return;
+    }
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (!nc->isConnected()) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+        return;
+    }
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::SENDTABLESTATE;
+    msg.payload = nlohmann::json::object();
+
+    nlohmann::json tableArray = nlohmann::json::array();
+
+    for (const auto& ts : tableSets) {
+        nlohmann::json currTs;
+        currTs["id"] = ts.id;
+        currTs["position"] = ts.position;
+        currTs["tiles"] = nlohmann::json::array();
+
+        for (const auto& t : ts.tiles) {
+            currTs["tiles"].push_back(t);
+        }
+
+        tableArray.push_back(currTs);
+    }
+
+    msg.payload["table"] = tableArray;
+
+    try {
+        bool success = nc->sendMessage(msg);
+
+        if (success) {
+            //uiController.setNotificationColor(sf::Color::Yellow);
+            //uiController.displayNotification("Sent table state");
+        } else {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("Failed to send table state");
+        }
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Sending failed: ") + e.what());
+    }
+}
+
 
 /* build tile pool locally for now, might need to be shifted to
  * server and only keep mapping (id -> tile/texture) client side
@@ -239,7 +468,7 @@ std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
     rummikub::common::Tile jokerBlack;
     jokerBlack.id = "joker_black";
     jokerBlack.number = 0;
-    jokerBlack.color = TC::NONE;
+    jokerBlack.color = TC::BLACK;
     jokerBlack.isRack = false;
     jokerBlack.isJoker = true;
     jokerBlack.value = 30;
@@ -248,7 +477,7 @@ std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
     rummikub::common::Tile jokerRed;
     jokerRed.id = "joker_red";
     jokerRed.number = 0;
-    jokerRed.color = TC::NONE;
+    jokerRed.color = TC::RED;
     jokerRed.isRack = false;
     jokerRed.isJoker = true;
     jokerRed.value = 30;
@@ -747,7 +976,7 @@ void GamePanel::drawHighlight(sf::RenderWindow& window) {
             const int cOffset[4] = {0, 0, -1, 1};
 
             // draw offset highlights
-            for (int i = 0; i < 4; i++) {
+            /*for (int i = 0; i < 4; i++) {
                 int currRow = slotRow + rOffset[i];
                 int currCol = slotCol + cOffset[i];
 
@@ -759,7 +988,7 @@ void GamePanel::drawHighlight(sf::RenderWindow& window) {
                     slotSquare.setFillColor(sf::Color(255, 255, 255, 90));
                     window.draw(slotSquare);
                 }
-            }
+            }*/
 
             return;
         }
@@ -1297,6 +1526,7 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
         shrinkSpace();
         sortTableSets(tableSets);
         createShockwave(row, col, tile.color);
+        sendTableState();
         return;
     }
 
@@ -1350,6 +1580,7 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     shrinkSpace();
     sortTableSets(tableSets);
     createShockwave(row, col, tile.color);
+    sendTableState();
 }
 
 void GamePanel::removeRackTile(int row, int col) {
@@ -1413,6 +1644,8 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
 
     computeRackDimensions();
     computeRackPos();
+    ensureSpace(col + 1);
+    shrinkSpace();
 }
 
 
@@ -1683,41 +1916,60 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                 // check if clicking on a tile in the table
                 bool picked = false;
 
-                for (size_t i = 0; i < tableSets.size() && !picked; i++) {
-                    const auto &currTs = tableSets[i];
-                    int rowTs = currTs.position / POS_MULT;
-                    int colTs = currTs.position % POS_MULT;
+                if (isPlayerTurn()) {
+                    for (size_t i = 0; i < tableSets.size() && !picked; i++) {
+                        const auto &currTs = tableSets[i];
+                        int rowTs = currTs.position / POS_MULT;
+                        int colTs = currTs.position % POS_MULT;
 
-                    for (size_t j = 0; j < currTs.tiles.size(); j++) {
-                        sf::FloatRect currSlot = slotBounds(rowTs, colTs + static_cast<int>(j));
-                        if (currSlot.contains(mousePos)) {
-                            // pick up tile, remove from set and move
-                            rummikub::common::Tile t = currTs.tiles[j];
+                        for (size_t j = 0; j < currTs.tiles.size(); j++) {
+                            sf::FloatRect currSlot = slotBounds(rowTs, colTs + static_cast<int>(j));
+                            if (currSlot.contains(mousePos)) {
+                                // pick up tile, remove from set and move
+                                rummikub::common::Tile t = currTs.tiles[j];
 
-                            movingFromTable = true;
-                            movingFromRack = false;
-                            movingPrevRow = rowTs;
-                            movingPrevCol = colTs + static_cast<int>(j);
+                                movingFromTable = true;
+                                movingFromRack = false;
+                                movingPrevRow = rowTs;
+                                movingPrevCol = colTs + static_cast<int>(j);
 
-                            removeTile(static_cast<int>(i), static_cast<int>(j));
+                                removeTile(static_cast<int>(i), static_cast<int>(j));
 
-                            moving = true;
+                                moving = true;
 
-                            movingTile = t;
+                                movingTile = t;
 
-                            if (const sf::Texture* texture = tileTexture(uiController, t)) {
-                                float scale = adjustTileScale(texture);
-                                movingSprite.emplace(*texture);
-                                movingSprite->setScale({scale, scale});
+                                if (const sf::Texture* texture = tileTexture(uiController, t)) {
+                                    float scale = adjustTileScale(texture);
+                                    movingSprite.emplace(*texture);
+                                    movingSprite->setScale({scale, scale});
 
-                                sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
+                                    sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
 
-                                movingSprite->setPosition(mousePos - sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f));
-                                movingOffset = mousePos - movingSprite->getPosition();
+                                    movingSprite->setPosition(mousePos - sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f));
+                                    movingOffset = mousePos - movingSprite->getPosition();
+                                }
+
+                                picked = true;
+                                break;
                             }
+                        }
+                    }
+                } else {
+                    for (size_t i = 0; i < tableSets.size() && !picked; i++) {
+                        const auto &currTs = tableSets[i];
+                        int rowTs = currTs.position / POS_MULT;
+                        int colTs = currTs.position % POS_MULT;
 
-                            picked = true;
-                            break;
+                        for (size_t j = 0; j < currTs.tiles.size(); j++) {
+                            sf::FloatRect currSlot = slotBounds(rowTs, colTs + static_cast<int>(j));
+
+                            if (currSlot.contains(mousePos)) {
+                                uiController.setNotificationColor(sf::Color::Red);
+                                uiController.displayNotification("Not your turn dumbass");
+                                picked = true;
+                                break;
+                            }
                         }
                     }
                 }
@@ -1789,13 +2041,37 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                 sf::Vector2f spriteCenter = movingSprite->getPosition() + sf::Vector2f(spriteGb.size.x / 2.f, spriteGb.size.y / 2.f);
 
                 if (gridSquare.contains(spriteCenter)) {
-                    auto nearestSlot = getSlot(spriteCenter);
-                    int row = std::clamp(nearestSlot.x, 0, rows - 1);
-                    int col = std::max(0, nearestSlot.y);
+                    if (!isPlayerTurn()) {
+                        uiController.setNotificationColor(sf::Color::Red);
+                        uiController.displayNotification("Not your turn dumbass");
 
-                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+                        // return tile to origin
+                        if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                    placeTile(row, col, movingTile);
+                            placeTile(movingPrevRow, movingPrevCol, movingTile);
+                        } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
+                            int currPrevCol = movingPrevRackCol;
+                            if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
+
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
+                            placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
+                        } else {
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
+                            placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
+                        }
+                    } else {
+                        auto nearestSlot = getSlot(spriteCenter);
+                        int row = std::clamp(nearestSlot.x, 0, rows - 1);
+                        int col = std::max(0, nearestSlot.y);
+
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+
+                        placeTile(row, col, movingTile);
+                    }
+
                 } else if (rackSquare.contains(spriteCenter)) {
                     auto nearestSlot = getRackSlot(spriteCenter);
                     int row = std::clamp(nearestSlot.x, 0, rackRows - 1);
@@ -1805,6 +2081,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
                     placeRackTile(row, col, movingTile);
                 } else {
+                    // return tile to origin
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 

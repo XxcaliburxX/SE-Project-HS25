@@ -31,8 +31,8 @@ class ClientApp {
         void setLocalId(int id);
         int getLocalId() const;
 
-        void setGameState(const GameState& gs);
-        const GameState& getGameState() const;
+        //void setGameState(const GameState& gs);
+        //const GameState& getGameState() const;
 
         UiController* getUiController() const {return uiController.get();}
 
@@ -41,7 +41,7 @@ class ClientApp {
         int localId = -1;               // player id
         std::unique_ptr<UiController> uiController;
         std::unique_ptr<NetworkClient> networkClient;
-        GameState gameState;            // current game state
+        //GameState gameState;            // current game state
 
         std::filesystem::path assetsPath;
         bool started = false;

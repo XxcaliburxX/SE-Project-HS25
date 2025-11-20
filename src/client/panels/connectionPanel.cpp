@@ -232,14 +232,25 @@ void ConnectionPanel::handle_event(const sf::Event& event, sf::RenderWindow& win
             uint32_t unicode = entered->unicode;
 
             if (unicode >= 32 && unicode != 127) {
-                char c = static_cast<char>(unicode);
 
+                std::string* currInput = nullptr;
                 switch (focusField) {
-                case 0: addressField.push_back(c); break;
-                case 1: portField.push_back(c); break;
-                case 2: lobbyField.push_back(c); break;
-                case 3: lobbyPasswordField.push_back(c); break;
-                case 4: nameField.push_back(c); break;
+                    case 0: currInput = &addressField; break;
+                    case 1: currInput = &portField; break;
+                    case 2: currInput = &lobbyField; break;
+                    case 3: currInput = &lobbyPasswordField; break;
+                    case 4: currInput = &nameField; break;
+                }
+
+                if (currInput) {
+                    char c = static_cast<char>(unicode);
+
+                    if (currInput->size() >= 20) {
+                        uiController.setNotificationColor(sf::Color::Red);
+                        uiController.displayNotification("Maximum character length is 20!");
+                    } else {
+                        currInput->push_back(c);
+                    }
                 }
             }
         }

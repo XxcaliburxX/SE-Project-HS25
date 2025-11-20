@@ -97,6 +97,14 @@ void MessageHandler::handleMessages() {
                         sendToClients(errorMsg, std::vector<int>{msg.sender});
                     } else {
                         std::cout << "MessageHandler: player " << msg.sender << " joined lobby " << lobbyId << std::endl;
+
+                        Message infoMsg;
+                        infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
+                        infoMsg.payload = nlohmann::json::object();
+                        infoMsg.payload["playerId"] = msg.sender;
+                        infoMsg.payload["playerName"] = playerName;
+
+                        sendToClients(infoMsg, std::vector<int>{msg.sender});
                     }
                 }
             }
@@ -117,6 +125,14 @@ void MessageHandler::handleMessages() {
             } else {
                 std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword);
                 std::cout << "MessageHandler: created lobby " << lobbyId << " for player " << msg.sender << std::endl;
+
+                Message infoMsg;
+                infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
+                infoMsg.payload = nlohmann::json::object();
+                infoMsg.payload["playerId"] = msg.sender;
+                infoMsg.payload["playerName"] = username;
+
+                sendToClients(infoMsg, std::vector<int>{msg.sender});
             }
 
         } else if(msg.type == rummikub::common::MessageType::GETLOBBIESREQUEST) {

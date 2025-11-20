@@ -6,8 +6,10 @@
 
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
+#include "common/customTypes.h"
 #include "common/tableSet.h"
 #include "common/tile.h"
+#include "common/message.h"
 #include <SFML/Graphics.hpp>
 
 /* Initial version of game panel for testing tile movement and grid system
@@ -33,11 +35,25 @@ class GamePanel : public Panel {
         std::unique_ptr<Button> endTurnButton;
         std::unique_ptr<Button> resetTableButton;
 
+        rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
+
         std::vector<rummikub::common::TableSet> tableSets;
 
         std::vector<std::vector<std::optional<rummikub::common::Tile>>> rackTiles;
 
         int currentTurn = 1;
+        int currentRound = 0;
+        int currentPlayerIdTurn = -1;
+
+        bool isPlayerTurn();
+
+        void onEndTurn();
+        void onResetTable();
+        void onTimerEnded();
+        bool sentTimerEnded = false;
+
+        void sendTableState();
+
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
 

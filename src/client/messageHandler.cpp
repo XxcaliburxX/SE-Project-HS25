@@ -44,6 +44,16 @@ void MessageHandler::handleMessages() {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             // TODO handle host lobby details
         }
+        else if (msg.type == rummikub::common::MessageType::SENDPLAYERINFO) {
+            std::cout << "MessageHandler: received SENDPLAYERINFO from " << msg.sender << std::endl;
+
+            // no need for contains checks XD
+            std::string username = msg.payload["playerName"].get<std::string>();
+            int playerId = msg.payload["playerId"].get<int>();
+
+            clientApp->setLocalName(username);
+            clientApp->setLocalId(playerId);
+        }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;
             std::vector<LobbyInfo> newLobbyList;
