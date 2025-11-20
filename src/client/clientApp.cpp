@@ -60,10 +60,10 @@ int ClientApp::getLocalId() const {
     return localId;
 }
 
-void ClientApp::setGameState(const GameState& gs) {
+/*void ClientApp::setGameState(const GameState& gs) {
     gameState = gs;
-}
+}*/
 
-const GameState& ClientApp::getGameState() const {
+/*const GameState& ClientApp::getGameState() const {
     return gameState;
-}
+}*/
