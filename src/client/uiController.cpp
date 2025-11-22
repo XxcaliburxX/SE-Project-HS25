@@ -25,15 +25,6 @@
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
     std::cout << "Starting uiController..." << std::endl;
-    
-    std::cout << "Initializing SoundManager..." << std::endl;
-    soundManager.init(assetPath);
-
-    std::cout << "Initializing ImageManager..." << std::endl;
-    imageManager.init(assetPath);
-
-    std::cout << "Initializing FontManager..." << std::endl;
-    fontManager.init(assetPath);
 
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{1920u, 1080u}), "Rummikub Extreme!");
@@ -42,6 +33,41 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     view.setSize(sf::Vector2f(1920.f, 1080.f));
     view.setCenter(sf::Vector2f(1920.f / 2.f, 1080.f / 2.f));
     window.setView(view);
+
+    window.setVerticalSyncEnabled(true);
+    
+    {//starting image
+        
+        sf::Texture texture;
+        if (texture.loadFromFile((assetPath / "images/startup_image.jpg").string())) {
+            sf::Sprite sprite(texture);
+
+            sf::Vector2f targetSize(1920.f, 1080.f);
+            sf::FloatRect bounds = sprite.getLocalBounds();
+            sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+            window.draw(sprite);
+        }
+        window.display();
+
+        while (auto maybeEvent = window.pollEvent()) {
+            const auto& event = *maybeEvent;
+
+            if (event.is<sf::Event::Closed>())window.close();
+
+            std::cout << "Event while starting." << std::endl;
+
+        }
+    }
+
+    std::cout << "Initializing SoundManager..." << std::endl;
+    soundManager.init(assetPath);
+
+    std::cout << "Initializing ImageManager..." << std::endl;
+    imageManager.init(assetPath);
+
+    std::cout << "Initializing FontManager..." << std::endl;
+    fontManager.init(assetPath);
 
     // Add panels
     panels["title"] = new TitlePanel(*this);
@@ -100,7 +126,6 @@ The main thread should handle event polling and window updates. => Call this met
 */
 void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
-    window.setVerticalSyncEnabled(true);
     while(window.isOpen()){
         sf::View view = window.getView();
 
