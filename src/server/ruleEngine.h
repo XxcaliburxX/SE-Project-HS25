@@ -26,4 +26,12 @@ class RuleEngine{
     private:
         int minMeldPoints = 30;
         bool extremeMode;
+<<<<<<< HEAD
+=======
+
+        // TODO: Helpers suited?
+        int calculateSetPoints(const TableSet& set) const;
+        bool checkNoDuplicateTiles(const std::vector<TableSet>& table) const;
+        bool tilesEqual(const rummikub::common::Tile& a, const rummikub::common::Tile& b) const;
+>>>>>>> filip
 };
