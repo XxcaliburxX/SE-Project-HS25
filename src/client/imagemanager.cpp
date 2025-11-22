@@ -6,6 +6,7 @@
 #include <future>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include <chrono>
 
 static std::string to_lower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c){ return std::tolower(c); });
@@ -15,6 +16,9 @@ static std::string to_lower(std::string s) {
 ImageManager::ImageManager() {}
 
 bool ImageManager::init(const std::filesystem::path& assetsDir) {
+    auto start_init = std::chrono::high_resolution_clock::now();
+
+
     std::vector<std::filesystem::path> imagesDir = {assetsDir / "images", assetsDir / "tiles"};
 
     const std::vector<std::string> exts = {".png", ".jpg", ".jpeg", ".bmp", ".tga", ".gif"};
@@ -68,9 +72,13 @@ bool ImageManager::init(const std::filesystem::path& assetsDir) {
         textures.push_back(std::move(tex));
         names.push_back(basename);
         nameToId[basename_l] = id;
-        //std::cout << "ImageManager: loaded texture " << basename << " as id=" << id << std::endl;
+        std::cout << "ImageManager: loaded texture " << basename << " as id=" << id << std::endl;
     }
     std::cout << "ImageManager: loaded " << textures.size() << " images." << std::endl;
+
+    auto end_init = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> elapsed = end_init - start_init;
+    std::cout << "ImageManager: initialization took " << elapsed.count() << " seconds." << std::endl;
 
     return !textures.empty();
 }
