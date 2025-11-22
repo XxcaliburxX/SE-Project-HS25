@@ -141,6 +141,7 @@ bool SoundManager::play(int id) {
         for (auto &s : soundPool) {
             if (s && s->getStatus() == sf::Sound::Status::Stopped) {
                 s->setBuffer(buffers[e.index]);
+                s->setVolume(globalVolume);
                 s->play();
                 return true;
             }
