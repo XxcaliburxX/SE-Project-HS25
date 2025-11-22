@@ -1,7 +1,7 @@
 #include "ruleEngine.h"
+#include "playerServerInfo.h"
 #include "common/tableSet.h"
 #include "common/tile.h"
-#include "playerServerInfo.h"
 #include <algorithm>
 #include <set>
 #include <iostream>
