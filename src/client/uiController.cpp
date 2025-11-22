@@ -39,7 +39,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     {//starting image
         
         sf::Texture texture;
-        if (texture.loadFromFile((assetPath / "images/startup_image.jpg").string())) {
+        if (texture.loadFromFile((assetPath / ((std::chrono::system_clock::now().time_since_epoch().count() % 2) ? "images/startup_image1.jpg" : "images/startup_image2.jpeg")).string())) {
             sf::Sprite sprite(texture);
 
             sf::Vector2f targetSize(1920.f, 1080.f);
