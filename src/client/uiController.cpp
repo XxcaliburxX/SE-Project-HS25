@@ -36,7 +36,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
 
     window.setVerticalSyncEnabled(true);
     
-    {//starting image
+    /*{//starting image
         
         sf::Texture texture;
         if (texture.loadFromFile((assetPath / ((std::chrono::system_clock::now().time_since_epoch().count() % 2) ? "images/startup_image1.jpg" : "images/startup_image2.jpeg")).string())) {
@@ -58,28 +58,33 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
             std::cout << "Event while starting." << std::endl;
 
         }
-    }
+    }*/
 
-    std::cout << "Initializing SoundManager..." << std::endl;
-    soundManager.init(assetPath);
-
-    std::cout << "Initializing ImageManager..." << std::endl;
-    imageManager.init(assetPath);
-
-    std::cout << "Initializing FontManager..." << std::endl;
-    fontManager.init(assetPath);
-
-    // Add panels
-    panels["title"] = new TitlePanel(*this);
-    panels["connection"] = new ConnectionPanel(*this);
-    panels["lobbylist"] = new LobbylistPanel(*this);
-    panels["panel2"] = new Panel2(*this);
-    panels["settings"] = new SettingsPanel(*this);
-    panels["credits"] = new CreditsPanel(*this);
-    panels["game"] = new GamePanel(*this);
     panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
-    currentPanel = panels["title"];
+    panels["intro"] = new VideoPanel(*this, "../assets/video/intro/frames", "", 30.f, false);
+
+    currentPanel = panels["intro"];
     currentPanel->on_enter();
+
+    std::filesystem::path assetsPathCopy = assetsPath;
+
+    std::thread loader([this, assetsPathCopy]() {
+        std::cout << "Asset loading started..." << std::endl;
+
+        std::cout << "Initializing SoundManager..." << std::endl;
+        soundManager.init(assetsPathCopy);
+
+        std::cout << "Initializing ImageManager..." << std::endl;
+        imageManager.init(assetsPathCopy);
+
+        std::cout << "Initializing FontManager..." << std::endl;
+        fontManager.init(assetsPathCopy);
+
+        managersLoaded.store(true);
+        std::cout << "Asset loading finished." << std::endl;
+    });
+
+    loader.detach();
 }
 
 UiController::~UiController() {
@@ -129,6 +134,21 @@ void UiController::loop(){
     while(window.isOpen()){
         sf::View view = window.getView();
 
+        if (!panelsInitialized && managersLoaded.load()) {
+            panels["title"] = new TitlePanel(*this);
+            panels["connection"] = new ConnectionPanel(*this);
+            panels["lobbylist"] = new LobbylistPanel(*this);
+            panels["panel2"] = new Panel2(*this);
+            panels["settings"] = new SettingsPanel(*this);
+            panels["credits"] = new CreditsPanel(*this);
+            panels["game"] = new GamePanel(*this);
+
+            panelsInitialized = true;
+            assetsLoaded.store(true);
+
+            std::cout << "Panels initialized." << std::endl;
+        }
+
         //TODO what view do we wanna use?
         resizeView_fixed_ratio(window, view);
         //resize_fixed(window, view, 800, 600);
@@ -177,12 +197,14 @@ void UiController::processMessages() const
     networkClient->getMessageHandler().handleMessages();
 }
 
-// TODO: update panels based on game state
+// TODO: update panels based on game state samuel: seems to not be necessary
+// TODO: we'll update the game panel directly
 void UiController::updateFromGameState(const GameState& gs) {
 
 }
 
 // TODO: update player data and panels based on private state
+// TODO: samuel: same as above
 void UiController::updateFromPrivateState(const nlohmann::json& ps) {
 
 }
