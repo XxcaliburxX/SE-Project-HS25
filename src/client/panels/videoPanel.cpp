@@ -105,7 +105,6 @@ void VideoPanel::tick() {
     if (reachedEnd && ui.areAssetsLoaded()) {
         playing = false;
         ui.switchToPanel("title");
-        return;
     }
 }
 
@@ -169,6 +168,7 @@ bool VideoPanel::preloadTextures() {
                 std::cerr << "VideoPanel: preload failed for " << f << std::endl;
                 return false;
             }
+            t->setSmooth(true);
             textures.emplace_back(std::move(t));
         }
     } catch (const std::bad_alloc&) {
