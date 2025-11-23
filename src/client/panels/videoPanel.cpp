@@ -35,11 +35,6 @@ void VideoPanel::on_enter() {
         }
     }
 
-    currFrameIdx = 0;
-    reachedEnd = false;
-    clock.restart();
-    playing = true;
-
     if (preloadFrames) {
         if (!textures.empty()) {
             sprite = std::make_unique<sf::Sprite>(*textures[0]);
@@ -71,6 +66,11 @@ void VideoPanel::on_enter() {
             music.play();
         }
     }
+
+    currFrameIdx = 0;
+    reachedEnd = false;
+    clock.restart();
+    playing = true;
 }
 
 void VideoPanel::on_exit() {
@@ -80,25 +80,28 @@ void VideoPanel::on_exit() {
 
 void VideoPanel::tick() {
     if (!playing || !sprite) return;
+    if (frameFiles.empty()) return;
 
     float time = clock.getElapsedTime().asSeconds();
 
-    if (time >= frameDuration && !frameFiles.empty()) {
-        clock.restart();
+    std::size_t targetIndex = time / frameDuration;
 
-        if (currFrameIdx + 1 < frameFiles.size()) {
-            currFrameIdx++;
+    if (targetIndex >= frameFiles.size()) {
+        targetIndex = frameFiles.size() - 1;
+        reachedEnd = true;
+    }
 
-            if (preloadFrames) {
-                if (currFrameIdx < textures.size())
-                    sprite->setTexture(*textures[currFrameIdx], true);
-            } else {
-                if (loadFrameIntoTexture(currFrameIdx)) {
-                    sprite->setTexture(streamTexture, true);
-                }
+    if (targetIndex != currFrameIdx) {
+        currFrameIdx = targetIndex;
+
+        if (preloadFrames) {
+            if (currFrameIdx < textures.size()) {
+                sprite->setTexture(*textures[currFrameIdx], true);
             }
         } else {
-            reachedEnd = true;
+            if (loadFrameIntoTexture(currFrameIdx)) {
+                sprite->setTexture(streamTexture, true);
+            }
         }
     }
 

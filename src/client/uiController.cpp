@@ -60,7 +60,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
         }
     }*/
 
-    panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
+    panels["video"] = new VideoPanel(*this, "../assets/video/demo/frames", "../assets/video/demo/audio/demo.ogg", 30.f, false);
     panels["intro"] = new VideoPanel(*this, "../assets/video/intro/frames", "", 30.f, false);
 
     currentPanel = panels["intro"];
