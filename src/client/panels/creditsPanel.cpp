@@ -31,6 +31,16 @@ static const std::string startmessages[] = {"Thank you for playing our game!", "
 
     "Credits to all involved!"};
 
+static const std::string images[] = {
+    "startup_image1.jpg",
+    "startup_image2.jpeg",
+    "Filip.png",
+    "meme.jpg",
+    "meme2.png",
+    "Switch_Slider.png"
+};
+static const size_t numImages = std::size(images);
+
 struct Animation_state {
     float x;
     float y;
@@ -232,9 +242,19 @@ void CreditsPanel::tick() {
             animation = random() % num_animations;
             text = roles[random() % 6] + "\n" + names[random() % 6];
         }
+
+        if (random() % 2 == 0) {
+            showingImage = true;
+            currImage = images[random() % numImages];
+            imageAnimation = random() % num_animations;
+        } else {
+            showingImage = false;
+        }
+
         start_time_animation = current_time;
     }
-    animation_timer = ((float)(current_time - start_time_animation)) / (float)animation_duration;
+
+    animation_timer = static_cast<float>(current_time - start_time_animation) / static_cast<float>(animation_duration);
 }
 
 void CreditsPanel::draw(sf::RenderWindow& window) {
@@ -255,29 +275,59 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
     returnButton->draw(window);
     testButton->draw(window);
 
+    if (showingImage) {
+        if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currImage))) {
+            sf::Sprite sprite(*texture);
+
+            Animation_state imgState = animations[imageAnimation](animation_timer);
+
+            float textureX = static_cast<float>(texture->getSize().x);
+            float textureY = static_cast<float>(texture->getSize().y);
+
+            // set origin to middle of texture
+            sprite.setOrigin({textureX / 2, textureY / 2});
+            sprite.setScale({imgState.size * 3, imgState.size * 3});
+
+            const float maxWidth = 500.f;
+            const float maxHeight = 500.f;
+
+            float baseScale = std::min(maxWidth / textureX, maxHeight / textureY);
+
+            float finalScale = baseScale;
+
+            sprite.setScale({finalScale, finalScale});
+
+            sprite.setRotation(sf::degrees(imgState.rotation));
+            sprite.setPosition({1920.f * imgState.x, 1080.f * imgState.y});
+
+            window.draw(sprite);
+        }
+    }
 
     //get font from font manager
     const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-    sf::Text text(*font); // a font is required to make a text object
-    text.setString(this->text);
-
+    sf::Text txt(*font); // a font is required to make a text object
+    txt.setString(this->text);
 
     Animation_state state = animations[animation](animation_timer);
-    text.setCharacterSize(state.size * 1080);
-    text.setPosition(sf::Vector2f(1920 * state.x, 1080 * state.y));
-    text.setOrigin(sf::Vector2f(text.getGlobalBounds().size.x/2.f, text.getGlobalBounds().size.y/2.f));
-    text.setRotation(sf::degrees(state.rotation));
-    text.setFillColor(state.color);
 
-    text.setOutlineColor(sf::Color::White);
-    text.setOutlineThickness(10.f);
+    txt.setCharacterSize(state.size * 1080);
+    txt.setPosition(sf::Vector2f(1920 * state.x, 1080 * state.y));
+    txt.setOrigin(sf::Vector2f(txt.getGlobalBounds().size.x/2.f, txt.getGlobalBounds().size.y/2.f));
+    txt.setRotation(sf::degrees(state.rotation));
+    txt.setFillColor(state.color);
 
-    window.draw(text);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(10.f);
+
+    window.draw(txt);
 }
+
 void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     testButton->handle_event(event, window);
 }
+
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
@@ -286,7 +336,12 @@ void CreditsPanel::on_enter() {
     intro_text = 0;
     animation = 0;
     animation_timer = 0.0f;
+
+    showingImage = false;
+    currImage.clear();
+    imageAnimation = 0;
 }
+
 void CreditsPanel::on_exit() {
     // Any cleanup when exiting the credits panel
     uiController.soundManager.stopAllMusic();
