@@ -60,6 +60,14 @@ int ClientApp::getLocalId() const {
     return localId;
 }
 
+void ClientApp::setLocalLobbyId(const std::string& id) {
+    localLobbyId = id;
+}
+
+const std::string& ClientApp::getLocalLobbyId() const {
+    return localLobbyId;
+}
+
 /*void ClientApp::setGameState(const GameState& gs) {
     gameState = gs;
 }*/

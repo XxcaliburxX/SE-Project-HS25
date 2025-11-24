@@ -103,6 +103,8 @@ void MessageHandler::handleMessages() {
                         infoMsg.payload = nlohmann::json::object();
                         infoMsg.payload["playerId"] = msg.sender;
                         infoMsg.payload["playerName"] = playerName;
+                        infoMsg.payload["lobbyId"] = lobbyId;
+
 
                         sendToClients(infoMsg, std::vector<int>{msg.sender});
                     }
@@ -131,6 +133,7 @@ void MessageHandler::handleMessages() {
                 infoMsg.payload = nlohmann::json::object();
                 infoMsg.payload["playerId"] = msg.sender;
                 infoMsg.payload["playerName"] = username;
+                infoMsg.payload["lobbyId"] = lobbyId;
 
                 sendToClients(infoMsg, std::vector<int>{msg.sender});
             }

@@ -19,7 +19,9 @@
  * - create tile pool and generate 13 random tiles from pool onto rack (tile id -> texture)
  */
 static constexpr int POS_MULT = 100000; // pos encoding
-static constexpr float ROW_DIST = 8.f;    // vertical padding multiplier
+static constexpr float ROW_DIST = 8.f;  // vertical padding multiplier
+static constexpr int BASE_COLS = 16;    // base table columns
+static constexpr int BASE_ROWS = 6;     // base table rows
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
@@ -48,13 +50,13 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
         }, uiController);
 
     gridSize = sf::Vector2f(1200.f, 900.f);
-    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 80.f);
-    cols = 16;
-    minCols = 16;
-    rows = 6;
+    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 70.f);
+    cols = BASE_COLS;
+    minCols = BASE_COLS;
+    rows = BASE_ROWS;
 
     slotSize = 96.f;
-    minSlotSize = 48.f;
+    minSlotSize = 45.f;
 
     slotPadding = 2.f;
     slotWidth = slotSize;
@@ -62,8 +64,8 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     tileScale = 1.f;
 
     rackRows = 2;
-    rackCols = 8;
-    rackMinCols = 8;
+    rackCols = 13;
+    rackMinCols = 13;
     rackSlotPadding = slotPadding;
     rackSlotWidth = slotSize;
     rackSlotHeight = slotSize;
@@ -750,12 +752,49 @@ float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
 }
 
 void GamePanel::drawBackground(sf::RenderWindow& window) {
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("backgroundgame1.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradient.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+
+        window.draw(sprite);
+    }
+
+    // draw table mat
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("wooden_mat.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sf::Vector2f targetSize(1252, 740);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        sprite.setPosition({962, 375});
+
+        window.draw(sprite);
+    }
+
+    // draw rack mat
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("rack_mat.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sf::Vector2f targetSize(1240, 330);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        sprite.setPosition({962, 910});
 
         window.draw(sprite);
     }
@@ -765,12 +804,12 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
 void GamePanel::drawGrid(sf::RenderWindow& window) {
     sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
 
-    sf::RectangleShape bgGrid(renderGridSize);
+    /*sf::RectangleShape bgGrid(renderGridSize);
     bgGrid.setPosition(gridPos);
     bgGrid.setFillColor(sf::Color(255, 255, 255, 10));
     bgGrid.setOutlineColor(sf::Color(255, 255, 255, 50));
     bgGrid.setOutlineThickness(5.f);
-    window.draw(bgGrid);
+    window.draw(bgGrid);*/
 
     float horizontalPadding = slotPadding;
     float verticalPadding = slotPadding * ROW_DIST;
@@ -890,12 +929,12 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
 
     sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
 
-    sf::RectangleShape bgRack({renderRackSize});
+    /*sf::RectangleShape bgRack({renderRackSize});
     bgRack.setPosition(rackPos);
     bgRack.setFillColor(sf::Color(255, 255, 255, 10));
     bgRack.setOutlineColor(sf::Color(255, 255, 255, 50));
     bgRack.setOutlineThickness(5.f);
-    window.draw(bgRack);
+    window.draw(bgRack);*/
 
     float horizontalPadding = rackSlotPadding;
     float verticalPadding = rackSlotPadding * ROW_DIST;
@@ -1649,6 +1688,16 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
 }
 
 
+static int adjustRowsBasedOnCols(int currCols) {
+    int res = BASE_ROWS;
+
+    if (currCols >= 19) res++;
+    if (currCols >= 23) res++;
+    if (currCols >= 26) res++;
+
+    return res;
+}
+
 
 void GamePanel::ensureSpace(int col) {
     if (col < 0) return;
@@ -1676,6 +1725,8 @@ void GamePanel::ensureSpace(int col) {
 
     cols = newCols;
 
+    rows = adjustRowsBasedOnCols(cols);
+
     slotWidth  = gridSize.x / static_cast<float>(cols);
     slotHeight = gridSize.y / static_cast<float>(rows);
 
@@ -1688,17 +1739,27 @@ void GamePanel::ensureSpace(int col) {
 }
 
 void GamePanel::shrinkSpace() {
-    int maxUsed = -1;
+    int maxUsedCol = -1;
+    int maxUsedRow = -1;
 
     for (const auto &ts: tableSets) {
         int colTs = ts.position % POS_MULT;
-        maxUsed = std::max(maxUsed, colTs + static_cast<int>(ts.tiles.size()));
+        maxUsedCol = std::max(maxUsedCol, colTs + static_cast<int>(ts.tiles.size()));
+
+        int rowTs = ts.position / POS_MULT;
+        maxUsedRow = std::max(maxUsedRow, rowTs);
     }
 
-    int newCols = std::max(minCols, maxUsed + 1);
+    int newCols = std::max(minCols, maxUsedCol + 1);
+
+    if (maxUsedRow >= 6) newCols = std::max(newCols, 19);
+    if (maxUsedRow >= 7) newCols = std::max(newCols, 23);
+    if (maxUsedRow >= 8) newCols = std::max(newCols, 26);
 
     if (newCols < cols) {
         cols = newCols;
+
+        rows = adjustRowsBasedOnCols(cols);
 
         slotWidth  = gridSize.x / static_cast<float>(cols);
         slotHeight = gridSize.y / static_cast<float>(rows);

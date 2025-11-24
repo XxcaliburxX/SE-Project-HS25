@@ -6,6 +6,7 @@
 
 #include <sys/stat.h>
 
+#include "client/clientApp.h"
 #include "client/uiController.h"
 #include "client/networkClient.h"
 #include "common/message.h"
@@ -24,6 +25,28 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
             if (nc) {
                 if (nc->isConnected()) {
+
+                    // FOR NOW: send own leave lobby and disconnect from server when leaving connection panel
+                    Message msg;
+                    msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
+                    nlohmann::json payload;
+                    payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+
+                    msg.payload = payload;
+
+                    try {
+                        bool success = nc->sendMessage(msg);
+
+                        if (!success) {
+                            std::cout << "Could not send message of type: " << msg.type << std::endl;
+                        } else {
+                            std::cout << "Sent message of type: " << msg.type << std::endl;
+                        }
+                    } catch (const std::exception& e) {
+                        uiController.setNotificationColor(sf::Color::Red);
+                        uiController.displayNotification(std::string("Send failed: ") + e.what());
+                    }
+
                     nc->disconnectServer();
                     uiController.setNotificationColor(sf::Color::Red);
                     uiController.displayNotification("Disconnected from server");
