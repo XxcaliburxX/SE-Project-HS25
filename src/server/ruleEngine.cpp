@@ -35,7 +35,7 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
 }
 
 // Validate each set on the table
-bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table) const { 
+bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table) const {
     for (size_t i = 0; i < table.size(); ++i) {
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";

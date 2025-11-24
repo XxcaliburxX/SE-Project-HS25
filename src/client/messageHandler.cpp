@@ -50,9 +50,11 @@ void MessageHandler::handleMessages() {
             // no need for contains checks XD
             std::string username = msg.payload["playerName"].get<std::string>();
             int playerId = msg.payload["playerId"].get<int>();
+            std::string lobbyId = msg.payload["lobbyId"].get<std::string>();
 
             clientApp->setLocalName(username);
             clientApp->setLocalId(playerId);
+            clientApp->setLocalLobbyId(lobbyId);
         }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;

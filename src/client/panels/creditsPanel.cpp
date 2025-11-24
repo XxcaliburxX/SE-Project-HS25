@@ -213,8 +213,8 @@ CreditsPanel::CreditsPanel(UiController& uiController)
         uiController.switchToPanel("title");
     }, uiController);
 
-    testButton = std::make_unique<Button>(1670, 1000, 440, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Do not enter", [&]() {
+    testButton = std::make_unique<Button>(1730, 1000, 320, 100, sf::Vector2f(0, 0),"title_button.png",
+        "pen-click.mp3", "Watch Ad", [&]() {
         uiController.switchToPanel("video");
     }, uiController);
 
