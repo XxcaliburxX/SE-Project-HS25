@@ -1739,6 +1739,8 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
 
     int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
 
+    if (col >= maxCols) col = maxCols - 1;
+
     if (col >= static_cast<int>(rackTiles[row].size())) {
         int newSize = std::min(col + 1, maxCols);
         rackTiles[row].resize(newSize, std::nullopt);
@@ -1749,9 +1751,11 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
             rackTiles[row][col] = tile;
         } else {
             int emptyIdx = -1;
-            int searchLimit = std::min(maxCols, std::max(static_cast<int>(rackTiles[row].size()), col + 1));
-            for (int i = col + 1; i < searchLimit; ++i) {
-                if (i >= static_cast<int>(rackTiles[row].size())) {
+            int currentSize = static_cast<int>(rackTiles[row].size());
+            int searchLimit = std::min(maxCols, std::max(currentSize, col + 1));
+
+            for (int i = col + 1; i < searchLimit; i++) {
+                if (i >= currentSize) {
                     emptyIdx = i;
                     break;
                 }
@@ -1762,17 +1766,58 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
             }
 
             if (emptyIdx != -1) {
-                if (emptyIdx >= static_cast<int>(rackTiles[row].size())) {
+                if (emptyIdx >= currentSize) {
                     rackTiles[row].resize(emptyIdx + 1, std::nullopt);
+                    currentSize = emptyIdx + 1;
                 }
-                for (int i = emptyIdx; i > col; --i) {
+
+                for (int i = emptyIdx; i > col; i--) {
                     rackTiles[row][i] = rackTiles[row][i - 1];
                 }
                 rackTiles[row][col] = tile;
             } else {
-                rackTiles[row].insert(rackTiles[row].begin() + col, std::make_optional(tile));
-                if (static_cast<int>(rackTiles[row].size()) > maxCols) {
-                    rackTiles[row].pop_back();
+                // no space on the right, check left
+                int emptyLeft = -1;
+                for (int i = col - 1; i >= 0; i--) {
+                    if (!rackTiles[row][i].has_value()) {
+                        emptyLeft = i;
+                        break;
+                    }
+                }
+
+                if (emptyLeft != -1) {
+                    for (int i = emptyLeft; i < col; i++) {
+                        rackTiles[row][i] = rackTiles[row][i + 1];
+                    }
+                    rackTiles[row][col] = tile;
+                } else {
+                    rummikub::common::Tile displacedTile = *rackTiles[row][col];
+                    bool placedDisplaced = false;
+
+                    for (int r = 0; r < rackRows && !placedDisplaced; r++) {
+                        if (r == row) continue;
+
+                        int otherRowSize = static_cast<int>(rackTiles[r].size());
+                        int otherRowLimit = std::min(maxCols, otherRowSize);
+
+                        // look for free slots
+                        for (int c = 0; c < otherRowLimit; c++) {
+                            if (c < otherRowSize && !rackTiles[r][c].has_value()) {
+                                rackTiles[r][c] = displacedTile;
+                                placedDisplaced = true;
+                                break;
+                            }
+                        }
+
+                        // if no empty slots but row can grow
+                        if (!placedDisplaced && otherRowSize < maxCols) {
+                            rackTiles[r].resize(otherRowSize + 1, std::nullopt);
+                            rackTiles[r][otherRowSize] = displacedTile;
+                            placedDisplaced = true;
+                        }
+                    }
+
+                    rackTiles[row][col] = tile;
                 }
             }
         }
