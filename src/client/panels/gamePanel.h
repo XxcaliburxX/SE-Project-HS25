@@ -147,8 +147,10 @@ class GamePanel : public Panel {
         int findRightSet(const std::vector<RowTs>& rowSets, int col) const;
         void adjustRowTs(std::vector<RowTs>& rowSets) const;
 
+        int getRowMaxCol(const std::vector<RowTs>& rowSets) const;
+
         void removeTile(int setIdx, int indexInTs);
-        void placeTile(int row, int col, const rummikub::common::Tile& tile);
+        bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);

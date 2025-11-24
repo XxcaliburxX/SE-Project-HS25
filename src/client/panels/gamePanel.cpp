@@ -1473,6 +1473,19 @@ void GamePanel::adjustRowTs(std::vector<RowTs>& rowSets) const {
     }
 }
 
+int GamePanel::getRowMaxCol(const std::vector<RowTs>& rowSets) const {
+    int maxCol = -1;
+
+    for (const auto &ts : rowSets) {
+        if (ts.tiles.empty()) continue;
+        int endCol = ts.startCol + static_cast<int>(ts.tiles.size()) - 1;
+        if (endCol > maxCol) maxCol = endCol;
+    }
+
+    return maxCol;
+}
+
+
 void GamePanel::removeTile(int setIdx, int indexInTs) {
     if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
     if (indexInTs < 0 || indexInTs >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
@@ -1512,8 +1525,8 @@ void GamePanel::removeTile(int setIdx, int indexInTs) {
     sortTableSets(tableSets);
 }
 
-void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
-    if (row < 0 || row >= rows) return;
+bool GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
+    if (row < 0 || row >= rows) return false;
     if (col < 0) col = 0;
 
     ensureSpace(col + 3);
@@ -1560,13 +1573,56 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
         }
 
         adjustRowTs(rowSets);
+
+        int lastCol = getRowMaxCol(rowSets);
+
+        if (lastCol >= cols) {
+            int oldCols = cols;
+
+            ensureSpace(lastCol);
+
+            if (cols > oldCols && lastCol < cols) {
+
+            } else if (lastCol >= cols) {
+                int maxAllowed = cols - 1;
+                int overflow = lastCol - maxAllowed;
+
+                int minStartCol = std::numeric_limits<int>::max();
+
+                for (const auto& ts : rowSets) {
+                    if (!ts.tiles.empty() && ts.startCol < minStartCol) {
+                        minStartCol = ts.startCol;
+                    }
+                }
+
+                if (minStartCol == std::numeric_limits<int>::max()) {
+                    minStartCol = 0;
+                }
+
+                int shift = std::min(overflow, minStartCol);
+
+                if (shift > 0) {
+                    for (auto& ts : rowSets) {
+                        ts.startCol -= shift;
+                    }
+                    lastCol = getRowMaxCol(rowSets);
+                }
+
+                if (lastCol >= cols) {
+                    uiController.setNotificationColor(sf::Color::Red);
+                    uiController.displayNotification("Not enough space in row!");
+                    return false;
+                }
+            }
+        }
+
         rebuildTable(row, rowSets);
         ensureSpace(col + 1);
         shrinkSpace();
         sortTableSets(tableSets);
         createShockwave(row, col, tile.color);
         sendTableState();
-        return;
+        return true;
     }
 
     // scenario 2: slot is occupied, split between left, middle and right table set
@@ -1614,12 +1670,57 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     }
 
     adjustRowTs(newRowSets);
+
+    int lastCol = getRowMaxCol(newRowSets);
+
+    if (lastCol >= cols) {
+        int oldCols = cols;
+
+        ensureSpace(lastCol);
+
+        if (cols > oldCols && lastCol < cols) {
+
+        } else if (lastCol >= cols) {
+            int maxAllowed = cols - 1;
+            int overflow = lastCol - maxAllowed;
+
+            int minStartCol = std::numeric_limits<int>::max();
+
+            for (const auto& ts : newRowSets) {
+                if (!ts.tiles.empty() && ts.startCol < minStartCol) {
+                    minStartCol = ts.startCol;
+                }
+            }
+
+            if (minStartCol == std::numeric_limits<int>::max()) {
+                minStartCol = 0;
+            }
+
+            int shift = std::min(overflow, minStartCol);
+
+            if (shift > 0) {
+                for (auto& ts : newRowSets) {
+                    ts.startCol -= shift;
+                }
+                lastCol = getRowMaxCol(newRowSets);
+            }
+
+            if (lastCol >= cols) {
+                uiController.setNotificationColor(sf::Color::Red);
+                uiController.displayNotification("Not enough space in row!");
+                return false;
+            }
+        }
+    }
+
+
     rebuildTable(row, newRowSets);
     ensureSpace(col + 1);
     shrinkSpace();
     sortTableSets(tableSets);
     createShockwave(row, col, tile.color);
     sendTableState();
+    return true;
 }
 
 void GamePanel::removeRackTile(int row, int col) {
@@ -2110,7 +2211,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                            placeTile(movingPrevRow, movingPrevCol, movingTile);
+                            (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
                         } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
                             int currPrevCol = movingPrevRackCol;
                             if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
@@ -2128,9 +2229,27 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         int row = std::clamp(nearestSlot.x, 0, rows - 1);
                         int col = std::max(0, nearestSlot.y);
 
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+                        if (!placeTile(row, col, movingTile)) {
+                            // return tile to origin
+                            if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                        placeTile(row, col, movingTile);
+                                (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
+                            } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
+                                int currPrevCol = movingPrevRackCol;
+                                if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
+
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
+                                placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
+                            } else {
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+
+                                placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
+                            }
+                        } else {
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+                        }
                     }
 
                 } else if (rackSquare.contains(spriteCenter)) {
@@ -2146,7 +2265,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                        placeTile(movingPrevRow, movingPrevCol, movingTile);
+                        (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
                     } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
                         int currPrevCol = movingPrevRackCol;
                         if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
