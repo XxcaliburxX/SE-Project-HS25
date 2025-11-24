@@ -11,7 +11,7 @@ RuleEngine::RuleEngine(int minMeldPoints, bool extremeMode)
 
 RuleEngine::~RuleEngine() {}
 
-bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<TableSet>& proposedSets) const {
+bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& proposedSets) const {
     // Checks if all proposed sets are valid
     for (const auto& set : proposedSets) {
         if (!isValidRun(set) && !isValidGroup(set)) {
@@ -35,7 +35,7 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
 }
 
 // Validate each set on the table
-bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<TableSet>& table) const { 
+bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table) const { 
     for (size_t i = 0; i < table.size(); ++i) {
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";
@@ -52,9 +52,9 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
     return true;
 }
 
-bool RuleEngine::isValidRun(const TableSet& set) const {
-    // Assuming TableSet has getTiles() method
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
+bool RuleEngine::isValidRun(const rummikub::common::TableSet& set) const {
+    // Assuming rummikub::common::TableSet has tiles() method
+    std::vector<rummikub::common::Tile> tiles = set.tiles;
     
     if (tiles.size() < 3 || tiles.size() > 13) {
         return false;
@@ -95,8 +95,8 @@ bool RuleEngine::isValidRun(const TableSet& set) const {
     return true;
 }
 
-bool RuleEngine::isValidGroup(const TableSet& set) const {
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
+bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
+    std::vector<rummikub::common::Tile> tiles = set.tiles;
     
     if (tiles.size() < 3 || tiles.size() > 4) {
         return false;
@@ -154,9 +154,9 @@ void RuleEngine::applySpecialTileRules() {
 
 // Private helper methods¨
 // TODO: Issues with empty sets!
-int RuleEngine::calculateSetPoints(const TableSet& set) const {
+int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const {
     int points = 0;
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
+    std::vector<rummikub::common::Tile> tiles = set.tiles;
     for (const auto& tile : tiles) {
         // Use the value field directly, or number for regular tiles
         if (tile.isJoker || tile.specialType != rummikub::common::SpecialType::NONE) {
@@ -168,12 +168,12 @@ int RuleEngine::calculateSetPoints(const TableSet& set) const {
     return points;
 }
 
-bool RuleEngine::checkNoDuplicateTiles(const std::vector<TableSet>& table) const {
+bool RuleEngine::checkNoDuplicateTiles(const std::vector<rummikub::common::TableSet>& table) const {
     std::vector<rummikub::common::Tile> allTiles;
     
     // Collect all tiles from table
     for (const auto& set : table) {
-        std::vector<rummikub::common::Tile> setTiles = set.getTiles();
+        std::vector<rummikub::common::Tile> setTiles = set.tiles;
         allTiles.insert(allTiles.end(), setTiles.begin(), setTiles.end());
     }
     

@@ -1,8 +1,8 @@
 #pragma once
 
-#include <SFML/Network.hpp>
+// #include <SFML/Network.hpp>
 #include <string>
-#include <turnSnapshot.h>
+#include "server/turnSnapshot.h"
 #include "common/tile.h"
 #include "common/tableSet.h"
 
