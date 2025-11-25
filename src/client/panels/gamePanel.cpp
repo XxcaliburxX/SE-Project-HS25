@@ -29,22 +29,22 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
         uiController.switchToPanel("title");
     }, uiController);
 
-    sortNumberButton = std::make_unique<Button>(1745, 850, 290, 100, sf::Vector2f(0,0),
+    sortNumberButton = std::make_unique<Button>(1753, 850, 290, 100, sf::Vector2f(0,0),
         "title_button.png", "pen-click.mp3", "Number", [&]() {
             sortRackByNumber();
         }, uiController);
 
-    sortColorButton = std::make_unique<Button>(1745, 980, 290, 100, sf::Vector2f(0,0),
+    sortColorButton = std::make_unique<Button>(1753, 980, 290, 100, sf::Vector2f(0,0),
         "title_button.png", "pen-click.mp3", "Color", [&]() {
             sortRackByColor();
         }, uiController);
 
-    endTurnButton = std::make_unique<Button>(1745, 610, 0, 0, sf::Vector2f(0.20,0.20),
+    endTurnButton = std::make_unique<Button>(1753, 610, 0, 0, sf::Vector2f(0.20,0.20),
         "checkmark.png", "pen-click.mp3", "", [&]() {
             this->onEndTurn();
         }, uiController);
 
-    resetTableButton = std::make_unique<Button>(1745, 400, 0, 0, sf::Vector2f(0.20,0.20),
+    resetTableButton = std::make_unique<Button>(1753, 400, 0, 0, sf::Vector2f(0.20,0.20),
         "return.png", "pen-click.mp3", "", [&]() {
             this->onResetTable();
         }, uiController);
@@ -71,17 +71,17 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     rackSlotHeight = slotSize;
     rackTileScale = 1.f;
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
-    rackMargin = 150.f;
+    rackMargin = 143.f;
 
     computeDimensions();
 
     turnIndicator.size = {280, 80};
-    sf::Vector2f indicatorCenter(1745, 80);
+    sf::Vector2f indicatorCenter(1753, 80);
     turnIndicator.position.x = indicatorCenter.x - turnIndicator.size.x * 0.5f;
     turnIndicator.position.y = indicatorCenter.y - turnIndicator.size.y * 0.5f;
 
     timerIndicator.size = {280, 80};
-    sf::Vector2f timeIndicatorCenter(1745, 200);
+    sf::Vector2f timeIndicatorCenter(1753, 200);
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
 }
@@ -752,7 +752,7 @@ float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
 }
 
 void GamePanel::drawBackground(sf::RenderWindow& window) {
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradient.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradientTiles.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -761,6 +761,10 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
 
 
         window.draw(sprite);
+
+        sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+        darken.setFillColor(sf::Color(0, 0, 0, 90));
+        window.draw(darken);
     }
 
     // draw table mat
@@ -782,7 +786,7 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
     }
 
     // draw rack mat
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("rack_mat.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("wooden_rackmat.png"))) {
         sf::Sprite sprite(*texture);
         float textureX = static_cast<float>(texture->getSize().x);
         float textureY = static_cast<float>(texture->getSize().y);
@@ -790,11 +794,11 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
 
-        sf::Vector2f targetSize(1240, 330);
+        sf::Vector2f targetSize(1252, 310);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
 
-        sprite.setPosition({962, 910});
+        sprite.setPosition({962, 920});
 
         window.draw(sprite);
     }
@@ -1204,7 +1208,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     if (!font) return;
 
     // draw avatar 1
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
         sf::Sprite sprite(*texture);
 
         float textureX = static_cast<float>(texture->getSize().x);
@@ -1212,7 +1216,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
+        sprite.setScale({0.25f, 0.25f});
         sprite.setPosition({180, 200});
 
         window.draw(sprite);
@@ -1234,12 +1238,12 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         // draw rack count
         sf::Text txt2(*font);
         txt2.setString("7");
-        txt2.setCharacterSize(80);
+        txt2.setCharacterSize(60);
 
         sf::FloatRect textBounds2 = txt2.getLocalBounds();
         txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
                textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
         txt2.setFillColor(sf::Color::Black);
         txt2.setOutlineColor(sf::Color::White);
         txt2.setOutlineThickness(3.f);
@@ -1247,7 +1251,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     }
 
     // draw avatar 2
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
         sf::Sprite sprite(*texture);
 
         float textureX = static_cast<float>(texture->getSize().x);
@@ -1255,7 +1259,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
+        sprite.setScale({0.25f, 0.25f});
         sprite.setPosition({180, 500});
 
         window.draw(sprite);
@@ -1277,12 +1281,12 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         // draw rack count
         sf::Text txt2(*font);
         txt2.setString("12");
-        txt2.setCharacterSize(80);
+        txt2.setCharacterSize(60);
 
         sf::FloatRect textBounds2 = txt2.getLocalBounds();
         txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
                textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
         txt2.setFillColor(sf::Color::Black);
         txt2.setOutlineColor(sf::Color::White);
         txt2.setOutlineThickness(3.f);
@@ -1290,7 +1294,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     }
 
     // draw avatar 3
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
         sf::Sprite sprite(*texture);
 
         float textureX = static_cast<float>(texture->getSize().x);
@@ -1298,7 +1302,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
+        sprite.setScale({0.25f, 0.25f});
         sprite.setPosition({180, 800});
 
         window.draw(sprite);
@@ -1320,12 +1324,12 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         // draw rack count
         sf::Text txt2(*font);
         txt2.setString("99");
-        txt2.setCharacterSize(80);
+        txt2.setCharacterSize(60);
 
         sf::FloatRect textBounds2 = txt2.getLocalBounds();
         txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
                textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
+        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
         txt2.setFillColor(sf::Color::Black);
         txt2.setOutlineColor(sf::Color::White);
         txt2.setOutlineThickness(3.f);
