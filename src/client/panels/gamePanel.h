@@ -4,6 +4,8 @@
 #include <vector>
 #include <string>
 #include <optional>
+#include <unordered_map>
+#include <unordered_set>
 
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
@@ -201,4 +203,26 @@ class GamePanel : public Panel {
         };
 
         std::vector<AvatarInfo> avatars;
+
+        struct RackAnimationSlot {
+            int row = 0;
+            int col = 0;
+            float start = 0.f;
+        };
+
+        bool rackAnimationActive = false;
+        float rackAnimationElapsed = 0.f;
+        float rackAnimationDuration = 0.f;
+        float rackAnimationStagger = 0.f;
+        float rackAnimationEndTime = 0.f;
+
+        std::vector<RackAnimationSlot> rackAnimationSlots;
+        std::unordered_map<int, float> rackAnimationStartTime;
+
+        void startRackAnimation();
+        float rackAnimationScale(int row, int col, float& out) const;
+        bool rackAnimationHasSlot(int row, int col) const;
+
+        int animationSoundId = -1;
+        std::unordered_set<int> animationSlotSoundPlayed;
 };
