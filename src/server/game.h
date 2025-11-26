@@ -13,17 +13,14 @@
 #include "common/tableSet.h"
 #include "common/tile.h"
 
-class RuleEngine;
-class TableSet;
-class Tile;
+#include "server/playerServerInfo.h"
+#include "server/ruleEngine.h"
+
 class AIManager;
-class PlayerServerInfo;
 
 class Game{
     public:
-        Game(std::vector<PlayerServerInfo> playerOrders, std::vector<Tile> tilePool, 
-            std::vector<TableSet> table, int currentPlayerId, int turnNumber, int roundNumber, long timerEnds, TurnSnapshot history,
-            RuleEngine* ruleEngine, AIManager* aiManager, long startedAt, long endedAt); // constructor
+        Game(std::vector<PlayerServerInfo> playerOrders, int currentPlayerId, AIManager* aiManager);//constructor
         ~Game(); // destructor
 
         // Operations
@@ -43,7 +40,7 @@ class Game{
     private:
         std::vector<PlayerServerInfo> playerOrders; // order of players in the game
         std::vector<Tile> tilePool; // pool of tiles available for drawing
-        std::vector<TableSet> table; // current state of the table
+        std::vector<rummikub::common::TableSet> table; // current state of the table
         int currentPlayerId; // id of the current player
         int turnNumber; // current turn number
         int roundNumber; // current round number
