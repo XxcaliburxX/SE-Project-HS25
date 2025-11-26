@@ -15,9 +15,6 @@
 #include "client/networkClient.h"
 #include <nlohmann/json.hpp>
 
-/* IDEAS (IGNORE):
- * - create tile pool and generate 13 random tiles from pool onto rack (tile id -> texture)
- */
 static constexpr int POS_MULT = 100000; // pos encoding
 static constexpr float ROW_DIST = 8.f;  // vertical padding multiplier
 static constexpr int BASE_COLS = 16;    // base table columns
@@ -47,6 +44,16 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     resetTableButton = std::make_unique<Button>(1753, 400, 0, 0, sf::Vector2f(0.20,0.20),
         "return.png", "pen-click.mp3", "", [&]() {
             this->onResetTable();
+        }, uiController);
+
+    resumeButton = std::make_unique<Button>(960, 450, 0, 0, sf::Vector2f(0.30,0.30),
+        "title_button.png", "pen-click.mp3", "Resume", [&]() {
+            this->togglePauseMenu();
+        }, uiController);
+
+    leaveButton = std::make_unique<Button>(960, 580, 0, 0, sf::Vector2f(0.30,0.30),
+        "title_button.png", "pen-click.mp3", "Leave", [&]() {
+            this->handlePauseMenuLeave();
         }, uiController);
 
     gridSize = sf::Vector2f(1200.f, 900.f);
@@ -132,11 +139,16 @@ void GamePanel::on_exit() {
 }
 
 void GamePanel::tick() {
-    returnButton->tick();
+    //returnButton->tick();
     sortNumberButton->tick();
     sortColorButton->tick();
     endTurnButton->tick();
     resetTableButton->tick();
+
+    if (pauseMenuOpen) {
+        resumeButton->tick();
+        leaveButton->tick();
+    }
 
     // update shockwaves
     for (auto it = shockwaves.begin(); it != shockwaves.end();) {
@@ -151,7 +163,15 @@ void GamePanel::tick() {
     }
 
     // update timer
-    float timeSeconds = timerClock.restart().asSeconds();
+    float timeSeconds;
+
+    if (serverPausedGame) {
+        timerClock.restart();
+        timeSeconds = 0.f;
+    } else {
+        timeSeconds = timerClock.restart().asSeconds();
+    }
+
     if (timerRunning && timerRemaining > 0.f) {
         timerRemaining = std::max(0.f, timerRemaining - timeSeconds);
         if (timerRemaining <= 0.f) {
@@ -206,6 +226,59 @@ void GamePanel::tick() {
 bool GamePanel::isPlayerTurn() {
     return uiController.getClientApp()->getLocalId() == currentPlayerIdTurn;
 }
+
+void GamePanel::setServerPausedGame(bool paused) {
+    if (paused == serverPausedGame) return;
+
+    serverPausedGame = paused;
+
+    timerClock.restart();
+}
+
+void GamePanel::togglePauseMenu() {
+    pauseMenuOpen = !pauseMenuOpen;
+}
+
+void GamePanel::handlePauseMenuLeave() {
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (nc->isConnected()) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
+        msg.payload = nlohmann::json::object();
+
+        try {
+            bool success = nc->sendMessage(msg);
+
+            if (success) {
+                uiController.setNotificationColor(sf::Color::Yellow);
+                uiController.displayNotification("Left lobby!");
+            } else {
+                uiController.setNotificationColor(sf::Color::Red);
+                uiController.displayNotification("Failed to send leave lobby");
+            }
+        } catch (const std::exception& e) {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification(std::string("Sending failed: ") + e.what());
+        }
+
+        uiController.switchToPanel("lobbylist");
+    } else {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+
+        uiController.switchToPanel("title");
+    }
+
+    pauseMenuOpen = false;
+}
+
 
 void GamePanel::onEndTurn() {
     if (!isPlayerTurn()) {
@@ -1337,6 +1410,52 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     }
 }
 
+void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    sf::Text txt(*font);
+    txt.setString("SERVER PAUSED GAME");
+    txt.setCharacterSize(100);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({960.f, 540.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(8.f);
+    window.draw(txt);
+}
+
+void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    sf::Text txt(*font);
+    txt.setString("Paused");
+    txt.setCharacterSize(80);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({960.f, 100.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+    window.draw(txt);
+
+    resumeButton->draw(window);
+    leaveButton->draw(window);
+}
 
 
 void GamePanel::draw(sf::RenderWindow& window) {
@@ -1344,7 +1463,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     drawBackground(window);
 
-    returnButton->draw(window);
+    //returnButton->draw(window);
     sortNumberButton->draw(window);
     sortColorButton->draw(window);
     endTurnButton->draw(window);
@@ -1369,6 +1488,14 @@ void GamePanel::draw(sf::RenderWindow& window) {
     // draw moving tile
     if (moving && movingSprite.has_value()) {
         window.draw(*movingSprite);
+    }
+
+    if (serverPausedGame) {
+        drawServerPausedGame(window);
+    }
+
+    if (pauseMenuOpen) {
+        drawPauseMenu(window);
     }
 }
 
@@ -2117,6 +2244,22 @@ void GamePanel::createShockwave(int row, int col, rummikub::common::TileColor ti
 
 
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    if (event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->code == sf::Keyboard::Key::Escape) {
+                togglePauseMenu();
+            }
+        }
+    }
+
+    if (pauseMenuOpen) {
+        resumeButton->handle_event(event, window);
+        leaveButton->handle_event(event, window);
+        return;
+    }
+
+    if (serverPausedGame) return;
+
     if (event.is<sf::Event::MouseButtonPressed>()) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonPressed>()) {
             if (key->button == sf::Mouse::Button::Left) {
@@ -2342,7 +2485,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
         }
     }
 
-    returnButton->handle_event(event, window);
+    //returnButton->handle_event(event, window);
     sortNumberButton->handle_event(event, window);
     sortColorButton->handle_event(event, window);
     endTurnButton->handle_event(event, window);
