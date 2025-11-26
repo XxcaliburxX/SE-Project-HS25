@@ -1,6 +1,5 @@
 #include "common/message.h"
 #include "common/playerInfo.h"
-#include <gtest/gtest.h>
 #include <iostream>
 #include <nlohmann/json.hpp>
 
