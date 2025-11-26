@@ -35,9 +35,6 @@ void Panel2::draw(sf::RenderWindow& window) {
     text.setFillColor(sf::Color::Red);
     text.setPosition(sf::Vector2f(100,100));
     window.draw(text);
-
-    text.getGlobalBounds().size.x;
-    text.getGlobalBounds().size.y;
     
     //create a rectangle around the text
     sf::RectangleShape rect;
