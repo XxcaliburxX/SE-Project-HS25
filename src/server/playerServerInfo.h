@@ -42,7 +42,7 @@ class PlayerServerInfo {
         bool isConnected;
         bool isAI;
 
-    private:
+    
         int playerId;
         std::string playerName;
 

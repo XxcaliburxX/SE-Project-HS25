@@ -4,6 +4,7 @@
 #include "common/tableSet.h"
 #include "common/tile.h"
 #include "playerServerInfo.h"
+#include "turnSnapshot.h"
 
 // class TableSet;
 // class Tile;
@@ -16,8 +17,8 @@ class RuleEngine{
         ~RuleEngine(); 
 
         //Unsure about the arguments including rack
-        bool validateMeld(const std::vector<PlayerServerInfo>& rack, const std::vector<rummikub::common::TableSet>& proposedSets) const;
-        bool validateTable(const std::vector<PlayerServerInfo>& rack, const std::vector<rummikub::common::TableSet>& table) const;
+        bool validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const;
+        bool validateTable(const std::vector<PlayerServerInfo>& rack, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const;
         bool isValidRun(const rummikub::common::TableSet& set) const;
         bool isValidGroup(const rummikub::common::TableSet& set) const;
         bool computeScores();

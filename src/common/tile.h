@@ -53,4 +53,12 @@ namespace rummikub::common {
     j.at("value").get_to(t.value);
   }
 
+  inline bool operator<(Tile const& a, Tile const& b) {
+    return a.id < b.id;
+  }
+
+  inline bool operator==(Tile const& a, Tile const& b) {
+    return a.id == b.id;
+  }
+
 }

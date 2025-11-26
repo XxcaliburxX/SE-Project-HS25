@@ -5,6 +5,7 @@
 #include <nlohmann/json.hpp>
 #include "customTypes.h"
 #include "tile.h"
+#include <set>
 
 /* Defines the TableSet object that contains information about the group/run
  * to be able to apply the game rules. Also contains JSON helpers.
@@ -46,6 +47,20 @@ namespace rummikub::common {
     j.at("position").get_to(s.position);
     j.at("type").get_to(s.type);
     j.at("effect").get_to(s.effect);
+  }
+
+  //checks if two TableSets have the same tiles (regardless of order) with the same IDs
+  inline bool has_same_tiles(const TableSet& a, const TableSet& b) {
+    if (a.tiles.size() != b.tiles.size()) return false;
+    std::set<std::string> a_tile_ids;
+    std::set<std::string> b_tile_ids;
+    for (const auto& tile : a.tiles) {
+      a_tile_ids.insert(tile.id);
+    }
+    for (const auto& tile : b.tiles) {
+      b_tile_ids.insert(tile.id);
+    }
+    return a_tile_ids == b_tile_ids;
   }
 
 }
