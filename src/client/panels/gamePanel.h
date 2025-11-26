@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 #include <optional>
 
 #include "client/panels/panel.h"
@@ -188,7 +189,16 @@ class GamePanel : public Panel {
             sf::Color color = sf::Color::White;
         };
 
-    std::vector<Shockwave> shockwaves;
+        std::vector<Shockwave> shockwaves;
 
-    void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+        void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+
+        struct AvatarInfo {
+            int id = -1;
+            std::string username;
+            int rackCount = 0;
+            std::string textureName = "avatar2.png";
+        };
+
+        std::vector<AvatarInfo> avatars;
 };

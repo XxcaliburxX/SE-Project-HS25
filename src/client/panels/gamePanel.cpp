@@ -19,6 +19,7 @@ static constexpr int POS_MULT = 100000; // pos encoding
 static constexpr float ROW_DIST = 8.f;  // vertical padding multiplier
 static constexpr int BASE_COLS = 16;    // base table columns
 static constexpr int BASE_ROWS = 6;     // base table rows
+static constexpr std::size_t MAX_AVATARS = 5;
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
@@ -91,6 +92,15 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     sf::Vector2f timeIndicatorCenter(1753, 200);
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
+
+    // TODO: hardcode avatars for now, implement after lobby panel is done
+    avatars = {
+        {1, "Flipi03", 7},
+        {2, "Rici666615", 12},
+        {3, "Jeff", 99},
+        {4, "Player4", 14},
+        //{5, "Player5", 11},
+    };
 }
 
 GamePanel::~GamePanel() = default;
@@ -1280,51 +1290,58 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
-    // draw avatar 1
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
-        sf::Sprite sprite(*texture);
+    const std::size_t n = std::min(avatars.size(), MAX_AVATARS);
+    if (n == 0) return;
 
-        float textureX = static_cast<float>(texture->getSize().x);
-        float textureY = static_cast<float>(texture->getSize().y);
+    const float x = 180.f;
+    const float topY = 200.f;
+    const float bottomY = 800.f;
 
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.25f, 0.25f});
-        sprite.setPosition({180, 200});
+    const float height = bottomY - topY;
+    const float step = (n <= 1) ? 0.f : (height / static_cast<float>(n - 1));
 
-        window.draw(sprite);
+    float scaleFactor = step / 300.f;
+    scaleFactor = std::clamp(scaleFactor, 0.5f, 1.0f);
 
-        // draw username
-        sf::Text txt(*font);
-        txt.setString("Flipi03");
-        txt.setCharacterSize(50);
+    const float baseAvatarScale = 0.25f;
+    const float avatarScale = baseAvatarScale * scaleFactor;
 
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
+    const int usernameSize = std::max(22, static_cast<int>(std::round(50.f * scaleFactor)));
+    const int rackCountSize = std::max(28, static_cast<int>(std::round(60.f * scaleFactor)));
 
-        // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("7");
-        txt2.setCharacterSize(60);
+    const float usernameOffset = 135.f * scaleFactor;
+    const float rackCountOffset = 52.f * scaleFactor;
 
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
+    const float outlineThickness = std::max(2.f, 3.f * scaleFactor);
+
+    const sf::Texture* refTexture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"));
+    if (!refTexture) return;
+
+    float avatarHalfHeight = (static_cast<float>(refTexture->getSize().y) * avatarScale) * 0.5f;
+
+    const float containerTop = topY - 135.f - (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
+    const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
+
+    const float groupTop = topY - usernameOffset - avatarHalfHeight;
+    const float groupBottom = (topY + step * (static_cast<float>(n - 1))) + rackCountOffset + avatarHalfHeight;
+
+    const float containerMid = (containerTop + containerBottom) * 0.5f;
+    const float groupMid = (groupTop + groupBottom) * 0.5f;
+
+    float yShift = containerMid - groupMid;
+
+    if (n >= 4) {
+        const float t = (static_cast<float>(n) - 3.f) / (5.f - 3.f);
+        yShift -= 50.f * std::clamp(t, 0.f, 1.f);
     }
 
-    // draw avatar 2
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
+    for (std::size_t i = 0; i < n; i++) {
+        const AvatarInfo& currAvatar = avatars[i];
+        const float y = (topY + step * static_cast<float>(i)) + yShift;
+
+        const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currAvatar.textureName));
+        if (!texture) return;
+
         sf::Sprite sprite(*texture);
 
         float textureX = static_cast<float>(texture->getSize().x);
@@ -1332,81 +1349,40 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.25f, 0.25f});
-        sprite.setPosition({180, 500});
+        sprite.setScale({avatarScale, avatarScale});
+        sprite.setPosition({x, y});
 
         window.draw(sprite);
 
         // draw username
-        sf::Text txt(*font);
-        txt.setString("Rici666615");
-        txt.setCharacterSize(50);
+        sf::Text nameTxt(*font);
+        nameTxt.setString(currAvatar.username);
+        nameTxt.setCharacterSize(usernameSize);
 
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+        sf::FloatRect textBounds = nameTxt.getLocalBounds();
+        nameTxt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
                textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
+        nameTxt.setPosition({x, y - usernameOffset});
+        nameTxt.setFillColor(sf::Color::Black);
+
+        const bool isTurn = (currAvatar.id == currentPlayerIdTurn);
+        nameTxt.setOutlineColor(isTurn ? sf::Color::Green : sf::Color::White);
+        nameTxt.setOutlineThickness(outlineThickness);
+        window.draw(nameTxt);
 
         // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("12");
-        txt2.setCharacterSize(60);
+        sf::Text rackTxt(*font);
+        rackTxt.setString(std::to_string(currAvatar.rackCount));
+        rackTxt.setCharacterSize(rackCountSize);
 
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
-    }
-
-    // draw avatar 3
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"))) {
-        sf::Sprite sprite(*texture);
-
-        float textureX = static_cast<float>(texture->getSize().x);
-        float textureY = static_cast<float>(texture->getSize().y);
-
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.25f, 0.25f});
-        sprite.setPosition({180, 800});
-
-        window.draw(sprite);
-
-        // draw username
-        sf::Text txt(*font);
-        txt.setString("Jeff");
-        txt.setCharacterSize(50);
-
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
-
-        // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("99");
-        txt2.setCharacterSize(60);
-
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 52.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
+        sf::FloatRect rackTextBounds = rackTxt.getLocalBounds();
+        rackTxt.setOrigin({rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
+               rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
+        rackTxt.setPosition({x, y + rackCountOffset});
+        rackTxt.setFillColor(sf::Color::Black);
+        rackTxt.setOutlineColor(sf::Color::White);
+        rackTxt.setOutlineThickness(outlineThickness);
+        window.draw(rackTxt);
     }
 }
 
