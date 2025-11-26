@@ -58,6 +58,17 @@ CPMAddPackage(
     VERSION 1.0.0
 )
 
+# testing
+enable_testing()
+
+CPMAddPackage(
+    NAME googletest
+    GITHUB_REPOSITORY google/googletest
+    GIT_TAG v1.15.0           # or another tag you like
+    OPTIONS
+        "INSTALL_GTEST OFF"   # optional, avoids install targets
+)
+
 
 # ================================
 # Executables
@@ -85,12 +96,31 @@ add_executable(server ${SERVER_SOURCES})
 target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(server PRIVATE sockpp)
 
-# test
-file(GLOB_RECURSE TEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/*.cpp")
-add_executable(test ${TEST_SOURCES})
-# Link nlohmann_json and sockpp to server
-target_link_libraries(test PRIVATE nlohmann_json::nlohmann_json)
-target_link_libraries(test PRIVATE sockpp)
+
+
+# manual test (existing one with prints and its own main)
+file(GLOB_RECURSE MANUAL_TEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/test_*.cpp")
+add_executable(manual_tests ${MANUAL_TEST_SOURCES})
+target_link_libraries(manual_tests PRIVATE
+    nlohmann_json::nlohmann_json
+    sockpp
+    CommonLib
+)
+
+# gtest-based tests: files that contain TEST(..) but NO main()
+file(GLOB_RECURSE GTEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/gtest_*.cpp")
+add_executable(rummikub_tests_exec ${GTEST_SOURCES})
+target_link_libraries(rummikub_tests_exec PRIVATE
+    nlohmann_json::nlohmann_json
+    sockpp
+    CommonLib
+    GTest::gtest_main
+)
+
+add_test(NAME rummikub_tests COMMAND rummikub_tests_exec)
+
+
+
 
 # Common library (header only)
 add_library(CommonLib INTERFACE)
@@ -99,7 +129,7 @@ target_include_directories(CommonLib INTERFACE ${CMAKE_SOURCE_DIR}/src)
 # Link common to executables that need it
 target_link_libraries(client PRIVATE CommonLib)
 target_link_libraries(server PRIVATE CommonLib)
-target_link_libraries(test PRIVATE CommonLib)
+target_link_libraries(rummikub_tests_exec PRIVATE CommonLib)
 
 # Pthread (for Linux)
 target_link_libraries(server PRIVATE pthread)
