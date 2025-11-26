@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 #include <optional>
 
 #include "client/panels/panel.h"
@@ -27,6 +28,10 @@ class GamePanel : public Panel {
         void on_exit() override;
 
         void setCurrentTurn(int t) {currentTurn = t;}
+        void setCurrentPlayerTurn(int id) {currentPlayerIdTurn = id;}
+
+        void setServerPausedGame(bool paused);
+        bool isServerPausedGame() const {return serverPausedGame;}
 
     private:
         std::unique_ptr<Button> returnButton;
@@ -34,6 +39,8 @@ class GamePanel : public Panel {
         std::unique_ptr<Button> sortColorButton;
         std::unique_ptr<Button> endTurnButton;
         std::unique_ptr<Button> resetTableButton;
+        std::unique_ptr<Button> resumeButton;
+        std::unique_ptr<Button> leaveButton;
 
         rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
 
@@ -47,12 +54,21 @@ class GamePanel : public Panel {
 
         bool isPlayerTurn();
 
+        bool serverPausedGame = false;
+
+        bool pauseMenuOpen = false;
+        void togglePauseMenu();
+        void handlePauseMenuLeave();
+
         void onEndTurn();
         void onResetTable();
         void onTimerEnded();
         bool sentTimerEnded = false;
 
         void sendTableState();
+
+        // TODO: add after game class is done
+        void onEndGame();
 
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
@@ -67,8 +83,6 @@ class GamePanel : public Panel {
         int lowTimerMusicId = -1;
         int gameMusicId = -1;
         void drawTimerIndicator(sf::RenderWindow& window);
-
-        void drawAvatars(sf::RenderWindow& window);
 
         int rackRows = 2;
         int rackCols = 10;
@@ -96,7 +110,6 @@ class GamePanel : public Panel {
         float rackSlotWidth = slotSize;
         float rackSlotHeight = slotSize;
         float rackTileScale = 1.f;
-
 
         bool moving = false;
         bool movingFromTable = false;
@@ -138,6 +151,9 @@ class GamePanel : public Panel {
         void drawTable(sf::RenderWindow& window);
         void drawRack(sf::RenderWindow& window);
         void drawHighlight(sf::RenderWindow& window);
+        void drawAvatars(sf::RenderWindow& window);
+        void drawServerPausedGame(sf::RenderWindow& window);
+        void drawPauseMenu(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
         void rebuildTable(int row, const std::vector<RowTs>& rowSets);
@@ -173,7 +189,16 @@ class GamePanel : public Panel {
             sf::Color color = sf::Color::White;
         };
 
-    std::vector<Shockwave> shockwaves;
+        std::vector<Shockwave> shockwaves;
 
-    void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+        void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+
+        struct AvatarInfo {
+            int id = -1;
+            std::string username;
+            int rackCount = 0;
+            std::string textureName = "avatar2.png";
+        };
+
+        std::vector<AvatarInfo> avatars;
 };
