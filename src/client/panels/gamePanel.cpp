@@ -23,37 +23,37 @@ static constexpr std::size_t MAX_AVATARS = 5;
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
-        "title_button.png", "pen-click.mp3", "Return", [&]() {
+        "title_button.png", "ui-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
 
     sortNumberButton = std::make_unique<Button>(1753, 850, 290, 100, sf::Vector2f(0,0),
-        "title_button.png", "pen-click.mp3", "Number", [&]() {
+        "title_button.png", "ui-click.mp3", "Number", [&]() {
             sortRackByNumber();
         }, uiController);
 
     sortColorButton = std::make_unique<Button>(1753, 980, 290, 100, sf::Vector2f(0,0),
-        "title_button.png", "pen-click.mp3", "Color", [&]() {
+        "title_button.png", "ui-click.mp3", "Color", [&]() {
             sortRackByColor();
         }, uiController);
 
     endTurnButton = std::make_unique<Button>(1753, 610, 0, 0, sf::Vector2f(0.20,0.20),
-        "checkmark.png", "pen-click.mp3", "", [&]() {
+        "checkmark.png", "ui-click.mp3", "", [&]() {
             this->onEndTurn();
         }, uiController);
 
     resetTableButton = std::make_unique<Button>(1753, 400, 0, 0, sf::Vector2f(0.20,0.20),
-        "return.png", "pen-click.mp3", "", [&]() {
+        "return.png", "ui-click.mp3", "", [&]() {
             this->onResetTable();
         }, uiController);
 
     resumeButton = std::make_unique<Button>(960, 450, 0, 0, sf::Vector2f(0.30,0.30),
-        "title_button.png", "pen-click.mp3", "Resume", [&]() {
+        "title_button.png", "ui-click.mp3", "Resume", [&]() {
             this->togglePauseMenu();
         }, uiController);
 
     leaveButton = std::make_unique<Button>(960, 580, 0, 0, sf::Vector2f(0.30,0.30),
-        "title_button.png", "pen-click.mp3", "Leave", [&]() {
+        "title_button.png", "ui-click.mp3", "Leave", [&]() {
             this->handlePauseMenuLeave();
         }, uiController);
 
@@ -114,6 +114,7 @@ void GamePanel::on_enter() {
 
     lowTimerMusicId = uiController.soundManager.getIdFromFilename("lowTimer.mp3");
     gameMusicId = uiController.soundManager.getIdFromFilename("gameMusic.mp3");
+    animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
 
     lowTimerActive = false;
     blinkOn = false;
@@ -142,22 +143,28 @@ void GamePanel::on_enter() {
     timerClock.restart();
     timerRunning = true;
     sentTimerEnded = false;
+
+    startRackAnimation();
 }
 
 void GamePanel::on_exit() {
     std::cout << "Exiting GamePanel" << std::endl;
 }
 
-void GamePanel::tick() {
-    //returnButton->tick();
-    sortNumberButton->tick();
-    sortColorButton->tick();
-    endTurnButton->tick();
-    resetTableButton->tick();
+static int rackKey(int row, int col) {
+    return (row << 16) ^ col;
+}
 
+void GamePanel::tick() {
     if (pauseMenuOpen) {
         resumeButton->tick();
         leaveButton->tick();
+    } else if (!serverPausedGame && !rackAnimationActive) {
+        //returnButton->tick();
+        sortNumberButton->tick();
+        sortColorButton->tick();
+        endTurnButton->tick();
+        resetTableButton->tick();
     }
 
     // update shockwaves
@@ -231,6 +238,28 @@ void GamePanel::tick() {
     }
 
     computeDimensions();
+
+    if (rackAnimationActive) {
+        if (!serverPausedGame) {
+            rackAnimationElapsed += timeSeconds;
+        }
+
+        for (const auto& rs : rackAnimationSlots) {
+            int key = rackKey(rs.row, rs.col);
+
+            if (rackAnimationElapsed - rs.start >= rackAnimationDuration) {
+                if (animationSlotSoundPlayed.insert(key).second) {
+                    uiController.soundManager.play(animationSoundId);
+                }
+            }
+        }
+
+        if (rackAnimationElapsed >= rackAnimationEndTime) {
+            rackAnimationActive = false;
+            rackAnimationStartTime.clear();
+            rackAnimationSlots.clear();
+        }
+    }
 }
 
 bool GamePanel::isPlayerTurn() {
@@ -287,6 +316,92 @@ void GamePanel::handlePauseMenuLeave() {
     }
 
     pauseMenuOpen = false;
+}
+
+bool GamePanel::rackAnimationHasSlot(int row, int col) const {
+    return rackAnimationStartTime.find(rackKey(row, col)) != rackAnimationStartTime.end();
+}
+
+void GamePanel::startRackAnimation() {
+    rackAnimationSlots.clear();
+    rackAnimationStartTime.clear();
+    animationSlotSoundPlayed.clear();
+
+    // find occupied rack slots
+    for (int r = 0; r < rackRows; r++) {
+        for (int c = 0; c < static_cast<int>(rackTiles[r].size()); c++) {
+            if (rackTiles[r][c].has_value()) {
+                rackAnimationSlots.push_back({r, c, 0.f});
+            }
+        }
+    }
+
+    std::sort(rackAnimationSlots.begin(), rackAnimationSlots.end(),
+        [](const RackAnimationSlot& a, const RackAnimationSlot& b) {
+            if (a.row != b.row) return a.row < b.row;
+            return a.col < b.col;
+    });
+
+    rackAnimationDuration = 0.3f;
+    rackAnimationStagger = rackAnimationDuration * 0.5f;
+
+    float t = 0.f;
+
+    // first row
+    int countRow0 = 0;
+    for (auto& rs : rackAnimationSlots) {
+        if (rs.row != 0) continue;
+        rs.start = t;
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+        t += rackAnimationStagger;
+        countRow0++;
+    }
+
+    if (countRow0 > 0) {
+        float lastRowStart = (static_cast<float>(countRow0) - 1) * rackAnimationStagger;
+        t = lastRowStart + 0.5f * rackAnimationDuration;
+    } else {
+        t = 0.f;
+    }
+
+    // second row
+    for (auto& rs : rackAnimationSlots) {
+        if (rs.row == 0) continue;
+        rs.start = t;
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+        t += rackAnimationStagger;
+    }
+
+    rackAnimationElapsed = 0.f;
+    rackAnimationActive = !rackAnimationSlots.empty();
+    rackAnimationEndTime = (rackAnimationSlots.empty() ? 0.f : (t + rackAnimationDuration));
+}
+
+float GamePanel::rackAnimationScale(int row, int col, float& out) const {
+    out = 1.f;
+
+    auto it = rackAnimationStartTime.find(rackKey(row, col));
+    if (!rackAnimationActive || it == rackAnimationStartTime.end()) {
+        return 1.f;
+    }
+
+    float start = it->second;
+    float time = rackAnimationElapsed - start;
+
+    if (time < 0.f) {
+        out = 0.f;
+        return 0.f;
+    }
+
+    float p = std::clamp(time / rackAnimationDuration, 0.f, 1.f);
+
+    float easeOut = 1.f - std::pow(1.f - p, 3.f);
+
+    float scaleMul = 0.05f + 0.95f * easeOut;
+
+    out = std::clamp(p * 1.2f, 0.f, 1.f);
+
+    return scaleMul;
 }
 
 
@@ -1054,7 +1169,25 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
 
             sf::Sprite tileSprite(*texture);
             float currScale = adjustRackTileScale(texture);
+
+            float alpha = 1.f;
+            float mul = rackAnimationScale(r, c, alpha);
+
+            if (rackAnimationActive && rackAnimationHasSlot(r, c) && alpha <= 0.f) {
+                continue;
+            }
+
+            currScale *= mul;
+
             tileSprite.setScale({currScale, currScale});
+
+            if (rackAnimationActive && rackAnimationHasSlot(r, c)) {
+                sf::Color col = sf::Color::White;
+                col.a = static_cast<std::uint8_t>(std::round(alpha * 255.f));
+                tileSprite.setColor(col);
+            } else {
+                tileSprite.setColor(sf::Color::White);
+            }
 
             sf::FloatRect spriteGb = tileSprite.getGlobalBounds();
 
@@ -1418,12 +1551,12 @@ void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
 
     sf::Text txt(*font);
     txt.setString("Paused");
-    txt.setCharacterSize(80);
+    txt.setCharacterSize(100);
 
     sf::FloatRect textBounds = txt.getLocalBounds();
     txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
            textBounds.position.y + textBounds.size.y / 2.f});
-    txt.setPosition({960.f, 100.f});
+    txt.setPosition({960.f, 300.f});
     txt.setFillColor(sf::Color::Black);
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(5.f);
@@ -2223,6 +2356,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Escape) {
+                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
                 togglePauseMenu();
             }
         }
@@ -2234,7 +2368,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
         return;
     }
 
-    if (serverPausedGame) return;
+    if (serverPausedGame || rackAnimationActive) return;
 
     if (event.is<sf::Event::MouseButtonPressed>()) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonPressed>()) {
@@ -2384,11 +2518,11 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                             int currPrevCol = movingPrevRackCol;
                             if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
-                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                             placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                         } else {
-                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                             placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                         }
@@ -2407,11 +2541,11 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                                 int currPrevCol = movingPrevRackCol;
                                 if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
-                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                                 placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                             } else {
-                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                                 placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                             }
@@ -2425,7 +2559,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     int row = std::clamp(nearestSlot.x, 0, rackRows - 1);
                     int col = std::max(0, nearestSlot.y);
 
-                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                     placeRackTile(row, col, movingTile);
                 } else {
@@ -2438,11 +2572,11 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         int currPrevCol = movingPrevRackCol;
                         if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                         placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                     } else {
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                         placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                     }

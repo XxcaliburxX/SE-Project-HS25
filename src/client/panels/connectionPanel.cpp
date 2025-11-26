@@ -15,12 +15,12 @@ using rummikub::common::Message;
 
 ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiController) {
     connectButton = std::make_unique<Button>(960, 872, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect", [&]() {
+        "ui-click.mp3", "Connect", [&]() {
             if (!isConnecting) handleConnect();
     }, uiController);
 
     backButton = std::make_unique<Button>(960, 1002, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Back", [&]() {
+        "ui-click.mp3", "Back", [&]() {
             NetworkClient* nc = uiController.getNetworkClient();
 
             if (nc) {

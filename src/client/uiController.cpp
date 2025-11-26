@@ -230,7 +230,7 @@ void UiController::drawNotification(sf::RenderWindow& window) {
     if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString(notificationText);
-        text.setCharacterSize(50); // in pixels, not points!
+        text.setCharacterSize(70); // in pixels, not points!
         text.setFillColor(notificationColor);
 
         sf::FloatRect textBounds = text.getLocalBounds();
@@ -244,6 +244,10 @@ void UiController::drawNotification(sf::RenderWindow& window) {
         sf::Color c = text.getFillColor();
         c.a = static_cast<uint8_t>(alpha);
         text.setFillColor(c);
+        sf::Color cOut = sf::Color::Black;
+        cOut.a = static_cast<uint8_t>(alpha);
+        text.setOutlineColor(cOut);
+        text.setOutlineThickness(5.f);
 
         window.draw(text);
     }

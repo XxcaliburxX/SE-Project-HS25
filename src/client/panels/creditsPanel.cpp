@@ -209,12 +209,12 @@ size_t num_animations = sizeof(animations) / sizeof(animations[0]);
 CreditsPanel::CreditsPanel(UiController& uiController)
     : Panel(uiController) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Return", [&]() {
+        "ui-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
 
     testButton = std::make_unique<Button>(1730, 1000, 320, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Watch Ad", [&]() {
+        "ui-click.mp3", "Watch Ad", [&]() {
         uiController.switchToPanel("video");
     }, uiController);
 

@@ -7,7 +7,7 @@
 
 SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
     returnButton = std::make_unique<Button>(960, 982, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Back", [&]() {
+        "ui-click.mp3", "Back", [&]() {
 
         uiController.switchToPanel("title");
     }, uiController);
