@@ -18,12 +18,29 @@ class LobbylistPanel: public Panel {
 
         void onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies);
         void refresh();
+        void joinLobby();
 
     private:
         std::unique_ptr<Button> returnButton;
         std::unique_ptr<Button> refreshButton;
+        std::unique_ptr<Button> connectButton0;
+        std::unique_ptr<Button> connectButton1;
+        std::unique_ptr<Button> connectButton2;
+        std::unique_ptr<Button> connectButton3;
 
+        bool showCursor = true;
+        float timeCursor = 0.0f;
         bool isLoading = false;
+        bool isConnecting = false;
+        int focusField = -1;
+
+        std::string selectedLobbyId = "super Lobby";
+        std::string lobbyPasswordField = "1234";
+
+        sf::FloatRect lobbyPasswordFieldSquare0;
+        sf::FloatRect lobbyPasswordFieldSquare1;
+        sf::FloatRect lobbyPasswordFieldSquare2;
+        sf::FloatRect lobbyPasswordFieldSquare3;
 
         std::vector<LobbyInfo> lobbies;
         std::vector<LobbyInfo> testlobbies;

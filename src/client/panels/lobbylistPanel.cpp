@@ -2,6 +2,9 @@
 #include <sstream>
 #include <cstdlib>
 #include "client/panels/lobbylistPanel.h"
+#include <algorithm>
+#include <vector>
+#include <string>
 
 #include <sys/stat.h>
 
@@ -12,14 +15,10 @@
 
 using rummikub::common::Message;
 
-
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
     refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Refresh", [&]() {
-
-        
-        
         // // Not working :(
         // [&]() {
         // // Call the refresh function on the current LobbylistPanel instance
@@ -28,39 +27,55 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
     }, uiController);
 
+    connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect to Lobby", [&]() {
+            if (!isConnecting) joinLobby();
+    }, uiController);
+
+    connectButton1 = std::make_unique<Button>(1400, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect to Lobby", [&]() {
+            if (!isConnecting) joinLobby();
+    }, uiController);
+
+    connectButton2 = std::make_unique<Button>(500, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect to Lobby", [&]() {
+            if (!isConnecting) joinLobby();
+    }, uiController);
+
+    connectButton3 = std::make_unique<Button>(1400, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect to Lobby", [&]() {
+            if (!isConnecting) joinLobby();
+    }, uiController);
+
+
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Back", [&]() {
         uiController.switchToPanel("connection");
-    }, uiController);
+    }, uiController);  
 
-    // Test Lobby 1 (should appear at lobbyPositions[0])
-    this->testlobbies.push_back({
-        "TESTID01",        // id
-        "Lobby One",  // name
-        2,                 // players (2/4)
-        "WAITING"          // state
-    });
+    lobbyPasswordFieldSquare0 = sf::FloatRect({350, 360}, {300, 50});
+    lobbyPasswordFieldSquare1 = sf::FloatRect({1250, 360}, {300, 50});
+    lobbyPasswordFieldSquare2 = sf::FloatRect({350, 740}, {300, 50});
+    lobbyPasswordFieldSquare3 = sf::FloatRect({1250, 740}, {300, 50});
 
-    // Test Lobby 2 (should appear at lobbyPositions[1])
-    this->testlobbies.push_back({
-        "TESTID02",
-        "super Rummikub",
-        4,                 // players (4/4)
-        "WAITING"          // state
-    });
-    
-    // Test Lobby 3 (should appear at lobbyPositions[2])
-    this->testlobbies.push_back({
-        "TESTID03",
-        "Jen's Lobby",
-        1,
-        "WAITING"
-    });
+    focusField = -1;
 }
 
 void LobbylistPanel::tick() {
     returnButton->tick();
     refreshButton->tick();
+    connectButton0->tick();
+    connectButton1->tick();
+    connectButton2->tick();
+    connectButton3->tick();
+
+    timeCursor += 1.f / 60.f;
+
+    // blink cursor
+    if (timeCursor > 0.5f) {
+        showCursor = !showCursor;
+        timeCursor = 0.f;
+    }
 }
 
 void LobbylistPanel::on_enter() {
@@ -87,6 +102,10 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     //returnButton
     returnButton->draw(window);
     refreshButton->draw(window);
+    connectButton0->draw(window);
+    connectButton1->draw(window);
+    connectButton2->draw(window);
+    connectButton3->draw(window);
 
     // draw title text
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
@@ -103,6 +122,93 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     title.setOutlineThickness(5.f);
     window.draw(title);
     
+
+     // input box
+    sf::RectangleShape box;
+    box.setFillColor(sf::Color(30, 30, 30, 200));
+    box.setOutlineColor(sf::Color::Red);
+    box.setOutlineThickness(2.f);
+
+
+
+    //////////////////
+    
+    /////////////////////////    
+
+    
+    // Adapted roundedRectangle to accept fillColor
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+        sf::Color outlineColor = sf::Color::Black;
+        float thickness = focused ? 4.0f : 2.0f;
+
+        // Draw filled part first - corners
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
+
+        // Fill sides
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
+
+        //sf::RectangleShape rightOutline(sf::Vector2f(thickness, h - 2 * radius)); rightOutline.setFillColor(outlineColor); rightOutline.setPosition(sf::Vector2f(x + w - thickness / 2, y + radius)); window.draw(rightOutline);
+    };
+
+    // Adapted drawField with nested calls
+    auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+
+        float padding = 6.f;
+
+        // Outer rectangle (black outline, no fill needed again since outline draws on edges)
+        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
+
+        // Middle rectangle (creamy yellow)
+        roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
+
+        // Inner rectangle (lighter creamy)
+        roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
+
+        // Label
+        sf::Text lab(*font);
+        lab.setString(label);
+        lab.setCharacterSize(40);
+        lab.setPosition(sf::Vector2f(x, y - 55.f));
+        lab.setFillColor(sf::Color::Black);
+        lab.setOutlineColor(sf::Color::White);
+        lab.setOutlineThickness(5.f);
+        window.draw(lab);
+
+        // Input text
+        std::string display = value;
+        if (focused && showCursor) display.push_back('|');
+        sf::Text txt(*font);
+        txt.setString(display);
+        txt.setCharacterSize(24);
+        txt.setPosition(sf::Vector2f(x + 24.f, y + 8.f));
+        txt.setFillColor(sf::Color::Black);
+        window.draw(txt);
+    };
+
+    drawField(lobbyPasswordFieldSquare0, "Lobby Password", lobbyPasswordField, focusField == 0);
+    drawField(lobbyPasswordFieldSquare1, "Lobby Password", lobbyPasswordField, focusField == 0);
+    drawField(lobbyPasswordFieldSquare2, "Lobby Password", lobbyPasswordField, focusField == 0);
+    drawField(lobbyPasswordFieldSquare3, "Lobby Password", lobbyPasswordField, focusField == 0);
+    ///////////////////////////////////
     // Lobby Display Positions 
     const std::vector<sf::Vector2f> lobbyPositions = {
         {500, 250},
@@ -113,7 +219,6 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 
     if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
         
-        // Lobby iteration: CHANGE to lobbies for real run!!!!
         size_t count = 0;
         for (const auto& lobby : this->lobbies) {
 
@@ -151,6 +256,8 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     refreshButton->handle_event(event, window);
+    connectButton1->handle_event(event, window);
+    connectButton3->handle_event(event, window);
 }
 
 //void LobbylistPanel::show() {}
@@ -162,30 +269,69 @@ void LobbylistPanel::refresh() {
 
     NetworkClient* nc = uiController.getNetworkClient();
 
-     if (!nc) {
+    if (!nc) {
         uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("No network client!");
         return;
         }
 
-        Message msg;
-        msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
-        msg.payload = nlohmann::json::object();
+    Message msg;
+    msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
+    msg.payload = nlohmann::json::object();
 
-        try {
-            nc->sendMessage(msg);
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Refresh request sent");
-        } catch (const std::exception& e) {
-            uiController.setNotificationColor(sf::Color::Red);
-            uiController.displayNotification(std::string("Refresh failed: ") + e.what());
-        }
+    try {
+        nc->sendMessage(msg);
+        uiController.setNotificationColor(sf::Color::Green);
+        uiController.displayNotification("Refresh request sent");
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Refresh failed: ") + e.what());
+    }
 }
 
 void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     this->lobbies = newLobbies;  // stored 
     this->isLoading = false;
 }
-//void LobbylistPanel::selectLobby(lobbyId) {}
-//void LobbylistPanel::joinLobby() {}
+
+// void LobbylistPanel::selectLobby() {}
+void LobbylistPanel::joinLobby() {
+    isConnecting = true;
+
+    uiController.setNotificationColor(sf::Color::Red);
+    uiController.displayNotification("Uno!");
+
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client!");
+        return;
+        }
+    
+    uiController.setNotificationColor(sf::Color::Green);
+    uiController.displayNotification("Uno!"); 
+    isConnecting = true;
+
+}
+
+//     Message msg;
+//     msg.type = rummikub::common::MessageType::JOINLOBBYREQUEST;
+//     msg.payload = nlohmann::json::object();
+    
+//     payload["lobbyId"] = selectedLobbyId;
+//     payload["playerName"] = "Fipsi03";      // Change!!!
+//     payload["password"] = lobbyPasswordField;
+
+//     msg.payload = payload;
+
+//     try {
+//         nc->sendMessage(msg);
+//         uiController.setNotificationColor(sf::Color::Green);
+//         uiController.displayNotification("Refresh request sent");
+//     } catch (const std::exception& e) {
+//         uiController.setNotificationColor(sf::Color::Red);
+//         uiController.displayNotification(std::string("Refresh failed: ") + e.what());
+//     }
+// }
 //void LobbylistPanel::onJoinLobbySuccess() {}
