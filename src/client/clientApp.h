@@ -19,7 +19,7 @@ class ClientApp {
         ~ClientApp();
 
         // start app, create ui controller and network client, run main ui loop
-        int start();
+        int start(bool noSound = false);
 
         // stop app and cleanup
         void stop();

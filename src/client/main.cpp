@@ -85,5 +85,12 @@ int main(int argc, char** argv){
 
     // start main client app
     ClientApp app(assetPath.string());
-    return app.start();
+
+    bool noSound = false;
+    if(argc > 1 && std::string(argv[1]) == "-ns"){//no sound
+        std::cout << "Starting client with no sound as per -ns." << std::endl;
+        noSound = true;
+    }
+
+    return app.start(noSound);
 }
