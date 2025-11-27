@@ -57,6 +57,12 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
             this->handlePauseMenuLeave();
         }, uiController);
 
+    chatButton = std::make_unique<Button>(168, 965, 0, 0, sf::Vector2f(0.28,0.28),
+        "chatLogo.png", "ui-click.mp3", "", [&]() {
+            uiController.setNotificationColor(sf::Color::Magenta);
+            uiController.displayNotification("No chat yet :(");
+        }, uiController);
+
     gridSize = sf::Vector2f(1200.f, 900.f);
     gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 70.f);
     cols = BASE_COLS;
@@ -98,7 +104,7 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
         {1, "Flipi03", 7},
         {2, "Rici666615", 12},
         {3, "Jeff", 99},
-        {4, "Player4", 14},
+        //{4, "Player4", 14},
         //{5, "Player5", 11},
     };
 }
@@ -165,6 +171,7 @@ void GamePanel::tick() {
         sortColorButton->tick();
         endTurnButton->tick();
         resetTableButton->tick();
+        chatButton->tick();
     }
 
     // update shockwaves
@@ -1426,9 +1433,12 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     const std::size_t n = std::min(avatars.size(), MAX_AVATARS);
     if (n == 0) return;
 
-    const float x = 180.f;
+    const float x = 168.f;
     const float topY = 200.f;
-    const float bottomY = 800.f;
+    float bottomY = 750.f;
+
+    if (n == 4) bottomY = 800.f;
+    if (n == 5) bottomY = 850.f;
 
     const float height = bottomY - topY;
     const float step = (n <= 1) ? 0.f : (height / static_cast<float>(n - 1));
@@ -1577,6 +1587,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
     sortColorButton->draw(window);
     endTurnButton->draw(window);
     resetTableButton->draw(window);
+    chatButton->draw(window);
 
     drawGrid(window);
 
@@ -2600,4 +2611,5 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     sortColorButton->handle_event(event, window);
     endTurnButton->handle_event(event, window);
     resetTableButton->handle_event(event, window);
+    chatButton->handle_event(event, window);
 }

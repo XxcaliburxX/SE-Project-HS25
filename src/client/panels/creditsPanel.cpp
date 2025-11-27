@@ -54,7 +54,7 @@ Animation_state static_animation(float t){
     float y = 0.5;
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 Animation_state rotation_animation(float t){
@@ -62,7 +62,7 @@ Animation_state rotation_animation(float t){
     float y = 0.5;
     float rotation = t * 360;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 Animation_state sine_wave_animation(float t){
@@ -70,7 +70,7 @@ Animation_state sine_wave_animation(float t){
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 2); // sine wave in y
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -79,7 +79,7 @@ Animation_state pulsing_animation(float t){
     float y = 0.5;
     float rotation = 0;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsates in size
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -90,7 +90,7 @@ Animation_state circular_animation(float t){
     float y = 0.5 + radius * sin(t * 2 * 3.14159);
     float rotation = t * 360;       // rotates while moving
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -100,7 +100,7 @@ Animation_state bouncing_animation(float t){
     float y = 0.5 + 0.25 * abs(sin(t * 2 * 3.14159 * 2)); // bounces up and down
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -123,7 +123,7 @@ Animation_state zigzag_animation(float t){
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 4); // faster sine for zig-zag
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -133,7 +133,7 @@ Animation_state pulse_rotate_animation(float t){
     float y = 0.5;
     float rotation = t * 360;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsating
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -145,7 +145,7 @@ Animation_state spiral_animation(float t){
     float y = 0.5 + radius * sin(angle);
     float rotation = t * 720; // spins faster
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -155,7 +155,7 @@ Animation_state wiggly_animation(float t){
     float y = 0.5 + 0.2 * sin(t * 2 * 3.14159 * 5 + 2.0);
     float rotation = t * 180;
     float size = 0.1 + 0.03 * sin(t * 2 * 3.14159 * 4);
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -165,7 +165,7 @@ Animation_state parabola_animation(float t){
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25; // parabola peak at t=0.5
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -175,7 +175,7 @@ Animation_state parabola_rotate_animation(float t){
     float y = 0.6 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
     float rotation = t * 720;       // spins while flying
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -185,7 +185,7 @@ Animation_state parabola_pulse_animation(float t){
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
     float rotation = 0;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 4); // pulsing during flight
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -261,7 +261,7 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("newTitleBG.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -270,6 +270,10 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
 
         window.draw(sprite);
     }
+
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
 
     // Draw return button
     returnButton->draw(window);
@@ -317,8 +321,8 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
     txt.setRotation(sf::degrees(state.rotation));
     txt.setFillColor(state.color);
 
-    txt.setOutlineColor(sf::Color::White);
-    txt.setOutlineThickness(10.f);
+    txt.setOutlineColor(sf::Color::Black);
+    txt.setOutlineThickness(8.f);
 
     window.draw(txt);
 }

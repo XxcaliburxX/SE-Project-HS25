@@ -43,6 +43,7 @@ class GamePanel : public Panel {
         std::unique_ptr<Button> resetTableButton;
         std::unique_ptr<Button> resumeButton;
         std::unique_ptr<Button> leaveButton;
+        std::unique_ptr<Button> chatButton;
 
         rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
 
