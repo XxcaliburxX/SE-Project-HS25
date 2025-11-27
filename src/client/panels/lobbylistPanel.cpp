@@ -19,12 +19,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
     refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Refresh", [&]() {
-        // // Not working :(
-        // [&]() {
-        // // Call the refresh function on the current LobbylistPanel instance
-        // this->refresh(); 
-        // };
-
+        refresh();
     }, uiController);
 
     connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
@@ -332,6 +327,7 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 //void LobbylistPanel::show() {}
 //void LobbylistPanel::hide() {}
 void LobbylistPanel::refresh() {
+    std::cout << "Called: Refresh" << std::endl;
     isLoading = true;
     uiController.setNotificationColor(sf::Color::Black);
     uiController.displayNotification("is Loading...");
@@ -342,19 +338,23 @@ void LobbylistPanel::refresh() {
         uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("No network client!");
         return;
-        }
+    }
 
     Message msg;
     msg.type = rummikub::common::MessageType::GETLOBBIESREQUEST;
     msg.payload = nlohmann::json::object();
 
     try {
-        nc->sendMessage(msg);
-        uiController.setNotificationColor(sf::Color::Green);
-        uiController.displayNotification("Refresh request sent");
+        bool success = nc->sendMessage(msg);
+
+        if (!success) {
+            std::cout << "Could not send message" << std::endl;
+        } else {
+            std::cout << "Sent message of type: " << msg.type << std::endl;
+        }
     } catch (const std::exception& e) {
         uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification(std::string("Refresh failed: ") + e.what());
+        uiController.displayNotification(std::string("Send failed: ") + e.what());
     }
 }
 
