@@ -29,27 +29,32 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
     connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
+            std::cout << "Btn0" << std::endl;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton1 = std::make_unique<Button>(1400, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
+            std::cout << "Btn1" << std::endl;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton2 = std::make_unique<Button>(500, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
+            std::cout << "Btn2" << std::endl;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton3 = std::make_unique<Button>(1400, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
+                std::cout << "Btn3" << std::endl;
             if (!isConnecting) joinLobby();
     }, uiController);
 
 
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Back", [&]() {
+        std::cout << "Test" << std::endl;
         uiController.switchToPanel("connection");
     }, uiController);  
 
@@ -204,10 +209,10 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         window.draw(txt);
     };
 
-    drawField(lobbyPasswordFieldSquare0, "Lobby Password", lobbyPasswordField, focusField == 0);
-    drawField(lobbyPasswordFieldSquare1, "Lobby Password", lobbyPasswordField, focusField == 0);
-    drawField(lobbyPasswordFieldSquare2, "Lobby Password", lobbyPasswordField, focusField == 0);
-    drawField(lobbyPasswordFieldSquare3, "Lobby Password", lobbyPasswordField, focusField == 0);
+    drawField(lobbyPasswordFieldSquare0, "Lobby Password", lobbyPasswordField0, focusField == 0);
+    drawField(lobbyPasswordFieldSquare1, "Lobby Password", lobbyPasswordField1, focusField == 1);
+    drawField(lobbyPasswordFieldSquare2, "Lobby Password", lobbyPasswordField2, focusField == 2);
+    drawField(lobbyPasswordFieldSquare3, "Lobby Password", lobbyPasswordField3, focusField == 3);
     ///////////////////////////////////
     // Lobby Display Positions 
     const std::vector<sf::Vector2f> lobbyPositions = {
@@ -254,9 +259,73 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 }
 
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    if (event.is<sf::Event::MouseButtonPressed>()) {
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+
+        // change focused field based on mouse position
+        if (lobbyPasswordFieldSquare0.contains(worldPos)) {
+            focusField = 0;
+        } else if (lobbyPasswordFieldSquare1.contains(worldPos)) {
+            focusField = 1;
+        } else if (lobbyPasswordFieldSquare2.contains(worldPos)) {
+            focusField = 2;
+        } else if (lobbyPasswordFieldSquare3.contains(worldPos)) {
+            focusField = 3;
+        } else {
+            focusField = -1;
+        }
+    }
+
+      // check if fields are valid and store them
+    if (event.is<sf::Event::TextEntered>() && focusField != -1) {
+        if (const auto* entered = event.getIf<sf::Event::TextEntered>()) {
+            uint32_t unicode = entered->unicode;
+
+            if (unicode >= 32 && unicode != 127) {
+
+                std::string* currInput = nullptr;
+                switch (focusField) {
+                    case 0: currInput = &lobbyPasswordField0; break;
+                    case 1: currInput = &lobbyPasswordField1; break;
+                    case 2: currInput = &lobbyPasswordField2; break;
+                    case 3: currInput = &lobbyPasswordField3; break;
+                }
+
+                if (currInput) {
+                    char c = static_cast<char>(unicode);
+
+                    if (currInput->size() >= 20) {
+                        uiController.setNotificationColor(sf::Color::Red);
+                        uiController.displayNotification("Maximum character length is 20!");
+                    } else {
+                        currInput->push_back(c);
+                    }
+                }
+            }
+        }
+    }
+
+    // backspace logic
+    if (event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->code == sf::Keyboard::Key::Backspace && focusField != -1) {
+                switch (focusField) {
+                case 0: if (!lobbyPasswordField0.empty()) lobbyPasswordField0.pop_back(); break;
+                case 1: if (!lobbyPasswordField1.empty()) lobbyPasswordField1.pop_back(); break;
+                case 2: if (!lobbyPasswordField2.empty()) lobbyPasswordField2.pop_back(); break;
+                case 3: if (!lobbyPasswordField3.empty()) lobbyPasswordField3.pop_back(); break;
+                }
+            }
+        }
+    }
+
+    
     returnButton->handle_event(event, window);
     refreshButton->handle_event(event, window);
+    connectButton0->handle_event(event, window);
     connectButton1->handle_event(event, window);
+    connectButton2->handle_event(event, window);
     connectButton3->handle_event(event, window);
 }
 
@@ -296,6 +365,9 @@ void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
 
 // void LobbylistPanel::selectLobby() {}
 void LobbylistPanel::joinLobby() {
+    
+    std::cout << "Called: Joinlobby" << std::endl;
+    
     isConnecting = true;
 
     uiController.setNotificationColor(sf::Color::Red);
@@ -304,6 +376,7 @@ void LobbylistPanel::joinLobby() {
     NetworkClient* nc = uiController.getNetworkClient();
 
     if (!nc) {
+        std::cout << "Network client failed" << std::endl;
         uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("No network client!");
         return;
@@ -311,7 +384,7 @@ void LobbylistPanel::joinLobby() {
     
     uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Uno!"); 
-    isConnecting = true;
+    isConnecting = false;
 
 }
 
