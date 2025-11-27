@@ -19,6 +19,7 @@ class LobbylistPanel: public Panel {
         void onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies);
         void refresh();
         void joinLobby();
+        void selectLobby(std::string lobbyId);
 
     private:
         std::unique_ptr<Button> returnButton;
@@ -34,7 +35,7 @@ class LobbylistPanel: public Panel {
         bool isConnecting = false;
         int focusField = -1;
 
-        std::string selectedLobbyId = "super Lobby";
+        std::string selectedLobbyId = "";
         std::string lobbyPasswordField0 = "";
         std::string lobbyPasswordField1 = "";
         std::string lobbyPasswordField2 = "";
@@ -46,5 +47,4 @@ class LobbylistPanel: public Panel {
         sf::FloatRect lobbyPasswordFieldSquare3;
 
         std::vector<LobbyInfo> lobbies;
-        std::vector<LobbyInfo> testlobbies;
 };

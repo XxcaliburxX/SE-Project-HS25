@@ -25,24 +25,28 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
             std::cout << "Btn0" << std::endl;
+            selectLobby(lobbies[0].id);
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton1 = std::make_unique<Button>(1400, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
             std::cout << "Btn1" << std::endl;
+            selectLobby(lobbies[1].id);
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton2 = std::make_unique<Button>(500, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
             std::cout << "Btn2" << std::endl;
+            selectLobby(lobbies[2].id);
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton3 = std::make_unique<Button>(1400, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
-                std::cout << "Btn3" << std::endl;
+            std::cout << "Btn3" << std::endl;
+            selectLobby(lobbies[3].id);
             if (!isConnecting) joinLobby();
     }, uiController);
 
@@ -363,7 +367,12 @@ void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     this->isLoading = false;
 }
 
-// void LobbylistPanel::selectLobby() {}
+void LobbylistPanel::selectLobby(std::string lobbyId) {
+    selectedLobbyId = lobbyId;
+    std::cout << selectedLobbyId << std::endl;
+}
+
+
 void LobbylistPanel::joinLobby() {
     
     std::cout << "Called: Joinlobby" << std::endl;
