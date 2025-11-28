@@ -49,6 +49,10 @@ void MessageHandler::handleMessages() {
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             if (clientApp) {
                 clientApp->setLocalLobbyId(lobbyId);
+                if (msg.payload.contains("playerId")) {
+                    int playerId = msg.payload["playerId"].get<int>();
+                    clientApp->setLocalId(playerId);
+                }
             }
             
             clientApp->getUiController()->switchToPanel("lobby");
@@ -128,7 +132,21 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTSETTINGS) {
             std::cout << "MessageHandler: received BROADCASTSETTINGS from " << msg.sender << std::endl;
             // TODO handle broadcast settings
+            if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
+                int rounds = msg.payload["settings"].value("settingsRound", 3);
+                int timerLength = msg.payload["settings"].value("settingsTimer", 60);
+                bool extremeMode = msg.payload["settings"].value("settingsExtreme", false);
+                
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onSettingsUpdate(rounds, timerLength, extremeMode);
+                    }
+                }
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::GOTKICKED) {
             std::cout << "MessageHandler: received GOTKICKED from " << msg.sender << std::endl;
             // TODO handle got kicked
