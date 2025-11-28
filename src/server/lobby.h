@@ -10,6 +10,8 @@
 #include "server/playerServerInfo.h"
 #include "common/message.h"
 
+#include "server/game.h"
+
 // Attributes: settings, chatMessages, leaderboardEEntries (roundscore) might be wrong
 // (samuel) adjusted lobby header (not final), need to add description
 
@@ -68,6 +70,7 @@ private:
     std::string lobbyName;
     std::string lobbyPassword;
     int hostId;
+    Game game;
 
     std::map<int, PlayerServerInfo> players;
     std::tuple<int, int, bool> settings {5, 120, false};

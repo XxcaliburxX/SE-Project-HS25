@@ -11,14 +11,49 @@ RuleEngine::RuleEngine(int minMeldPoints, bool extremeMode)
 
 RuleEngine::~RuleEngine() {}
 
-bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<TableSet>& proposedSets) const {
-    // Checks if all proposed sets are valid
-    for (const auto& set : proposedSets) {
-        if (!isValidRun(set) && !isValidGroup(set)) {
-            std::cerr << "[RuleEngine] Invalid set in meld\n";
+//const std::vector<rummikub::common::TableSet>& proposedSets
+bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
+    validateTable(players, table, history, currentPlayerId);
+
+    //test if oldsets are untouched
+    for(const rummikub::common::TableSet &set_old: history.tableCopy){
+        bool found = false;
+        for(const rummikub::common::TableSet &set: table){
+            if(rummikub::common::has_same_tiles(set, set_old)){
+                found = true;
+                break;
+            }
+        }
+        if(!found){
             return false;
         }
     }
+
+
+    // construct proposed sets by comparing current table with history
+    std::vector<rummikub::common::TableSet> proposedSets;
+    for(const rummikub::common::TableSet &set: table){
+        bool is_new_set = true;
+        for(const rummikub::common::TableSet &set_old: history.tableCopy){
+            if(rummikub::common::has_same_tiles(set, set_old)){
+                is_new_set = false;
+                break;
+            }
+        }
+        if(is_new_set){
+            proposedSets.push_back(set);
+        }
+    }
+
+    //TODELETE: already done in validateTable
+    // Checks if all proposed sets are valid
+    // for (const auto& set : proposedSets) {
+    //     if (!isValidRun(set) && !isValidGroup(set)) {
+    //         std::cerr << "[RuleEngine] Invalid set in meld\n";
+    //         return false;
+    //     }
+    // }
+    
 
     // Checks initial meld points
     int totalPoints = 0;
@@ -34,8 +69,8 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
     return true;
 }
 
-// Validate each set on the table
-bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<TableSet>& table) const { 
+// Validate each set on the table and ensure no illegal tile movements
+bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
     for (size_t i = 0; i < table.size(); ++i) {
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";
@@ -43,18 +78,60 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
         }
     }
 
+    std::set<rummikub::common::Tile> old_table_tiles;
+    for(const rummikub::common::TableSet &set: history.tableCopy){
+        for(const rummikub::common::Tile &tile: set.tiles){
+            old_table_tiles.insert(tile);
+        }
+    }
+
+    std::set<rummikub::common::Tile> new_table_tiles;
+    for(const rummikub::common::TableSet &set: table){
+        for(const rummikub::common::Tile &tile: set.tiles){
+            new_table_tiles.insert(tile);
+        }
+    }
+
+    std::set<rummikub::common::Tile> old_player_rack{
+        history.playerRacksCopy[currentPlayerId].begin(),
+        history.playerRacksCopy[currentPlayerId].end()
+    };
+    std::set<rummikub::common::Tile> new_player_rack{
+        players[currentPlayerId].rack.begin(),
+        players[currentPlayerId].rack.end()
+    };
+
+    //player can only use tiles from their rack to the table
+    bool valid = std::includes(new_player_rack.begin(), new_player_rack.end(),
+                               old_player_rack.begin(), old_player_rack.end());
+    
+    std::set<rummikub::common::Tile> tiles_played;//what player played
+    std::set_difference(old_player_rack.begin(), old_player_rack.end(),
+                        new_player_rack.begin(), new_player_rack.end(),
+                        std::inserter(tiles_played, tiles_played.begin()));
+
+    //old + player == new
+    std::set<rummikub::common::Tile> combined_tiles;
+    std::set_union(old_table_tiles.begin(), old_table_tiles.end(),
+                   tiles_played.begin(), tiles_played.end(),
+                   std::inserter(combined_tiles, combined_tiles.begin()));
+    
+    valid = valid && std::equal(combined_tiles.begin(), combined_tiles.end(),
+                                new_table_tiles.begin());
+
+
     // TODO: Check for duplicates?
     // if (!checkNoDuplicateTiles(table)) {
     //    std::cerr << "[RuleEngine] Duplicate tiles found on table\n";
     //    return false;
     // }
 
-    return true;
+    return valid;
 }
 
-bool RuleEngine::isValidRun(const TableSet& set) const {
-    // Assuming TableSet has getTiles() method
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
+bool RuleEngine::isValidRun(const rummikub::common::TableSet& set) const {
+    // Assuming rummikub::common::TableSet has tiles() method
+    std::vector<rummikub::common::Tile> tiles = set.tiles;
     
     if (tiles.size() < 3 || tiles.size() > 13) {
         return false;
@@ -74,29 +151,41 @@ bool RuleEngine::isValidRun(const TableSet& set) const {
     }
 
 
-    // Sort by number and check consecutive (handle jokers)
-    std::sort(tiles.begin(), tiles.end(), 
-        [](const auto& a, const auto& b) { 
-            // Put jokers at the end for now, handle them in validation
-            if (a.isJoker && !b.isJoker) return false;
-            if (!a.isJoker && b.isJoker) return true;
-            return a.number < b.number; 
-        });
+    // // Sort by number and check consecutive (handle jokers)
+    // std::sort(tiles.begin(), tiles.end(), 
+    //     [](const auto& a, const auto& b) { 
+    //         // Put jokers at the end for now, handle them in validation
+    //         if (a.isJoker && !b.isJoker) return false;
+    //         if (!a.isJoker && b.isJoker) return true;
+    //         return a.number < b.number; 
+    //     });
 
-    for(size_t i = 1; i < tiles.size(); ++i) {
-        // TODO: Include Joker handling logic
-        if (!tiles[i].isJoker && !tiles[i-1].isJoker) {
-            if (tiles[i].number != tiles[i-1].number + 1) {
+    int expectedNumber = -1;
+    for(int i=0;i<tiles.size();i++){
+        if(!tiles[i].isJoker){
+            expectedNumber = tiles[i].number - i;
+            break;
+        }
+    }
+
+    if(expectedNumber == -1){//all jokers
+        return false;
+    }
+
+    for(size_t i = 0; i < tiles.size(); ++i) {
+        if (!tiles[i].isJoker) {
+            if (tiles[i].number != expectedNumber) {
                 return false;
             }
         }
+        expectedNumber++;
     }
 
     return true;
 }
 
-bool RuleEngine::isValidGroup(const TableSet& set) const {
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
+bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
+    std::vector<rummikub::common::Tile> tiles = set.tiles;
     
     if (tiles.size() < 3 || tiles.size() > 4) {
         return false;
@@ -104,16 +193,22 @@ bool RuleEngine::isValidGroup(const TableSet& set) const {
 
     // All tiles must have same number (excluding jokers)
     int number = -1;
+    int num_tiles = 0;
     // Find first non-joker tile to get the number
     for (const auto& tile : tiles) {
         if (!tile.isJoker) {
             number = tile.number;
-            break;
+            num_tiles++;
         }
     }
     
-    // Number doesn't change --> Joker
+    // Number doesn't change --> only Joker
     if (number == -1) {
+        return false;
+    }
+
+    // At least two non-joker tiles needed to form a valid group.. else we count it as a run
+    if(num_tiles <= 1){
         return false;
     }
 
@@ -152,28 +247,58 @@ void RuleEngine::applySpecialTileRules() {
     // TODO: Implement joker/special tile rules
 }
 
-// Private helper methods¨
-// TODO: Issues with empty sets!
-int RuleEngine::calculateSetPoints(const TableSet& set) const {
-    int points = 0;
-    std::vector<rummikub::common::Tile> tiles = set.getTiles();
-    for (const auto& tile : tiles) {
-        // Use the value field directly, or number for regular tiles
-        if (tile.isJoker || tile.specialType != rummikub::common::SpecialType::NONE) {
-            points += tile.value; // jokers have value=30, specials have value=15
-        } else {
-            points += tile.number; // regular tiles use their number
+// Private helper methods
+int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const {
+
+    bool is_group = true;
+    int number = -1;
+    for(const Tile& tile : set.tiles){
+        if(!tile.isJoker){
+            if(number == -1){
+                number = tile.number;
+            }else{
+                is_group = false;
+                break;
+            }
         }
     }
-    return points;
+
+    if(is_group){
+        //all tiles have same number
+        return number * set.tiles.size();
+    }else{//is run
+        int first_number = -1;
+        for(int i=0;i<set.tiles.size();i++){
+            if(!set.tiles[i].isJoker){
+                first_number = set.tiles[i].number - i;
+                break;
+            }
+        }
+        int n = set.tiles.size();
+        return first_number * n + ((n-1)*n)/2;
+    }
+
+
+
+    // int points = 0;
+    // std::vector<rummikub::common::Tile> tiles = set.tiles;
+    // for (const auto& tile : tiles) {
+    //     // Use the value field directly, or number for regular tiles
+    //     if (tile.isJoker || tile.specialType != rummikub::common::SpecialType::NONE) {
+    //         points += tile.value; // jokers have value=30, specials have value=15
+    //     } else {
+    //         points += tile.number; // regular tiles use their number
+    //     }
+    // }
+    // return points;
 }
 
-bool RuleEngine::checkNoDuplicateTiles(const std::vector<TableSet>& table) const {
+bool RuleEngine::checkNoDuplicateTiles(const std::vector<rummikub::common::TableSet>& table) const {
     std::vector<rummikub::common::Tile> allTiles;
     
     // Collect all tiles from table
     for (const auto& set : table) {
-        std::vector<rummikub::common::Tile> setTiles = set.getTiles();
+        std::vector<rummikub::common::Tile> setTiles = set.tiles;
         allTiles.insert(allTiles.end(), setTiles.begin(), setTiles.end());
     }
     

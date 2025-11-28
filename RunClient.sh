@@ -9,7 +9,7 @@ cd build
 
 # Run cmake and build
 cmake ..
-make -j8 client
+make -j8
 
 # Run the program
 echo "Running client..."

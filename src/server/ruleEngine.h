@@ -4,9 +4,10 @@
 #include "common/tableSet.h"
 #include "common/tile.h"
 #include "playerServerInfo.h"
+#include "turnSnapshot.h"
 
-class TableSet;
-class Tile;
+// class TableSet;
+// class Tile;
 class PlayerServerInfo;
 
 
@@ -16,22 +17,20 @@ class RuleEngine{
         ~RuleEngine(); 
 
         //Unsure about the arguments including rack
-        bool validateMeld(const std::vector<PlayerServerInfo>& rack, const std::vector<TableSet>& proposedSets) const;
-        bool validateTable(const std::vector<PlayerServerInfo>& rack, const std::vector<TableSet>& table) const;
-        bool isValidRun(const TableSet& set) const;
-        bool isValidGroup(const TableSet& set) const;
+        bool validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const;
+        bool validateTable(const std::vector<PlayerServerInfo>& rack, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const;
+        bool isValidRun(const rummikub::common::TableSet& set) const;
+        bool isValidGroup(const rummikub::common::TableSet& set) const;
         bool computeScores();
         void applySpecialTileRules();
 
     private:
         int minMeldPoints = 30;
         bool extremeMode;
-<<<<<<< HEAD
-=======
+
 
         // TODO: Helpers suited?
-        int calculateSetPoints(const TableSet& set) const;
-        bool checkNoDuplicateTiles(const std::vector<TableSet>& table) const;
+        int calculateSetPoints(const rummikub::common::TableSet& set) const;
+        bool checkNoDuplicateTiles(const std::vector<rummikub::common::TableSet>& table) const;
         bool tilesEqual(const rummikub::common::Tile& a, const rummikub::common::Tile& b) const;
->>>>>>> filip
 };

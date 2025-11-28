@@ -13,6 +13,10 @@ private:
     unsigned long start_time_animation = 0;
     int animation_duration = 4000;//ms
 
+    bool showingImage = false;
+    std::string currImage;
+    size_t imageAnimation = 0;
+
 public:
     CreditsPanel(UiController& uiController);
     void tick() override;

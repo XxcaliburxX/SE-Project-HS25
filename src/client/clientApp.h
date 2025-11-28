@@ -19,17 +19,20 @@ class ClientApp {
         ~ClientApp();
 
         // start app, create ui controller and network client, run main ui loop
-        int start();
+        int start(bool noSound = false);
 
         // stop app and cleanup
         void stop();
 
         // setters and getters
-        void setLocalName(const std::string &name);
+        void setLocalName(const std::string& name);
         const std::string& getLocalName() const;
 
         void setLocalId(int id);
         int getLocalId() const;
+
+        void setLocalLobbyId(const std::string& id);
+        const std::string& getLocalLobbyId() const;
 
         //void setGameState(const GameState& gs);
         //const GameState& getGameState() const;
@@ -39,6 +42,7 @@ class ClientApp {
     private:
         std::string localName;          // player username
         int localId = -1;               // player id
+        std::string localLobbyId;       // connected lobbyId
         std::unique_ptr<UiController> uiController;
         std::unique_ptr<NetworkClient> networkClient;
         //GameState gameState;            // current game state

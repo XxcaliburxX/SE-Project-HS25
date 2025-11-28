@@ -5,10 +5,7 @@
 
 using rummikub::common::Message;
 
-Lobby::Lobby(const std::string& id, const std::string& name, const std::string& password,
-                int hostId)
-: lobbyId(id), lobbyName(name), lobbyPassword(password),
-hostId(hostId) {}
+Lobby::Lobby(const std::string& id, const std::string& name, const std::string& password, int hostId): lobbyId(id), lobbyName(name), lobbyPassword(password), hostId(hostId), game(this, std::vector<PlayerServerInfo>{}, nullptr, nullptr) {}
 
 Lobby::~Lobby() = default;
 
@@ -349,14 +346,23 @@ void Lobby::onLeaderBoard(int playerId) {
 void Lobby::startGame(int senderId) {}
 
 // TODO: as above
-void Lobby::updateGameState(int playerId) {}
+void Lobby::updateGameState(int playerId) {//This is a bit inefficient since we send the gamestate to only one player, but we create the message from scratch every time
+    Message m = game.create_gamestate_message();
+    if(broadcaster){
+        broadcaster(m, std::vector<int>{playerId});
+    }
+};
 
 // TODO: as above
-void Lobby::sendPrivateState(int playerId) {}
+void Lobby::sendPrivateState(int playerId) {
+    Message m = game.create_private_gamestate_message(playerId);
+    if(broadcaster){
+        broadcaster(m, std::vector<int>{playerId});
+    }
+}
 
 void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings) {
     bool isHost = false;
-
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
         if (senderId != hostId) return;

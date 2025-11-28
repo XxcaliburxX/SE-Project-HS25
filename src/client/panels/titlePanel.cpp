@@ -14,7 +14,7 @@ float twoPie = 6.28318530717958647692f;
 
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
-        "pen-click.mp3", "Host", [&]() {
+        "ui-click.mp3", "Host", [&]() {
         auto cp = dynamic_cast<ConnectionPanel*>(uiController.getPanel("connection"));
             if (cp) cp->toggleHost();
 
@@ -22,7 +22,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     }, uiController, 90);
 
     joinButton = std::make_unique<Button>(960, 750, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
-        "pen-click.mp3", "Join", [&]() {
+        "ui-click.mp3", "Join", [&]() {
             auto cp = dynamic_cast<ConnectionPanel*>(uiController.getPanel("connection"));
                 if (cp) cp->toggleJoin();
 
@@ -30,17 +30,17 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     }, uiController, 90);
 
     settingsButton = std::make_unique<Button>(960, 950, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
-        "pen-click.mp3", "Settings", [&]() {
+        "ui-click.mp3", "Settings", [&]() {
         uiController.switchToPanel("settings");
     }, uiController, 90);
 
     creditsButton = std::make_unique<Button>(1770, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Credits", [&]() {
+        "ui-click.mp3", "Credits", [&]() {
         uiController.switchToPanel("credits");
     }, uiController);
 
     gameButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Debug", [&]() {
+        "ui-click.mp3", "Debug", [&]() {
         uiController.switchToPanel("game");
     }, uiController);
 
@@ -96,7 +96,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("newTitleBG.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -151,10 +151,6 @@ void TitlePanel::draw(sf::RenderWindow& window) {
 }
 
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    if(event.is<sf::Event::KeyPressed>()) {
-        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
-    }
-
     hostButton->handle_event(event, window);
     joinButton->handle_event(event, window);
     settingsButton->handle_event(event, window);

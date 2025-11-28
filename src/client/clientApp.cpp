@@ -10,11 +10,16 @@ ClientApp::~ClientApp() {
 }
 
 // start app, create ui controller and network client, run main ui loop
-int ClientApp::start() {
+int ClientApp::start(bool noSound) {
     if (started) return 0;
     started = true;
 
     uiController = std::make_unique<UiController>(assetsPath, this);
+
+    if(noSound){
+        uiController->soundManager.setGlobalSoundEffects(false);
+        uiController->soundManager.setGlobalMusicON(false);
+    }
 
     networkClient = std::make_unique<NetworkClient>(this);
 
@@ -58,6 +63,14 @@ void ClientApp::setLocalId(int id) {
 
 int ClientApp::getLocalId() const {
     return localId;
+}
+
+void ClientApp::setLocalLobbyId(const std::string& id) {
+    localLobbyId = id;
+}
+
+const std::string& ClientApp::getLocalLobbyId() const {
+    return localLobbyId;
 }
 
 /*void ClientApp::setGameState(const GameState& gs) {

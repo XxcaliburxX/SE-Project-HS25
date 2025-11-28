@@ -5,6 +5,7 @@
 #include <filesystem>
 #include <map>
 #include <string>
+#include <atomic>
 #include "soundmanager.h"
 #include "imagemanager.h"
 #include "fontmanager.h"
@@ -55,6 +56,8 @@ class UiController{
 
         void setNotificationColor(sf::Color color);
 
+        bool areAssetsLoaded() const {return assetsLoaded.load();}
+
     private:
         // calls handleMessages() from message handler
         void processMessages() const;
@@ -75,4 +78,8 @@ class UiController{
         sf::Color notificationColor = sf::Color::White;
 
         void drawNotification(sf::RenderWindow& window);
+
+        std::atomic<bool> assetsLoaded{false};
+        std::atomic<bool> managersLoaded{false};
+        bool panelsInitialized = false;
 };

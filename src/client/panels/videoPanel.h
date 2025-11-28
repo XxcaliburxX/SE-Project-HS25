@@ -25,6 +25,7 @@ class VideoPanel : public Panel {
     private:
         bool loadFrameList();
         bool preloadTextures();
+        bool loadFrameIntoTexture(std::size_t idx);
 
         UiController& ui;
         std::string framesFolder;
@@ -42,6 +43,7 @@ class VideoPanel : public Panel {
         float frameDuration = 1.f / 30.f;
         sf::Clock clock;
         bool playing = false;
+        bool reachedEnd = false;
 
         sf::Music music;
 };

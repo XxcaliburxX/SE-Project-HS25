@@ -7,7 +7,7 @@
 
 SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
     returnButton = std::make_unique<Button>(960, 982, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Back", [&]() {
+        "ui-click.mp3", "Back", [&]() {
 
         uiController.switchToPanel("title");
     }, uiController);
@@ -55,7 +55,7 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("newTitleBG.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -64,6 +64,10 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
 
         window.draw(sprite);
     }
+
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
 
     // draw settings window
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("settingsWindow.png"))) {

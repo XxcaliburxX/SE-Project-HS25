@@ -6,6 +6,7 @@
 
 #include <sys/stat.h>
 
+#include "client/clientApp.h"
 #include "client/uiController.h"
 #include "client/networkClient.h"
 #include "common/message.h"
@@ -14,16 +15,38 @@ using rummikub::common::Message;
 
 ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiController) {
     connectButton = std::make_unique<Button>(960, 872, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect", [&]() {
+        "ui-click.mp3", "Connect", [&]() {
             if (!isConnecting) handleConnect();
     }, uiController);
 
     backButton = std::make_unique<Button>(960, 1002, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Back", [&]() {
+        "ui-click.mp3", "Back", [&]() {
             NetworkClient* nc = uiController.getNetworkClient();
 
             if (nc) {
                 if (nc->isConnected()) {
+
+                    // FOR NOW: send own leave lobby and disconnect from server when leaving connection panel
+                    Message msg;
+                    msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
+                    nlohmann::json payload;
+                    payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+
+                    msg.payload = payload;
+
+                    try {
+                        bool success = nc->sendMessage(msg);
+
+                        if (!success) {
+                            std::cout << "Could not send message of type: " << msg.type << std::endl;
+                        } else {
+                            std::cout << "Sent message of type: " << msg.type << std::endl;
+                        }
+                    } catch (const std::exception& e) {
+                        uiController.setNotificationColor(sf::Color::Red);
+                        uiController.displayNotification(std::string("Send failed: ") + e.what());
+                    }
+
                     nc->disconnectServer();
                     uiController.setNotificationColor(sf::Color::Red);
                     uiController.displayNotification("Disconnected from server");

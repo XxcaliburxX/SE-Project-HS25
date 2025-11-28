@@ -16,7 +16,7 @@ using rummikub::common::Message;
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
     refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Refresh", [&]() {
+        "ui-click.mp3", "Refresh", [&]() {
 
         
         
@@ -29,7 +29,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     }, uiController);
 
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Back", [&]() {
+        "ui-click.mp3", "Back", [&]() {
         uiController.switchToPanel("connection");
     }, uiController);
 

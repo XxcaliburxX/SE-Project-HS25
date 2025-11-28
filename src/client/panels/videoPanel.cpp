@@ -19,20 +19,44 @@ VideoPanel::~VideoPanel() = default;
 void VideoPanel::on_enter() {
     std::cout << "Entering VideoPanel." << std::endl;
 
-    currFrameIdx = 0;
-    clock.restart();
-    playing = false;
+    if (frameFiles.empty()) {
+        if (!loadFrameList()) {
+            std::cerr << "VideoPanel: failed to load frame list from " << framesFolder << std::endl;
+            ui.switchToPanel("title");
+            return;
+        }
+    }
 
-    if (!loadFrameList()) {
-        std::cerr << "VideoPanel: failed to load frame list from " << framesFolder << std::endl;
-        ui.switchToPanel("title");
-        return;
+    if (preloadFrames && textures.empty()) {
+        if (!preloadTextures()) {
+            std::cerr << "VideoPanel: preload failed" << std::endl;
+            ui.switchToPanel("title");
+            return;
+        }
     }
 
     if (preloadFrames) {
-        if (!preloadTextures()) {
-            std::cerr << "VideoPanel: preload failed, proceeding in streaming mode" << std::endl;
+        if (!textures.empty()) {
+            sprite = std::make_unique<sf::Sprite>(*textures[0]);
         }
+    } else {
+        if (!loadFrameIntoTexture(0)) {
+            ui.switchToPanel("title");
+            return;
+        }
+        sprite = std::make_unique<sf::Sprite>(streamTexture);
+    }
+
+    // adjust frame to window
+    if (sprite) {
+        auto texSize = sprite->getTexture().getSize();
+        sf::Vector2f targetSize(1920.f, 1080.f);
+        sf::Vector2f scale(
+            targetSize.x / static_cast<float>(texSize.x),
+            targetSize.y / static_cast<float>(texSize.y)
+        );
+        sprite->setScale(scale);
+        sprite->setPosition({0.f, 0.f});
     }
 
     if (!audioPath.empty()) {
@@ -43,41 +67,8 @@ void VideoPanel::on_enter() {
         }
     }
 
-    sprite.reset();
-
-    if (preloadFrames && !textures.empty()) {
-        sprite = std::make_unique<sf::Sprite>(*textures[0]);
-    } else if (!frameFiles.empty()) {
-        if (!streamTexture.loadFromFile(frameFiles[0])) {
-            std::cerr << "VideoPanel: failed to load frame " << frameFiles[0] << std::endl;
-            ui.switchToPanel("title");
-            return;
-        }
-        sprite = std::make_unique<sf::Sprite>(streamTexture);
-
-    } else {
-        std::cerr << "VideoPanel: no frames available to play" << std::endl;
-        ui.switchToPanel("title");
-        return;
-    }
-
-    // adjust frame to window
-    if (sprite) {
-        sf::Vector2u winSize(1920, 1080);
-        if (winSize.x > 0 && winSize.y > 0) {
-            sf::FloatRect sb = sprite->getLocalBounds();
-            if (sb.size.x > 0 && sb.size.y > 0) {
-                float sx = static_cast<float>(winSize.x) / sb.size.x;
-                float sy = static_cast<float>(winSize.y) / sb.size.y;
-                float s = std::min(sx, sy);
-                sprite->setScale({s, s});
-
-                sf::FloatRect gb = sprite->getGlobalBounds();
-                sprite->setPosition({(winSize.x - gb.size.x) * 0.5f, (winSize.y - gb.size.y) * 0.5f});
-            }
-        }
-    }
-
+    currFrameIdx = 0;
+    reachedEnd = false;
     clock.restart();
     playing = true;
 }
@@ -88,64 +79,35 @@ void VideoPanel::on_exit() {
 }
 
 void VideoPanel::tick() {
-    if (!playing) return;
+    if (!playing || !sprite) return;
+    if (frameFiles.empty()) return;
 
     float time = clock.getElapsedTime().asSeconds();
 
-    std::size_t currFrame = time / frameDuration;
+    std::size_t targetIndex = time / frameDuration;
 
-    // reached end
-    if (currFrame >= frameFiles.size()) {
-        playing = false;
-        music.stop();
-        ui.switchToPanel("title");
-        return;
+    if (targetIndex >= frameFiles.size()) {
+        targetIndex = frameFiles.size() - 1;
+        reachedEnd = true;
     }
 
-    if (currFrame != currFrameIdx) {
-        currFrameIdx = currFrame;
+    if (targetIndex != currFrameIdx) {
+        currFrameIdx = targetIndex;
 
-        // update texture
         if (preloadFrames) {
-            // load texture
-            if (currFrameIdx < textures.size() && textures[currFrameIdx]) {
-                if (!sprite) {
-                    sprite = std::make_unique<sf::Sprite>(*textures[currFrameIdx]);
-                } else {
-                    sprite->setTexture(*textures[currFrameIdx], true);
-                }
-            } else {
-                std::cerr << "VideoPanel: missing preloaded texture for frame " << currFrameIdx << std::endl;
+            if (currFrameIdx < textures.size()) {
+                sprite->setTexture(*textures[currFrameIdx], true);
             }
         } else {
-            // streaming instead
-            if (!streamTexture.loadFromFile(frameFiles[currFrameIdx])) {
-                std::cerr << "VideoPanel: failed to load frame " << frameFiles[currFrameIdx] << std::endl;
-            } else {
-                if (!sprite) {
-                    sprite = std::make_unique<sf::Sprite>(streamTexture);
-                } else {
-                    sprite->setTexture(streamTexture, true);
-                }
+            if (loadFrameIntoTexture(currFrameIdx)) {
+                sprite->setTexture(streamTexture, true);
             }
         }
+    }
 
-        // re-adjust
-        if (sprite) {
-            sf::Vector2u winSize(1920, 1080);
-            if (winSize.x > 0 && winSize.y > 0) {
-                sf::FloatRect sb = sprite->getLocalBounds();
-                if (sb.size.x > 0 && sb.size.y > 0) {
-                    float sx = static_cast<float>(winSize.x) / sb.size.x;
-                    float sy = static_cast<float>(winSize.y) / sb.size.y;
-                    float s = std::min(sx, sy);
-                    sprite->setScale({s, s});
-
-                    sf::FloatRect gb = sprite->getGlobalBounds();
-                    sprite->setPosition({(winSize.x - gb.size.x) * 0.5f, (winSize.y - gb.size.y) * 0.5f});
-                }
-            }
-        }
+    if (reachedEnd && ui.areAssetsLoaded()) {
+        playing = false;
+        ui.switchToPanel("title");
     }
 }
 
@@ -159,9 +121,10 @@ void VideoPanel::draw(sf::RenderWindow& window) {
 
 void VideoPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::KeyPressed>() || event.is<sf::Event::MouseButtonPressed>()) {
-        music.stop();
-        playing = false;
-        ui.switchToPanel("title");
+        if (ui.areAssetsLoaded()) {
+            playing = false;
+            ui.switchToPanel("title");
+        }
     }
 }
 
@@ -208,6 +171,7 @@ bool VideoPanel::preloadTextures() {
                 std::cerr << "VideoPanel: preload failed for " << f << std::endl;
                 return false;
             }
+            t->setSmooth(true);
             textures.emplace_back(std::move(t));
         }
     } catch (const std::bad_alloc&) {
@@ -215,5 +179,17 @@ bool VideoPanel::preloadTextures() {
         textures.clear();
         return false;
     }
+    return true;
+}
+
+bool VideoPanel::loadFrameIntoTexture(std::size_t idx) {
+    if (idx >= frameFiles.size()) return false;
+
+    if (!streamTexture.loadFromFile(frameFiles[idx])) {
+        std::cerr << "VideoPanel: failed to load frame " << frameFiles[idx] << std::endl;
+        return false;
+    }
+
+    streamTexture.setSmooth(true);
     return true;
 }

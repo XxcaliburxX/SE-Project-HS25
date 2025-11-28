@@ -2,7 +2,10 @@
 
 #include <memory>
 #include <vector>
+#include <string>
 #include <optional>
+#include <unordered_map>
+#include <unordered_set>
 
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
@@ -27,6 +30,10 @@ class GamePanel : public Panel {
         void on_exit() override;
 
         void setCurrentTurn(int t) {currentTurn = t;}
+        void setCurrentPlayerTurn(int id) {currentPlayerIdTurn = id;}
+
+        void setServerPausedGame(bool paused);
+        bool isServerPausedGame() const {return serverPausedGame;}
 
     private:
         std::unique_ptr<Button> returnButton;
@@ -34,6 +41,9 @@ class GamePanel : public Panel {
         std::unique_ptr<Button> sortColorButton;
         std::unique_ptr<Button> endTurnButton;
         std::unique_ptr<Button> resetTableButton;
+        std::unique_ptr<Button> resumeButton;
+        std::unique_ptr<Button> leaveButton;
+        std::unique_ptr<Button> chatButton;
 
         rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
 
@@ -47,12 +57,21 @@ class GamePanel : public Panel {
 
         bool isPlayerTurn();
 
+        bool serverPausedGame = false;
+
+        bool pauseMenuOpen = false;
+        void togglePauseMenu();
+        void handlePauseMenuLeave();
+
         void onEndTurn();
         void onResetTable();
         void onTimerEnded();
         bool sentTimerEnded = false;
 
         void sendTableState();
+
+        // TODO: add after game class is done
+        void onEndGame();
 
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
@@ -67,8 +86,6 @@ class GamePanel : public Panel {
         int lowTimerMusicId = -1;
         int gameMusicId = -1;
         void drawTimerIndicator(sf::RenderWindow& window);
-
-        void drawAvatars(sf::RenderWindow& window);
 
         int rackRows = 2;
         int rackCols = 10;
@@ -96,7 +113,6 @@ class GamePanel : public Panel {
         float rackSlotWidth = slotSize;
         float rackSlotHeight = slotSize;
         float rackTileScale = 1.f;
-
 
         bool moving = false;
         bool movingFromTable = false;
@@ -138,6 +154,9 @@ class GamePanel : public Panel {
         void drawTable(sf::RenderWindow& window);
         void drawRack(sf::RenderWindow& window);
         void drawHighlight(sf::RenderWindow& window);
+        void drawAvatars(sf::RenderWindow& window);
+        void drawServerPausedGame(sf::RenderWindow& window);
+        void drawPauseMenu(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
         void rebuildTable(int row, const std::vector<RowTs>& rowSets);
@@ -147,8 +166,10 @@ class GamePanel : public Panel {
         int findRightSet(const std::vector<RowTs>& rowSets, int col) const;
         void adjustRowTs(std::vector<RowTs>& rowSets) const;
 
+        int getRowMaxCol(const std::vector<RowTs>& rowSets) const;
+
         void removeTile(int setIdx, int indexInTs);
-        void placeTile(int row, int col, const rummikub::common::Tile& tile);
+        bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
@@ -171,7 +192,38 @@ class GamePanel : public Panel {
             sf::Color color = sf::Color::White;
         };
 
-    std::vector<Shockwave> shockwaves;
+        std::vector<Shockwave> shockwaves;
 
-    void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+        void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
+
+        struct AvatarInfo {
+            int id = -1;
+            std::string username;
+            int rackCount = 0;
+            std::string textureName = "avatar2.png";
+        };
+
+        std::vector<AvatarInfo> avatars;
+
+        struct RackAnimationSlot {
+            int row = 0;
+            int col = 0;
+            float start = 0.f;
+        };
+
+        bool rackAnimationActive = false;
+        float rackAnimationElapsed = 0.f;
+        float rackAnimationDuration = 0.f;
+        float rackAnimationStagger = 0.f;
+        float rackAnimationEndTime = 0.f;
+
+        std::vector<RackAnimationSlot> rackAnimationSlots;
+        std::unordered_map<int, float> rackAnimationStartTime;
+
+        void startRackAnimation();
+        float rackAnimationScale(int row, int col, float& out) const;
+        bool rackAnimationHasSlot(int row, int col) const;
+
+        int animationSoundId = -1;
+        std::unordered_set<int> animationSlotSoundPlayed;
 };

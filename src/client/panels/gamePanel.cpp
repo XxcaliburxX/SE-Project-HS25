@@ -15,46 +15,62 @@
 #include "client/networkClient.h"
 #include <nlohmann/json.hpp>
 
-/* IDEAS (IGNORE):
- * - create tile pool and generate 13 random tiles from pool onto rack (tile id -> texture)
- */
 static constexpr int POS_MULT = 100000; // pos encoding
-static constexpr float ROW_DIST = 8.f;    // vertical padding multiplier
+static constexpr float ROW_DIST = 8.f;  // vertical padding multiplier
+static constexpr int BASE_COLS = 16;    // base table columns
+static constexpr int BASE_ROWS = 6;     // base table rows
+static constexpr std::size_t MAX_AVATARS = 5;
 
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
-        "title_button.png", "pen-click.mp3", "Return", [&]() {
+        "title_button.png", "ui-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
 
-    sortNumberButton = std::make_unique<Button>(1745, 850, 290, 100, sf::Vector2f(0,0),
-        "title_button.png", "pen-click.mp3", "Number", [&]() {
+    sortNumberButton = std::make_unique<Button>(1753, 850, 290, 100, sf::Vector2f(0,0),
+        "title_button.png", "ui-click.mp3", "Number", [&]() {
             sortRackByNumber();
         }, uiController);
 
-    sortColorButton = std::make_unique<Button>(1745, 980, 290, 100, sf::Vector2f(0,0),
-        "title_button.png", "pen-click.mp3", "Color", [&]() {
+    sortColorButton = std::make_unique<Button>(1753, 980, 290, 100, sf::Vector2f(0,0),
+        "title_button.png", "ui-click.mp3", "Color", [&]() {
             sortRackByColor();
         }, uiController);
 
-    endTurnButton = std::make_unique<Button>(1745, 610, 0, 0, sf::Vector2f(0.20,0.20),
-        "checkmark.png", "pen-click.mp3", "", [&]() {
+    endTurnButton = std::make_unique<Button>(1753, 610, 0, 0, sf::Vector2f(0.20,0.20),
+        "checkmark.png", "ui-click.mp3", "", [&]() {
             this->onEndTurn();
         }, uiController);
 
-    resetTableButton = std::make_unique<Button>(1745, 400, 0, 0, sf::Vector2f(0.20,0.20),
-        "return.png", "pen-click.mp3", "", [&]() {
+    resetTableButton = std::make_unique<Button>(1753, 400, 0, 0, sf::Vector2f(0.20,0.20),
+        "return.png", "ui-click.mp3", "", [&]() {
             this->onResetTable();
         }, uiController);
 
+    resumeButton = std::make_unique<Button>(960, 450, 0, 0, sf::Vector2f(0.30,0.30),
+        "title_button.png", "ui-click.mp3", "Resume", [&]() {
+            this->togglePauseMenu();
+        }, uiController);
+
+    leaveButton = std::make_unique<Button>(960, 580, 0, 0, sf::Vector2f(0.30,0.30),
+        "title_button.png", "ui-click.mp3", "Leave", [&]() {
+            this->handlePauseMenuLeave();
+        }, uiController);
+
+    chatButton = std::make_unique<Button>(168, 965, 0, 0, sf::Vector2f(0.28,0.28),
+        "chatLogo.png", "ui-click.mp3", "", [&]() {
+            uiController.setNotificationColor(sf::Color::Magenta);
+            uiController.displayNotification("No chat yet :(");
+        }, uiController);
+
     gridSize = sf::Vector2f(1200.f, 900.f);
-    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 80.f);
-    cols = 16;
-    minCols = 16;
-    rows = 6;
+    gridPos = sf::Vector2f( (1920.f - gridSize.x) / 2.f, (1080.f - gridSize.y) / 2.f - 70.f);
+    cols = BASE_COLS;
+    minCols = BASE_COLS;
+    rows = BASE_ROWS;
 
     slotSize = 96.f;
-    minSlotSize = 48.f;
+    minSlotSize = 45.f;
 
     slotPadding = 2.f;
     slotWidth = slotSize;
@@ -62,26 +78,35 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     tileScale = 1.f;
 
     rackRows = 2;
-    rackCols = 8;
-    rackMinCols = 8;
+    rackCols = 13;
+    rackMinCols = 13;
     rackSlotPadding = slotPadding;
     rackSlotWidth = slotSize;
     rackSlotHeight = slotSize;
     rackTileScale = 1.f;
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
-    rackMargin = 150.f;
+    rackMargin = 143.f;
 
     computeDimensions();
 
     turnIndicator.size = {280, 80};
-    sf::Vector2f indicatorCenter(1745, 80);
+    sf::Vector2f indicatorCenter(1753, 80);
     turnIndicator.position.x = indicatorCenter.x - turnIndicator.size.x * 0.5f;
     turnIndicator.position.y = indicatorCenter.y - turnIndicator.size.y * 0.5f;
 
     timerIndicator.size = {280, 80};
-    sf::Vector2f timeIndicatorCenter(1745, 200);
+    sf::Vector2f timeIndicatorCenter(1753, 200);
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
+
+    // TODO: hardcode avatars for now, implement after lobby panel is done
+    avatars = {
+        {1, "Flipi03", 7},
+        {2, "Rici666615", 12},
+        {3, "Jeff", 99},
+        //{4, "Player4", 14},
+        //{5, "Player5", 11},
+    };
 }
 
 GamePanel::~GamePanel() = default;
@@ -95,6 +120,7 @@ void GamePanel::on_enter() {
 
     lowTimerMusicId = uiController.soundManager.getIdFromFilename("lowTimer.mp3");
     gameMusicId = uiController.soundManager.getIdFromFilename("gameMusic.mp3");
+    animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
 
     lowTimerActive = false;
     blinkOn = false;
@@ -123,18 +149,30 @@ void GamePanel::on_enter() {
     timerClock.restart();
     timerRunning = true;
     sentTimerEnded = false;
+
+    startRackAnimation();
 }
 
 void GamePanel::on_exit() {
     std::cout << "Exiting GamePanel" << std::endl;
 }
 
+static int rackKey(int row, int col) {
+    return (row << 16) ^ col;
+}
+
 void GamePanel::tick() {
-    returnButton->tick();
-    sortNumberButton->tick();
-    sortColorButton->tick();
-    endTurnButton->tick();
-    resetTableButton->tick();
+    if (pauseMenuOpen) {
+        resumeButton->tick();
+        leaveButton->tick();
+    } else if (!serverPausedGame && !rackAnimationActive) {
+        //returnButton->tick();
+        sortNumberButton->tick();
+        sortColorButton->tick();
+        endTurnButton->tick();
+        resetTableButton->tick();
+        chatButton->tick();
+    }
 
     // update shockwaves
     for (auto it = shockwaves.begin(); it != shockwaves.end();) {
@@ -149,7 +187,15 @@ void GamePanel::tick() {
     }
 
     // update timer
-    float timeSeconds = timerClock.restart().asSeconds();
+    float timeSeconds;
+
+    if (serverPausedGame) {
+        timerClock.restart();
+        timeSeconds = 0.f;
+    } else {
+        timeSeconds = timerClock.restart().asSeconds();
+    }
+
     if (timerRunning && timerRemaining > 0.f) {
         timerRemaining = std::max(0.f, timerRemaining - timeSeconds);
         if (timerRemaining <= 0.f) {
@@ -199,11 +245,172 @@ void GamePanel::tick() {
     }
 
     computeDimensions();
+
+    if (rackAnimationActive) {
+        if (!serverPausedGame) {
+            rackAnimationElapsed += timeSeconds;
+        }
+
+        for (const auto& rs : rackAnimationSlots) {
+            int key = rackKey(rs.row, rs.col);
+
+            if (rackAnimationElapsed - rs.start >= rackAnimationDuration) {
+                if (animationSlotSoundPlayed.insert(key).second) {
+                    uiController.soundManager.play(animationSoundId);
+                }
+            }
+        }
+
+        if (rackAnimationElapsed >= rackAnimationEndTime) {
+            rackAnimationActive = false;
+            rackAnimationStartTime.clear();
+            rackAnimationSlots.clear();
+        }
+    }
 }
 
 bool GamePanel::isPlayerTurn() {
     return uiController.getClientApp()->getLocalId() == currentPlayerIdTurn;
 }
+
+void GamePanel::setServerPausedGame(bool paused) {
+    if (paused == serverPausedGame) return;
+
+    serverPausedGame = paused;
+
+    timerClock.restart();
+}
+
+void GamePanel::togglePauseMenu() {
+    pauseMenuOpen = !pauseMenuOpen;
+}
+
+void GamePanel::handlePauseMenuLeave() {
+    NetworkClient* nc = uiController.getNetworkClient();
+
+    if (!nc) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("No network client available");
+        return;
+    }
+
+    if (nc->isConnected()) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
+        msg.payload = nlohmann::json::object();
+
+        try {
+            bool success = nc->sendMessage(msg);
+
+            if (success) {
+                uiController.setNotificationColor(sf::Color::Yellow);
+                uiController.displayNotification("Left lobby!");
+            } else {
+                uiController.setNotificationColor(sf::Color::Red);
+                uiController.displayNotification("Failed to send leave lobby");
+            }
+        } catch (const std::exception& e) {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification(std::string("Sending failed: ") + e.what());
+        }
+
+        uiController.switchToPanel("lobbylist");
+    } else {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification("Not connected to server");
+
+        uiController.switchToPanel("title");
+    }
+
+    pauseMenuOpen = false;
+}
+
+bool GamePanel::rackAnimationHasSlot(int row, int col) const {
+    return rackAnimationStartTime.find(rackKey(row, col)) != rackAnimationStartTime.end();
+}
+
+void GamePanel::startRackAnimation() {
+    rackAnimationSlots.clear();
+    rackAnimationStartTime.clear();
+    animationSlotSoundPlayed.clear();
+
+    // find occupied rack slots
+    for (int r = 0; r < rackRows; r++) {
+        for (int c = 0; c < static_cast<int>(rackTiles[r].size()); c++) {
+            if (rackTiles[r][c].has_value()) {
+                rackAnimationSlots.push_back({r, c, 0.f});
+            }
+        }
+    }
+
+    std::sort(rackAnimationSlots.begin(), rackAnimationSlots.end(),
+        [](const RackAnimationSlot& a, const RackAnimationSlot& b) {
+            if (a.row != b.row) return a.row < b.row;
+            return a.col < b.col;
+    });
+
+    rackAnimationDuration = 0.3f;
+    rackAnimationStagger = rackAnimationDuration * 0.5f;
+
+    float t = 0.f;
+
+    // first row
+    int countRow0 = 0;
+    for (auto& rs : rackAnimationSlots) {
+        if (rs.row != 0) continue;
+        rs.start = t;
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+        t += rackAnimationStagger;
+        countRow0++;
+    }
+
+    if (countRow0 > 0) {
+        float lastRowStart = (static_cast<float>(countRow0) - 1) * rackAnimationStagger;
+        t = lastRowStart + 0.5f * rackAnimationDuration;
+    } else {
+        t = 0.f;
+    }
+
+    // second row
+    for (auto& rs : rackAnimationSlots) {
+        if (rs.row == 0) continue;
+        rs.start = t;
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+        t += rackAnimationStagger;
+    }
+
+    rackAnimationElapsed = 0.f;
+    rackAnimationActive = !rackAnimationSlots.empty();
+    rackAnimationEndTime = (rackAnimationSlots.empty() ? 0.f : (t + rackAnimationDuration));
+}
+
+float GamePanel::rackAnimationScale(int row, int col, float& out) const {
+    out = 1.f;
+
+    auto it = rackAnimationStartTime.find(rackKey(row, col));
+    if (!rackAnimationActive || it == rackAnimationStartTime.end()) {
+        return 1.f;
+    }
+
+    float start = it->second;
+    float time = rackAnimationElapsed - start;
+
+    if (time < 0.f) {
+        out = 0.f;
+        return 0.f;
+    }
+
+    float p = std::clamp(time / rackAnimationDuration, 0.f, 1.f);
+
+    float easeOut = 1.f - std::pow(1.f - p, 3.f);
+
+    float scaleMul = 0.05f + 0.95f * easeOut;
+
+    out = std::clamp(p * 1.2f, 0.f, 1.f);
+
+    return scaleMul;
+}
+
 
 void GamePanel::onEndTurn() {
     if (!isPlayerTurn()) {
@@ -424,6 +631,7 @@ void GamePanel::sendTableState() {
 
 /* build tile pool locally for now, might need to be shifted to
  * server and only keep mapping (id -> tile/texture) client side
+ //from ian: copied this code to server/game.cpp.
  */
 std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
     std::vector<rummikub::common::Tile> tilePool;
@@ -750,12 +958,53 @@ float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
 }
 
 void GamePanel::drawBackground(sf::RenderWindow& window) {
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("backgroundgame1.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradientTiles.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+
+        window.draw(sprite);
+
+        sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+        darken.setFillColor(sf::Color(0, 0, 0, 90));
+        window.draw(darken);
+    }
+
+    // draw table mat
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("wooden_mat.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sf::Vector2f targetSize(1252, 740);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        sprite.setPosition({962, 375});
+
+        window.draw(sprite);
+    }
+
+    // draw rack mat
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("wooden_rackmat.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sf::Vector2f targetSize(1252, 310);
+        sf::FloatRect bounds = sprite.getLocalBounds();
+        sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+        sprite.setPosition({962, 920});
 
         window.draw(sprite);
     }
@@ -765,12 +1014,12 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
 void GamePanel::drawGrid(sf::RenderWindow& window) {
     sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
 
-    sf::RectangleShape bgGrid(renderGridSize);
+    /*sf::RectangleShape bgGrid(renderGridSize);
     bgGrid.setPosition(gridPos);
     bgGrid.setFillColor(sf::Color(255, 255, 255, 10));
     bgGrid.setOutlineColor(sf::Color(255, 255, 255, 50));
     bgGrid.setOutlineThickness(5.f);
-    window.draw(bgGrid);
+    window.draw(bgGrid);*/
 
     float horizontalPadding = slotPadding;
     float verticalPadding = slotPadding * ROW_DIST;
@@ -890,12 +1139,12 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
 
     sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
 
-    sf::RectangleShape bgRack({renderRackSize});
+    /*sf::RectangleShape bgRack({renderRackSize});
     bgRack.setPosition(rackPos);
     bgRack.setFillColor(sf::Color(255, 255, 255, 10));
     bgRack.setOutlineColor(sf::Color(255, 255, 255, 50));
     bgRack.setOutlineThickness(5.f);
-    window.draw(bgRack);
+    window.draw(bgRack);*/
 
     float horizontalPadding = rackSlotPadding;
     float verticalPadding = rackSlotPadding * ROW_DIST;
@@ -928,7 +1177,25 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
 
             sf::Sprite tileSprite(*texture);
             float currScale = adjustRackTileScale(texture);
+
+            float alpha = 1.f;
+            float mul = rackAnimationScale(r, c, alpha);
+
+            if (rackAnimationActive && rackAnimationHasSlot(r, c) && alpha <= 0.f) {
+                continue;
+            }
+
+            currScale *= mul;
+
             tileSprite.setScale({currScale, currScale});
+
+            if (rackAnimationActive && rackAnimationHasSlot(r, c)) {
+                sf::Color col = sf::Color::White;
+                col.a = static_cast<std::uint8_t>(std::round(alpha * 255.f));
+                tileSprite.setColor(col);
+            } else {
+                tileSprite.setColor(sf::Color::White);
+            }
 
             sf::FloatRect spriteGb = tileSprite.getGlobalBounds();
 
@@ -1164,51 +1431,61 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
-    // draw avatar 1
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
-        sf::Sprite sprite(*texture);
+    const std::size_t n = std::min(avatars.size(), MAX_AVATARS);
+    if (n == 0) return;
 
-        float textureX = static_cast<float>(texture->getSize().x);
-        float textureY = static_cast<float>(texture->getSize().y);
+    const float x = 168.f;
+    const float topY = 200.f;
+    float bottomY = 750.f;
 
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
-        sprite.setPosition({180, 200});
+    if (n == 4) bottomY = 800.f;
+    if (n == 5) bottomY = 850.f;
 
-        window.draw(sprite);
+    const float height = bottomY - topY;
+    const float step = (n <= 1) ? 0.f : (height / static_cast<float>(n - 1));
 
-        // draw username
-        sf::Text txt(*font);
-        txt.setString("Flipi03");
-        txt.setCharacterSize(50);
+    float scaleFactor = step / 300.f;
+    scaleFactor = std::clamp(scaleFactor, 0.5f, 1.0f);
 
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
+    const float baseAvatarScale = 0.25f;
+    const float avatarScale = baseAvatarScale * scaleFactor;
 
-        // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("7");
-        txt2.setCharacterSize(80);
+    const int usernameSize = std::max(22, static_cast<int>(std::round(50.f * scaleFactor)));
+    const int rackCountSize = std::max(28, static_cast<int>(std::round(60.f * scaleFactor)));
 
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
+    const float usernameOffset = 135.f * scaleFactor;
+    const float rackCountOffset = 52.f * scaleFactor;
+
+    const float outlineThickness = std::max(2.f, 3.f * scaleFactor);
+
+    const sf::Texture* refTexture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"));
+    if (!refTexture) return;
+
+    float avatarHalfHeight = (static_cast<float>(refTexture->getSize().y) * avatarScale) * 0.5f;
+
+    const float containerTop = topY - 135.f - (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
+    const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
+
+    const float groupTop = topY - usernameOffset - avatarHalfHeight;
+    const float groupBottom = (topY + step * (static_cast<float>(n - 1))) + rackCountOffset + avatarHalfHeight;
+
+    const float containerMid = (containerTop + containerBottom) * 0.5f;
+    const float groupMid = (groupTop + groupBottom) * 0.5f;
+
+    float yShift = containerMid - groupMid;
+
+    if (n >= 4) {
+        const float t = (static_cast<float>(n) - 3.f) / (5.f - 3.f);
+        yShift -= 50.f * std::clamp(t, 0.f, 1.f);
     }
 
-    // draw avatar 2
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
+    for (std::size_t i = 0; i < n; i++) {
+        const AvatarInfo& currAvatar = avatars[i];
+        const float y = (topY + step * static_cast<float>(i)) + yShift;
+
+        const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currAvatar.textureName));
+        if (!texture) return;
+
         sf::Sprite sprite(*texture);
 
         float textureX = static_cast<float>(texture->getSize().x);
@@ -1216,84 +1493,89 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
-        sprite.setPosition({180, 500});
+        sprite.setScale({avatarScale, avatarScale});
+        sprite.setPosition({x, y});
 
         window.draw(sprite);
 
         // draw username
-        sf::Text txt(*font);
-        txt.setString("Rici666615");
-        txt.setCharacterSize(50);
+        sf::Text nameTxt(*font);
+        nameTxt.setString(currAvatar.username);
+        nameTxt.setCharacterSize(usernameSize);
 
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+        sf::FloatRect textBounds = nameTxt.getLocalBounds();
+        nameTxt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
                textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
+        nameTxt.setPosition({x, y - usernameOffset});
+        nameTxt.setFillColor(sf::Color::Black);
+
+        const bool isTurn = (currAvatar.id == currentPlayerIdTurn);
+        nameTxt.setOutlineColor(isTurn ? sf::Color::Green : sf::Color::White);
+        nameTxt.setOutlineThickness(outlineThickness);
+        window.draw(nameTxt);
 
         // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("12");
-        txt2.setCharacterSize(80);
+        sf::Text rackTxt(*font);
+        rackTxt.setString(std::to_string(currAvatar.rackCount));
+        rackTxt.setCharacterSize(rackCountSize);
 
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
-    }
-
-    // draw avatar 3
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatarGrey.png"))) {
-        sf::Sprite sprite(*texture);
-
-        float textureX = static_cast<float>(texture->getSize().x);
-        float textureY = static_cast<float>(texture->getSize().y);
-
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
-        sprite.setScale({0.35f, 0.35f});
-        sprite.setPosition({180, 800});
-
-        window.draw(sprite);
-
-        // draw username
-        sf::Text txt(*font);
-        txt.setString("Jeff");
-        txt.setCharacterSize(50);
-
-        sf::FloatRect textBounds = txt.getLocalBounds();
-        txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
-        txt.setPosition({sprite.getPosition().x, sprite.getPosition().y - 135.f});
-        txt.setFillColor(sf::Color::Black);
-        txt.setOutlineColor(sf::Color::White);
-        txt.setOutlineThickness(3.f);
-        window.draw(txt);
-
-        // draw rack count
-        sf::Text txt2(*font);
-        txt2.setString("99");
-        txt2.setCharacterSize(80);
-
-        sf::FloatRect textBounds2 = txt2.getLocalBounds();
-        txt2.setOrigin({textBounds2.position.x + textBounds2.size.x / 2.f,
-               textBounds2.position.y + textBounds2.size.y / 2.f});
-        txt2.setPosition({sprite.getPosition().x, sprite.getPosition().y + 45.f});
-        txt2.setFillColor(sf::Color::Black);
-        txt2.setOutlineColor(sf::Color::White);
-        txt2.setOutlineThickness(3.f);
-        window.draw(txt2);
+        sf::FloatRect rackTextBounds = rackTxt.getLocalBounds();
+        rackTxt.setOrigin({rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
+               rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
+        rackTxt.setPosition({x, y + rackCountOffset});
+        rackTxt.setFillColor(sf::Color::Black);
+        rackTxt.setOutlineColor(sf::Color::White);
+        rackTxt.setOutlineThickness(outlineThickness);
+        window.draw(rackTxt);
     }
 }
 
+void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    sf::Text txt(*font);
+    txt.setString("SERVER PAUSED GAME");
+    txt.setCharacterSize(100);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({960.f, 540.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(8.f);
+    window.draw(txt);
+}
+
+void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
+
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    sf::Text txt(*font);
+    txt.setString("Paused");
+    txt.setCharacterSize(100);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+           textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({960.f, 300.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+    window.draw(txt);
+
+    resumeButton->draw(window);
+    leaveButton->draw(window);
+}
 
 
 void GamePanel::draw(sf::RenderWindow& window) {
@@ -1301,11 +1583,12 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     drawBackground(window);
 
-    returnButton->draw(window);
+    //returnButton->draw(window);
     sortNumberButton->draw(window);
     sortColorButton->draw(window);
     endTurnButton->draw(window);
     resetTableButton->draw(window);
+    chatButton->draw(window);
 
     drawGrid(window);
 
@@ -1326,6 +1609,14 @@ void GamePanel::draw(sf::RenderWindow& window) {
     // draw moving tile
     if (moving && movingSprite.has_value()) {
         window.draw(*movingSprite);
+    }
+
+    if (serverPausedGame) {
+        drawServerPausedGame(window);
+    }
+
+    if (pauseMenuOpen) {
+        drawPauseMenu(window);
     }
 }
 
@@ -1434,6 +1725,19 @@ void GamePanel::adjustRowTs(std::vector<RowTs>& rowSets) const {
     }
 }
 
+int GamePanel::getRowMaxCol(const std::vector<RowTs>& rowSets) const {
+    int maxCol = -1;
+
+    for (const auto &ts : rowSets) {
+        if (ts.tiles.empty()) continue;
+        int endCol = ts.startCol + static_cast<int>(ts.tiles.size()) - 1;
+        if (endCol > maxCol) maxCol = endCol;
+    }
+
+    return maxCol;
+}
+
+
 void GamePanel::removeTile(int setIdx, int indexInTs) {
     if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
     if (indexInTs < 0 || indexInTs >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
@@ -1473,8 +1777,8 @@ void GamePanel::removeTile(int setIdx, int indexInTs) {
     sortTableSets(tableSets);
 }
 
-void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
-    if (row < 0 || row >= rows) return;
+bool GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
+    if (row < 0 || row >= rows) return false;
     if (col < 0) col = 0;
 
     ensureSpace(col + 3);
@@ -1521,13 +1825,56 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
         }
 
         adjustRowTs(rowSets);
+
+        int lastCol = getRowMaxCol(rowSets);
+
+        if (lastCol >= cols) {
+            int oldCols = cols;
+
+            ensureSpace(lastCol);
+
+            if (cols > oldCols && lastCol < cols) {
+
+            } else if (lastCol >= cols) {
+                int maxAllowed = cols - 1;
+                int overflow = lastCol - maxAllowed;
+
+                int minStartCol = std::numeric_limits<int>::max();
+
+                for (const auto& ts : rowSets) {
+                    if (!ts.tiles.empty() && ts.startCol < minStartCol) {
+                        minStartCol = ts.startCol;
+                    }
+                }
+
+                if (minStartCol == std::numeric_limits<int>::max()) {
+                    minStartCol = 0;
+                }
+
+                int shift = std::min(overflow, minStartCol);
+
+                if (shift > 0) {
+                    for (auto& ts : rowSets) {
+                        ts.startCol -= shift;
+                    }
+                    lastCol = getRowMaxCol(rowSets);
+                }
+
+                if (lastCol >= cols) {
+                    uiController.setNotificationColor(sf::Color::Red);
+                    uiController.displayNotification("Not enough space in row!");
+                    return false;
+                }
+            }
+        }
+
         rebuildTable(row, rowSets);
         ensureSpace(col + 1);
         shrinkSpace();
         sortTableSets(tableSets);
         createShockwave(row, col, tile.color);
         sendTableState();
-        return;
+        return true;
     }
 
     // scenario 2: slot is occupied, split between left, middle and right table set
@@ -1575,12 +1922,57 @@ void GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     }
 
     adjustRowTs(newRowSets);
+
+    int lastCol = getRowMaxCol(newRowSets);
+
+    if (lastCol >= cols) {
+        int oldCols = cols;
+
+        ensureSpace(lastCol);
+
+        if (cols > oldCols && lastCol < cols) {
+
+        } else if (lastCol >= cols) {
+            int maxAllowed = cols - 1;
+            int overflow = lastCol - maxAllowed;
+
+            int minStartCol = std::numeric_limits<int>::max();
+
+            for (const auto& ts : newRowSets) {
+                if (!ts.tiles.empty() && ts.startCol < minStartCol) {
+                    minStartCol = ts.startCol;
+                }
+            }
+
+            if (minStartCol == std::numeric_limits<int>::max()) {
+                minStartCol = 0;
+            }
+
+            int shift = std::min(overflow, minStartCol);
+
+            if (shift > 0) {
+                for (auto& ts : newRowSets) {
+                    ts.startCol -= shift;
+                }
+                lastCol = getRowMaxCol(newRowSets);
+            }
+
+            if (lastCol >= cols) {
+                uiController.setNotificationColor(sf::Color::Red);
+                uiController.displayNotification("Not enough space in row!");
+                return false;
+            }
+        }
+    }
+
+
     rebuildTable(row, newRowSets);
     ensureSpace(col + 1);
     shrinkSpace();
     sortTableSets(tableSets);
     createShockwave(row, col, tile.color);
     sendTableState();
+    return true;
 }
 
 void GamePanel::removeRackTile(int row, int col) {
@@ -1599,6 +1991,8 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
 
     int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
 
+    if (col >= maxCols) col = maxCols - 1;
+
     if (col >= static_cast<int>(rackTiles[row].size())) {
         int newSize = std::min(col + 1, maxCols);
         rackTiles[row].resize(newSize, std::nullopt);
@@ -1609,9 +2003,11 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
             rackTiles[row][col] = tile;
         } else {
             int emptyIdx = -1;
-            int searchLimit = std::min(maxCols, std::max(static_cast<int>(rackTiles[row].size()), col + 1));
-            for (int i = col + 1; i < searchLimit; ++i) {
-                if (i >= static_cast<int>(rackTiles[row].size())) {
+            int currentSize = static_cast<int>(rackTiles[row].size());
+            int searchLimit = std::min(maxCols, std::max(currentSize, col + 1));
+
+            for (int i = col + 1; i < searchLimit; i++) {
+                if (i >= currentSize) {
                     emptyIdx = i;
                     break;
                 }
@@ -1622,17 +2018,58 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
             }
 
             if (emptyIdx != -1) {
-                if (emptyIdx >= static_cast<int>(rackTiles[row].size())) {
+                if (emptyIdx >= currentSize) {
                     rackTiles[row].resize(emptyIdx + 1, std::nullopt);
+                    currentSize = emptyIdx + 1;
                 }
-                for (int i = emptyIdx; i > col; --i) {
+
+                for (int i = emptyIdx; i > col; i--) {
                     rackTiles[row][i] = rackTiles[row][i - 1];
                 }
                 rackTiles[row][col] = tile;
             } else {
-                rackTiles[row].insert(rackTiles[row].begin() + col, std::make_optional(tile));
-                if (static_cast<int>(rackTiles[row].size()) > maxCols) {
-                    rackTiles[row].pop_back();
+                // no space on the right, check left
+                int emptyLeft = -1;
+                for (int i = col - 1; i >= 0; i--) {
+                    if (!rackTiles[row][i].has_value()) {
+                        emptyLeft = i;
+                        break;
+                    }
+                }
+
+                if (emptyLeft != -1) {
+                    for (int i = emptyLeft; i < col; i++) {
+                        rackTiles[row][i] = rackTiles[row][i + 1];
+                    }
+                    rackTiles[row][col] = tile;
+                } else {
+                    rummikub::common::Tile displacedTile = *rackTiles[row][col];
+                    bool placedDisplaced = false;
+
+                    for (int r = 0; r < rackRows && !placedDisplaced; r++) {
+                        if (r == row) continue;
+
+                        int otherRowSize = static_cast<int>(rackTiles[r].size());
+                        int otherRowLimit = std::min(maxCols, otherRowSize);
+
+                        // look for free slots
+                        for (int c = 0; c < otherRowLimit; c++) {
+                            if (c < otherRowSize && !rackTiles[r][c].has_value()) {
+                                rackTiles[r][c] = displacedTile;
+                                placedDisplaced = true;
+                                break;
+                            }
+                        }
+
+                        // if no empty slots but row can grow
+                        if (!placedDisplaced && otherRowSize < maxCols) {
+                            rackTiles[r].resize(otherRowSize + 1, std::nullopt);
+                            rackTiles[r][otherRowSize] = displacedTile;
+                            placedDisplaced = true;
+                        }
+                    }
+
+                    rackTiles[row][col] = tile;
                 }
             }
         }
@@ -1648,6 +2085,16 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
     shrinkSpace();
 }
 
+
+static int adjustRowsBasedOnCols(int currCols) {
+    int res = BASE_ROWS;
+
+    if (currCols >= 19) res++;
+    if (currCols >= 23) res++;
+    if (currCols >= 26) res++;
+
+    return res;
+}
 
 
 void GamePanel::ensureSpace(int col) {
@@ -1676,6 +2123,8 @@ void GamePanel::ensureSpace(int col) {
 
     cols = newCols;
 
+    rows = adjustRowsBasedOnCols(cols);
+
     slotWidth  = gridSize.x / static_cast<float>(cols);
     slotHeight = gridSize.y / static_cast<float>(rows);
 
@@ -1688,17 +2137,27 @@ void GamePanel::ensureSpace(int col) {
 }
 
 void GamePanel::shrinkSpace() {
-    int maxUsed = -1;
+    int maxUsedCol = -1;
+    int maxUsedRow = -1;
 
     for (const auto &ts: tableSets) {
         int colTs = ts.position % POS_MULT;
-        maxUsed = std::max(maxUsed, colTs + static_cast<int>(ts.tiles.size()));
+        maxUsedCol = std::max(maxUsedCol, colTs + static_cast<int>(ts.tiles.size()));
+
+        int rowTs = ts.position / POS_MULT;
+        maxUsedRow = std::max(maxUsedRow, rowTs);
     }
 
-    int newCols = std::max(minCols, maxUsed + 1);
+    int newCols = std::max(minCols, maxUsedCol + 1);
+
+    if (maxUsedRow >= 6) newCols = std::max(newCols, 19);
+    if (maxUsedRow >= 7) newCols = std::max(newCols, 23);
+    if (maxUsedRow >= 8) newCols = std::max(newCols, 26);
 
     if (newCols < cols) {
         cols = newCols;
+
+        rows = adjustRowsBasedOnCols(cols);
 
         slotWidth  = gridSize.x / static_cast<float>(cols);
         slotHeight = gridSize.y / static_cast<float>(rows);
@@ -1906,6 +2365,23 @@ void GamePanel::createShockwave(int row, int col, rummikub::common::TileColor ti
 
 
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    if (event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->code == sf::Keyboard::Key::Escape) {
+                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
+                togglePauseMenu();
+            }
+        }
+    }
+
+    if (pauseMenuOpen) {
+        resumeButton->handle_event(event, window);
+        leaveButton->handle_event(event, window);
+        return;
+    }
+
+    if (serverPausedGame || rackAnimationActive) return;
+
     if (event.is<sf::Event::MouseButtonPressed>()) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonPressed>()) {
             if (key->button == sf::Mouse::Button::Left) {
@@ -2049,16 +2525,16 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                             uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                            placeTile(movingPrevRow, movingPrevCol, movingTile);
+                            (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
                         } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
                             int currPrevCol = movingPrevRackCol;
                             if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
-                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                             placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                         } else {
-                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                             placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                         }
@@ -2067,9 +2543,27 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         int row = std::clamp(nearestSlot.x, 0, rows - 1);
                         int col = std::max(0, nearestSlot.y);
 
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+                        if (!placeTile(row, col, movingTile)) {
+                            // return tile to origin
+                            if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                        placeTile(row, col, movingTile);
+                                (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
+                            } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
+                                int currPrevCol = movingPrevRackCol;
+                                if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
+
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
+
+                                placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
+                            } else {
+                                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
+
+                                placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
+                            }
+                        } else {
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+                        }
                     }
 
                 } else if (rackSquare.contains(spriteCenter)) {
@@ -2077,7 +2571,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     int row = std::clamp(nearestSlot.x, 0, rackRows - 1);
                     int col = std::max(0, nearestSlot.y);
 
-                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                     placeRackTile(row, col, movingTile);
                 } else {
@@ -2085,16 +2579,16 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                     if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {
                         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
 
-                        placeTile(movingPrevRow, movingPrevCol, movingTile);
+                        (void)placeTile(movingPrevRow, movingPrevCol, movingTile);
                     } else if (movingFromRack && movingPrevRackRow >= 0 && movingPrevRackCol >= 0) {
                         int currPrevCol = movingPrevRackCol;
                         if (currPrevCol < 0) currPrevCol = static_cast<int>(rackTiles[movingPrevRackRow].size());
 
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                         placeRackTile(movingPrevRackRow, currPrevCol, movingTile);
                     } else {
-                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("pen-click.mp3"));
+                        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("clink.mp3"));
 
                         placeRackTile(0, static_cast<int>(rackTiles[0].size()), movingTile);
                     }
@@ -2113,9 +2607,10 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
         }
     }
 
-    returnButton->handle_event(event, window);
+    //returnButton->handle_event(event, window);
     sortNumberButton->handle_event(event, window);
     sortColorButton->handle_event(event, window);
     endTurnButton->handle_event(event, window);
     resetTableButton->handle_event(event, window);
+    chatButton->handle_event(event, window);
 }

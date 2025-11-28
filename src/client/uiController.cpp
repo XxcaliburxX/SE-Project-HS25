@@ -25,15 +25,6 @@
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
     std::cout << "Starting uiController..." << std::endl;
-    
-    std::cout << "Initializing SoundManager..." << std::endl;
-    soundManager.init(assetPath);
-
-    std::cout << "Initializing ImageManager..." << std::endl;
-    imageManager.init(assetPath);
-
-    std::cout << "Initializing FontManager..." << std::endl;
-    fontManager.init(assetPath);
 
     std::cout << "Creating window..." << std::endl;
     window.create(sf::VideoMode(sf::Vector2u{1920u, 1080u}), "Rummikub Extreme!");
@@ -43,17 +34,57 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     view.setCenter(sf::Vector2f(1920.f / 2.f, 1080.f / 2.f));
     window.setView(view);
 
-    // Add panels
-    panels["title"] = new TitlePanel(*this);
-    panels["connection"] = new ConnectionPanel(*this);
-    panels["lobbylist"] = new LobbylistPanel(*this);
-    panels["panel2"] = new Panel2(*this);
-    panels["settings"] = new SettingsPanel(*this);
-    panels["credits"] = new CreditsPanel(*this);
-    panels["game"] = new GamePanel(*this);
-    panels["video"] = new VideoPanel(*this, "../assets/video/test/frames", "../assets/video/test/audio/intro.ogg", 30.f, false);
-    currentPanel = panels["title"];
+    window.setVerticalSyncEnabled(true);
+    
+    /*{//starting image
+        
+        sf::Texture texture;
+        if (texture.loadFromFile((assetPath / ((std::chrono::system_clock::now().time_since_epoch().count() % 2) ? "images/startup_image1.jpg" : "images/startup_image2.jpeg")).string())) {
+            sf::Sprite sprite(texture);
+
+            sf::Vector2f targetSize(1920.f, 1080.f);
+            sf::FloatRect bounds = sprite.getLocalBounds();
+            sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
+
+            window.draw(sprite);
+        }
+        window.display();
+
+        while (auto maybeEvent = window.pollEvent()) {
+            const auto& event = *maybeEvent;
+
+            if (event.is<sf::Event::Closed>())window.close();
+
+            std::cout << "Event while starting." << std::endl;
+
+        }
+    }*/
+
+    panels["video"] = new VideoPanel(*this, "../assets/video/demo/frames", "../assets/video/demo/audio/demo.ogg", 30.f, false);
+    panels["intro"] = new VideoPanel(*this, "../assets/video/intro/frames", "", 30.f, false);
+
+    currentPanel = panels["intro"];
     currentPanel->on_enter();
+
+    std::filesystem::path assetsPathCopy = assetsPath;
+
+    std::thread loader([this, assetsPathCopy]() {
+        std::cout << "Asset loading started..." << std::endl;
+
+        std::cout << "Initializing SoundManager..." << std::endl;
+        soundManager.init(assetsPathCopy);
+
+        std::cout << "Initializing ImageManager..." << std::endl;
+        imageManager.init(assetsPathCopy);
+
+        std::cout << "Initializing FontManager..." << std::endl;
+        fontManager.init(assetsPathCopy);
+
+        managersLoaded.store(true);
+        std::cout << "Asset loading finished." << std::endl;
+    });
+
+    loader.detach();
 }
 
 UiController::~UiController() {
@@ -100,9 +131,23 @@ The main thread should handle event polling and window updates. => Call this met
 */
 void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
-    window.setVerticalSyncEnabled(true);
     while(window.isOpen()){
         sf::View view = window.getView();
+
+        if (!panelsInitialized && managersLoaded.load()) {
+            panels["title"] = new TitlePanel(*this);
+            panels["connection"] = new ConnectionPanel(*this);
+            panels["lobbylist"] = new LobbylistPanel(*this);
+            panels["panel2"] = new Panel2(*this);
+            panels["settings"] = new SettingsPanel(*this);
+            panels["credits"] = new CreditsPanel(*this);
+            panels["game"] = new GamePanel(*this);
+
+            panelsInitialized = true;
+            assetsLoaded.store(true);
+
+            std::cout << "Panels initialized." << std::endl;
+        }
 
         //TODO what view do we wanna use?
         resizeView_fixed_ratio(window, view);
@@ -152,12 +197,14 @@ void UiController::processMessages() const
     networkClient->getMessageHandler().handleMessages();
 }
 
-// TODO: update panels based on game state
+// TODO: update panels based on game state samuel: seems to not be necessary
+// TODO: we'll update the game panel directly
 void UiController::updateFromGameState(const GameState& gs) {
 
 }
 
 // TODO: update player data and panels based on private state
+// TODO: samuel: same as above
 void UiController::updateFromPrivateState(const nlohmann::json& ps) {
 
 }
@@ -183,7 +230,7 @@ void UiController::drawNotification(sf::RenderWindow& window) {
     if (const sf::Font* ft = fontManager.getFont(fontManager.getIdFromFilename("PassionOne-Regular.ttf"))) {
         sf::Text text(*ft); // a font is required to make a text object
         text.setString(notificationText);
-        text.setCharacterSize(50); // in pixels, not points!
+        text.setCharacterSize(70); // in pixels, not points!
         text.setFillColor(notificationColor);
 
         sf::FloatRect textBounds = text.getLocalBounds();
@@ -197,6 +244,10 @@ void UiController::drawNotification(sf::RenderWindow& window) {
         sf::Color c = text.getFillColor();
         c.a = static_cast<uint8_t>(alpha);
         text.setFillColor(c);
+        sf::Color cOut = sf::Color::Black;
+        cOut.a = static_cast<uint8_t>(alpha);
+        text.setOutlineColor(cOut);
+        text.setOutlineThickness(5.f);
 
         window.draw(text);
     }

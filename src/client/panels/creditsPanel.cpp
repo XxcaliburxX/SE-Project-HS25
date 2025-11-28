@@ -31,6 +31,16 @@ static const std::string startmessages[] = {"Thank you for playing our game!", "
 
     "Credits to all involved!"};
 
+static const std::string images[] = {
+    "startup_image1.jpg",
+    "startup_image2.jpeg",
+    "Filip.png",
+    "meme.jpg",
+    "meme2.png",
+    "Switch_Slider.png"
+};
+static const size_t numImages = std::size(images);
+
 struct Animation_state {
     float x;
     float y;
@@ -44,7 +54,7 @@ Animation_state static_animation(float t){
     float y = 0.5;
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 Animation_state rotation_animation(float t){
@@ -52,7 +62,7 @@ Animation_state rotation_animation(float t){
     float y = 0.5;
     float rotation = t * 360;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 Animation_state sine_wave_animation(float t){
@@ -60,7 +70,7 @@ Animation_state sine_wave_animation(float t){
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 2); // sine wave in y
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -69,7 +79,7 @@ Animation_state pulsing_animation(float t){
     float y = 0.5;
     float rotation = 0;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsates in size
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -80,7 +90,7 @@ Animation_state circular_animation(float t){
     float y = 0.5 + radius * sin(t * 2 * 3.14159);
     float rotation = t * 360;       // rotates while moving
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -90,7 +100,7 @@ Animation_state bouncing_animation(float t){
     float y = 0.5 + 0.25 * abs(sin(t * 2 * 3.14159 * 2)); // bounces up and down
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -113,7 +123,7 @@ Animation_state zigzag_animation(float t){
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 4); // faster sine for zig-zag
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -123,7 +133,7 @@ Animation_state pulse_rotate_animation(float t){
     float y = 0.5;
     float rotation = t * 360;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 2); // pulsating
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -135,7 +145,7 @@ Animation_state spiral_animation(float t){
     float y = 0.5 + radius * sin(angle);
     float rotation = t * 720; // spins faster
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -145,7 +155,7 @@ Animation_state wiggly_animation(float t){
     float y = 0.5 + 0.2 * sin(t * 2 * 3.14159 * 5 + 2.0);
     float rotation = t * 180;
     float size = 0.1 + 0.03 * sin(t * 2 * 3.14159 * 4);
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -155,7 +165,7 @@ Animation_state parabola_animation(float t){
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25; // parabola peak at t=0.5
     float rotation = 0;
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -165,7 +175,7 @@ Animation_state parabola_rotate_animation(float t){
     float y = 0.6 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
     float rotation = t * 720;       // spins while flying
     float size = 0.1;
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -175,7 +185,7 @@ Animation_state parabola_pulse_animation(float t){
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
     float rotation = 0;
     float size = 0.1 + 0.05 * sin(t * 2 * 3.14159 * 4); // pulsing during flight
-    sf::Color color = sf::Color::Black;
+    sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
 
@@ -199,12 +209,12 @@ size_t num_animations = sizeof(animations) / sizeof(animations[0]);
 CreditsPanel::CreditsPanel(UiController& uiController)
     : Panel(uiController) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Return", [&]() {
+        "ui-click.mp3", "Return", [&]() {
         uiController.switchToPanel("title");
     }, uiController);
 
-    testButton = std::make_unique<Button>(1670, 1000, 440, 100, sf::Vector2f(0, 0),"title_button.png",
-        "pen-click.mp3", "Do not enter", [&]() {
+    testButton = std::make_unique<Button>(1730, 1000, 320, 100, sf::Vector2f(0, 0),"title_button.png",
+        "ui-click.mp3", "Watch Ad", [&]() {
         uiController.switchToPanel("video");
     }, uiController);
 
@@ -232,16 +242,26 @@ void CreditsPanel::tick() {
             animation = random() % num_animations;
             text = roles[random() % 6] + "\n" + names[random() % 6];
         }
+
+        if (random() % 2 == 0) {
+            showingImage = true;
+            currImage = images[random() % numImages];
+            imageAnimation = random() % num_animations;
+        } else {
+            showingImage = false;
+        }
+
         start_time_animation = current_time;
     }
-    animation_timer = ((float)(current_time - start_time_animation)) / (float)animation_duration;
+
+    animation_timer = static_cast<float>(current_time - start_time_animation) / static_cast<float>(animation_duration);
 }
 
 void CreditsPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
     // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("title_background.png"))) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("newTitleBG.png"))) {
         sf::Sprite sprite(*texture);
 
         sf::Vector2f targetSize(1920, 1080);
@@ -251,33 +271,67 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
         window.draw(sprite);
     }
 
+    sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
+    darken.setFillColor(sf::Color(0, 0, 0, 150));
+    window.draw(darken);
+
     // Draw return button
     returnButton->draw(window);
     testButton->draw(window);
 
+    if (showingImage) {
+        if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currImage))) {
+            sf::Sprite sprite(*texture);
+
+            Animation_state imgState = animations[imageAnimation](animation_timer);
+
+            float textureX = static_cast<float>(texture->getSize().x);
+            float textureY = static_cast<float>(texture->getSize().y);
+
+            // set origin to middle of texture
+            sprite.setOrigin({textureX / 2, textureY / 2});
+            sprite.setScale({imgState.size * 3, imgState.size * 3});
+
+            const float maxWidth = 500.f;
+            const float maxHeight = 500.f;
+
+            float baseScale = std::min(maxWidth / textureX, maxHeight / textureY);
+
+            float finalScale = baseScale;
+
+            sprite.setScale({finalScale, finalScale});
+
+            sprite.setRotation(sf::degrees(imgState.rotation));
+            sprite.setPosition({1920.f * imgState.x, 1080.f * imgState.y});
+
+            window.draw(sprite);
+        }
+    }
 
     //get font from font manager
     const sf::Font* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-    sf::Text text(*font); // a font is required to make a text object
-    text.setString(this->text);
-
+    sf::Text txt(*font); // a font is required to make a text object
+    txt.setString(this->text);
 
     Animation_state state = animations[animation](animation_timer);
-    text.setCharacterSize(state.size * 1080);
-    text.setPosition(sf::Vector2f(1920 * state.x, 1080 * state.y));
-    text.setOrigin(sf::Vector2f(text.getGlobalBounds().size.x/2.f, text.getGlobalBounds().size.y/2.f));
-    text.setRotation(sf::degrees(state.rotation));
-    text.setFillColor(state.color);
 
-    text.setOutlineColor(sf::Color::White);
-    text.setOutlineThickness(10.f);
+    txt.setCharacterSize(state.size * 1080);
+    txt.setPosition(sf::Vector2f(1920 * state.x, 1080 * state.y));
+    txt.setOrigin(sf::Vector2f(txt.getGlobalBounds().size.x/2.f, txt.getGlobalBounds().size.y/2.f));
+    txt.setRotation(sf::degrees(state.rotation));
+    txt.setFillColor(state.color);
 
-    window.draw(text);
+    txt.setOutlineColor(sf::Color::Black);
+    txt.setOutlineThickness(8.f);
+
+    window.draw(txt);
 }
+
 void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     testButton->handle_event(event, window);
 }
+
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
@@ -286,7 +340,12 @@ void CreditsPanel::on_enter() {
     intro_text = 0;
     animation = 0;
     animation_timer = 0.0f;
+
+    showingImage = false;
+    currImage.clear();
+    imageAnimation = 0;
 }
+
 void CreditsPanel::on_exit() {
     // Any cleanup when exiting the credits panel
     uiController.soundManager.stopAllMusic();
