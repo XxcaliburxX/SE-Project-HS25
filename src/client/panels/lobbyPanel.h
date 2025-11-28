@@ -3,12 +3,8 @@
 #include "panel.h"
 #include <memory>
 #include <vector>
+#include <map>
 #include "common/playerInfo.h"
-
-// ToDo: the "include" above were from chatgpt, check if any are actually needed
-// I cleaned the code and made it presentable with AI tools.
-
-// Feature 1 refers to the settings functionality in the lobby panel.
 
 class UiController;
 
@@ -31,7 +27,7 @@ public:
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
 
     // Called by MessageHandler when receiving BROADCASTREADYSTATUS
-    void onReadyStatusUpdate(const std::vector<std::pair<int, bool>>& playerReadyStatus);
+    void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
 
 private:
     // Lobby state
@@ -47,18 +43,27 @@ private:
     bool settingsExtremeMode = false;
 
     // Settings UI state (Feature 1)
-    int focusedSettingField = -1;  // 0=rounds, 1=timer, 2=extreme
+    int focusedSettingField = -1;
     sf::FloatRect settingsContainerRect;
     sf::FloatRect roundsFieldSquare;
     sf::FloatRect timerFieldSquare;
     sf::FloatRect extremeToggleSquare;
 
+    // Player list (Features 2 & 3)
+    std::vector<rummikub::common::PlayerInfo> currentPlayers;
+    std::map<int, bool> playerReadyStatus;  // playerId -> isReady
+    sf::FloatRect playerListContainerRect;
+    std::vector<sf::FloatRect> readyButtonRects;  // Ready button positions for each player
+
     // Timing
     float timeCursor = 0.f;
     bool showCursor = true;
 
-    // Helper functions for Feature 1
+    // Helper functions
     void drawSettingsPanel(sf::RenderWindow& window);
+    void drawPlayerList(sf::RenderWindow& window);
     void handleSettingsInput(const sf::Event& event, sf::RenderWindow& window);
+    void handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window);
     void sendSettingsUpdate();
+    void sendReadyStatusUpdate(bool isReady);
 };

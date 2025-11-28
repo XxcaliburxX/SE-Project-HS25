@@ -56,6 +56,7 @@ void MessageHandler::handleMessages() {
             }
             
             clientApp->getUiController()->switchToPanel("lobby");
+            
         }
 
         else if (msg.type == rummikub::common::MessageType::SENDPLAYERINFO) {
@@ -157,9 +158,52 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTPLAYERS) {
             std::cout << "MessageHandler: received BROADCASTPLAYERS from " << msg.sender << std::endl;
-            // TODO handle broadcast players
-        
+
+            if (msg.payload.contains("players") && msg.payload["players"].is_array()) {
+                std::vector<rummikub::common::PlayerInfo> players;
+                int hostId = -1;
+
+                // Iterate through all players in the broadcast
+                for (const auto& playerJson : msg.payload["players"]) {
+                    rummikub::common::PlayerInfo player;
+                    player.id = playerJson.value("playerId", -1);
+                    player.name = playerJson.value("playerName", "Unknown");
+                    player.isHost = playerJson.value("isHost", false);
+                    player.isReady = playerJson.value("isReady", false);
+                    player.isConnected = playerJson.value("isConnected", true);
+                    player.isAI = playerJson.value("isAI", false);
+                    
+                    std::cout << "  - Player: id=" << player.id << ", name=" << player.name 
+                            << ", isHost=" << player.isHost << ", isReady=" << player.isReady << std::endl;
+                    
+                    players.push_back(player);
+                    
+                    // Track who the host is
+                    if (player.isHost) {
+                        hostId = player.id;
+                    }
+                }
+
+                std::cout << "MessageHandler: extracted " << players.size() << " players, hostId=" << hostId << std::endl;
+
+                // Get the lobby panel and update it
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        std::cout << "MessageHandler: calling onPlayerListUpdate on LobbyPanel" << std::endl;
+                        lobbyPanel->onPlayerListUpdate(players, hostId);
+                    } else {
+                        std::cerr << "MessageHandler: lobby panel exists but has wrong type" << std::endl;
+                    }
+                } else {
+                    std::cerr << "MessageHandler: lobby panel not found" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: BROADCASTPLAYERS has invalid payload structure" << std::endl;
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {
             std::cout << "MessageHandler: received BROADCASTGAMESTART from " << msg.sender << std::endl;
             // TODO handle broadcast game state
