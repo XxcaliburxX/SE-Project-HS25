@@ -5,6 +5,8 @@
 #include "uiController.h"
 #include "common/message.h"
 #include "client/panels/lobbyInfo.h"
+#include "client/panels/lobbyPanel.h"
+
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -40,10 +42,18 @@ void MessageHandler::handleMessages() {
             continue;
         }
 
+        
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
-            // TODO handle host lobby details
+            
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            if (clientApp) {
+                clientApp->setLocalLobbyId(lobbyId);
+            }
+            
+            clientApp->getUiController()->switchToPanel("lobby");
         }
+
         else if (msg.type == rummikub::common::MessageType::SENDPLAYERINFO) {
             std::cout << "MessageHandler: received SENDPLAYERINFO from " << msg.sender << std::endl;
 

@@ -34,6 +34,12 @@ class ClientApp {
         void setLocalLobbyId(const std::string& id);
         const std::string& getLocalLobbyId() const;
 
+        // do we have anything else for this? does our lobby even have a name? xD
+        // void setLocalLobbyName(const std::string& name) { localLobbyName = name; }
+        // std::string getLocalLobbyName() const { return localLobbyName; }
+
+
+
         //void setGameState(const GameState& gs);
         //const GameState& getGameState() const;
 
@@ -46,6 +52,7 @@ class ClientApp {
         std::unique_ptr<UiController> uiController;
         std::unique_ptr<NetworkClient> networkClient;
         //GameState gameState;            // current game state
+        //std::string localLobbyName;
 
         std::filesystem::path assetsPath;
         bool started = false;
