@@ -631,6 +631,7 @@ void GamePanel::sendTableState() {
 
 /* build tile pool locally for now, might need to be shifted to
  * server and only keep mapping (id -> tile/texture) client side
+ //from ian: copied this code to server/game.cpp.
  */
 std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
     std::vector<rummikub::common::Tile> tilePool;
