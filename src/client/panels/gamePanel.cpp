@@ -3028,6 +3028,17 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
         if (const auto* key = event.getIf<sf::Event::MouseButtonReleased>()) {
             if (key->button == sf::Mouse::Button::Left && moving) {
 
+                if (!movingSprite) {
+                    moving = false;
+                    movingFromTable = false;
+                    movingFromRack = false;
+                    movingPrevRow = -1;
+                    movingPrevCol = -1;
+                    movingPrevRackRow = -1;
+                    movingPrevRackCol = -1;
+                    return;
+                }
+
                 // if inside grid, snap to nearest slot
                 sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
                 sf::FloatRect gridSquare(gridPos, renderGridSize);
