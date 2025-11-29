@@ -126,7 +126,7 @@ void GamePanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
 
-    lowTimerMusicId = uiController.soundManager.getIdFromFilename("lowTimer.mp3");
+    lowTimerMusicId = uiController.soundManager.getIdFromFilename("timer_beep.mp3");
     animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
 
     // create playlist
@@ -261,18 +261,13 @@ void GamePanel::tick() {
     }
 
     // start low timer behaviour
-    if (!lowTimerActive && timerRemaining > 0.f && timerRemaining <= 20.f && isPlayerTurn()) {
+    if (!lowTimerActive && timerRemaining > 0.f && timerRemaining <= 10.f && isPlayerTurn()) {
         lowTimerActive = true;
         blinkTimer = 0.f;
         blinkOn = true;
 
-        if (lowTimerMusicId >= 0) {
-            uiController.soundManager.play(lowTimerMusicId);
-            uiController.soundManager.setMusicVolume(lowTimerMusicId, uiController.soundManager.settingsVolume);
-        }
-
-        if (uiController.soundManager.settingsVolume >= 10.f && uiController.soundManager.getGlobalMusicOn()) {
-            uiController.soundManager.setMusicVolume(gameMusicId, 10.f);
+        if (uiController.soundManager.settingsVolume >= 20.f && uiController.soundManager.getGlobalMusicOn()) {
+            uiController.soundManager.setMusicVolume(gameMusicId, 20.f);
         }
     }
 
@@ -280,19 +275,19 @@ void GamePanel::tick() {
     if (lowTimerActive && isPlayerTurn()) {
         blinkTimer += timeSeconds;
 
-        if (blinkTimer >= 0.33f) {
+        if (blinkTimer >= 0.5f) {
             blinkOn = !blinkOn;
             blinkTimer = 0.f;
+
+            if (blinkOn && lowTimerMusicId >= 0) {
+                uiController.soundManager.play(lowTimerMusicId);
+            }
         }
 
         if (timerRemaining <= 0.f) {
             lowTimerActive = false;
             blinkOn = false;
             blinkTimer = 0.f;
-
-            if (lowTimerMusicId >= 0) {
-                uiController.soundManager.stopMusic(lowTimerMusicId);
-            }
 
             if (uiController.soundManager.getGlobalMusicOn()) {
                 uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
