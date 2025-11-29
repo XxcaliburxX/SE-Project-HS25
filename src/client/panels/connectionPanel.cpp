@@ -321,6 +321,9 @@ void ConnectionPanel::handleConnect() {
         }
     }
 
+    //Set localname 
+    uiController.getClientApp()->setLocalName(nameField);
+
     // remove whitespaces
     auto trim = [](std::string& str) {
         while (!str.empty() && std::isspace((unsigned char)str.front())) str.erase(str.begin());

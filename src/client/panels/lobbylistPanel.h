@@ -36,6 +36,7 @@ class LobbylistPanel: public Panel {
         int focusField = -1;
 
         std::string selectedLobbyId = "";
+        std::string lobbyPasswordField = "";
         std::string lobbyPasswordField0 = "";
         std::string lobbyPasswordField1 = "";
         std::string lobbyPasswordField2 = "";

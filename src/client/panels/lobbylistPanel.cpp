@@ -12,6 +12,7 @@
 #include "client/uiController.h"
 #include "client/networkClient.h"
 #include "common/message.h"
+#include "client/clientApp.h"
 
 using rummikub::common::Message;
 
@@ -24,36 +25,35 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
     connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
-            std::cout << "Btn0" << std::endl;
             selectLobby(lobbies[0].id);
+            lobbyPasswordField = lobbyPasswordField0;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton1 = std::make_unique<Button>(1400, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
-            std::cout << "Btn1" << std::endl;
             selectLobby(lobbies[1].id);
+            lobbyPasswordField = lobbyPasswordField1;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton2 = std::make_unique<Button>(500, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
-            std::cout << "Btn2" << std::endl;
             selectLobby(lobbies[2].id);
+            lobbyPasswordField = lobbyPasswordField2;
             if (!isConnecting) joinLobby();
     }, uiController);
 
     connectButton3 = std::make_unique<Button>(1400, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect to Lobby", [&]() {
-            std::cout << "Btn3" << std::endl;
             selectLobby(lobbies[3].id);
+            lobbyPasswordField = lobbyPasswordField3;
             if (!isConnecting) joinLobby();
     }, uiController);
 
 
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "pen-click.mp3", "Back", [&]() {
-        std::cout << "Test" << std::endl;
         uiController.switchToPanel("connection");
     }, uiController);  
 
@@ -376,7 +376,7 @@ void LobbylistPanel::selectLobby(std::string lobbyId) {
 void LobbylistPanel::joinLobby() {
     
     std::cout << "Called: Joinlobby" << std::endl;
-    
+
     isConnecting = true;
 
     uiController.setNotificationColor(sf::Color::Red);
@@ -395,25 +395,27 @@ void LobbylistPanel::joinLobby() {
     uiController.displayNotification("Uno!"); 
     isConnecting = false;
 
+    Message msg;
+    msg.type = rummikub::common::MessageType::JOINLOBBYREQUEST;
+
+    nlohmann::json payload;
+    
+    payload["lobbyId"] = selectedLobbyId;
+    payload["playerName"] = uiController.getClientApp()->getLocalName();
+    payload["password"] = lobbyPasswordField;
+
+    msg.payload = payload;
+
+    try {
+        nc->sendMessage(msg);
+        uiController.setNotificationColor(sf::Color::Green);
+        uiController.displayNotification("Refresh request sent");
+    } catch (const std::exception& e) {
+        uiController.setNotificationColor(sf::Color::Red);
+        uiController.displayNotification(std::string("Refresh failed: ") + e.what());
+    }
+
 }
 
-//     Message msg;
-//     msg.type = rummikub::common::MessageType::JOINLOBBYREQUEST;
-//     msg.payload = nlohmann::json::object();
-    
-//     payload["lobbyId"] = selectedLobbyId;
-//     payload["playerName"] = "Fipsi03";      // Change!!!
-//     payload["password"] = lobbyPasswordField;
 
-//     msg.payload = payload;
-
-//     try {
-//         nc->sendMessage(msg);
-//         uiController.setNotificationColor(sf::Color::Green);
-//         uiController.displayNotification("Refresh request sent");
-//     } catch (const std::exception& e) {
-//         uiController.setNotificationColor(sf::Color::Red);
-//         uiController.displayNotification(std::string("Refresh failed: ") + e.what());
-//     }
-// }
 //void LobbylistPanel::onJoinLobbySuccess() {}
