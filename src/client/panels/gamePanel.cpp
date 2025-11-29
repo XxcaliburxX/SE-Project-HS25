@@ -125,11 +125,29 @@ void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("gameMusic.mp3"));
 
     lowTimerMusicId = uiController.soundManager.getIdFromFilename("lowTimer.mp3");
-    gameMusicId = uiController.soundManager.getIdFromFilename("gameMusic.mp3");
     animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
+
+    // create playlist
+    gameMusicPlaylist.clear();
+
+    int baseId = uiController.soundManager.getIdFromFilename("gameMusic.mp3");
+    if (baseId >= 0) gameMusicPlaylist.push_back(baseId);
+
+    for (int i = 2; i <= 15; i++) {
+        std::string filename = "gameMusic" + std::to_string(i) + ".mp3";
+        int currId = uiController.soundManager.getIdFromFilename(filename);
+        if (currId >= 0) gameMusicPlaylist.push_back(currId);
+    }
+
+    if (!gameMusicPlaylist.empty()) {
+        static std::mt19937 rng{std::random_device{}()};
+        std::shuffle(gameMusicPlaylist.begin(), gameMusicPlaylist.end(), rng);
+
+        currentGameMusicIndex = 0;
+        playCurrentGameMusic();
+    }
 
     lowTimerActive = false;
     blinkOn = false;
@@ -170,6 +188,23 @@ static int rackKey(int row, int col) {
     return (row << 16) ^ col;
 }
 
+void GamePanel::playCurrentGameMusic() {
+    if (gameMusicPlaylist.empty()) return;
+
+    gameMusicId = gameMusicPlaylist[currentGameMusicIndex];
+
+    uiController.soundManager.playMusic(gameMusicId, false);
+
+    if (uiController.soundManager.getGlobalMusicOn()) {
+        if (lowTimerActive) {
+            uiController.soundManager.setMusicVolume(gameMusicId, std::min(10.f, uiController.soundManager.settingsVolume));
+        } else {
+            uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
+        }
+    }
+}
+
+
 void GamePanel::tick() {
     if (pauseMenuOpen) {
         resumeButton->tick();
@@ -192,6 +227,14 @@ void GamePanel::tick() {
             it = shockwaves.erase(it);
         } else {
             ++it;
+        }
+    }
+
+    // update playlist
+    if (!gameMusicPlaylist.empty() && uiController.soundManager.isMusic(gameMusicId)) {
+        if (uiController.soundManager.getMusicStatus(gameMusicId) == sf::Music::Status::Stopped) {
+            currentGameMusicIndex = (currentGameMusicIndex + 1) % gameMusicPlaylist.size();
+            playCurrentGameMusic();
         }
     }
 

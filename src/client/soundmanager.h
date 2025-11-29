@@ -21,6 +21,10 @@ public:
     void stopAll();
     void stopAllMusic();
 
+    bool playMusic(int id, bool loop);
+    sf::Music::Status getMusicStatus(int id) const;
+    bool isMusic(int id) const;
+
     bool setMusicVolume(int id, float volume);
     void setAllMusicVolume(float volume);
 

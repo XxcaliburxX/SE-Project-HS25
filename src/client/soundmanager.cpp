@@ -125,15 +125,7 @@ bool SoundManager::play(int id) {
 
     const Entry &e = entries[id];
     if (e.type == Type::Music) {
-        if(!globalMusicON) return true;
-        if (e.index >= musics.size()) return false;
-        sf::Music *m = musics[e.index].get();
-        
-        m->stop();
-        m->setLooping(true);
-        m->setVolume(globalVolume);
-        m->play();
-        return true;
+        return playMusic(id, true);
     } else {
         if(!globalSoundEffectsON) return true;
         if (e.index >= buffers.size()) return false;
@@ -204,4 +196,42 @@ void SoundManager::setGlobalMusicON(bool on){
 
 void SoundManager::setGlobalSoundEffects(bool on){
     globalSoundEffectsON = on;
+}
+
+// playlist methods
+bool SoundManager::isMusic(int id) const {
+    if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
+    return entries[id].type == Type::Music;
+}
+
+bool SoundManager::playMusic(int id, bool loop) {
+    if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
+
+    const Entry& e = entries[id];
+    if (e.type != Type::Music) return false;
+    if (!globalMusicON) return true;
+    if (e.index >= musics.size()) return false;
+
+    sf::Music* m = musics[e.index].get();
+    if (!m) return false;
+
+    m->stop();
+    m->setLooping(loop);
+    m->setVolume(globalVolume);
+    m->play();
+    return true;
+}
+
+sf::Music::Status SoundManager::getMusicStatus(int id) const {
+    if (id < 0 || static_cast<size_t>(id) >= entries.size()) return sf::Music::Status::Stopped;
+
+    const Entry& e = entries[id];
+    if (e.type != Type::Music) return sf::Music::Status::Stopped;
+
+    if (e.index >= musics.size()) return sf::Music::Status::Stopped;
+
+    const auto* m = musics[e.index].get();
+    if (!m) return sf::Music::Status::Stopped;
+
+    return m->getStatus();
 }

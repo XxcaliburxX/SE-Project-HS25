@@ -8,6 +8,7 @@
 #include <unordered_set>
 #include <deque>
 #include <chrono>
+#include <random>
 
 #include "client/panels/panel.h"
 #include "client/panels/button.h"
@@ -88,7 +89,6 @@ class GamePanel : public Panel {
         bool blinkOn = false;
         float blinkTimer = 0.f;
         int lowTimerMusicId = -1;
-        int gameMusicId = -1;
         void drawTimerIndicator(sf::RenderWindow& window);
 
         int rackRows = 2;
@@ -248,9 +248,13 @@ class GamePanel : public Panel {
         std::deque<ChatMessage> chatMessages;
         std::size_t maxChatMessages = 128;
 
-        //sf::Clock chatCursorClock;
         float chatTimeCursor = 0.f;
         bool chatShowCursor = false;
 
         void sendChatMessage(const std::string& text);
+
+        int gameMusicId = -1;
+        std::vector<int> gameMusicPlaylist;
+        std::size_t currentGameMusicIndex = 0;
+        void playCurrentGameMusic();
 };
