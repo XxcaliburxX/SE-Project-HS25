@@ -46,18 +46,51 @@ void MessageHandler::handleMessages() {
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             
+            std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
+            int playerId = msg.payload["playerId"].get<int>();
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            
             if (clientApp) {
-                clientApp->setLocalLobbyId(lobbyId);
+                
+                clientApp->setLocalName(msg.payload.value("lobbyName", std::string("")));
                 if (msg.payload.contains("playerId")) {
                     int playerId = msg.payload["playerId"].get<int>();
                     clientApp->setLocalId(playerId);
                 }
+                if(msg.payload.contains("lobbyId")){
+                    std::string lobbyId = msg.payload["lobbyId"].get<std::string>();
+                    clientApp->setLocalLobbyId(lobbyId);
+                }
+                if(msg.payload.contains("lobbyName")){
+                    std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+                }
             }
-            
+
+            if (msg.payload.contains("settings") && msg.payload["settings"].is_array()) {
+                
+                // Iterate over the array of lobbies
+                for (const auto& group : msg.payload["settings"]) {
+                    // Check if all required fields exist and have the correct type
+                    if (group.contains("settingsRound") && group["settingsRound"].is_number_integer() &&
+                        group.contains("settingsTimer") && group["settingsTimer"].is_number_integer() &&
+                        group.contains("settingsExtreme") && group["settingsExtreme"].is_boolean()) {
+                        // Extract the details
+                        int rounds = group["settingsRound"].get<int>();
+                        int timerLength = group["settingsTimer"].get<int>();
+                        bool extremeMode = group["settingsExtreme"].get<bool>();
+                        
+                        Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                        if (panel) {
+                            auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                            if (lobbyPanel) {
+                                lobbyPanel->onSettingsUpdate(rounds, timerLength, extremeMode);
+                            }
+                        }
+                    }
+                }
+            }
             clientApp->getUiController()->switchToPanel("lobby");
-            
-        }
+        }    
 
         else if (msg.type == rummikub::common::MessageType::SENDPLAYERINFO) {
             std::cout << "MessageHandler: received SENDPLAYERINFO from " << msg.sender << std::endl;

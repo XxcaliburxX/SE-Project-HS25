@@ -19,14 +19,10 @@ public:
     void draw(sf::RenderWindow& window) override;
     void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
 
-    // Called by MessageHandler when receiving BROADCASTPLAYERS
+    // Called by MessageHandler
     void onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players, 
                            int hostId);
-    
-    // Called by MessageHandler when receiving BROADCASTSETTINGS
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
-
-    // Called by MessageHandler when receiving BROADCASTREADYSTATUS
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
 
 private:
@@ -43,7 +39,8 @@ private:
     bool settingsExtremeMode = false;
 
     // Settings UI state (Feature 1)
-    int focusedSettingField = -1;
+    int focusedSettingField = -1;  // 0=rounds, 1=timer, 2=extreme (-1=none)
+    int hoveredSettingField = -1;  // Track hovering separately from focus
     sf::FloatRect settingsContainerRect;
     sf::FloatRect roundsFieldSquare;
     sf::FloatRect timerFieldSquare;
@@ -51,9 +48,9 @@ private:
 
     // Player list (Features 2 & 3)
     std::vector<rummikub::common::PlayerInfo> currentPlayers;
-    std::map<int, bool> playerReadyStatus;  // playerId -> isReady
+    std::map<int, bool> playerReadyStatus;
     sf::FloatRect playerListContainerRect;
-    std::vector<sf::FloatRect> readyButtonRects;  // Ready button positions for each player
+    std::vector<sf::FloatRect> readyButtonRects;
 
     // Timing
     float timeCursor = 0.f;
@@ -64,6 +61,7 @@ private:
     void drawPlayerList(sf::RenderWindow& window);
     void handleSettingsInput(const sf::Event& event, sf::RenderWindow& window);
     void handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window);
+    void updateMouseHover(sf::RenderWindow& window);
     void sendSettingsUpdate();
     void sendReadyStatusUpdate(bool isReady);
 };

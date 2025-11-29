@@ -16,20 +16,20 @@ using rummikub::common::Message;
 using rummikub::common::PlayerInfo;
 
 LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
-    // Settings container on left side
-    settingsContainerRect = sf::FloatRect({50, 300}, {450, 500});
+    // Settings container on left side - LARGER to match ConnectionPanel
+    settingsContainerRect = sf::FloatRect({50, 250}, {550, 600});
     
-    float fieldWidth = 400.f;
-    float fieldHeight = 60.f;
+    float fieldWidth = 200.f;  // INCREASED from 400
+    float fieldHeight = 80.f;  // INCREASED from 60
     float padding = 40.f;
-    float startY = 350.f;
+    float startY = 320.f;
     
     roundsFieldSquare = sf::FloatRect({75, startY}, {fieldWidth, fieldHeight});
     timerFieldSquare = sf::FloatRect({75, startY + fieldHeight + padding}, {fieldWidth, fieldHeight});
     extremeToggleSquare = sf::FloatRect({75, startY + 2 * (fieldHeight + padding)}, {fieldWidth, fieldHeight});
 
     // Player list container in center
-    playerListContainerRect = sf::FloatRect({600, 300}, {700, 600});
+    playerListContainerRect = sf::FloatRect({650, 300}, {700, 600});
 }
 
 void LobbyPanel::on_enter() {
@@ -37,18 +37,7 @@ void LobbyPanel::on_enter() {
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
 
-    ClientApp* app = uiController.getClientApp();
-    if (app) {
-        localPlayerName = app->getLocalName();
-        localPlayerId = app->getLocalId();
-        lobbyId = app->getLocalLobbyId();
-        
-        std::cout << "LobbyPanel::on_enter() - localPlayerId=" << localPlayerId 
-                  << ", localPlayerName=" << localPlayerName 
-                  << ", lobbyId=" << lobbyId << std::endl;
-    }
-
-    // Request current player list from server
+    // Request current player list
     NetworkClient* nc = uiController.getNetworkClient();
     if (nc) {
         Message msg;
@@ -56,13 +45,10 @@ void LobbyPanel::on_enter() {
         msg.payload = nlohmann::json::object();
         try {
             nc->sendMessage(msg);
-            std::cout << "LobbyPanel: sent GETPLAYERSREQUEST" << std::endl;
         } catch (const std::exception& e) {
             std::cout << "LobbyPanel: failed to request players: " << e.what() << std::endl;
         }
     }
-
-    std::cout << "LobbyPanel: entered with lobbyId=" << lobbyId << ", playerId=" << localPlayerId << std::endl;
 }
 
 void LobbyPanel::on_exit() {
@@ -106,10 +92,10 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     title.setOutlineThickness(5.f);
     window.draw(title);
 
-    // Draw settings panel (Feature 1)
+    // Draw settings panel
     drawSettingsPanel(window);
 
-    // Draw player list (Features 2 & 3)
+    // Draw player list
     drawPlayerList(window);
 }
 
@@ -117,6 +103,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
 
+    // Rounded rectangle helper - EXACTLY like ConnectionPanel
     auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
         sf::Vector2f position = rec.position;
         sf::Vector2f size = rec.size;
@@ -126,49 +113,19 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         float h = size.y;
         float radius = h / 2.f;
 
-        sf::CircleShape tl(radius);
-        tl.setFillColor(fillColor);
-        tl.setPosition(sf::Vector2f(x, y));
-        window.draw(tl);
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
 
-        sf::CircleShape tr(radius);
-        tr.setFillColor(fillColor);
-        tr.setPosition(sf::Vector2f(x + w - 2 * radius, y));
-        window.draw(tr);
-
-        sf::CircleShape bl(radius);
-        bl.setFillColor(fillColor);
-        bl.setPosition(sf::Vector2f(x, y + h - 2 * radius));
-        window.draw(bl);
-
-        sf::CircleShape br(radius);
-        br.setFillColor(fillColor);
-        br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius));
-        window.draw(br);
-
-        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius));
-        topRect.setFillColor(fillColor);
-        topRect.setPosition(sf::Vector2f(x + radius, y));
-        window.draw(topRect);
-
-        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius));
-        bottomRect.setFillColor(fillColor);
-        bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius));
-        window.draw(bottomRect);
-
-        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius));
-        leftRect.setFillColor(fillColor);
-        leftRect.setPosition(sf::Vector2f(x, y + radius));
-        window.draw(leftRect);
-
-        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius));
-        rightRect.setFillColor(fillColor);
-        rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius));
-        window.draw(rightRect);
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
     };
 
-    auto drawField = [&](const sf::FloatRect& rec, const std::string& label, 
-                        const std::string& value, bool focused) {
+    // Draw field helper - EXACTLY like ConnectionPanel
+    auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
         sf::Vector2f position = rec.position;
         sf::Vector2f size = rec.size;
         float x = position.x;
@@ -177,66 +134,56 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         float h = size.y;
         float padding = 6.f;
 
-        bool canEdit = isHost;
+        // Outer rectangle (black outline)
+        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
 
-        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused && canEdit);
-        roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}),
-                        focused && canEdit ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), 
-                        focused && canEdit);
-        roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, 
-                        {w - 4 * padding, h - 4 * padding}),
-                        focused && canEdit ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), 
-                        focused && canEdit);
+        // Middle rectangle (creamy yellow)
+        roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
 
+        // Inner rectangle (lighter creamy)
+        roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
+
+        // Label
         sf::Text lab(*font);
         lab.setString(label);
-        lab.setCharacterSize(26);
-        lab.setPosition(sf::Vector2f(x, y - 45.f));
+        lab.setCharacterSize(40);
+        lab.setPosition(sf::Vector2f(x, y - 55.f));
         lab.setFillColor(sf::Color::Black);
         lab.setOutlineColor(sf::Color::White);
-        lab.setOutlineThickness(2.f);
+        lab.setOutlineThickness(5.f);
         window.draw(lab);
 
+        // Input text
         std::string display = value;
-        if (focused && canEdit && showCursor) {
-            display.push_back('|');
-        }
+        if (focused && showCursor) display.push_back('|');
 
         sf::Text txt(*font);
         txt.setString(display);
-        txt.setCharacterSize(20);
-        txt.setPosition(sf::Vector2f(x + 20.f, y + 18.f));
+        txt.setCharacterSize(32);
+        txt.setPosition(sf::Vector2f(x + 24.f, y + 12.f));
         txt.setFillColor(sf::Color::Black);
         window.draw(txt);
-
-        if (!canEdit) {
-            sf::Text hostOnly(*font);
-            hostOnly.setString("(Host)");
-            hostOnly.setCharacterSize(12);
-            hostOnly.setPosition(sf::Vector2f(x + w + 5.f, y + 22.f));
-            hostOnly.setFillColor(sf::Color::Red);
-            window.draw(hostOnly);
-        }
     };
 
+    // Draw container background
     roundedRectangle(settingsContainerRect, sf::Color(200, 170, 120), false);
 
+    // Draw container label
     sf::Text containerLabel(*font);
     containerLabel.setString("Settings");
-    containerLabel.setCharacterSize(32);
+    containerLabel.setCharacterSize(40);
     containerLabel.setPosition(sf::Vector2f(settingsContainerRect.position.x + 15, 
-                                          settingsContainerRect.position.y - 55));
+                                          settingsContainerRect.position.y - 60));
     containerLabel.setFillColor(sf::Color::Black);
     containerLabel.setOutlineColor(sf::Color::White);
-    containerLabel.setOutlineThickness(2.f);
+    containerLabel.setOutlineThickness(5.f);
     window.draw(containerLabel);
 
-    drawField(roundsFieldSquare, "Rounds", std::to_string(settingsRounds), 
-             focusedSettingField == 0);
-    drawField(timerFieldSquare, "Timer", std::to_string(settingsTimerLength), 
-             focusedSettingField == 1);
+    // Draw input fields
+    drawField(roundsFieldSquare, "# of Rounds", std::to_string(settingsRounds), focusedSettingField == 0);
+    drawField(timerFieldSquare, "Timer Length", std::to_string(settingsTimerLength), focusedSettingField == 1);
     
-    // Extreme mode toggle
+    // Extreme mode toggle field
     {
         sf::Vector2f position = extremeToggleSquare.position;
         sf::Vector2f size = extremeToggleSquare.size;
@@ -245,25 +192,22 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         float w = size.x;
         float h = size.y;
         float padding = 6.f;
-        bool canEdit = isHost;
         bool focused = focusedSettingField == 2;
 
-        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused && canEdit);
+        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
         roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}),
-                        focused && canEdit ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), 
-                        focused && canEdit);
+                        focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
         roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, 
                         {w - 4 * padding, h - 4 * padding}),
-                        focused && canEdit ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), 
-                        focused && canEdit);
+                        focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
 
         sf::Text lab(*font);
-        lab.setString("Extreme");
-        lab.setCharacterSize(26);
-        lab.setPosition(sf::Vector2f(x, y - 45.f));
+        lab.setString("Extreme Mode");
+        lab.setCharacterSize(40);
+        lab.setPosition(sf::Vector2f(x, y - 55.f));
         lab.setFillColor(sf::Color::Black);
         lab.setOutlineColor(sf::Color::White);
-        lab.setOutlineThickness(2.f);
+        lab.setOutlineThickness(5.f);
         window.draw(lab);
 
         std::string toggleText = settingsExtremeMode ? "ON" : "OFF";
@@ -271,19 +215,10 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
 
         sf::Text txt(*font);
         txt.setString(toggleText);
-        txt.setCharacterSize(20);
-        txt.setPosition(sf::Vector2f(x + 20.f, y + 18.f));
+        txt.setCharacterSize(32);
+        txt.setPosition(sf::Vector2f(x + 24.f, y + 12.f));
         txt.setFillColor(toggleColor);
         window.draw(txt);
-
-        if (!canEdit) {
-            sf::Text hostOnly(*font);
-            hostOnly.setString("(Host)");
-            hostOnly.setCharacterSize(12);
-            hostOnly.setPosition(sf::Vector2f(x + w + 5.f, y + 22.f));
-            hostOnly.setFillColor(sf::Color::Red);
-            window.draw(hostOnly);
-        }
     }
 }
 
@@ -302,12 +237,12 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     // Draw title
     sf::Text listTitle(*font);
     listTitle.setString("Players in Lobby");
-    listTitle.setCharacterSize(32);
+    listTitle.setCharacterSize(36);
     listTitle.setPosition(sf::Vector2f(playerListContainerRect.position.x + 20, 
-                                      playerListContainerRect.position.y - 55));
+                                      playerListContainerRect.position.y - 60));
     listTitle.setFillColor(sf::Color::Black);
     listTitle.setOutlineColor(sf::Color::White);
-    listTitle.setOutlineThickness(2.f);
+    listTitle.setOutlineThickness(3.f);
     window.draw(listTitle);
 
     readyButtonRects.clear();
@@ -317,7 +252,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     int playerIndex = 0;
 
     for (const auto& player : currentPlayers) {
-        if (playerIndex >= 6) break;  // Max 6 players visible
+        if (playerIndex >= 6) break;
 
         float itemHeight = 70.f;
         if (currentY + itemHeight > playerListContainerRect.position.y + playerListContainerRect.size.y - 20) {
@@ -337,15 +272,15 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         // Player name
         sf::Text playerName(*font);
         playerName.setString(player.name);
-        playerName.setCharacterSize(22);
+        playerName.setCharacterSize(24);
         playerName.setPosition(sf::Vector2f(itemRect.position.x + 15, itemRect.position.y + 22));
         playerName.setFillColor(sf::Color::Black);
         window.draw(playerName);
 
-        // Host indicator (violet badge with "H")
+        // Host indicator (violet badge)
         if (player.id == hostId) {
             sf::CircleShape hostBadge(12.f);
-            hostBadge.setFillColor(sf::Color(200, 100, 255));  // Violet
+            hostBadge.setFillColor(sf::Color(200, 100, 255));
             hostBadge.setOutlineColor(sf::Color::Black);
             hostBadge.setOutlineThickness(1.f);
             hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 200, 
@@ -364,7 +299,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             window.draw(hostLabel);
         }
 
-        // Ready status indicator (Feature 3) - Green circle if ready, grey if not
+        // Ready status indicator
         float readyIndicatorX = itemRect.position.x + itemRect.size.x - 80;
         sf::CircleShape readyIndicator(10.f);
         
@@ -375,7 +310,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         readyIndicator.setPosition(sf::Vector2f(readyIndicatorX, itemRect.position.y + 28));
         window.draw(readyIndicator);
 
-        // Ready button for non-host players (Feature 3)
+        // Ready button for non-host players
         if (!isHost && player.id == localPlayerId) {
             sf::FloatRect readyButtonRect({itemRect.position.x + itemRect.size.x - 50, 
                                           itemRect.position.y + 15},
@@ -405,91 +340,105 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         playerIndex++;
     }
 
-    // Display message if no players
     if (currentPlayers.empty()) {
         sf::Text noPlayers(*font);
         noPlayers.setString("Waiting for players...");
         noPlayers.setCharacterSize(20);
         noPlayers.setPosition(sf::Vector2f(playerListContainerRect.position.x + 50,
                                          playerListContainerRect.position.y + 150));
-        noPlayers.setFillColor(sf::Color::Red);
+        noPlayers.setFillColor(sf::Color::Blue);
         window.draw(noPlayers);
     }
 }
 
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
-    handleSettingsInput(event, window);
-    handlePlayerListInteraction(event, window);
-}
-
-void LobbyPanel::handleSettingsInput(const sf::Event& event, sf::RenderWindow& window) {
-    if (!isHost) return;
+    // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
 
     if (event.is<sf::Event::MouseButtonPressed>()) {
+        sf::View view = window.getView();
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+        //sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
-        if (roundsFieldSquare.contains(worldPos)) {
-            focusedSettingField = 0;
-        } else if (timerFieldSquare.contains(worldPos)) {
-            focusedSettingField = 1;
-        } else if (extremeToggleSquare.contains(worldPos)) {
-            focusedSettingField = 2;
-        } else {
-            focusedSettingField = -1;
-        }
-    }
-
-    if (event.is<sf::Event::TextEntered>() && focusedSettingField != -1 && focusedSettingField != 2) {
-        if (const auto* entered = event.getIf<sf::Event::TextEntered>()) {
-            uint32_t unicode = entered->unicode;
-
-            if (unicode >= 48 && unicode <= 57) {
-                if (focusedSettingField == 0 && settingsRounds < 99) {
-                    settingsRounds = settingsRounds * 10 + (unicode - 48);
-                    if (settingsRounds > 99) settingsRounds = 99;
-                } else if (focusedSettingField == 1 && settingsTimerLength < 999) {
-                    settingsTimerLength = settingsTimerLength * 10 + (unicode - 48);
-                    if (settingsTimerLength > 999) settingsTimerLength = 999;
-                }
-            }
-        }
-    }
-
-    if (event.is<sf::Event::KeyPressed>()) {
-        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
-            if (key->code == sf::Keyboard::Key::Backspace && focusedSettingField != -1) {
-                if (focusedSettingField == 0) {
-                    settingsRounds = settingsRounds / 10;
-                } else if (focusedSettingField == 1) {
-                    settingsTimerLength = settingsTimerLength / 10;
-                }
-            } else if (key->code == sf::Keyboard::Key::Enter && focusedSettingField == 2) {
-                settingsExtremeMode = !settingsExtremeMode;
-                sendSettingsUpdate();
-            } else if (key->code == sf::Keyboard::Key::Enter && (focusedSettingField == 0 || focusedSettingField == 1)) {
-                sendSettingsUpdate();
+        // Only host can edit settings
+        if (true) {
+            if (roundsFieldSquare.contains(worldPos)) {
+                focusedSettingField = 0;
+            } else if (timerFieldSquare.contains(worldPos)) {
+                focusedSettingField = 1;
+            } else if (extremeToggleSquare.contains(worldPos)) {
+                focusedSettingField = 2;
+            } else {
                 focusedSettingField = -1;
             }
         }
+
+        // Handle ready button clicks for non-host players
+        if (!isHost) {
+            for (size_t i = 0; i < readyButtonRects.size(); ++i) {
+                if (readyButtonRects[i].contains(worldPos)) {
+                    bool currentReady = playerReadyStatus.count(localPlayerId) > 0 && 
+                                       playerReadyStatus[localPlayerId];
+                    sendReadyStatusUpdate(!currentReady);
+                    break;
+                }
+            }
+        }
     }
-}
 
-void LobbyPanel::handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window) {
-    if (isHost) return;  // Only non-host players have ready buttons
+    // Handle text input - EXACT PATTERN FROM CONNECTIONPANEL
+    if (event.is<sf::Event::TextEntered>() && focusedSettingField != -1 && isHost) {
+        if (const auto* entered = event.getIf<sf::Event::TextEntered>()) {
+            uint32_t unicode = entered->unicode;
 
-    if (event.is<sf::Event::MouseButtonPressed>()) {
-        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+            if (unicode >= 32 && unicode != 127) {
+                std::string* currInput = nullptr;
 
-        for (size_t i = 0; i < readyButtonRects.size(); ++i) {
-            if (readyButtonRects[i].contains(worldPos)) {
-                bool currentReady = playerReadyStatus.count(localPlayerId) > 0 && 
-                                   playerReadyStatus[localPlayerId];
-                sendReadyStatusUpdate(!currentReady);
-                std::cout << "LobbyPanel: clicked ready button, toggling to " 
-                          << (!currentReady) << std::endl;
-                break;
+                switch (focusedSettingField) {
+                    case 0: 
+                        if (unicode >= 48 && unicode <= 57) {  // Only digits
+                            if (std::to_string(settingsRounds).length() < 2) {
+                                settingsRounds = settingsRounds * 10 + (unicode - 48);
+                                if (settingsRounds > 99) settingsRounds = 99;
+                            }
+                        }
+                        break;
+                    case 1:
+                        if (unicode >= 48 && unicode <= 57) {  // Only digits
+                            if (std::to_string(settingsTimerLength).length() < 3) {
+                                settingsTimerLength = settingsTimerLength * 10 + (unicode - 48);
+                                if (settingsTimerLength > 999) settingsTimerLength = 999;
+                            }
+                        }
+                        break;
+                    case 2:
+                        // Ignore text input for toggle
+                        break;
+                }
+            }
+        }
+    }
+
+    // Handle backspace - EXACT PATTERN FROM CONNECTIONPANEL
+    if (event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->code == sf::Keyboard::Key::Backspace && focusedSettingField != -1 && isHost) {
+                switch (focusedSettingField) {
+                    case 0: 
+                        if (settingsRounds > 0) settingsRounds = settingsRounds / 10;
+                        break;
+                    case 1:
+                        if (settingsTimerLength > 0) settingsTimerLength = settingsTimerLength / 10;
+                        break;
+                    case 2:
+                        break;
+                }
+            }
+            // Toggle extreme mode with Enter
+            else if (key->code == sf::Keyboard::Key::Enter && focusedSettingField == 2 && isHost) {
+                settingsExtremeMode = !settingsExtremeMode;
+                sendSettingsUpdate();
             }
         }
     }
@@ -509,8 +458,7 @@ void LobbyPanel::sendSettingsUpdate() {
 
     try {
         nc->sendMessage(msg);
-        std::cout << "LobbyPanel: sent settings update - rounds=" << settingsRounds 
-                  << ", timer=" << settingsTimerLength << ", extreme=" << settingsExtremeMode << std::endl;
+        std::cout << "LobbyPanel: sent settings update" << std::endl;
     } catch (const std::exception& e) {
         std::cout << "LobbyPanel: failed to send settings: " << e.what() << std::endl;
     }
@@ -535,10 +483,21 @@ void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
 }
 
 void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int newHostId) {
+    
+    ClientApp* app = uiController.getClientApp();
+    if (app) {
+        localPlayerName = app->getLocalName();
+        localPlayerId = app->getLocalId();
+        lobbyId = app->getLocalLobbyId();
+        //lobbyName = app->get
+        
+        std::cout << "LobbyPanel::on_enter() - localPlayerId=" << localPlayerId 
+                  << ", localPlayerName=" << localPlayerName << std::endl;
+    }
+    
     hostId = newHostId;
     isHost = (localPlayerId == hostId);
     
-    // Sort players: host first, then others by ID
     currentPlayers = players;
     std::sort(currentPlayers.begin(), currentPlayers.end(), 
         [this](const PlayerInfo& a, const PlayerInfo& b) {
@@ -548,29 +507,15 @@ void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int 
         });
 
     std::cout << "LobbyPanel::onPlayerListUpdate() - hostId=" << hostId 
-              << ", I am " << (isHost ? "HOST" : "PLAYER") 
-              << ", players count=" << players.size() << std::endl;
-    
-    for (const auto& p : currentPlayers) {
-        std::cout << "  - Player: id=" << p.id << ", name=" << p.name 
-                  << ", isHost=" << p.isHost << ", isReady=" << p.isReady << std::endl;
-    }
+              << ", I am " << (isHost ? "HOST" : "PLAYER") << std::endl;
 }
 
 void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode) {
     settingsRounds = rounds;
     settingsTimerLength = timerLength;
     settingsExtremeMode = extremeMode;
-    std::cout << "LobbyPanel::onSettingsUpdate() - rounds=" << rounds 
-              << ", timer=" << timerLength << ", extreme=" << extremeMode << std::endl;
 }
 
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
     playerReadyStatus = readyStatus;
-    
-    std::cout << "LobbyPanel::onReadyStatusUpdate() - ";
-    for (const auto& [playerId, ready] : playerReadyStatus) {
-        std::cout << "player" << playerId << "=" << (ready ? "READY" : "NOT_READY") << " ";
-    }
-    std::cout << std::endl;
 }
