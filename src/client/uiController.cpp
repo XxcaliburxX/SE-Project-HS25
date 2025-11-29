@@ -125,6 +125,45 @@ void resize_fixed(sf::RenderWindow& window, sf::View& view, unsigned int targetW
     view.setSize(sf::Vector2f(static_cast<float>(targetWidth), static_cast<float>(targetHeight)));
 }
 
+void UiController::initCustomCursor() {
+    if (customCursorInitialized) return;
+
+    int texId = imageManager.getIdFromFilename("mouseCursor.png");
+    const sf::Texture* texture = imageManager.getTexture(texId);
+
+    if (!texture) {
+        std::cerr << "Custom cursor: texture not found" << std::endl;
+        return;
+    }
+
+    sf::Image srcImage = texture->copyToImage();
+    sf::Vector2u srcSize = srcImage.getSize();
+
+    if (srcSize.x == 0 || srcSize.y == 0) {
+        std::cerr << "Custom cursor: texture has invalid size" << std::endl;
+        return;
+    }
+
+    sf::Vector2u size = srcImage.getSize();
+    const std::uint8_t* pixels = srcImage.getPixelsPtr();
+
+    sf::Vector2u clickPoint(0, 0);
+
+    auto cursorOpt = sf::Cursor::createFromPixels(pixels, srcSize, clickPoint);
+
+    if (!cursorOpt) {
+        std::cerr << "Custom cursor: load from pixels failed" << std::endl;
+        return;
+    }
+
+    customCursor = std::move(*cursorOpt);
+    window.setMouseCursor(*customCursor);
+    customCursorInitialized = true;
+
+    std::cout << "Custom cursor initialized" << std::endl;
+}
+
+
 /*
 This method runs the main loop of the UI controller.
 The main thread should handle event polling and window updates. => Call this method only with the main thread.
@@ -133,6 +172,10 @@ void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
     while(window.isOpen()){
         sf::View view = window.getView();
+
+        if (!customCursorInitialized && managersLoaded.load()) {
+            initCustomCursor();
+        }
 
         if (!panelsInitialized && managersLoaded.load()) {
             panels["title"] = new TitlePanel(*this);

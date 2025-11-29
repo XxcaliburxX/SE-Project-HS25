@@ -5,6 +5,7 @@
 #include "uiController.h"
 #include "common/message.h"
 #include "client/panels/lobbyInfo.h"
+#include "panels/gamePanel.h"
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -159,6 +160,25 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTNEWTURN) {
             std::cout << "MessageHandler: received BROADCASTNEWTURN from " << msg.sender << std::endl;
             // TODO handle broadcast new turn
+        }
+        else if (msg.type == rummikub::common::MessageType::BROADCASTCHATMESSAGE) {
+            std::cout << "MessageHandler: received BROADCASTCHATMESSAGE from " << msg.sender << std::endl;
+
+
+            std::string from = msg.payload["from"].get<std::string>();
+            std::string text = msg.payload["text"].get<std::string>();
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+
+                if (gamePanel) {
+                    gamePanel->appendChatMessage(from, text, false);
+                } else {
+                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                }
+            }
         }
 
         // Unknown message type
