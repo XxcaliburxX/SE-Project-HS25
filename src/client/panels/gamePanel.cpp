@@ -253,7 +253,7 @@ void GamePanel::tick() {
         if (timerRemaining <= 0.f) {
             timerRunning = false;
 
-            if (!sentTimerEnded) {
+            if (!sentTimerEnded && isPlayerTurn()) {
                 onTimerEnded();
                 sentTimerEnded = true;
             }
@@ -261,7 +261,7 @@ void GamePanel::tick() {
     }
 
     // start low timer behaviour
-    if (!lowTimerActive && timerRemaining > 0.f && timerRemaining <= 20.f) {
+    if (!lowTimerActive && timerRemaining > 0.f && timerRemaining <= 20.f && isPlayerTurn()) {
         lowTimerActive = true;
         blinkTimer = 0.f;
         blinkOn = true;
@@ -277,7 +277,7 @@ void GamePanel::tick() {
     }
 
     // update blink behaviour and end low timer
-    if (lowTimerActive) {
+    if (lowTimerActive && isPlayerTurn()) {
         blinkTimer += timeSeconds;
 
         if (blinkTimer >= 0.33f) {
