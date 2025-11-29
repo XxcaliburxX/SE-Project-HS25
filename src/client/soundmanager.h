@@ -27,6 +27,8 @@ public:
     void setGlobalMusicON(bool on);
     void setGlobalSoundEffects(bool on);
 
+    bool getGlobalMusicOn() const {return globalMusicON;}
+
     float settingsVolume = 100.f;
 
 private:

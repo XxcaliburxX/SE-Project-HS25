@@ -82,4 +82,9 @@ class UiController{
         std::atomic<bool> assetsLoaded{false};
         std::atomic<bool> managersLoaded{false};
         bool panelsInitialized = false;
+
+        std::optional<sf::Cursor> customCursor;
+        bool customCursorInitialized = false;
+
+        void initCustomCursor();
 };

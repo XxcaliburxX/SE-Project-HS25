@@ -59,9 +59,6 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
 
     chatButton = std::make_unique<Button>(168, 965, 0, 0, sf::Vector2f(0.28,0.28),
         "chatLogo.png", "ui-click.mp3", "", [&]() {
-            uiController.setNotificationColor(sf::Color::Magenta);
-            uiController.displayNotification("No chat yet :(");
-
             chatOpen = !chatOpen;
             chatInputActive = chatOpen;
 
@@ -231,7 +228,9 @@ void GamePanel::tick() {
             uiController.soundManager.setMusicVolume(lowTimerMusicId, uiController.soundManager.settingsVolume);
         }
 
-        uiController.soundManager.setMusicVolume(gameMusicId, 10.f);
+        if (uiController.soundManager.settingsVolume >= 10.f && uiController.soundManager.getGlobalMusicOn()) {
+            uiController.soundManager.setMusicVolume(gameMusicId, 10.f);
+        }
     }
 
     // update blink behaviour and end low timer
@@ -252,7 +251,9 @@ void GamePanel::tick() {
                 uiController.soundManager.stopMusic(lowTimerMusicId);
             }
 
-            uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
+            if (uiController.soundManager.getGlobalMusicOn()) {
+                uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
+            }
         }
     }
 
@@ -487,10 +488,12 @@ void GamePanel::appendChatMessage(const std::string& sender, const std::string& 
 
     if (!chatOpen && !self) {
         chatHasUnread = true;
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
 
-        // TODO: Might switch from a notification to a simple yellow dot on the chat logo
         uiController.setNotificationColor(sf::Color::Magenta);
         uiController.displayNotification("You have new messages");
+    } else {
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
     }
 }
 
@@ -1946,6 +1949,24 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
     drawChatField(inputFieldSquare, chatInputText, chatInputActive);
 }
 
+void GamePanel::drawNotification(sf::RenderWindow& window) {
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("notiCircle.png"))) {
+        sf::Sprite sprite(*texture);
+        float textureX = static_cast<float>(texture->getSize().x);
+        float textureY = static_cast<float>(texture->getSize().y);
+
+        // set origin to middle of texture
+        sprite.setOrigin({textureX / 2, textureY / 2});
+
+        sprite.setPosition(sf::Vector2f(static_cast<float>(250), static_cast<float>(895)));
+
+        float scale = 0.08f;
+
+        sprite.setScale({scale, scale});
+
+        window.draw(sprite);
+    }
+}
 
 
 
@@ -1978,6 +1999,10 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawTimerIndicator(window);
 
     drawAvatars(window);
+
+    if (chatHasUnread) {
+        drawNotification(window);
+    }
 
     drawChat(window);
 
@@ -2755,6 +2780,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
 
             if (key->code == sf::Keyboard::Key::Escape) {
                 if (chatOpen) {
+                    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
                     chatOpen = false;
                     chatInputActive = false;
                 } else {
@@ -2834,6 +2860,7 @@ void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
                         if (bgRec.contains(mousePos)) {
                             chatInputActive = inputFieldRec.contains(mousePos);
                         } else {
+                            uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
                             chatOpen = false;
                             chatInputActive = false;
                         }

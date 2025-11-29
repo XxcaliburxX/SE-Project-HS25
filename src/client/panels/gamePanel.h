@@ -162,6 +162,7 @@ class GamePanel : public Panel {
         void drawServerPausedGame(sf::RenderWindow& window);
         void drawPauseMenu(sf::RenderWindow& window);
         void drawChat(sf::RenderWindow& window);
+        void drawNotification(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
         void rebuildTable(int row, const std::vector<RowTs>& rowSets);
