@@ -244,6 +244,7 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {
             std::cout << "MessageHandler: received BROADCASTGAMESTART from " << msg.sender << std::endl;
             // TODO handle broadcast game state
+            clientApp->getUiController()->switchToPanel("game");
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTATE) {
             std::cout << "MessageHandler: received BROADCASTGAMESTATE from " << msg.sender << std::endl;

@@ -346,10 +346,10 @@ void Lobby::onLeaderBoard(int playerId) {
 }
 
 // TODO: update lobby state to running, initialize game and notify players to switch to gamepanel
-void Lobby::startGame(int senderId) {
+void Lobby::startGame(int senderId) {//TODO if everything is implemented
     if (senderId != hostId) return;
 
-    // {
+    // {//TODO
     //     std::lock_guard<std::mutex> lock(lobbyMutex);
     //     for (const auto& player : players) {
     //         if (!player.second.isReady) {
@@ -360,6 +360,29 @@ void Lobby::startGame(int senderId) {
     // }
 
     
+    std::vector<PlayerServerInfo> playerOrders = {};
+    //iterate std::map<int, PlayerServerInfo> players;
+    
+    // TODO e.g. randomize order
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+    for (const auto& playerPair : players) {
+        playerOrders.push_back(playerPair.second);
+    }
+
+    game = Game(this, playerOrders, nullptr, nullptr);
+
+    //broadcastGameStart
+    for(const auto& playerPair : players) {
+        std::vector<int> broadcastList = {playerPair.first};
+        Message msg;
+        msg.type = rummikub::common::MessageType::BROADCASTGAMESTART;
+        msg.payload = nlohmann::json::object();
+        msg.payload["gameState"] = "RUNNING";
+        
+        if(broadcaster){
+            broadcaster(msg, broadcastList);
+        }
+    }
 }
 
 // TODO: as above
