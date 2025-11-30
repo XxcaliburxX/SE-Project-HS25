@@ -58,6 +58,7 @@ void LobbyPanel::on_enter() {
         Message msg;
         msg.type = rummikub::common::MessageType::GETPLAYERSREQUEST;
         msg.payload = nlohmann::json::object();
+        msg.payload["lobbyId"] = lobbyId;
         try {
             nc->sendMessage(msg);
         } catch (const std::exception& e) {

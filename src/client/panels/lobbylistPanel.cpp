@@ -419,4 +419,8 @@ void LobbylistPanel::joinLobby() {
 }
 
 
-//void LobbylistPanel::onJoinLobbySuccess() {}
+void LobbylistPanel::onJoinLobbySuccess() {
+    uiController.setNotificationColor(sf::Color::Green);
+    uiController.displayNotification("Joined lobby successfully!");
+    uiController.switchToPanel("lobby");
+}

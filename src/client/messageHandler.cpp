@@ -154,7 +154,10 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {
             std::cout << "MessageHandler: received JOINLOBBYDETAILS from " << msg.sender << std::endl;
-            // TODO handle join lobby details
+            Panel* panel = clientApp->getUiController()->getPanel("lobbylist");
+            //static cast panel to lobbylist panel
+            LobbylistPanel* lobbyListPanel = dynamic_cast<LobbylistPanel*>(panel);
+            lobbyListPanel->onJoinLobbySuccess();
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYSTATUS) {
             std::cout << "MessageHandler: received BROADCASTREADYSTATUS from " << msg.sender << std::endl;

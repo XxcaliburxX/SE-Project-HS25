@@ -21,6 +21,8 @@ class LobbylistPanel: public Panel {
         void joinLobby();
         void selectLobby(std::string lobbyId);
 
+        void onJoinLobbySuccess();
+
     private:
         std::unique_ptr<Button> returnButton;
         std::unique_ptr<Button> refreshButton;
