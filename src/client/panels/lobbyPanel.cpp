@@ -45,6 +45,17 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleBackButtonLogic(); }, // onClick callback
         uiController                        // UiController reference
     );
+
+    startButton = std::make_unique<Button>(
+        1200, 1002,                          // x, y
+        0, 0,                               // width, height (use scale instead)
+        sf::Vector2f(0.32f, 0.32f),         // scale, just like ConnectionPanel
+        "title_button.png",                 // texture
+        "ui-click.mp3",                     // click sound
+        "Start",                           // label
+        [&]() { handleStartButtonLogic(); }, // onClick callback
+        uiController                        // UiController reference
+    );
 }
 
 void LobbyPanel::on_enter() {
@@ -79,6 +90,9 @@ void LobbyPanel::tick() {
     }
     if(backButton) {
         backButton->tick();
+    }
+    if(startButton) {
+        startButton->tick();
     }
 }
 
@@ -120,6 +134,11 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     // Draw back button
     if(backButton) {
         backButton->draw(window);
+    }
+
+    // Draw start button
+    if(startButton) {
+        startButton->draw(window);
     }
 }
 
@@ -380,6 +399,10 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     if (backButton) {
         backButton->handle_event(event, window);
     }
+
+    if (startButton) {
+        startButton->handle_event(event, window);
+    }
     
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
     if (event.is<sf::Event::MouseButtonPressed>()) {
@@ -510,6 +533,26 @@ void LobbyPanel::handleBackButtonLogic() {
     } else {
         // Joined player: go back to lobby list panel
         uiController.switchToPanel("lobbylist");
+    }
+}
+
+void LobbyPanel::handleStartButtonLogic() {
+    if (!isHost) return; // Only host can start the game
+
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+    if (!nc->isConnected()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::GAMESTART;
+    msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = lobbyId;
+
+    try {
+        nc->sendMessage(msg);
+        std::cout << "LobbyPanel: sent start game request" << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "LobbyPanel: failed to send start game request: " << e.what() << std::endl;
     }
 }
 

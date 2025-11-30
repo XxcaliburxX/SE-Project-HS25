@@ -60,6 +60,7 @@ private:
 
     // FEATURE 1: Back button (new)
     std::unique_ptr<Button> backButton;
+    std::unique_ptr<Button> startButton;
 
     // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
@@ -73,4 +74,6 @@ private:
 
     // FEATURE 1: Back button logic (new)
     void handleBackButtonLogic();
+
+    void handleStartButtonLogic();
 };

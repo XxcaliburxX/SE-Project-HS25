@@ -346,7 +346,21 @@ void Lobby::onLeaderBoard(int playerId) {
 }
 
 // TODO: update lobby state to running, initialize game and notify players to switch to gamepanel
-void Lobby::startGame(int senderId) {}
+void Lobby::startGame(int senderId) {
+    if (senderId != hostId) return;
+
+    // {
+    //     std::lock_guard<std::mutex> lock(lobbyMutex);
+    //     for (const auto& player : players) {
+    //         if (!player.second.isReady) {
+    //             std::cerr << "Lobby: startGame, not all players are ready!" << std::endl;
+    //             return;
+    //         }
+    //     }
+    // }
+
+    
+}
 
 // TODO: as above
 void Lobby::updateGameState(int playerId) {//This is a bit inefficient since we send the gamestate to only one player, but we create the message from scratch every time
