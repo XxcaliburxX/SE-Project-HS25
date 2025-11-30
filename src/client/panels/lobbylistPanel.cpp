@@ -22,7 +22,6 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
         "pen-click.mp3", "Refresh", [&]() {
         refresh();
->>>>>>> lea
     }, uiController);
 
     connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
