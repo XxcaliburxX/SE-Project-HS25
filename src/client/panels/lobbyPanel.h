@@ -2,8 +2,10 @@
 
 #include "panel.h"
 #include <memory>
-#include <vector>
 #include <map>
+#include <vector>
+
+#include "client/panels/button.h"
 #include "common/playerInfo.h"
 
 class UiController;
@@ -20,8 +22,8 @@ public:
     void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
 
     // Called by MessageHandler
-    void onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players, 
-                           int hostId);
+    void onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players,
+                            int hostId);
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
 
@@ -33,35 +35,42 @@ private:
     int hostId = -1;
     bool isHost = false;
 
-    // Settings (Feature 1)
+    // Settings (existing)
     int settingsRounds = 3;
     int settingsTimerLength = 60;
     bool settingsExtremeMode = false;
 
-    // Settings UI state (Feature 1)
-    int focusedSettingField = -1;  // 0=rounds, 1=timer, 2=extreme (-1=none)
-    int hoveredSettingField = -1;  // Track hovering separately from focus
+    // Settings UI state (existing)
+    int focusedSettingField = -1; // 0=rounds, 1=timer, 2=extreme (-1=none)
+    int hoveredSettingField = -1;
     sf::FloatRect settingsContainerRect;
     sf::FloatRect roundsFieldSquare;
     sf::FloatRect timerFieldSquare;
     sf::FloatRect extremeToggleSquare;
 
-    // Player list (Features 2 & 3)
+    // Player list (existing)
     std::vector<rummikub::common::PlayerInfo> currentPlayers;
     std::map<int, bool> playerReadyStatus;
     sf::FloatRect playerListContainerRect;
     std::vector<sf::FloatRect> readyButtonRects;
 
-    // Timing
+    // Timing (existing)
     float timeCursor = 0.f;
     bool showCursor = true;
 
-    // Helper functions
+    // FEATURE 1: Back button (new)
+    std::unique_ptr<Button> backButton;
+
+    // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
     void drawPlayerList(sf::RenderWindow& window);
     void handleSettingsInput(const sf::Event& event, sf::RenderWindow& window);
     void handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window);
     void updateMouseHover(sf::RenderWindow& window);
+
     void sendSettingsUpdate();
     void sendReadyStatusUpdate(bool isReady);
+
+    // FEATURE 1: Back button logic (new)
+    void handleBackButtonLogic();
 };

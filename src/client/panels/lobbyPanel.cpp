@@ -11,14 +11,16 @@
 #include "common/message.h"
 #include "common/playerInfo.h"
 #include "client/panels/lobbyPanel.h"
+#include "client/panels/button.h"
 
 using rummikub::common::Message;
 using rummikub::common::PlayerInfo;
 
 LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
+    // Feature: Settings Container
     // Settings container on left side - LARGER to match ConnectionPanel
     settingsContainerRect = sf::FloatRect({50, 250}, {550, 600});
-    
+
     float fieldWidth = 200.f;  // INCREASED from 400
     float fieldHeight = 80.f;  // INCREASED from 60
     float padding = 40.f;
@@ -30,6 +32,19 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     // Player list container in center
     playerListContainerRect = sf::FloatRect({650, 300}, {700, 600});
+
+
+    // FEATURE: Back button, restyled with chat
+    backButton = std::make_unique<Button>(
+        960, 1002,                          // x, y (centered at bottom)
+        0, 0,                               // width, height (use scale instead)
+        sf::Vector2f(0.32f, 0.32f),         // scale, just like ConnectionPanel
+        "title_button.png",                 // texture
+        "ui-click.mp3",                     // click sound
+        "Back",                             // label
+        [&]() { handleBackButtonLogic(); }, // onClick callback
+        uiController                        // UiController reference
+    );
 }
 
 void LobbyPanel::on_enter() {
@@ -60,6 +75,9 @@ void LobbyPanel::tick() {
     if (timeCursor > 0.5f) {
         showCursor = !showCursor;
         timeCursor = 0.f;
+    }
+    if(backButton) {
+        backButton->tick();
     }
 }
 
@@ -97,6 +115,11 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
 
     // Draw player list
     drawPlayerList(window);
+
+    // Draw back button
+    if(backButton) {
+        backButton->draw(window);
+    }
 }
 
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
@@ -352,8 +375,12 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
 }
 
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    
+    if (backButton) {
+        backButton->handle_event(event, window);
+    }
+    
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
-
     if (event.is<sf::Event::MouseButtonPressed>()) {
         sf::View view = window.getView();
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
@@ -443,6 +470,49 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         }
     }
 }
+
+void LobbyPanel::handleBackButtonLogic() {
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (nc) {
+        if (nc->isConnected()) {
+            // send leave lobby before leaving, like ConnectionPanel
+            Message msg;
+            msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
+
+            nlohmann::json payload;
+            // use the same lobby id that LobbyPanel tracks (or from ClientApp)
+            if (!lobbyId.empty()) {
+                payload["lobbyId"] = lobbyId;
+            } else if (auto* app = uiController.getClientApp()) {
+                payload["lobbyId"] = app->getLocalLobbyId();
+            }
+            msg.payload = payload;
+
+            try {
+                bool success = nc->sendMessage(msg);
+                if (!success) {
+                    std::cout << "LobbyPanel: could not send SENDLEAVELOBBY" << std::endl;
+                } else {
+                    std::cout << "LobbyPanel: sent SENDLEAVELOBBY" << std::endl;
+                }
+            } catch (const std::exception& e) {
+                uiController.setNotificationColor(sf::Color::Red);
+                uiController.displayNotification(std::string("Send failed: ") + e.what());
+            }
+        }
+    }
+
+    // Now decide where to go based on host vs player
+    if (isHost) {
+        // Host: go back to connection panel (host side)
+        uiController.switchToPanel("connection");
+    } else {
+        // Joined player: go back to lobby list panel
+        uiController.switchToPanel("lobbylist");
+    }
+}
+
+
 
 void LobbyPanel::sendSettingsUpdate() {
     NetworkClient* nc = uiController.getNetworkClient();
