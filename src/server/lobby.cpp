@@ -2,6 +2,7 @@
 #include "server/lobby.h"
 #include "common/message.h"
 #include <nlohmann/json.hpp>
+#include <iostream>
 
 using rummikub::common::Message;
 
@@ -21,6 +22,7 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
         players.emplace(hostInfo.getPlayerId(), hostInfo);
+        std::cout << "Added player " << hostInfo.getPlayerId() << " as host to lobby " << lobbyId << std::endl;
 
         hostId = hostInfo.getPlayerId();
 
@@ -28,6 +30,7 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
         nlohmann::json payload;
         payload["lobbyId"] = lobbyId;
         payload["lobbyName"] = lobbyName;
+        payload["playerId"] = hostInfo.getPlayerId();
 
         payload["settings"] = {
             {"settingsRound", std::get<0>(settings)},

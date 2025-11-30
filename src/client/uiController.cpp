@@ -21,6 +21,7 @@
 #include "panels/connectionPanel.h"
 #include "panels/gamePanel.h"
 #include "panels/videoPanel.h"
+#include "client/panels/lobbyPanel.h"
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
@@ -181,6 +182,7 @@ void UiController::loop(){
             panels["title"] = new TitlePanel(*this);
             panels["connection"] = new ConnectionPanel(*this);
             panels["lobbylist"] = new LobbylistPanel(*this);
+            panels["lobby"] = new LobbyPanel(*this);
             panels["panel2"] = new Panel2(*this);
             panels["settings"] = new SettingsPanel(*this);
             panels["credits"] = new CreditsPanel(*this);
