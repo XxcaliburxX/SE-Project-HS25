@@ -45,13 +45,15 @@ class Game{
     private:
         Lobby* lobby;
         ConnectionManager* connectionManager;
+    public:
         std::vector<PlayerServerInfo> playerOrders; // order of players in the game
+    private:
         std::unordered_map<int, bool> first_meld_done;
         std::vector<Tile> tilePool; // pool of tiles available for drawing
     public:
         std::vector<rummikub::common::TableSet> table; // current state of the table
-    private:
         int currentPlayerId; // id of the current player
+    private:
         int turnNumber; // current turn number
         long timerEnds; // timestamp when the current turn's timer ends
         std::vector<TurnSnapshot> history; // history of turns

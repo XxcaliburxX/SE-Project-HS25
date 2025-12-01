@@ -13,9 +13,9 @@ RuleEngine::~RuleEngine() {}
 
 //const std::vector<rummikub::common::TableSet>& proposedSets
 bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
-    std::cout << "-A" << std::endl;
+    
     if(!validateTable(players, table, history, currentPlayerId)) return false;
-    std::cout << "-B" << std::endl;
+    
     //test if oldsets are untouched
     for(const rummikub::common::TableSet &set_old: history.tableCopy){
         bool found = false;
@@ -71,8 +71,9 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
 
 // Validate each set on the table and ensure no illegal tile movements
 bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
+
+
     for (size_t i = 0; i < table.size(); ++i) {
-        std::cout << "Validating set " << i << std::endl;
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";
             return false;
@@ -93,18 +94,38 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
         }
     }
 
+    int currentPlayerId_turn_index = -1;
+    {
+    int i=0;
+        for(const auto& player: players){
+            if(player.playerId == currentPlayerId){
+                currentPlayerId_turn_index = i;
+                break;
+            }
+            i++;
+        }
+    }
+    if(currentPlayerId_turn_index == -1){
+        std::cout << "currentPlayerId_turn_index not found" << std::endl;
+        return false;
+    }
+
+
     std::set<rummikub::common::Tile> old_player_rack{
         history.playerRacksCopy[currentPlayerId].begin(),
         history.playerRacksCopy[currentPlayerId].end()
     };
+
     std::set<rummikub::common::Tile> new_player_rack{
-        players[currentPlayerId].rack.begin(),
-        players[currentPlayerId].rack.end()
+        players[currentPlayerId_turn_index].rack.begin(),
+        players[currentPlayerId_turn_index].rack.end()
     };
 
     //player can only use tiles from their rack to the table
-    bool valid = std::includes(new_player_rack.begin(), new_player_rack.end(),
-                               old_player_rack.begin(), old_player_rack.end());
+    // bool valid = std::includes(new_player_rack.begin(), new_player_rack.end(),
+    //                            old_player_rack.begin(), old_player_rack.end());
+    bool valid = std::includes(old_player_rack.begin(), old_player_rack.end(),
+                                new_player_rack.begin(), new_player_rack.end());
     
     std::set<rummikub::common::Tile> tiles_played;//what player played
     std::set_difference(old_player_rack.begin(), old_player_rack.end(),
@@ -117,14 +138,9 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
                    tiles_played.begin(), tiles_played.end(),
                    std::inserter(combined_tiles, combined_tiles.begin()));
     
-    for(const auto& tile : combined_tiles){
-        std::cout << "Tile in combined_tiles: " << tile.id << std::endl;
-    }
-    for(const auto& tile : new_table_tiles){
-        std::cout << "Tile in new_table_tiles: " << tile.id << std::endl;
-    }
-    valid = valid && combined_tiles == new_table_tiles;
 
+
+    valid = valid && combined_tiles == new_table_tiles;
 
     // TODO: Check for duplicates?
     // if (!checkNoDuplicateTiles(table)) {

@@ -760,6 +760,17 @@ void GamePanel::sendTableState() {
     }
 
     msg.payload["table"] = tableArray;
+
+    nlohmann::json rackArray = nlohmann::json::array();
+    for(const std::vector<std::optional<rummikub::common::Tile>> const & row: this->rackTiles){
+        for(const std::optional<rummikub::common::Tile> const & tile: row){
+            if(tile.has_value()){
+                rackArray.push_back(tile.value());
+            }
+        }
+    }
+
+    msg.payload["rack"] = rackArray;
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {

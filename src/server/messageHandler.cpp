@@ -1,7 +1,9 @@
 #include <iostream>
 #include <nlohmann/json.hpp>
 #include "server/messageHandler.h"
+#include "common/customTypes.h"
 #include "common/tableSet.h"
+#include "common/tile.h"
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
 #include "server/playerServerInfo.h"
@@ -405,11 +407,12 @@ void MessageHandler::handleMessages() {
             if(lobbyManager){
                 Lobby* l = lobbyManager->getLobby(lobbyId);
                 if(l){
+                    //TODO test if player is the one playing
+
                     l->game.table.clear();
                     
                     for(const auto& setJson : msg.payload["table"]){
-                        std::cout << setJson << std::endl;
-                        rummikub::common::TableSet set = setJson;
+                        rummikub::common::TableSet set = setJson.get<rummikub::common::TableSet>();
                         
                         std::cout << set.size() << std::endl;
                         for(const auto& tile : set.tiles){
@@ -418,12 +421,36 @@ void MessageHandler::handleMessages() {
                         
                         l->game.table.push_back(set);
                     }
+
+                    int currentPlayerId = l->game.currentPlayerId;
+                    int index_player_order = -1;
+                    int i=0;
+                    for(const PlayerServerInfo &psi: l->game.playerOrders){
+                        if(psi.playerId == currentPlayerId){
+                            index_player_order = i;
+                            break;
+                        }
+                        i++;
+                    }
+
+                    if(index_player_order == -1){
+                        std::cout << "current player not found" << std::endl;
+                    }else{
+                        std::vector<rummikub::common::Tile> &rack = l->game.playerOrders[index_player_order].rack;
+
+                        rack.clear();
+
+                        for (const auto &tileJson : msg.payload["rack"]) {
+                            rack.emplace_back(tileJson.get<rummikub::common::Tile>());
+                            std::cout << "Tile in rack: " << rack.back().id << std::endl;
+                        }
+                    }
                 
                 }else{
-                    std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
+                    std::cout << "MessageHandler: Lobby not found for SENDTABLESTATE from " << msg.sender << std::endl;
                 }
             }else{
-                std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
+                std::cout << "MessageHandler: LobbyManager not found for SENDTABLESTATE from " << msg.sender << std::endl;
             }
         
         } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
