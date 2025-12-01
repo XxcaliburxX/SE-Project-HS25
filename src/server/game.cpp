@@ -1,5 +1,6 @@
 #include "game.h"
 #include "common/message.h"
+#include "common/tableSet.h"
 #include "common/tile.h"
 #include "server/messageHandler.h"
 #include "server/connectionManager.h"
@@ -129,9 +130,13 @@ std::vector<rummikub::common::Tile> buildTilePool() {
 
   Message Game::create_gamestate_message(){
     //{"type":"broadcastGameState","gameState":{list of TableSets, tilePool, currentPlayerId, timerEnds,turnNumber, roundNumber, state}}
+    nlohmann::json tablesets = nlohmann::json::array();
+    for(const rummikub::common::TableSet &set: this->table){
+      tablesets.push_back(set);
+    }
     nlohmann::json payload = {
     {"gameState", {
-        {"tableSets", nlohmann::json::array()},
+        {"tableSets", tablesets},
         {"tilePool", nlohmann::json::array()},
         {"currentPlayerId", currentPlayerId},
         {"timerEnds", timerEnds},
