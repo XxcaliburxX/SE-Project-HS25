@@ -3,6 +3,7 @@
 #include "common/message.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
+#include <random>
 
 using rummikub::common::Message;
 
@@ -345,54 +346,99 @@ void Lobby::onLeaderBoard(int playerId) {
     }
 }
 
-// TODO: update lobby state to running, initialize game and notify players to switch to gamepanel
-void Lobby::startGame(int senderId) {//TODO if everything is implemented
-    if (senderId != hostId) return;
-
-    // {//TODO
-    //     std::lock_guard<std::mutex> lock(lobbyMutex);
-    //     for (const auto& player : players) {
-    //         if (!player.second.isReady) {
-    //             std::cerr << "Lobby: startGame, not all players are ready!" << std::endl;
-    //             return;
-    //         }
-    //     }
-    // }
-
-    
-    std::vector<PlayerServerInfo> playerOrders = {};
-    //iterate std::map<int, PlayerServerInfo> players;
-    
-    // TODO e.g. randomize order
-    std::lock_guard<std::mutex> lock(lobbyMutex);
-    for (const auto& playerPair : players) {
-        playerOrders.push_back(playerPair.second);
+void Lobby::startGame(int senderId) {
+    if (senderId != hostId) {
+        std::cerr << "Lobby: cannot start game, sender " << senderId << " is not host: " << hostId << std::endl;
+        return;
     }
 
+    std::vector<PlayerServerInfo> playerOrders;
+    std::vector<int> playerIds;
+
+    // get players
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        if (players.size() < 2) {
+            std::cerr << "Lobby: cannot start game, need at least 2 players" << std::endl;
+            return;
+        }
+
+        for (const auto& [pid, info] : players) {
+            if (!info.isReady) {
+                std::cerr << "Lobby: cannot start game, player " << pid << " is not ready" << std::endl;
+                return;
+            }
+
+            playerOrders.push_back(info);
+            playerIds.push_back(pid);
+        }
+    }
+
+    // randomize order
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(playerOrders.begin(), playerOrders.end(), gen);
+
     game = Game(this, playerOrders, nullptr, nullptr);
+
     game.start();
 
-    //broadcastGameStart
-    for(const auto& playerPair : players) {
-        std::vector<int> broadcastList = {playerPair.first};
-        Message msg;
-        msg.type = rummikub::common::MessageType::BROADCASTGAMESTART;
-        msg.payload = nlohmann::json::object();
-        msg.payload["gameState"] = "RUNNING";
-        
-        if(broadcaster){
-            broadcaster(msg, broadcastList);
+    // send game start and game state and private state
+    if (broadcaster && !playerIds.empty()) {
+        Message startMsg;
+        startMsg.type = rummikub::common::MessageType::BROADCASTGAMESTART;
+        nlohmann::json payload;
+        payload["lobbyId"] = lobbyId;
+
+        nlohmann::json order = nlohmann::json::array();
+        for (const auto& psi : playerOrders) {
+            order.push_back({
+                {"playerId", psi.getPlayerId()},
+                {"playerName", psi.getPlayerName()}
+            });
+        }
+
+        payload["playerOrder"] = order;
+
+        startMsg.payload = payload;
+        broadcaster(startMsg, playerIds);
+
+        lobbyState = State::RUNNING;
+
+        Message stateMsg = game.create_gamestate_message();
+        broadcaster(stateMsg, playerIds);
+
+        for (const auto& psi : playerOrders) {
+            int pid = psi.getPlayerId();
+            Message privateMsg = game.create_private_gamestate_message(pid);
+            broadcaster(privateMsg, std::vector<int>{pid});
         }
     }
 }
 
-// TODO: as above
-void Lobby::updateGameState(int playerId) {//This is a bit inefficient since we send the gamestate to only one player, but we create the message from scratch every time
-    Message m = game.create_gamestate_message();
-    if(broadcaster){
-        broadcaster(m, std::vector<int>{playerId});
+// if parameter < 0: send to all players
+void Lobby::updateGameState(int playerId) {
+    if (!broadcaster) return;
+
+    Message msg = game.create_gamestate_message();
+
+    if (playerId >= 0) {
+        broadcaster(msg, std::vector<int>{playerId});
+        return;
     }
-};
+
+    std::vector<int> broadcastList;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+        for (const auto& [pid, info] : players) {
+            broadcastList.push_back(pid);
+        }
+    }
+
+    if (!broadcastList.empty()) broadcaster(msg, broadcastList);
+}
 
 // TODO: as above
 void Lobby::sendPrivateState(int playerId) {

@@ -762,8 +762,8 @@ void GamePanel::sendTableState() {
     msg.payload["table"] = tableArray;
 
     nlohmann::json rackArray = nlohmann::json::array();
-    for(const std::vector<std::optional<rummikub::common::Tile>> const & row: this->rackTiles){
-        for(const std::optional<rummikub::common::Tile> const & tile: row){
+    for(const std::vector<std::optional<rummikub::common::Tile>>& row: this->rackTiles){
+        for(const std::optional<rummikub::common::Tile>& tile: row){
             if(tile.has_value()){
                 rackArray.push_back(tile.value());
             }
