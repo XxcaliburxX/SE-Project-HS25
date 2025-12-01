@@ -26,7 +26,7 @@ public:
     };
 
     struct leaderboardEntry {
-        std::string playerId;
+        int playerId;
         std::string playerName;
         std::vector<int> roundScores;
         int totalScore;
@@ -63,7 +63,13 @@ public:
     int getHostId() const {std::lock_guard<std::mutex> lock(lobbyMutex); return hostId;}
     std::map<int, PlayerServerInfo> getPlayers() const {std::lock_guard<std::mutex> lock(lobbyMutex); return players;}
 
+    int getRoundNumber() const {return roundNumber;}
+
     void setBroadcaster(BroadcasterFn fn);
+
+    void broadcastServerMessage(const std::string& text) const;
+    void applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& roundPlayers);
+    void setState(State newState) {std::lock_guard<std::mutex> lock(lobbyMutex); lobbyState = newState;}
 
 private:
     std::string lobbyId;
@@ -73,6 +79,7 @@ private:
 public:
     Game game;
 private:
+    int roundNumber = 0;
     std::map<int, PlayerServerInfo> players;
     std::tuple<int, int, bool> settings {5, 120, false};
 

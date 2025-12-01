@@ -384,6 +384,8 @@ void Lobby::startGame(int senderId) {
 
     game.start();
 
+    roundNumber++;
+
     // send game start, then game state and then private state
     if (broadcaster && !playerIds.empty()) {
         // game start message
@@ -459,4 +461,76 @@ void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings)
     }
 
     if (isHost) broadcastSettings();
+}
+
+void Lobby::broadcastServerMessage(const std::string& text) const {
+    if (!broadcaster) return;
+
+    std::vector<int> playerIds;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        for (const auto& [pid, _] : players) {
+            playerIds.push_back(pid);
+        }
+    }
+
+    if (playerIds.empty()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::SERVERMESSAGE;
+    msg.payload = nlohmann::json::object();
+    msg.payload["text"] = text;
+
+    broadcaster(msg, playerIds);
+}
+
+static int rackScoreSum(const PlayerServerInfo& p) {
+    int sum = 0;
+
+    for (const auto& t : p.rack) {
+        sum += t.value;
+    }
+
+    return sum;
+}
+
+void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& roundPlayers) {
+    int winnerPoints = 0;
+    std::map<int, int> playerPenalty;
+
+    for (const auto& p : roundPlayers) {
+        int pid = p.getPlayerId();
+        int currSum = rackScoreSum(p);
+
+        if (pid != winnerId) {
+            playerPenalty[pid] = currSum;
+            winnerPoints += currSum;
+        }
+    }
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        auto ensureLeaderboardEntry = [&](int pid, const std::string& name) -> leaderboardEntry& {
+            for (auto& e : leaderboardEntries) {
+                if (e.playerId == pid) return e;
+            }
+
+            leaderboardEntries.push_back(leaderboardEntry{pid, name, {}, 0});
+            return leaderboardEntries.back();
+        };
+
+        for (const auto& p : roundPlayers) {
+            int pid = p.getPlayerId();
+            int roundScore = (pid == winnerId) ? winnerPoints : -playerPenalty[pid];
+
+            auto& e = ensureLeaderboardEntry(pid, p.getPlayerName());
+            e.roundScores.push_back(roundScore);
+            e.totalScore += roundScore;
+        }
+    }
+
+    onLeaderBoard(winnerId);
 }

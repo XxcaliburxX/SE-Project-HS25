@@ -24,6 +24,9 @@ class RuleEngine{
         bool computeScores();
         void applySpecialTileRules();
 
+        int getMinMeldPoints() const {return minMeldPoints;}
+        int getSetPoints(const rummikub::common::TableSet& set) const {return calculateSetPoints(set);}
+
     private:
         int minMeldPoints = 30;
         bool extremeMode;
