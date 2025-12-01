@@ -62,14 +62,19 @@ public:
     State getState() const {std::lock_guard<std::mutex> lock(lobbyMutex); return lobbyState;};
     int getHostId() const {std::lock_guard<std::mutex> lock(lobbyMutex); return hostId;}
     std::map<int, PlayerServerInfo> getPlayers() const {std::lock_guard<std::mutex> lock(lobbyMutex); return players;}
-
-    int getRoundNumber() const {return roundNumber;}
+    std::vector<int> getPlayerIdsExcept(int excludedId) const;
 
     void setBroadcaster(BroadcasterFn fn);
 
     void broadcastServerMessage(const std::string& text) const;
+    void broadcastChatMessage(int senderId, const std::string& text) const;
+
+    int getRoundNumber() const {std::lock_guard<std::mutex> lock(lobbyMutex); return roundNumber;}
     void applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& roundPlayers);
     void setState(State newState) {std::lock_guard<std::mutex> lock(lobbyMutex); lobbyState = newState;}
+
+    bool isMatchActive() const {std::lock_guard<std::mutex> lock(lobbyMutex); return matchActive;}
+
 
 private:
     std::string lobbyId;
@@ -80,6 +85,7 @@ public:
     Game game;
 private:
     int roundNumber = 0;
+    bool matchActive = false;
     std::map<int, PlayerServerInfo> players;
     std::tuple<int, int, bool> settings {5, 120, false};
 
@@ -90,4 +96,6 @@ private:
     BroadcasterFn broadcaster;
 
     mutable std::mutex lobbyMutex;
+
+    void setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName);
 };

@@ -432,3 +432,30 @@ void Game::resetTable(int playerId){
   reset_game_to(history.back());
   broadcastState_to_all_players();
 }
+
+bool Game::applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
+                            const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt) {
+  if (senderId != currentPlayerId) {
+    errorTxt = "Only the current player can modify the table.";
+    return false;
+  }
+
+  table = newTable;
+
+  bool found = false;
+
+  for (auto& p : playerOrders) {
+    if (p.getPlayerId() == senderId) {
+      p.rack = newRack;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    errorTxt = "Server error: player not found in game.";
+    return false;
+  }
+
+  return true;
+}

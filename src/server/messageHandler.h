@@ -26,6 +26,8 @@ class MessageHandler {
         // called by listening thread from network client
         void addMessage(const Message& msg);
 
+        void sendServerMsgTo(int playerId, const std::string& text);
+
         // called by main loop to process queued messages
         void handleMessages();
 

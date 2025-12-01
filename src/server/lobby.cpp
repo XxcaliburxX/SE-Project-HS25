@@ -55,6 +55,11 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
+        if (lobbyState == State::RUNNING) {
+            errorTxt = "Game already running: wait until round has finished";
+            return false;
+        }
+
         if (!lobbyPassword.empty() && lobbyPassword != password) {
             errorTxt = "Lobby: invalid password!";
             return false;
@@ -68,6 +73,10 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
         if (static_cast<int>(players.size()) == 6) {
             errorTxt = "Lobby: already full!";
             return false;
+        }
+
+        if (roundNumber > 0 && matchActive) {
+            setNewPlayerLeaderboardEntry(playerInfo.getPlayerId(), playerInfo.getPlayerName());
         }
 
         players.emplace(playerInfo.getPlayerId(), playerInfo);
@@ -111,6 +120,7 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
         broadcaster(msg, std::vector<int>{playerInfo.getPlayerId()});
 
         broadcastPlayers();
+        onLeaderBoard(playerInfo.getPlayerId());
     } else {
         std::cerr << "Lobby: addPlayer, broadcaster does not exist!" << std::endl;
     }
@@ -119,6 +129,27 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
 
     return true;
 }
+
+void Lobby::setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName) {
+    for (auto& e : leaderboardEntries) {
+        if (e.playerId == playerId) return;
+    }
+
+    if (leaderboardEntries.empty()) {
+        leaderboardEntries.push_back(leaderboardEntry{playerId, playerName, std::vector<int>(roundNumber, 0), 0});
+        return;
+    }
+
+    // assign to worst score
+    const leaderboardEntry* worst = &leaderboardEntries[0];
+
+    for (const auto& e : leaderboardEntries) {
+        if (e.totalScore < worst->totalScore) worst = &e;
+    }
+
+    leaderboardEntries.push_back(leaderboardEntry{playerId, playerName, worst->roundScores, worst->totalScore});
+}
+
 
 bool Lobby::removePlayer(int playerId) {
     std::vector<int> broadcastList;
@@ -354,25 +385,77 @@ void Lobby::startGame(int senderId) {
 
     std::vector<PlayerServerInfo> playerOrders;
     std::vector<int> playerIds;
+    std::string errorMsg;
+
+    int maxRounds = 0;
+    bool resetMatchNow = false;
 
     // get players
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
+        maxRounds = std::get<0>(settings);
+
+        if (lobbyState == State::FINISHED) {
+            resetMatchNow = true;
+            leaderboardEntries.clear();
+            roundNumber = 0;
+            matchActive = false;
+            lobbyState = State::WAITING;
+
+            for (auto& p : players) {
+                p.second.isReady = false;
+            }
+
+            errorMsg = "Game reset. Please ready up to start a new game";
+            goto end_locked;
+        }
+
+        if (lobbyState == State::RUNNING) {
+            errorMsg = "Lobby: game is already running";
+            goto end_locked;
+        }
+
+        if (matchActive && roundNumber >= maxRounds) {
+            errorMsg = "Lobby: cannot play any more rounds";
+            goto end_locked;
+        }
+
         if (players.size() < 2) {
-            std::cerr << "Lobby: cannot start game, need at least 2 players" << std::endl;
-            return;
+            errorMsg = "Lobby: cannot start game, need at least 2 players";
+            goto end_locked;
         }
 
         for (const auto& [pid, info] : players) {
             if (!info.isReady) {
-                std::cerr << "Lobby: cannot start game, player " << pid << " is not ready" << std::endl;
-                return;
+                errorMsg = "Lobby: cannot start game, players are not ready";
+                goto end_locked;
             }
 
             playerOrders.push_back(info);
             playerIds.push_back(pid);
+
+            if (matchActive && roundNumber > 0) {
+                setNewPlayerLeaderboardEntry(pid, info.getPlayerName());
+            }
         }
+
+        if (!matchActive) matchActive = true;
+
+        roundNumber++;
+        lobbyState = State::RUNNING;
+
+        // release lock
+        end_locked:
+        ;
+    }
+
+    if (!errorMsg.empty()) {
+        broadcastServerMessage(errorMsg);
+        if (resetMatchNow) {
+            broadcastPlayers();
+        }
+        return;
     }
 
     // randomize order
@@ -383,8 +466,6 @@ void Lobby::startGame(int senderId) {
     game = Game(this, playerOrders, nullptr, nullptr);
 
     game.start();
-
-    roundNumber++;
 
     // send game start, then game state and then private state
     if (broadcaster && !playerIds.empty()) {
@@ -452,15 +533,22 @@ void Lobby::sendPrivateState(int playerId) {
 }
 
 void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings) {
-    bool isHost = false;
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
+
         if (senderId != hostId) return;
-        settings = newSettings;
-        isHost = true;
+
+        if (!matchActive) {
+            settings = newSettings;
+        }
     }
 
-    if (isHost) broadcastSettings();
+    if (matchActive) {
+        broadcastServerMessage("Settings are locked, match is in progress");
+        return;
+    }
+
+    broadcastSettings();
 }
 
 void Lobby::broadcastServerMessage(const std::string& text) const {
@@ -484,6 +572,37 @@ void Lobby::broadcastServerMessage(const std::string& text) const {
     msg.payload["text"] = text;
 
     broadcaster(msg, playerIds);
+}
+
+std::vector<int> Lobby::getPlayerIdsExcept(int excludedId) const {
+    std::vector<int> ids;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        ids.reserve(players.size());
+
+        for (const auto& [pid, _] : players) {
+            if (pid != excludedId) ids.push_back(pid);
+        }
+    }
+
+    return ids;
+}
+
+void Lobby::broadcastChatMessage(int senderId, const std::string& text) const {
+    if (!broadcaster) return;
+
+    auto ids = getPlayerIdsExcept(senderId);
+    if (ids.empty()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::BROADCASTCHATMESSAGE;
+    msg.payload = nlohmann::json::object();
+    msg.payload["senderId"] = senderId;
+    msg.payload["text"] = text;
+
+    broadcaster(msg, ids);
 }
 
 static int rackScoreSum(const PlayerServerInfo& p) {
@@ -510,6 +629,10 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
         }
     }
 
+    int overallWinnerId = -1;
+    std::string overallWinnerName;
+    bool isLastRound = false;
+
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
@@ -530,7 +653,53 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
             e.roundScores.push_back(roundScore);
             e.totalScore += roundScore;
         }
+
+        int maxRounds = std::get<0>(settings);
+        isLastRound = matchActive && roundNumber >= maxRounds;
+
+        if (isLastRound && !leaderboardEntries.empty()) {
+            const leaderboardEntry* best = &leaderboardEntries[0];
+
+            for (const auto& e : leaderboardEntries) {
+                if (e.totalScore > best->totalScore) {
+                    best = &e;
+                }
+            }
+
+            overallWinnerId = best->playerId;
+            overallWinnerName = best->playerName;
+
+            lobbyState = State::FINISHED;
+            matchActive = false;
+        } else if (matchActive) {
+            lobbyState = State::WAITING;
+        }
     }
 
     onLeaderBoard(winnerId);
+
+    if (isLastRound && overallWinnerId >= 0) {
+        broadcastServerMessage("Game finished! Congratulations to " + overallWinnerName + "!");
+
+        if (broadcaster) {
+            Message msg;
+            msg.type = rummikub::common::MessageType::BROADCASTENDOFGAME;
+            msg.payload = nlohmann::json::object();
+            msg.payload["lobbyId"]    = lobbyId;
+            msg.payload["winnerId"]   = overallWinnerId;
+            msg.payload["winnerName"] = overallWinnerName;
+
+            std::vector<int> ids;
+            {
+                std::lock_guard<std::mutex> lock(lobbyMutex);
+                for (const auto& [pid, _] : players) {
+                    ids.push_back(pid);
+                }
+            }
+
+            if (!ids.empty()) {
+                broadcaster(msg, ids);
+            }
+        }
+    }
 }

@@ -42,6 +42,9 @@ class Game{
         Message create_gamestate_message();
         Message create_private_gamestate_message(int playerId);
 
+    bool applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
+        const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt);
+
     private:
         Lobby* lobby;
         ConnectionManager* connectionManager;

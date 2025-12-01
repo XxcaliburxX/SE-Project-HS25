@@ -40,6 +40,13 @@ void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& b
     broadcaster(msg, broadcastList);
 }
 
+void MessageHandler::sendServerMsgTo(int playerId, const std::string& text) {
+    Message msg;
+    msg.type = rummikub::common::MessageType::SERVERMESSAGE;
+    msg.payload = nlohmann::json::object();
+    msg.payload["text"] = text;
+    sendToClients(msg, std::vector<int>{playerId});
+}
 
 void MessageHandler::handleMessages() {
     std::queue<Message> localQ;
@@ -401,82 +408,112 @@ void MessageHandler::handleMessages() {
 
         } else if(msg.type == rummikub::common::MessageType::SENDTABLESTATE) {
             std::cout << "MessageHandler: received SENDTABLESTATE from " << msg.sender << std::endl;
+
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
 
-            //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);
-            if(lobbyManager){
+            std::vector<rummikub::common::TableSet> newTable;
+            newTable.reserve(msg.payload["table"].size());
+
+            for (const auto& setJson : msg.payload["table"]) {
+                newTable.push_back(setJson.get<rummikub::common::TableSet>());
+            }
+
+            std::vector<rummikub::common::Tile> newRack;
+            newRack.reserve(msg.payload["rack"].size());
+
+            for (const auto& tileJson : msg.payload["rack"]) {
+                newRack.push_back(tileJson.get<rummikub::common::Tile>());
+            }
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
                 Lobby* l = lobbyManager->getLobby(lobbyId);
-                if(l){
-                    //TODO test if player is the one playing
 
-                    l->game.table.clear();
-                    
-                    for(const auto& setJson : msg.payload["table"]){
-                        rummikub::common::TableSet set = setJson.get<rummikub::common::TableSet>();
-                        
-                        std::cout << set.size() << std::endl;
-                        for(const auto& tile : set.tiles){
-                            std::cout << "Tile in set: " << tile.id << std::endl;
-                        }
-                        
-                        l->game.table.push_back(set);
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    std::string err;
+                    if (!l->game.applyClientState(msg.sender, newTable, newRack, err)) {
+                        sendServerMsgTo(msg.sender, err);
                     }
 
-                    int currentPlayerId = l->game.currentPlayerId;
-                    int index_player_order = -1;
-                    int i=0;
-                    for(const PlayerServerInfo &psi: l->game.playerOrders){
-                        if(psi.playerId == currentPlayerId){
-                            index_player_order = i;
-                            break;
-                        }
-                        i++;
-                    }
-
-                    if(index_player_order == -1){
-                        std::cout << "current player not found" << std::endl;
-                    }else{
-                        std::vector<rummikub::common::Tile> &rack = l->game.playerOrders[index_player_order].rack;
-
-                        rack.clear();
-
-                        for (const auto &tileJson : msg.payload["rack"]) {
-                            rack.emplace_back(tileJson.get<rummikub::common::Tile>());
-                            std::cout << "Tile in rack: " << rack.back().id << std::endl;
-                        }
-                    }
-                
-                }else{
-                    std::cout << "MessageHandler: Lobby not found for SENDTABLESTATE from " << msg.sender << std::endl;
+                    l->updateGameState(-1);
+                    l->sendPrivateState(msg.sender);
                 }
-            }else{
-                std::cout << "MessageHandler: LobbyManager not found for SENDTABLESTATE from " << msg.sender << std::endl;
             }
         
         } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
             std::cout << "MessageHandler: received ENDTURN from " << msg.sender << std::endl;
+
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
 
-            //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);
-            if(lobbyManager){
-              Lobby* l = lobbyManager->getLobby(lobbyId);
-              if(l){
-                l->game.endTurn(msg.sender);
-              }else{
-                std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
-              }
-            }else{
-                std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    l->game.endTurn(msg.sender);
+                }
             }
+
         } else if(msg.type == rummikub::common::MessageType::SENDTIMERENDED) {
             std::cout << "MessageHandler: received SENDTIMERENDED from " << msg.sender << std::endl;
-            //TODO handle send timer ended
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    l->game.endTurn(msg.sender);
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDTABLERESET) {
             std::cout << "MessageHandler: received SENDTABLERESET from " << msg.sender << std::endl;
-            //TODO handle send table reset
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    l->game.resetTable(msg.sender);
+                    l->sendPrivateState(msg.sender);
+                    l->updateGameState(-1);
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDCHATMESSAGE) {
             std::cout << "MessageHandler: received SENDCHATMESSAGE from " << msg.sender << std::endl;
-            //TODO handle send chat message
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            std::string text    = msg.payload.value("text", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    l->broadcastChatMessage(msg.sender, text);
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDREACTION) {
             std::cout << "MessageHandler: received SENDREACTION from " << msg.sender << std::endl;
             //TODO handle send reaction
