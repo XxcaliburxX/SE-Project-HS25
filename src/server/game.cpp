@@ -69,18 +69,22 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     return tilePool;
 }
 
-Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* aiManager, ConnectionManager* connectionManager){//constructor
+Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* aiManager, ConnectionManager* connectionManager) {
   this->lobby = lobby;
   this->playerOrders = playerOrders;
   this->connectionManager = connectionManager;
   this->currentPlayerId = -1;
   this->tilePool = buildTilePool();
   turnNumber = 0;
-  for(const PlayerServerInfo& player : playerOrders){
+
+  for (const PlayerServerInfo& player : playerOrders) {
     first_meld_done[player.getPlayerId()] = false;
   }
+
+  auto [rounds, timer, extreme] = lobby->getSettings();
+
   this->startedAt = time(nullptr);
-  this->timerEnds = 20+10+time(nullptr);
+  this->timerEnds = startedAt + timer;
   this->ruleEngine = new RuleEngine(30,false);
 }
 
@@ -188,7 +192,10 @@ void Game::advance_to_next_player(){
   currentPlayerId = playerOrders[turnNumber % playerOrders.size()].getPlayerId();
   // Take snapshot
   history.push_back(snapshot());
-  timerEnds = time(nullptr) + 20; // TODO gametime config
+
+  auto [rounds, timer, extreme] = lobby->getSettings();
+
+  timerEnds = time(nullptr) + timer;
 
   broadcastState_to_all_players();
 }

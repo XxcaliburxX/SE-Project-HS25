@@ -384,8 +384,9 @@ void Lobby::startGame(int senderId) {
 
     game.start();
 
-    // send game start and game state and private state
+    // send game start, then game state and then private state
     if (broadcaster && !playerIds.empty()) {
+        // game start message
         Message startMsg;
         startMsg.type = rummikub::common::MessageType::BROADCASTGAMESTART;
         nlohmann::json payload;
@@ -406,9 +407,11 @@ void Lobby::startGame(int senderId) {
 
         lobbyState = State::RUNNING;
 
+        // game state message
         Message stateMsg = game.create_gamestate_message();
         broadcaster(stateMsg, playerIds);
 
+        // private state messages
         for (const auto& psi : playerOrders) {
             int pid = psi.getPlayerId();
             Message privateMsg = game.create_private_gamestate_message(pid);
@@ -440,12 +443,10 @@ void Lobby::updateGameState(int playerId) {
     if (!broadcastList.empty()) broadcaster(msg, broadcastList);
 }
 
-// TODO: as above
 void Lobby::sendPrivateState(int playerId) {
     Message m = game.create_private_gamestate_message(playerId);
-    if(broadcaster){
-        broadcaster(m, std::vector<int>{playerId});
-    }
+
+    if(broadcaster) broadcaster(m, std::vector<int>{playerId});
 }
 
 void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings) {
