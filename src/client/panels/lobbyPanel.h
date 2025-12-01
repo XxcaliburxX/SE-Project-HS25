@@ -64,6 +64,10 @@ private:
     std::unique_ptr<Button> startButton;
     std::unique_ptr<Button> readyUpButton; //for host
     std::unique_ptr<Button> readyButton; //for players
+   // std::unique_ptr<Button> readyButton;
+    bool isLocalPlayerReady = false;
+    
+
 
     // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
@@ -81,5 +85,7 @@ private:
     void handleStartButtonLogic();
 
     void handleReadyUpButtonLogic(); // for host
+
+    void handleReadyButtonLogic(); // for players
     
 };
