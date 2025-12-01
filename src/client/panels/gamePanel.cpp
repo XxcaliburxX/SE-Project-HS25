@@ -747,16 +747,16 @@ void GamePanel::sendTableState() {
     nlohmann::json tableArray = nlohmann::json::array();
 
     for (const auto& ts : tableSets) {
-        nlohmann::json currTs;
-        currTs["id"] = ts.id;
-        currTs["position"] = ts.position;
-        currTs["tiles"] = nlohmann::json::array();
+        // nlohmann::json currTs;
+        // currTs["id"] = ts.id;
+        // currTs["position"] = ts.position;
+        // currTs["tiles"] = nlohmann::json::array();
 
-        for (const auto& t : ts.tiles) {
-            currTs["tiles"].push_back(t);
-        }
+        // for (const auto& t : ts.tiles) {
+        //     currTs["tiles"].push_back(t);
+        // }
 
-        tableArray.push_back(currTs);
+        tableArray.push_back(ts);
     }
 
     msg.payload["table"] = tableArray;

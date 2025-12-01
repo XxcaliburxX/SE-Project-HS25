@@ -1,6 +1,7 @@
 #include <iostream>
 #include <nlohmann/json.hpp>
 #include "server/messageHandler.h"
+#include "common/tableSet.h"
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
 #include "server/playerServerInfo.h"
@@ -398,24 +399,35 @@ void MessageHandler::handleMessages() {
 
         } else if(msg.type == rummikub::common::MessageType::SENDTABLESTATE) {
             std::cout << "MessageHandler: received SENDTABLESTATE from " << msg.sender << std::endl;
-            std::cout << msg.payload.dump() << std::endl;
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
 
             //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);
             if(lobbyManager){
-              Lobby* l = lobbyManager->getLobby(lobbyId);
-              if(l){
-                std::cout << "TODO" << std::endl;
-              }else{
-                std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+                if(l){
+                    l->game.table.clear();
+                    
+                    for(const auto& setJson : msg.payload["table"]){
+                        std::cout << setJson << std::endl;
+                        rummikub::common::TableSet set = setJson;
+                        
+                        std::cout << set.size() << std::endl;
+                        for(const auto& tile : set.tiles){
+                            std::cout << "Tile in set: " << tile.id << std::endl;
+                        }
+                        
+                        l->game.table.push_back(set);
+                    }
+                
+                }else{
+                    std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
+                }
+            }else{
+                std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
             }
-        }else{
-            std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
-        }
         
-    } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
+        } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
             std::cout << "MessageHandler: received ENDTURN from " << msg.sender << std::endl;
-            std::cout << msg.payload.dump() << std::endl;
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
 
             //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);

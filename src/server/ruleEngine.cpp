@@ -13,8 +13,9 @@ RuleEngine::~RuleEngine() {}
 
 //const std::vector<rummikub::common::TableSet>& proposedSets
 bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
-    validateTable(players, table, history, currentPlayerId);
-
+    std::cout << "-A" << std::endl;
+    if(!validateTable(players, table, history, currentPlayerId)) return false;
+    std::cout << "-B" << std::endl;
     //test if oldsets are untouched
     for(const rummikub::common::TableSet &set_old: history.tableCopy){
         bool found = false;
@@ -28,7 +29,6 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
             return false;
         }
     }
-
 
     // construct proposed sets by comparing current table with history
     std::vector<rummikub::common::TableSet> proposedSets;
@@ -72,6 +72,7 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
 // Validate each set on the table and ensure no illegal tile movements
 bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
     for (size_t i = 0; i < table.size(); ++i) {
+        std::cout << "Validating set " << i << std::endl;
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";
             return false;
@@ -116,8 +117,13 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
                    tiles_played.begin(), tiles_played.end(),
                    std::inserter(combined_tiles, combined_tiles.begin()));
     
-    valid = valid && std::equal(combined_tiles.begin(), combined_tiles.end(),
-                                new_table_tiles.begin());
+    for(const auto& tile : combined_tiles){
+        std::cout << "Tile in combined_tiles: " << tile.id << std::endl;
+    }
+    for(const auto& tile : new_table_tiles){
+        std::cout << "Tile in new_table_tiles: " << tile.id << std::endl;
+    }
+    valid = valid && combined_tiles == new_table_tiles;
 
 
     // TODO: Check for duplicates?
@@ -207,6 +213,7 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
         return false;
     }
 
+    
     // At least two non-joker tiles needed to form a valid group.. else we count it as a run
     if(num_tiles <= 1){
         return false;
@@ -217,7 +224,6 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
             return false;
         }
     }
-
 
     // All tiles must have different colors (excluding jokers)
     std::set<rummikub::common::TileColor> colors;

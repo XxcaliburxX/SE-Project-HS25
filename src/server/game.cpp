@@ -186,19 +186,21 @@ std::vector<rummikub::common::Tile> buildTilePool() {
   }
   void Game::endTurn(int playerId){
     std::cout << "Player " << playerId << " ended turn." << std::endl;
-    std::cout << "playerId: " << playerId << " but expected " << currentPlayerId << std::endl; std::flush(std::cout);
     if(playerId != currentPlayerId){
       std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
       return;
     }
     bool valid;
+    std::cout << "A" << std::endl;
     if(first_meld_done[playerId]){
       // player has already done first meld
       valid = ruleEngine->validateTable(playerOrders, table, history.back(), playerId);
     }else{
       // player is doing first meld
+      std::cout << "here" << std::endl;
       valid = ruleEngine->validateMeld(playerOrders, table, history.back(), playerId);
     }
+    std::cout << "B" << std::endl;
     if(valid){
       first_meld_done[playerId] = true;
       std::cout << "Player " << playerId << " valid turn!" << std::endl;
