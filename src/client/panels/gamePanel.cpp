@@ -103,14 +103,7 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
 
-    // TODO: hardcode avatars for now, implement after lobby panel is done
-    avatars = {
-        {1, "Flipi03", 7},
-        {2, "Rici666615", 12},
-        {3, "Jeff", 99},
-        //{4, "Player4", 14},
-        //{5, "Player5", 11},
-    };
+    avatars.clear();
 
     chatOpen = false;
     chatInputActive = false;
@@ -168,22 +161,17 @@ void GamePanel::on_enter() {
 
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
 
-    //std::vector<rummikub::common::Tile> tilePool = buildTilePool();
-    std::vector<rummikub::common::Tile> tilePool;
-
-    //dealInitialTiles(tilePool, 14);
-
     computeDimensions();
 
-    timerRemaining = 10.f;
+    timerRemaining = 30.f;
     timerClock.restart();
     timerRunning = true;
     sentTimerEnded = false;
 
-    startRackAnimation();
+    //startRackAnimation();
 
 
-    {//send message to server to get gamestate
+    /*{//send message to server to get gamestate
         NetworkClient* nc = uiController.getNetworkClient();
         if(nc){
             Message msg;
@@ -192,7 +180,7 @@ void GamePanel::on_enter() {
             msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
             nc->sendMessage(msg);
         }
-    }
+    }*/
 }
 
 void GamePanel::on_exit() {
@@ -217,6 +205,81 @@ void GamePanel::playCurrentGameMusic() {
             uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
         }
     }
+}
+
+void GamePanel::setTimerRemaining(float seconds) {
+    timerRemaining = std::max(0.f, seconds);
+    timerClock.restart();
+    timerRunning = timerRemaining > 0.f;
+
+    lowTimerActive = false;
+    blinkOn = false;
+    blinkTimer = 0.f;
+    sentTimerEnded = false;
+}
+
+void GamePanel::setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId) {
+    avatars.clear();
+    avatars.reserve(newAvatars.size());
+
+    for (const auto& a : newAvatars) {
+        if (a.id != localPlayerId) {
+            avatars.push_back(a);
+        }
+    }
+}
+
+void GamePanel::updateAvatarRackCounts(const std::vector<std::pair<int, int>>& rackCounts) {
+    for (const auto& rc : rackCounts) {
+        int pid = rc.first;
+        int count = rc.second;
+
+        for (auto& a : avatars) {
+            if (a.id == pid) {
+                a.rackCount = count;
+                break;
+            }
+        }
+    }
+}
+
+void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tiles) {
+    const int n = static_cast<int>(tiles.size());
+
+    if (rackRows <= 0) return;
+
+    int tilesPerRow = 7;
+    int colsNeeded = std::max(rackMinCols , tilesPerRow);
+
+    rackCols = colsNeeded;
+    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+
+    for (int i = 0; i < n; i++) {
+        int row = i / tilesPerRow;
+
+        if (row >= rackRows) row = rackRows - 1;
+        int col = i % tilesPerRow;
+
+        if (col >= rackCols) continue;
+        rackTiles[row][col] = tiles[i];
+    }
+
+    computeRackDimensions();
+    computeRackPos();
+    startRackAnimation();
+}
+
+void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
+    tableSets = newTable;
+
+    moving = false;
+    movingFromTable = false;
+    movingFromRack = false;
+    movingPrevRow = -1;
+    movingPrevCol = -1;
+    movingPrevRackRow = -1;
+    movingPrevRackCol = -1;
+    movingSprite.reset();
 }
 
 
@@ -579,7 +642,7 @@ void GamePanel::onEndTurn() {
     msg.type = rummikub::common::MessageType::ENDTURN;
     msg.payload = nlohmann::json::object();
 
-    nlohmann::json tableArray = nlohmann::json::array();
+    /*nlohmann::json tableArray = nlohmann::json::array();
 
     for (const auto& ts : tableSets) {
         nlohmann::json currTs;
@@ -599,17 +662,6 @@ void GamePanel::onEndTurn() {
     nlohmann::json rackArray = nlohmann::json::array();
 
     for (const auto& r : rackTiles) {
-        // nlohmann::json currRow = nlohmann::json::array();
-
-        // for (const auto& t : r) {
-        //     if (t.has_value()) {
-        //         currRow.push_back(*t);
-        //     } else {
-        //         currRow.push_back(nullptr);
-        //     }
-        // }
-        //rackArray.push_back(currRow);
-
         nlohmann::json currRow = nlohmann::json::array();
         for (const std::optional<rummikub::common::Tile>& t : r) {
             if(t.has_value()) {
@@ -618,7 +670,7 @@ void GamePanel::onEndTurn() {
         }
     }
 
-    msg.payload["rack"] = rackArray;
+    msg.payload["rack"] = rackArray;*/
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
@@ -661,6 +713,7 @@ void GamePanel::onResetTable() {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDTABLERESET;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
@@ -702,6 +755,7 @@ void GamePanel::onTimerEnded() {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDTIMERENDED;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
@@ -747,15 +801,6 @@ void GamePanel::sendTableState() {
     nlohmann::json tableArray = nlohmann::json::array();
 
     for (const auto& ts : tableSets) {
-        // nlohmann::json currTs;
-        // currTs["id"] = ts.id;
-        // currTs["position"] = ts.position;
-        // currTs["tiles"] = nlohmann::json::array();
-
-        // for (const auto& t : ts.tiles) {
-        //     currTs["tiles"].push_back(t);
-        // }
-
         tableArray.push_back(ts);
     }
 
@@ -2556,6 +2601,7 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
     computeRackPos();
     ensureSpace(col + 1);
     shrinkSpace();
+    sendTableState();
 }
 
 

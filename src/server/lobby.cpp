@@ -596,10 +596,21 @@ void Lobby::broadcastChatMessage(int senderId, const std::string& text) const {
     auto ids = getPlayerIdsExcept(senderId);
     if (ids.empty()) return;
 
+    std::string senderName;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        auto it = players.find(senderId);
+        if (it == players.end()) return;
+
+        senderName = it->second.getPlayerName();
+    }
+
     Message msg;
     msg.type = rummikub::common::MessageType::BROADCASTCHATMESSAGE;
     msg.payload = nlohmann::json::object();
-    msg.payload["senderId"] = senderId;
+    msg.payload["from"] = senderName;
     msg.payload["text"] = text;
 
     broadcaster(msg, ids);
@@ -677,6 +688,38 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
     }
 
     onLeaderBoard(winnerId);
+
+    if (broadcaster) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::BROADCASTENDROUND;
+        msg.payload = nlohmann::json::object();
+
+        std::string roundWinnerName;
+        for (const auto& p : roundPlayers) {
+            if (p.getPlayerId() == winnerId) {
+                roundWinnerName = p.getPlayerName();
+                break;
+            }
+        }
+
+        msg.payload["lobbyId"]    = lobbyId;
+        msg.payload["winnerId"]   = winnerId;
+        msg.payload["winnerName"] = roundWinnerName;
+        msg.payload["roundNumber"] = roundNumber;
+
+        std::vector<int> ids;
+
+        {
+            std::lock_guard<std::mutex> lock(lobbyMutex);
+            for (const auto& [pid, _] : players) {
+                ids.push_back(pid);
+            }
+        }
+
+        if (!ids.empty()) {
+            broadcaster(msg, ids);
+        }
+    }
 
     if (isLastRound && overallWinnerId >= 0) {
         broadcastServerMessage("Game finished! Congratulations to " + overallWinnerName + "!");

@@ -26,6 +26,13 @@ class GamePanel : public Panel {
         explicit GamePanel(UiController& uiController);
         ~GamePanel() override;
 
+        struct AvatarInfo {
+            int id = -1;
+            std::string username;
+            int rackCount = 0;
+            std::string textureName = "avatar2.png";
+        };
+
         void tick() override;
         void draw(sf::RenderWindow& window) override;
         void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
@@ -34,6 +41,13 @@ class GamePanel : public Panel {
 
         void setCurrentTurn(int t) {currentTurn = t;}
         void setCurrentPlayerTurn(int id) {currentPlayerIdTurn = id;}
+
+        void setTimerRemaining(float seconds);
+        void setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId);
+        void updateAvatarRackCounts(const std::vector<std::pair<int, int>>& rackCounts);
+        void setRackFromTiles(const std::vector<rummikub::common::Tile>& tiles);
+
+        void setTableState(const std::vector<rummikub::common::TableSet>& newTable);
 
         void setServerPausedGame(bool paused);
         bool isServerPausedGame() const {return serverPausedGame;}
@@ -204,13 +218,6 @@ class GamePanel : public Panel {
         std::vector<Shockwave> shockwaves;
 
         void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
-
-        struct AvatarInfo {
-            int id = -1;
-            std::string username;
-            int rackCount = 0;
-            std::string textureName = "avatar2.png";
-        };
 
         std::vector<AvatarInfo> avatars;
 
