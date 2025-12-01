@@ -45,7 +45,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleBackButtonLogic(); }, // onClick callback
         uiController                        // UiController reference
     );
-
+    // Start button
     startButton = std::make_unique<Button>(
         1200, 1002,                          // x, y
         0, 0,                               // width, height (use scale instead)
@@ -56,6 +56,18 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleStartButtonLogic(); }, // onClick callback
         uiController                        // UiController reference
     );
+        // NEW: Ready-Up button for HOST only (middle-right)
+    readyUpButton = std::make_unique<Button>(
+        1440, 870,                           // x, y (right side, middle)
+        0, 0,                                // width, height (use scale)
+        sf::Vector2f(0.28f, 0.28f),          // scale (slightly smaller)
+        "title_button.png",                  // texture
+        "ui-click.mp3",                      // click sound
+        "Ready Up",                          // label
+        [&]() { handleReadyUpButtonLogic(); }, // onClick callback
+        uiController                         // UiController reference
+    );
+
 }
 
 void LobbyPanel::on_enter() {
@@ -93,6 +105,9 @@ void LobbyPanel::tick() {
     }
     if(startButton) {
         startButton->tick();
+    }
+    if(readyUpButton) {
+        readyUpButton->tick();
     }
 }
 
@@ -139,6 +154,10 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     // Draw start button
     if(startButton) {
         startButton->draw(window);
+    }
+
+    if(readyUpButton && isHost) {
+        readyUpButton->draw(window);
     }
 }
 
@@ -403,6 +422,10 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     if (startButton) {
         startButton->handle_event(event, window);
     }
+
+    if (readyUpButton && isHost) {
+        readyUpButton->handle_event(event, window);
+    }
     
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
     if (event.is<sf::Event::MouseButtonPressed>()) {
@@ -555,6 +578,39 @@ void LobbyPanel::handleStartButtonLogic() {
         std::cout << "LobbyPanel: failed to send start game request: " << e.what() << std::endl;
     }
 }
+
+void LobbyPanel::handleReadyUpButtonLogic() {
+    if (!isHost) return;  // Only host can send ready-up signal
+    
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+    
+    Message msg;
+    msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
+    msg.payload = {
+        {"lobbyId", lobbyId}
+    };
+    
+    try {
+        nc->sendMessage(msg);
+        std::cout << "LobbyPanel: sent NOTIFYREADYUP signal to all players" << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "LobbyPanel: failed to send NOTIFYREADYUP: " << e.what() << std::endl;
+    }
+}
+
+void LobbyPanel::onReadyUpBroadcast() {
+    // Host sent a "Ready Up!" signal to all players
+    std::cout << "LobbyPanel: Host says READY UP!" << std::endl;
+    
+    // Show notification to player
+    uiController.setNotificationColor(sf::Color::Green);
+    uiController.displayNotification("Host says: Ready Up!");
+    
+    // Optional: Play a sound effect
+    // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("readyup.mp3"));
+}
+
 
 
 
