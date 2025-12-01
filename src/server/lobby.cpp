@@ -370,6 +370,7 @@ void Lobby::startGame(int senderId) {//TODO if everything is implemented
     }
 
     game = Game(this, playerOrders, nullptr, nullptr);
+    game.start();
 
     //broadcastGameStart
     for(const auto& playerPair : players) {

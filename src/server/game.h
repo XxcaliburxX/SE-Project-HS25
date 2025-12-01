@@ -38,8 +38,8 @@ class Game{
         void pauseGame();
         void resumeGame();
 
-        nlohmann::json create_gamestate_message();
-        nlohmann::json create_private_gamestate_message(int playerId);
+        Message create_gamestate_message();
+        Message create_private_gamestate_message(int playerId);
 
     private:
         Lobby* lobby;

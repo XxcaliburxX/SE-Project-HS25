@@ -8,6 +8,7 @@
 #include "client/panels/lobbyPanel.h"
 
 #include "panels/gamePanel.h"
+#include "common/tile.h"
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -253,6 +254,21 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTPRIVATESTATE) {
             std::cout << "MessageHandler: received BROADCASTPRIVATESTATE from " << msg.sender << std::endl;
             // TODO handle broadcast private state
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                if (msg.payload.contains("tiles") && msg.payload["tiles"].is_array()) {
+                    for(int i=0;i<msg.payload["tiles"].size();i++){
+                        std::cout << msg.payload["tiles"][i] << std::endl;
+                        nlohmann::json tileJson = msg.payload["tiles"][i];
+                        rummikub::common::Tile tile;
+                        from_json(tileJson, tile);
+                        gamePanel->placeRackTile(0,0,tile);//TODO shouldn't just place them.. should replace them
+                    }
+                    
+                    std::cout << "B" << std::endl;
+                }
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTTABLESTATE) {
             std::cout << "MessageHandler: received BROADCASTTABLESTATE from " << msg.sender << std::endl;

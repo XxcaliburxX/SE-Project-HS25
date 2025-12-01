@@ -53,9 +53,11 @@ class GamePanel : public Panel {
         rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
 
         std::vector<rummikub::common::TableSet> tableSets;
-
+    
+    public:
         std::vector<std::vector<std::optional<rummikub::common::Tile>>> rackTiles;
 
+    private:
         int currentTurn = 1;
         int currentRound = 0;
         int currentPlayerIdTurn = -1;
@@ -178,6 +180,7 @@ class GamePanel : public Panel {
         bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
+    public:
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
 
         void ensureSpace(int col);

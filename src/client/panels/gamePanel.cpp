@@ -13,6 +13,7 @@
 #include "client/soundmanager.h"
 #include "client/uiController.h"
 #include "client/networkClient.h"
+#include "common/message.h"
 #include <nlohmann/json.hpp>
 
 static constexpr int POS_MULT = 100000; // pos encoding
@@ -166,18 +167,31 @@ void GamePanel::on_enter() {
 
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
 
-    std::vector<rummikub::common::Tile> tilePool = buildTilePool();
+    //std::vector<rummikub::common::Tile> tilePool = buildTilePool();
+    std::vector<rummikub::common::Tile> tilePool;
 
-    dealInitialTiles(tilePool, 14);
+    //dealInitialTiles(tilePool, 14);
 
     computeDimensions();
 
-    timerRemaining = 70.f;
+    timerRemaining = 10.f;
     timerClock.restart();
     timerRunning = true;
     sentTimerEnded = false;
 
     startRackAnimation();
+
+
+    {//send message to server to get gamestate
+        NetworkClient* nc = uiController.getNetworkClient();
+        if(nc){
+            Message msg;
+            msg.type = rummikub::common::MessageType::GETGAMESTATE;;
+            msg.payload = nlohmann::json::object();
+            msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+            nc->sendMessage(msg);
+        }
+    }
 }
 
 void GamePanel::on_exit() {

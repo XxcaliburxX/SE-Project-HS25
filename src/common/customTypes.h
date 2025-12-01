@@ -84,6 +84,18 @@ namespace rummikub::common {
     }
   }
 
+  inline void from_json(const nlohmann::json& j, SpecialType& t) {
+    auto s = j.get<std::string>();
+
+    if (s == "SUBJOKER") t = SpecialType::SUBJOKER;
+    else if (s == "LOCK") t = SpecialType::LOCK;
+    else if (s == "LOOP") t = SpecialType::LOOP;
+    else if (s == "GOLD") t = SpecialType::GOLD;
+    else if (s == "BOMB") t = SpecialType::BOMB;
+    else if (s == "POISON") t = SpecialType::POISON;
+    else t = SpecialType::NONE;
+  }
+
   inline void to_json(nlohmann::json& j, const GameStatePhase& t) {
     switch (t) {
     case GameStatePhase::RUNNING: j = "RUNNING"; break;

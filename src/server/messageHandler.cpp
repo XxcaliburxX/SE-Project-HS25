@@ -392,6 +392,7 @@ void MessageHandler::handleMessages() {
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
                     l->updateGameState(msg.sender);
+                    l->sendPrivateState(msg.sender);
                 }
             }
 

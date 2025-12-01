@@ -1,4 +1,5 @@
 #include "game.h"
+#include "common/message.h"
 #include "server/messageHandler.h"
 #include "server/connectionManager.h"
 #include "server/playerServerInfo.h"
@@ -87,34 +88,37 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     }
   }
   void Game::start(){
-    //TODO deal tiles to players
+    for(PlayerServerInfo& player : playerOrders){
+      for(int i=0;i<10;i++){//TODO change to num tiles in beginning
+        player.rack.push_back(tilePool.back());
+        tilePool.pop_back();
+      }
+    }
   }
 
   TurnSnapshot Game::snapshot(){
     return TurnSnapshot (std::to_string(rand()), time(nullptr), {}, {}, currentPlayerId, turnNumber, turnNumber / playerOrders.size());
   }
 
-  nlohmann::json Game::create_private_gamestate_message(int playerId){
+  Message Game::create_private_gamestate_message(int playerId){
     //{"type":"broadcastPrivateState", "tiles":["R1","O13","BLU10","BLK7"],"playerId":2}
-    nlohmann::json msg = {
-    {"type", rummikub::common::MessageType::BROADCASTPRIVATESTATE},
+    nlohmann::json payload = {
     {"tiles", nlohmann::json::array()},
-    {"playerId", playerId}
     };
     for(const PlayerServerInfo& player : playerOrders){
       if(player.getPlayerId() == playerId){
         for(const rummikub::common::Tile& tile : player.rack){
-          msg["tiles"].push_back(tile);
+          payload["tiles"].push_back(tile);
         }
         break;
       }
     }
-    return msg;
+    return Message(rummikub::common::MessageType::BROADCASTPRIVATESTATE, payload);
   }
-  nlohmann::json Game::create_gamestate_message(){
+
+  Message Game::create_gamestate_message(){
     //{"type":"broadcastGameState","gameState":{list of TableSets, tilePool, currentPlayerId, timerEnds,turnNumber, roundNumber, state}}
-    nlohmann::json msg = {
-    {"type", rummikub::common::MessageType::BROADCASTGAMESTATE},
+    nlohmann::json payload = {
     {"gameState", {
         {"tableSets", nlohmann::json::array()},
         {"tilePool", nlohmann::json::array()},
@@ -123,13 +127,13 @@ std::vector<rummikub::common::Tile> buildTilePool() {
         {"turnNumber", turnNumber},
         {"roundNumber", turnNumber / playerOrders.size()},
         {"state", "TODO"}
-      }}
+      }},
     };
   
-  for(const rummikub::common::Tile& tile : this->tilePool){
-    msg["gameState"]["tilePool"].push_back(tile);
-  }
-  return msg;
+  // for(const rummikub::common::Tile& tile : this->tilePool){
+  //   payload["gameState"]["tilePool"].push_back(tile);
+  // }
+  return Message(rummikub::common::MessageType::BROADCASTGAMESTATE, payload);
 }
 
   void Game::drawTile(int playerId){
