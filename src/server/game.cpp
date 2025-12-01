@@ -71,12 +71,15 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     this->lobby = lobby;
     this->playerOrders = playerOrders;
     this->connectionManager = connectionManager;
-    this->currentPlayerId = 0;
+    this->currentPlayerId = -1;
     this->tilePool = buildTilePool();
     turnNumber = 0;
-    first_meld_done = std::vector<bool>(playerOrders.size(), false);
+    for(const PlayerServerInfo& player : playerOrders){
+      first_meld_done[player.getPlayerId()] = false;
+    }
     this->startedAt = time(nullptr);
     this->timerEnds = 20+10+time(nullptr);
+    this->ruleEngine = new RuleEngine(30,false);
   };
   Game::~Game(){//destructor
     std::cout << "Game destructor called" << std::endl;//TODO
@@ -88,12 +91,14 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     }
   }
   void Game::start(){
+    currentPlayerId = playerOrders[0].getPlayerId();
     for(PlayerServerInfo& player : playerOrders){
       for(int i=0;i<10;i++){//TODO change to num tiles in beginning
         player.rack.push_back(tilePool.back());
         tilePool.pop_back();
       }
     }
+    history.push_back(snapshot());
   }
 
   TurnSnapshot Game::snapshot(){
@@ -181,6 +186,7 @@ std::vector<rummikub::common::Tile> buildTilePool() {
   }
   void Game::endTurn(int playerId){
     std::cout << "Player " << playerId << " ended turn." << std::endl;
+    std::cout << "playerId: " << playerId << " but expected " << currentPlayerId << std::endl; std::flush(std::cout);
     if(playerId != currentPlayerId){
       std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
       return;

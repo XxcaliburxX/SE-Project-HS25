@@ -70,8 +70,9 @@ private:
     std::string lobbyName;
     std::string lobbyPassword;
     int hostId;
+public:
     Game game;
-
+private:
     std::map<int, PlayerServerInfo> players;
     std::tuple<int, int, bool> settings {5, 120, false};
 

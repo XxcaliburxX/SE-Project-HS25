@@ -398,10 +398,37 @@ void MessageHandler::handleMessages() {
 
         } else if(msg.type == rummikub::common::MessageType::SENDTABLESTATE) {
             std::cout << "MessageHandler: received SENDTABLESTATE from " << msg.sender << std::endl;
-            //TODO handle send table state
-        } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
+            std::cout << msg.payload.dump() << std::endl;
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);
+            if(lobbyManager){
+              Lobby* l = lobbyManager->getLobby(lobbyId);
+              if(l){
+                std::cout << "TODO" << std::endl;
+              }else{
+                std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
+            }
+        }else{
+            std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
+        }
+        
+    } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
             std::cout << "MessageHandler: received ENDTURN from " << msg.sender << std::endl;
-            //TODO handle end turn
+            std::cout << msg.payload.dump() << std::endl;
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            //lobbyManager->getLobby(lobbyId)->game.endTurn(msg.sender);
+            if(lobbyManager){
+              Lobby* l = lobbyManager->getLobby(lobbyId);
+              if(l){
+                l->game.endTurn(msg.sender);
+              }else{
+                std::cout << "MessageHandler: Lobby not found for ENDTURN from " << msg.sender << std::endl;
+              }
+            }else{
+                std::cout << "MessageHandler: LobbyManager not found for ENDTURN from " << msg.sender << std::endl;
+            }
         } else if(msg.type == rummikub::common::MessageType::SENDTIMERENDED) {
             std::cout << "MessageHandler: received SENDTIMERENDED from " << msg.sender << std::endl;
             //TODO handle send timer ended

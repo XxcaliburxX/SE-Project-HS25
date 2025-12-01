@@ -1,7 +1,8 @@
 #pragma once
 
 #include <vector>
-#include <map>
+#include <unordered_map>
+
 #include "server/connectionManager.h"
 #include "sockpp/tcp_socket.h"
 #include "connectionInfo.h"
@@ -45,7 +46,7 @@ class Game{
         Lobby* lobby;
         ConnectionManager* connectionManager;
         std::vector<PlayerServerInfo> playerOrders; // order of players in the game
-        std::vector<bool> first_meld_done;
+        std::unordered_map<int, bool> first_meld_done;
         std::vector<Tile> tilePool; // pool of tiles available for drawing
         std::vector<rummikub::common::TableSet> table; // current state of the table
         int currentPlayerId; // id of the current player

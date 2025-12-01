@@ -14,6 +14,7 @@
 #include "client/uiController.h"
 #include "client/networkClient.h"
 #include "common/message.h"
+#include "common/tile.h"
 #include <nlohmann/json.hpp>
 
 static constexpr int POS_MULT = 100000; // pos encoding
@@ -598,20 +599,27 @@ void GamePanel::onEndTurn() {
     nlohmann::json rackArray = nlohmann::json::array();
 
     for (const auto& r : rackTiles) {
-        nlohmann::json currRow = nlohmann::json::array();
+        // nlohmann::json currRow = nlohmann::json::array();
 
-        for (const auto& t : r) {
-            if (t.has_value()) {
-                currRow.push_back(*t);
-            } else {
-                currRow.push_back(nullptr);
+        // for (const auto& t : r) {
+        //     if (t.has_value()) {
+        //         currRow.push_back(*t);
+        //     } else {
+        //         currRow.push_back(nullptr);
+        //     }
+        // }
+        //rackArray.push_back(currRow);
+
+        nlohmann::json currRow = nlohmann::json::array();
+        for (const std::optional<rummikub::common::Tile>& t : r) {
+            if(t.has_value()) {
+                rackArray.push_back(*t);
             }
         }
-
-        rackArray.push_back(currRow);
     }
 
     msg.payload["rack"] = rackArray;
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
@@ -752,6 +760,7 @@ void GamePanel::sendTableState() {
     }
 
     msg.payload["table"] = tableArray;
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);

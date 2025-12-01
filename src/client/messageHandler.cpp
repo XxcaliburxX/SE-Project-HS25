@@ -250,6 +250,15 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTATE) {
             std::cout << "MessageHandler: received BROADCASTGAMESTATE from " << msg.sender << std::endl;
             // TODO handle broadcast game state
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                std::cout << msg.payload.dump() << std::endl;
+                int curplayid = msg.payload["gameState"]["currentPlayerId"];
+                gamePanel->setCurrentPlayerTurn(curplayid);
+                std::cout << "current player id set to " << curplayid << std::endl;
+                
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTPRIVATESTATE) {
             std::cout << "MessageHandler: received BROADCASTPRIVATESTATE from " << msg.sender << std::endl;
