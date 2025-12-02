@@ -314,36 +314,68 @@ void Lobby::onReadyUp(int senderId) {
 
 void Lobby::onLeaderBoard(int playerId) {
     std::vector<int> broadcastList;
+    nlohmann::json leaderboard = nlohmann::json::array(); // DELETE, THIS DUMMY DATA STUFF when releasing
 
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
-        if (leaderboardEntries.empty()) return;
+
+        // ===================== DUMMY DATA FOR DEBUGGING =====================
+        // TODO: REMOVE THIS WHOLE BLOCK BEFORE RELEASE
+        if (leaderboardEntries.empty()) {
+            std::cout << "Lobby::onLeaderBoard - using DUMMY leaderboard data for debugging" << std::endl;
+
+            // Create 3 fake players with 3 rounds of scores
+            leaderboard.push_back({
+                {"playerId", 1},
+                {"playerName", "Alice"},
+                {"roundScores", std::vector<int>{10, 20, 30}},
+                {"totalScore", 60}
+            });
+
+            leaderboard.push_back({
+                {"playerId", 2},
+                {"playerName", "Bob"},
+                {"roundScores", std::vector<int>{15, 5, 25}},
+                {"totalScore", 45}
+            });
+
+            leaderboard.push_back({
+                {"playerId", 3},
+                {"playerName", "Charlie"},
+                {"roundScores", std::vector<int>{0, 40, 10}},
+                {"totalScore", 50}
+            });
+        } else {
+            // REAL DATA PATH (used once game fills leaderboardEntries)
+            for (const auto& entry : leaderboardEntries) {
+                leaderboard.push_back({
+                    {"playerId", entry.playerId},
+                    {"playerName", entry.playerName},
+                    {"roundScores", entry.roundScores},
+                    {"totalScore", entry.totalScore}
+                });
+            }
+        }
+        // ================== END DUMMY DATA FOR DEBUGGING =====================
+
+        // Broadcast to all players currently in this lobby
         for (const auto& player : players) {
             broadcastList.push_back(player.first);
         }
-    }
+    } // end mutex scope
 
     if (broadcaster && !broadcastList.empty()) {
         Message msg;
         msg.type = rummikub::common::MessageType::BROADCASTLEADERBOARD;
+
         nlohmann::json payload;
-        nlohmann::json leaderboard = nlohmann::json::array();
-
-        for (const auto& entry : leaderboardEntries) {
-            leaderboard.push_back({
-                {"playerId", entry.playerId},
-                {"playerName", entry.playerName},
-                {"roundScores", entry.roundScores},
-                {"totalScore", entry.totalScore}
-            });
-        }
-
-        payload["leaderboard"] = leaderboard;
+        payload["leaderboard"] = leaderboard; // may be dummy or real
         msg.payload = payload;
 
         broadcaster(msg, broadcastList);
     }
 }
+
 
 // TODO: update lobby state to running, initialize game and notify players to switch to gamepanel
 void Lobby::startGame(int senderId) {//TODO if everything is implemented

@@ -757,114 +757,215 @@ void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& ent
 }
 
 void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
-    // Draw semi-transparent overlay background
+    // Fullscreen semi-transparent overlay
     sf::RectangleShape overlay(sf::Vector2f(1920.f, 1080.f));
     overlay.setFillColor(sf::Color(0, 0, 0, 200));  // Dark, 80% opaque
     window.draw(overlay);
-    
-    // Draw leaderboard table background
-    float tableX = 300.f;
-    float tableY = 150.f;
-    float tableWidth = 1320.f;
-    float tableHeight = 780.f;
-    
+
+    // Table geometry
+    float tableX      = 200.f;
+    float tableY      = 120.f;
+    float tableWidth  = 1520.f;
+    float tableHeight = 840.f;
+
     sf::RectangleShape tableBackground(sf::Vector2f(tableWidth, tableHeight));
     tableBackground.setPosition(sf::Vector2f(tableX, tableY));
-    tableBackground.setFillColor(sf::Color(50, 50, 50, 230));  // Dark grey
-    tableBackground.setOutlineColor(sf::Color::White);
+    tableBackground.setFillColor(sf::Color(40, 40, 40, 230));  // Slightly darker
+    tableBackground.setOutlineColor(sf::Color(255, 255, 255, 180));
     tableBackground.setOutlineThickness(2.f);
     window.draw(tableBackground);
-    
-    // Get font
+
+    // Font
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-    
-    if (!font) return;
-    
-    // Draw title
+    if (!font) {
+        std::cout << "LobbyPanel: drawLeaderboardOverlay - font not found" << std::endl;
+        return;
+    }
+
+    // Title
     sf::Text title(*font);
     title.setString("Leaderboard");
-    title.setCharacterSize(48);
+    title.setCharacterSize(64);
     title.setFillColor(sf::Color::White);
     title.setOutlineColor(sf::Color::Black);
-    title.setOutlineThickness(2.f);
-    title.setPosition(sf::Vector2f(tableX + 20.f, tableY + 15.f));
+    title.setOutlineThickness(3.f);
+    title.setPosition(sf::Vector2f(tableX + 24.f, tableY + 16.f));
     window.draw(title);
-    
-    // Calculate column widths
-    float colWidth = (tableWidth - 40.f - 80.f) / (numRounds + 1);  // +1 for total column
-    float cellHeight = 50.f;
-    float headerY = tableY + 80.f;
-    
-    // Draw header row
-    sf::Text headerCell(*font);
-    headerCell.setCharacterSize(20);
-    headerCell.setFillColor(sf::Color::White);
-    
-    // Player name header
-    headerCell.setString("Player");
-    headerCell.setPosition(sf::Vector2f(tableX + 20.f, headerY));
-    window.draw(headerCell);
-    
-    // Round headers
+
+    // Subtitle
+    sf::Text subtitle(*font);
+    subtitle.setString("Scores in this lobby");
+    subtitle.setCharacterSize(24);
+    subtitle.setFillColor(sf::Color(200, 200, 200));
+    subtitle.setOutlineColor(sf::Color::Black);
+    subtitle.setOutlineThickness(2.f);
+    subtitle.setPosition(sf::Vector2f(tableX + 28.f, tableY + 80.f));
+    window.draw(subtitle);
+
+    // Layout metrics
+    float headerTopY   = tableY + 130.f;
+    float headerHeight = 40.f;
+    float rowHeight    = 48.f;
+    float leftPadding  = 30.f;
+
+    // Columns: [PlayerName] [R1..Rn] [Total]
+    float nameColWidth     = 260.f;
+    float numericAreaWidth = tableWidth - leftPadding * 2.f - nameColWidth;
+    float numericColWidth  = (numRounds + 1 > 0)
+        ? numericAreaWidth / static_cast<float>(numRounds + 1)
+        : 100.f;
+
+    float nameColX   = tableX + leftPadding;
+    float firstNumX  = nameColX + nameColWidth;
+
+    // Header background bar
+    sf::RectangleShape headerBg(sf::Vector2f(tableWidth - leftPadding * 2.f, headerHeight + 10.f));
+    headerBg.setPosition(sf::Vector2f(tableX + leftPadding, headerTopY - 5.f));
+    headerBg.setFillColor(sf::Color(60, 60, 60, 240));
+    window.draw(headerBg);
+
+    // Header text
+    sf::Text headerText(*font);
+    headerText.setCharacterSize(26);
+    headerText.setFillColor(sf::Color::White);
+
+    // "Player" header
+    headerText.setString("Player");
+    headerText.setPosition(sf::Vector2f(nameColX, headerTopY));
+    window.draw(headerText);
+
+    // Round headers (centered in each numeric column)
     for (int i = 0; i < numRounds; ++i) {
-        headerCell.setString("R" + std::to_string(i + 1));
-        float colX = tableX + 80.f + colWidth + (i * colWidth);
-        headerCell.setPosition(sf::Vector2f(colX, headerY));
-        window.draw(headerCell);
+        std::string label = "R" + std::to_string(i + 1);
+        headerText.setString(label);
+        sf::FloatRect hb = headerText.getLocalBounds();
+        float colCenterX = firstNumX + numericColWidth * (i + 0.5f);
+        float headerX = colCenterX - (hb.size.x / 2.f);
+        headerText.setPosition(sf::Vector2f(headerX, headerTopY));
+        window.draw(headerText);
     }
-    
-    // Total header
-    headerCell.setString("Total");
-    float totalX = tableX + 80.f + colWidth + (numRounds * colWidth);
-    headerCell.setPosition(sf::Vector2f(totalX, headerY));
-    window.draw(headerCell);
-    
-    // Draw separator line
-    sf::RectangleShape separator(sf::Vector2f(tableWidth - 40.f, 1.f));
-    separator.setPosition(sf::Vector2f(tableX + 20.f, headerY + cellHeight - 5.f));
-    separator.setFillColor(sf::Color::White);
-    window.draw(separator);
-    
-    // Draw player rows
-    sf::Text cellText(*font);
-    cellText.setCharacterSize(18);
-    cellText.setFillColor(sf::Color::White);
-    
-    for (size_t i = 0; i < leaderboardData.size(); ++i) {
-        float rowY = headerY + cellHeight + (i * cellHeight);
-        
-        const auto& entry = leaderboardData[i];
-        
-        // Player name
-        cellText.setString(entry.playerName);
-        cellText.setPosition(sf::Vector2f(tableX + 20.f, rowY));
-        window.draw(cellText);
-        
-        // Round scores
-        for (size_t j = 0; j < entry.roundScores.size() && j < (size_t)numRounds; ++j) {
-            cellText.setString(std::to_string(entry.roundScores[j]));
-            float colX = tableX + 80.f + colWidth + (j * colWidth);
-            cellText.setPosition(sf::Vector2f(colX, rowY));
-            window.draw(cellText);
+
+    // "Total" header
+    headerText.setString("Total");
+    sf::FloatRect totalBounds = headerText.getLocalBounds();
+    float totalCenterX = firstNumX + numericColWidth * (numRounds + 0.5f);
+    float totalHeaderX = totalCenterX - (totalBounds.size.x / 2.f);
+    headerText.setPosition(sf::Vector2f(totalHeaderX, headerTopY));
+    window.draw(headerText);
+
+    // Separator line under header
+    sf::RectangleShape headerSeparator(sf::Vector2f(tableWidth - leftPadding * 2.f, 2.f));
+    headerSeparator.setPosition(sf::Vector2f(tableX + leftPadding, headerTopY + headerHeight + 4.f));
+    headerSeparator.setFillColor(sf::Color(200, 200, 200, 200));
+    window.draw(headerSeparator);
+
+    // Vertical column separators (numeric columns only)
+    sf::RectangleShape colSep;
+    colSep.setFillColor(sf::Color(120, 120, 120, 120));
+    colSep.setSize(sf::Vector2f(1.f, tableHeight - (headerTopY - tableY) - 80.f));
+
+    for (int i = 0; i < numRounds + 1; ++i) { // rounds + total
+        float colX = firstNumX + numericColWidth * i;
+        colSep.setPosition(sf::Vector2f(colX, headerTopY + headerHeight + 6.f));
+        window.draw(colSep);
+    }
+
+    // Text for cells
+    sf::Text nameText(*font);
+    nameText.setCharacterSize(22);
+    nameText.setFillColor(sf::Color::White);
+
+    sf::Text valueText(*font);
+    valueText.setCharacterSize(20);
+    valueText.setFillColor(sf::Color::White);
+
+    // Local player highlight + sorting
+    ClientApp* app = uiController.getClientApp();
+    int localId = app ? app->getLocalId() : -1;
+
+    // Sort a copy of the leaderboard by totalScore descending
+    std::vector<LeaderboardEntry> sorted = leaderboardData;
+    std::sort(sorted.begin(), sorted.end(),
+              [](const LeaderboardEntry& a, const LeaderboardEntry& b) {
+                  return a.totalScore > b.totalScore;
+              });
+
+    // Rows
+    for (size_t i = 0; i < sorted.size(); ++i) {
+        float rowTopY = headerTopY + headerHeight + 10.f + rowHeight * static_cast<float>(i);
+        const auto& entry = sorted[i];
+
+        // Stripe background
+        sf::RectangleShape rowBg(sf::Vector2f(tableWidth - leftPadding * 2.f, rowHeight));
+        rowBg.setPosition(sf::Vector2f(tableX + leftPadding, rowTopY));
+        if (i % 2 == 0) {
+            rowBg.setFillColor(sf::Color(55, 55, 55, 230));
+        } else {
+            rowBg.setFillColor(sf::Color(45, 45, 45, 230));
         }
-        
-        // Total score
-        cellText.setString(std::to_string(entry.totalScore));
-        cellText.setPosition(sf::Vector2f(totalX, rowY));
-        cellText.setFillColor(sf::Color::Yellow);  // Highlight total
-        window.draw(cellText);
-        cellText.setFillColor(sf::Color::White);
+
+        // Highlight local player
+        if (entry.playerId == localId) {
+            rowBg.setFillColor(sf::Color(70, 70, 70, 240));
+        }
+
+        window.draw(rowBg);
+
+        // Player name
+        nameText.setString(entry.playerName);
+        nameText.setFillColor(entry.playerId == localId
+                              ? sf::Color(150, 220, 255)
+                              : sf::Color::White);
+        nameText.setPosition(sf::Vector2f(nameColX, rowTopY + 8.f));
+        window.draw(nameText);
+
+        // Round scores
+        for (size_t j = 0; j < entry.roundScores.size() && j < static_cast<size_t>(numRounds); ++j) {
+            int score = entry.roundScores[j];
+
+            // Color coding by value
+            if (score >= 30) {
+                valueText.setFillColor(sf::Color(0, 220, 0));       // high
+            } else if (score <= 10) {
+                valueText.setFillColor(sf::Color(220, 80, 80));     // low
+            } else {
+                valueText.setFillColor(sf::Color::White);
+            }
+
+            valueText.setString(std::to_string(score));
+            sf::FloatRect vb = valueText.getLocalBounds();
+            float colCenterX = firstNumX + numericColWidth * (j + 0.5f);
+            float valueX = colCenterX - (vb.size.x / 2.f);
+            valueText.setPosition(sf::Vector2f(valueX, rowTopY + 10.f));
+            window.draw(valueText);
+        }
+
+        // Total score (highlighted)
+        valueText.setFillColor(sf::Color(255, 220, 50)); // yellow
+        valueText.setString(std::to_string(entry.totalScore));
+        sf::FloatRect tb2 = valueText.getLocalBounds();
+        float totalCenterXRow = firstNumX + numericColWidth * (numRounds + 0.5f);
+        float totalXRow = totalCenterXRow - (tb2.size.x / 2.f);
+        valueText.setPosition(sf::Vector2f(totalXRow, rowTopY + 10.f));
+        window.draw(valueText);
+
+        valueText.setFillColor(sf::Color::White);
     }
-    
-    // Draw close instruction
+
+    // Bottom hint
     sf::Text closeText(*font);
-    closeText.setString("Click Leaderboard button to close");
-    closeText.setCharacterSize(16);
-    closeText.setFillColor(sf::Color(128, 128, 128));
-    closeText.setPosition(sf::Vector2f(tableX + 20.f, tableY + tableHeight - 30.f));
+    closeText.setString("Press Esc or click the Leaderboard button again to close");
+    closeText.setCharacterSize(18);
+    closeText.setFillColor(sf::Color(180, 180, 180));
+    closeText.setOutlineColor(sf::Color::Black);
+    closeText.setOutlineThickness(2.f);
+    closeText.setPosition(sf::Vector2f(tableX + leftPadding, tableY + tableHeight - 40.f));
     window.draw(closeText);
 }
+
+
+
 
 
 
