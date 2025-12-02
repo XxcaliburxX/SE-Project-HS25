@@ -249,27 +249,102 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
 
     if (rackRows <= 0) return;
 
-    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+    bool rackCurrentlyEmpty = true;
 
-    int tilesPerRow = rackCols;
+    for (int r = 0; r < rackRows; r++) {
+        for (const auto& c : rackTiles[r]) {
+            if (c.has_value()) {
+                rackCurrentlyEmpty = false;
+                break;
+            }
+        }
+        if (!rackCurrentlyEmpty) break;
+    }
 
-    for (int i = 0; i < n; i++) {
-        int row = i / tilesPerRow;
-        int col = i % tilesPerRow;
+    bool isInitialRack = !rackAnimationEnded && rackCurrentlyEmpty && n == 14;
 
-        if (row >= rackRows) {
-            break;
+    if (isInitialRack) {
+        rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+
+        for (int i = 0; i < n; i++) {
+            int row = i < 7 ? 0 : 1;
+            int col = i < 7 ? i : i - 7;
+
+            if (row >= rackRows) break;
+            if (col < 0 || col >= rackCols) continue;
+
+            rackTiles[row][col] = tiles[i];
         }
 
-        rackTiles[row][col] = tiles[i];
+        computeRackDimensions();
+        computeRackPos();
+
+        startRackAnimation();      // cascade animation
+        rackAnimationEnded = true; // mark that we've done the initial animation
+        return;
+    }
+
+    std::unordered_set<std::string> oldIds;
+
+    for (int r = 0; r < rackRows; r++) {
+        for (auto & c : rackTiles[r]) {
+            if (c.has_value()) {
+                oldIds.insert(c->id);
+            }
+        }
+    }
+
+    std::vector<rummikub::common::Tile> newTiles;
+    newTiles.reserve(n);
+
+    for (const auto& t : tiles) {
+        if (!oldIds.contains(t.id)) {
+            newTiles.push_back(t);
+        }
+    }
+
+    if (newTiles.empty()) {
+        return;
+    }
+
+    const int firstRowLimit = std::min(12, rackCols);
+
+    for (int r = 0; r < rackRows; r++) {
+        if (static_cast<int>(rackTiles[r].size()) < rackCols) {
+            rackTiles[r].resize(rackCols, std::nullopt);
+        }
+    }
+
+    std::vector<std::pair<int, int>> newSlots;
+
+    for (const auto& t : newTiles) {
+        bool placed = false;
+
+        int row0Cols = std::min(firstRowLimit, static_cast<int>(rackTiles[0].size()));
+
+        for (int c = 0; c < row0Cols && !placed; c++) {
+            if (!rackTiles[0][c].has_value()) {
+                rackTiles[0][c] = t;
+                newSlots.emplace_back(0, c);
+                placed = true;
+            }
+        }
+
+        int row1Cols = static_cast<int>(rackTiles[1].size());
+        for (int c = 0; c < row1Cols && !placed; c++) {
+            if (!rackTiles[1][c].has_value()) {
+                rackTiles[1][c] = t;
+                newSlots.emplace_back(1, c);
+                placed = true;
+            }
+        }
     }
 
     computeRackDimensions();
     computeRackPos();
 
-    if (!rackAnimationEnded) {
-        startRackAnimation();
-        rackAnimationEnded = true;
+    if (!newSlots.empty()) {
+        startRackAnimationForSlots(newSlots);
     }
 }
 
@@ -521,6 +596,28 @@ void GamePanel::startRackAnimation() {
     rackAnimationElapsed = 0.f;
     rackAnimationActive = !rackAnimationSlots.empty();
     rackAnimationEndTime = (rackAnimationSlots.empty() ? 0.f : (t + rackAnimationDuration));
+}
+
+void GamePanel::startRackAnimationForSlots(const std::vector<std::pair<int, int>>& slots) {
+    rackAnimationSlots.clear();
+    rackAnimationStartTime.clear();
+    animationSlotSoundPlayed.clear();
+
+    for (auto [r, c] : slots) {
+        RackAnimationSlot rs;
+        rs.row = r;
+        rs.col = c;
+        rs.start = 0.f;
+        rackAnimationSlots.push_back(rs);
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+    }
+
+    rackAnimationDuration = 1.5f;
+    rackAnimationStagger = 0.f;
+
+    rackAnimationElapsed = 0.f;
+    rackAnimationActive = !rackAnimationSlots.empty();
+    rackAnimationEndTime = rackAnimationSlots.empty() ? 0.f : rackAnimationDuration;
 }
 
 float GamePanel::rackAnimationScale(int row, int col, float& out) const {
@@ -810,7 +907,6 @@ void GamePanel::sendTableState() {
     }
 }
 
-// TODO: change this after server side game class
 /* build tile pool locally for now, might need to be shifted to
  * server and only keep mapping (id -> tile/texture) client side
  //from ian: copied this code to server/game.cpp.

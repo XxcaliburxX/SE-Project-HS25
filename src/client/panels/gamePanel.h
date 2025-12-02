@@ -91,8 +91,7 @@ class GamePanel : public Panel {
 
         void sendTableState();
 
-        // TODO: add after game class is done
-        void onEndGame();
+        //void onEndGame();
 
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
@@ -240,6 +239,7 @@ class GamePanel : public Panel {
         void startRackAnimation();
         float rackAnimationScale(int row, int col, float& out) const;
         bool rackAnimationHasSlot(int row, int col) const;
+        void startRackAnimationForSlots(const std::vector<std::pair<int, int>>& slots);
 
         int animationSoundId = -1;
         std::unordered_set<int> animationSlotSoundPlayed;
