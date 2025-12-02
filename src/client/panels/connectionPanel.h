@@ -29,9 +29,9 @@ class ConnectionPanel : public Panel {
 
         std::string addressField = "127.0.0.1";
         std::string portField = "12345";
-        std::string lobbyField = "super Lobby";
+        std::string lobbyField = "Basic Lobby";
         std::string lobbyPasswordField = "1234";
-        std::string nameField = "Fipsi03";
+        std::string nameField = "Player 1";
 
         bool isConnecting = false;
 

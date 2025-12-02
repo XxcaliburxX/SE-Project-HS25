@@ -730,7 +730,7 @@ void LobbyPanel::handleLeaderboardButtonLogic() {
     if (leaderboardData.empty()) {
         Message msg;
         msg.type = rummikub::common::MessageType::GETLEADERBOARD;
-        msg.payload = { {"lobbyId", lobbyId} };
+        msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
         try {
             nc->sendMessage(msg);
