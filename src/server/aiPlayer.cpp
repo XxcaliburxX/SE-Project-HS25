@@ -15,7 +15,7 @@ AIPlayer::AIPlayer(int id, int diff)
 
 /**
 * @brief Function decides the best move based on the most recent snapshot.
-* @param currentSnapshot --> the most recent snapshot.
+* @param currentSnapshot The most recent snapshot.
 */
 void AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
     std::cout << "[AI " << playerId << "] Thinking (difficulty " << difficulty << ")...\n";
@@ -46,7 +46,7 @@ void AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
 
 /**
 * @brief Computes the optimal move based on the snapshot provided.
-* @param snapshot --> the current snapshot.
+* @param snapshot The current snapshot.
 * @return The best move.
 */
 
@@ -82,7 +82,7 @@ AIPlayer::Move AIPlayer::evaluateBestMove(const TurnSnapshot& snapshot) {
 
 /**
 * @brief AI Player tries to lay the first meld on the table.
-* @param snapshot --> the current snapshot.
+* @param snapshot The current snapshot.
 * @return The best move.
 */
 
@@ -101,7 +101,7 @@ AIPlayer::Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
 
 /**
 * @brief Function for trying any move that isn't the first move.
-* @param snapshot --> the current snapshot.
+* @param snapshot The current snapshot.
 * @return The best move.
 */
 AIPlayer::Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
@@ -132,7 +132,7 @@ AIPlayer::Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
 
 /**
 * @brief Function tries to rearrange the tiles placed on the table.
-* @param snapshot --> the current snapshot.
+* @param snapshot The current snapshot.
 * @return The best move.
 */
 
