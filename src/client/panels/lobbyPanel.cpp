@@ -671,7 +671,7 @@ void LobbyPanel::handleStartButtonLogic() {
     Message msg;
     msg.type = rummikub::common::MessageType::GAMESTART;
     msg.payload = nlohmann::json::object();
-    msg.payload["lobbyId"] = lobbyId;
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         nc->sendMessage(msg);
@@ -689,9 +689,7 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     
     Message msg;
     msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
-    msg.payload = {
-        {"lobbyId", lobbyId}
-    };
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     
     try {
         nc->sendMessage(msg);
