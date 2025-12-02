@@ -434,8 +434,13 @@ void MessageHandler::handleMessages() {
                     sendServerMsgTo(msg.sender, "Server error: Lobby not found");
                 } else {
                     std::string err;
-                    if (!l->game.applyClientState(msg.sender, newTable, newRack, err)) {
-                        sendServerMsgTo(msg.sender, err);
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        if (!g->applyClientState(msg.sender, newTable, newRack, err)) {
+                            sendServerMsgTo(msg.sender, err);
+                        }
                     }
 
                     l->updateGameState(-1);
@@ -456,7 +461,12 @@ void MessageHandler::handleMessages() {
                 if (!l) {
                     sendServerMsgTo(msg.sender, "Server error: Lobby not found");
                 } else {
-                    l->game.endTurn(msg.sender);
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->endTurn(msg.sender);
+                    }
                 }
             }
 
@@ -473,7 +483,12 @@ void MessageHandler::handleMessages() {
                 if (!l) {
                     sendServerMsgTo(msg.sender, "Server error: Lobby not found");
                 } else {
-                    l->game.endTurn(msg.sender);
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->endTurn(msg.sender);
+                    }
                 }
             }
 
@@ -490,7 +505,12 @@ void MessageHandler::handleMessages() {
                 if (!l) {
                     sendServerMsgTo(msg.sender, "Server error: Lobby not found");
                 } else {
-                    l->game.resetTable(msg.sender);
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->resetTable(msg.sender);
+                    }
                     l->sendPrivateState(msg.sender);
                     l->updateGameState(-1);
                 }

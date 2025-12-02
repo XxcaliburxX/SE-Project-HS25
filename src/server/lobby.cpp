@@ -4,10 +4,13 @@
 #include <nlohmann/json.hpp>
 #include <iostream>
 #include <random>
+#include <utility>
 
 using rummikub::common::Message;
 
-Lobby::Lobby(const std::string& id, const std::string& name, const std::string& password, int hostId): lobbyId(id), lobbyName(name), lobbyPassword(password), hostId(hostId), game(this, std::vector<PlayerServerInfo>{}, nullptr, nullptr) {}
+Lobby::Lobby(std::string id, std::string name,
+             std::string password, int hostId)
+    : lobbyId(std::move(id)), lobbyName(std::move(name)), lobbyPassword(std::move(password)), hostId(hostId), game(nullptr) {}
 
 Lobby::~Lobby() = default;
 
@@ -463,9 +466,8 @@ void Lobby::startGame(int senderId) {
     std::mt19937 gen(rd());
     std::shuffle(playerOrders.begin(), playerOrders.end(), gen);
 
-    game = Game(this, playerOrders, nullptr, nullptr);
-
-    game.start();
+    game = std::make_unique<Game>(this, playerOrders, nullptr, nullptr);
+    game->start();
 
     // send game start, then game state and then private state
     if (broadcaster && !playerIds.empty()) {
@@ -491,13 +493,13 @@ void Lobby::startGame(int senderId) {
         lobbyState = State::RUNNING;
 
         // game state message
-        Message stateMsg = game.create_gamestate_message();
+        Message stateMsg = game->create_gamestate_message();
         broadcaster(stateMsg, playerIds);
 
         // private state messages
         for (const auto& psi : playerOrders) {
             int pid = psi.getPlayerId();
-            Message privateMsg = game.create_private_gamestate_message(pid);
+            Message privateMsg = game->create_private_gamestate_message(pid);
             broadcaster(privateMsg, std::vector<int>{pid});
         }
     }
@@ -506,8 +508,9 @@ void Lobby::startGame(int senderId) {
 // if parameter < 0: send to all players
 void Lobby::updateGameState(int playerId) {
     if (!broadcaster) return;
+    if (!game) return;
 
-    Message msg = game.create_gamestate_message();
+    Message msg = game->create_gamestate_message();
 
     if (playerId >= 0) {
         broadcaster(msg, std::vector<int>{playerId});
@@ -527,7 +530,9 @@ void Lobby::updateGameState(int playerId) {
 }
 
 void Lobby::sendPrivateState(int playerId) {
-    Message m = game.create_private_gamestate_message(playerId);
+    if (!game) return;
+
+    Message m = game->create_private_gamestate_message(playerId);
 
     if(broadcaster) broadcaster(m, std::vector<int>{playerId});
 }
@@ -682,6 +687,7 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
 
             lobbyState = State::FINISHED;
             matchActive = false;
+            game.reset();
         } else if (matchActive) {
             lobbyState = State::WAITING;
         }

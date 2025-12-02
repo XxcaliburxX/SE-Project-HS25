@@ -713,8 +713,8 @@ void GamePanel::appendChatMessage(const std::string& sender, const std::string& 
         chatHasUnread = true;
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
 
-        uiController.setNotificationColor(sf::Color::Magenta);
-        uiController.displayNotification("You have new messages");
+        //uiController.setNotificationColor(sf::Color::Magenta);
+        //uiController.displayNotification("You have new messages");
     } else {
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
     }

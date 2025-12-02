@@ -6,6 +6,7 @@
 #include <tuple>
 #include <mutex>
 #include <functional>
+#include <memory>
 
 #include "server/playerServerInfo.h"
 #include "common/message.h"
@@ -32,7 +33,7 @@ public:
         int totalScore;
     };
 
-    Lobby(const std::string& id, const std::string& name, const std::string& password,
+    Lobby(std::string  id, std::string  name, std::string  password,
             int hostId);
 
     ~Lobby();
@@ -75,15 +76,16 @@ public:
 
     bool isMatchActive() const {std::lock_guard<std::mutex> lock(lobbyMutex); return matchActive;}
 
+    Game* getGame() {return game.get();}
+    const Game* getGame() const {return game.get();}
+
 
 private:
     std::string lobbyId;
     std::string lobbyName;
     std::string lobbyPassword;
     int hostId;
-public:
-    Game game;
-private:
+
     int roundNumber = 0;
     bool matchActive = false;
     std::map<int, PlayerServerInfo> players;
@@ -96,6 +98,8 @@ private:
     BroadcasterFn broadcaster;
 
     mutable std::mutex lobbyMutex;
+
+    std::unique_ptr<Game> game;
 
     void setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName);
 };
