@@ -187,7 +187,7 @@ void MessageHandler::handleMessages() {
             std::cout << "MessageHandler: received READYSTATUS from " << msg.sender << std::endl;
 
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
-            bool ready = msg.payload.value("ready", false);
+            bool ready = msg.payload.value("isReady", false);
 
             if (!lobbyManager) {
                 Message errorMsg;

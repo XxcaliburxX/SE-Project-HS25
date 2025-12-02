@@ -296,7 +296,10 @@ void Lobby::setReady(int playerId, bool ready) {
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
         auto it = players.find(playerId);
-        if (it == players.end()) return;
+        if (it == players.end()){
+            std::cout << "Error player not found for setReady" << std::endl;
+            return;
+        }
         it->second.isReady = ready;
     }
 
@@ -318,7 +321,15 @@ void Lobby::setReady(int playerId, bool ready) {
     payload["players"] = playerReadyStatus;
     msg.payload = payload;
 
-    if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
+    if (broadcaster){
+        if(!broadcastList.empty()){
+            broadcaster(msg, broadcastList);
+        }else{
+            std::cout << "Lobby::setReady - no players to broadcast ready status to!" << std::endl;
+        }
+    }else{
+        std::cout << "Lobby::setReady - broadcaster does not exist!" << std::endl;
+    }
 }
 
 void Lobby::onReadyUp(int senderId) {

@@ -98,6 +98,8 @@ void LobbyPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+    
+    lobbyId = uiController.getClientApp()->getLocalLobbyId();
 
     // Request current player list
     NetworkClient* nc = uiController.getNetworkClient();
@@ -520,38 +522,38 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
 
     
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
-    if (event.is<sf::Event::MouseButtonPressed>()) {
-        sf::View view = window.getView();
-        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
-        //sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-        //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
+    // if (event.is<sf::Event::MouseButtonPressed>()) {
+    //     sf::View view = window.getView();
+    //     sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+    //     sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+    //     //sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+    //     //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
-        // Only host can edit settings
-        if (true) {
-            if (roundsFieldSquare.contains(worldPos)) {
-                focusedSettingField = 0;
-            } else if (timerFieldSquare.contains(worldPos)) {
-                focusedSettingField = 1;
-            } else if (extremeToggleSquare.contains(worldPos)) {
-                focusedSettingField = 2;
-            } else {
-                focusedSettingField = -1;
-            }
-        }
+    //     // Only host can edit settings
+    //     if (true) {
+    //         if (roundsFieldSquare.contains(worldPos)) {
+    //             focusedSettingField = 0;
+    //         } else if (timerFieldSquare.contains(worldPos)) {
+    //             focusedSettingField = 1;
+    //         } else if (extremeToggleSquare.contains(worldPos)) {
+    //             focusedSettingField = 2;
+    //         } else {
+    //             focusedSettingField = -1;
+    //         }
+    //     }
 
-        // Handle ready button clicks for non-host players
-        if (!isHost) {
-            for (size_t i = 0; i < readyButtonRects.size(); ++i) {
-                if (readyButtonRects[i].contains(worldPos)) {
-                    bool currentReady = playerReadyStatus.count(localPlayerId) > 0 && 
-                                       playerReadyStatus[localPlayerId];
-                    sendReadyStatusUpdate(!currentReady);
-                    break;
-                }
-            }
-        }
-    }
+    //     // Handle ready button clicks for non-host players
+    //     if (!isHost) {
+    //         for (size_t i = 0; i < readyButtonRects.size(); ++i) {
+    //             if (readyButtonRects[i].contains(worldPos)) {
+    //                 bool currentReady = playerReadyStatus.count(localPlayerId) > 0 && 
+    //                                    playerReadyStatus[localPlayerId];
+    //                 sendReadyStatusUpdate(!currentReady);
+    //                 break;
+    //             }
+    //         }
+    //     }
+    // }
 
     // Handle text input - EXACT PATTERN FROM CONNECTIONPANEL
     if (event.is<sf::Event::TextEntered>() && focusedSettingField != -1 && isHost) {
