@@ -354,8 +354,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
 }
 
 void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
-    sf::Font const* font = uiController.fontManager.getFont(
-        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
 
     // Draw container background
     sf::RectangleShape containerBg(playerListContainerRect.size);
@@ -369,8 +368,8 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     sf::Text listTitle(*font);
     listTitle.setString("Players in Lobby");
     listTitle.setCharacterSize(36);
-    listTitle.setPosition(sf::Vector2f(playerListContainerRect.position.x + 20, 
-                                      playerListContainerRect.position.y - 60));
+    listTitle.setPosition(sf::Vector2f(playerListContainerRect.position.x + 20,
+                                       playerListContainerRect.position.y - 60));
     listTitle.setFillColor(sf::Color::Black);
     listTitle.setOutlineColor(sf::Color::White);
     listTitle.setOutlineThickness(3.f);
@@ -391,8 +390,8 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         }
 
         // Player item background
-        sf::FloatRect itemRect({playerListContainerRect.position.x + 15, currentY}, 
-                              {playerListContainerRect.size.x - 30, itemHeight});
+        sf::FloatRect itemRect({playerListContainerRect.position.x + 15, currentY},
+                               {playerListContainerRect.size.x - 30, itemHeight});
         sf::RectangleShape itemBg(itemRect.size);
         itemBg.setPosition(itemRect.position);
         itemBg.setFillColor(sf::Color(240, 220, 180));
@@ -414,8 +413,8 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             hostBadge.setFillColor(sf::Color(200, 100, 255));
             hostBadge.setOutlineColor(sf::Color::Black);
             hostBadge.setOutlineThickness(1.f);
-            hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 200, 
-                                             itemRect.position.y + 24));
+            hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 200,
+                                              itemRect.position.y + 24));
             window.draw(hostBadge);
 
             sf::Text hostLabel(*font);
@@ -424,48 +423,21 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             hostLabel.setFillColor(sf::Color::White);
             sf::FloatRect hostLabelBounds = hostLabel.getLocalBounds();
             hostLabel.setOrigin({hostLabelBounds.position.x + hostLabelBounds.size.x / 2.f,
-                               hostLabelBounds.position.y + hostLabelBounds.size.y / 2.f});
+                                hostLabelBounds.position.y + hostLabelBounds.size.y / 2.f});
             hostLabel.setPosition(sf::Vector2f(itemRect.position.x + 212,
                                              itemRect.position.y + 36));
             window.draw(hostLabel);
         }
 
-        // Ready status indicator
+        // Ready status indicator (single green/grey circle on the right)
         float readyIndicatorX = itemRect.position.x + itemRect.size.x - 80;
         sf::CircleShape readyIndicator(10.f);
-        
         bool isReady = playerReadyStatus.count(player.id) > 0 && playerReadyStatus.at(player.id);
         readyIndicator.setFillColor(isReady ? sf::Color::Green : sf::Color(150, 150, 150));
         readyIndicator.setOutlineColor(sf::Color::Black);
         readyIndicator.setOutlineThickness(1.f);
         readyIndicator.setPosition(sf::Vector2f(readyIndicatorX, itemRect.position.y + 28));
         window.draw(readyIndicator);
-
-        // Ready button for non-host players
-        if (!isHost && player.id == localPlayerId) {
-            sf::FloatRect readyButtonRect({itemRect.position.x + itemRect.size.x - 50, 
-                                          itemRect.position.y + 15},
-                                         {40, 40});
-            readyButtonRects.push_back(readyButtonRect);
-
-            sf::RectangleShape readyButton(readyButtonRect.size);
-            readyButton.setPosition(readyButtonRect.position);
-            readyButton.setFillColor(isReady ? sf::Color(100, 200, 100) : sf::Color(200, 100, 100));
-            readyButton.setOutlineColor(sf::Color::Black);
-            readyButton.setOutlineThickness(2.f);
-            window.draw(readyButton);
-
-            sf::Text readyText(*font);
-            readyText.setString(isReady ? "✓" : "✗");
-            readyText.setCharacterSize(20);
-            readyText.setFillColor(sf::Color::White);
-            sf::FloatRect readyTextBounds = readyText.getLocalBounds();
-            readyText.setOrigin({readyTextBounds.position.x + readyTextBounds.size.x / 2.f,
-                               readyTextBounds.position.y + readyTextBounds.size.y / 2.f});
-            readyText.setPosition(sf::Vector2f(readyButtonRect.position.x + readyButtonRect.size.x / 2,
-                                             readyButtonRect.position.y + readyButtonRect.size.y / 2));
-            window.draw(readyText);
-        }
 
         currentY += itemHeight + 10.f;
         playerIndex++;
@@ -476,11 +448,12 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         noPlayers.setString("Waiting for players...");
         noPlayers.setCharacterSize(20);
         noPlayers.setPosition(sf::Vector2f(playerListContainerRect.position.x + 50,
-                                         playerListContainerRect.position.y + 150));
+                                          playerListContainerRect.position.y + 150));
         noPlayers.setFillColor(sf::Color::Blue);
         window.draw(noPlayers);
     }
 }
+
 
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     
