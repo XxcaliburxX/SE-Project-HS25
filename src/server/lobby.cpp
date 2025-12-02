@@ -427,10 +427,10 @@ void Lobby::startGame(int senderId) {
         }
 
         for (const auto& [pid, info] : players) {
-            if (!info.isReady) {
+            /*if (!info.isReady) {
                 errorMsg = "Lobby: cannot start game, players are not ready";
                 goto end_locked;
-            }
+            }*/
 
             playerOrders.push_back(info);
             playerIds.push_back(pid);

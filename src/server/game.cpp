@@ -10,6 +10,7 @@
 
 #include <set>
 #include <iterator>
+#include <random>
 
 std::vector<rummikub::common::Tile> buildTilePool() {
     std::vector<rummikub::common::Tile> tilePool;
@@ -68,6 +69,10 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     jokerRed.isJoker = true;
     jokerRed.value = 30;
     tilePool.push_back(std::move(jokerRed));
+
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::shuffle(tilePool.begin(), tilePool.end(), gen);
 
     return tilePool;
 }
@@ -308,7 +313,10 @@ void Game::endTurn(int playerId){
   const auto& oldRack = itOldRack->second;
   const auto& newRack = currPlayer->rack;
 
-  const bool rackUnchanged = toTileSet(oldRack) == toTileSet(newRack);
+  auto oldRackSet = toTileSet(oldRack);
+  auto newRackSet = toTileSet(newRack);
+
+  const bool rackUnchanged  = oldRackSet == newRackSet;
   const bool tableUnchanged = sameTableStructure(currSnap.tableCopy, table);
 
   const bool timerEnded = time(nullptr) >= timerEnds;
@@ -325,8 +333,8 @@ void Game::endTurn(int playerId){
     auto playedTiles = tilesPlayedFromRack(oldRack, newRack);
     const bool leastOne = !playedTiles.empty();
 
-    const bool rackHasMore = !std::includes(toTileSet(oldRack).begin(), toTileSet(oldRack).end(),
-      toTileSet(newRack).begin(), toTileSet(newRack).end());
+    const bool rackHasMore = !std::includes(oldRackSet.begin(), oldRackSet.end(),
+      newRackSet.begin(), newRackSet.end());
 
     if (rackHasMore) {
       lobby->broadcastServerMessage("Illegal move: rack contains table tiles");
@@ -358,7 +366,7 @@ void Game::endTurn(int playerId){
 
       if (!tableValid) {
         lobby->broadcastServerMessage("Illegal move: table was modified");
-      } else if (meldPoints > ruleEngine->getMinMeldPoints()) {
+      } else if (meldPoints < ruleEngine->getMinMeldPoints()) {
         lobby->broadcastServerMessage("Meld invalid: needs at least 30 points");
       } else {
         const bool meldValid = ruleEngine->validateMeld(playerOrders, table, currSnap, playerId);
@@ -394,7 +402,7 @@ void Game::endTurn(int playerId){
     }
 
     resetTable(playerId);
-    drawTile(playerId);
+    //drawTile(playerId);
     lobby->sendPrivateState(playerId);
     broadcastState_to_all_players();
     advance_to_next_player();

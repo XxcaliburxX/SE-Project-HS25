@@ -439,7 +439,7 @@ void MessageHandler::handleMessages() {
                     }
 
                     l->updateGameState(-1);
-                    l->sendPrivateState(msg.sender);
+                    //l->sendPrivateState(msg.sender);
                 }
             }
         

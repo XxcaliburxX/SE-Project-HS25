@@ -159,7 +159,7 @@ void GamePanel::on_enter() {
     movingPrevRackCol = -1;
     movingSprite.reset();
 
-    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
+    //rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
 
     computeDimensions();
 
@@ -169,9 +169,10 @@ void GamePanel::on_enter() {
     sentTimerEnded = false;
 
     //startRackAnimation();
+    rackAnimationEnded = false;
 
 
-    /*{//send message to server to get gamestate
+    {//send message to server to get gamestate
         NetworkClient* nc = uiController.getNetworkClient();
         if(nc){
             Message msg;
@@ -180,7 +181,7 @@ void GamePanel::on_enter() {
             msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
             nc->sendMessage(msg);
         }
-    }*/
+    }
 }
 
 void GamePanel::on_exit() {
@@ -248,25 +249,28 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
 
     if (rackRows <= 0) return;
 
-    int tilesPerRow = 7;
-    int colsNeeded = std::max(rackMinCols , tilesPerRow);
-
-    rackCols = colsNeeded;
     rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+
+    int tilesPerRow = rackCols;
 
     for (int i = 0; i < n; i++) {
         int row = i / tilesPerRow;
-
-        if (row >= rackRows) row = rackRows - 1;
         int col = i % tilesPerRow;
 
-        if (col >= rackCols) continue;
+        if (row >= rackRows) {
+            break;
+        }
+
         rackTiles[row][col] = tiles[i];
     }
 
     computeRackDimensions();
     computeRackPos();
-    startRackAnimation();
+
+    if (!rackAnimationEnded) {
+        startRackAnimation();
+        rackAnimationEnded = true;
+    }
 }
 
 void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
@@ -568,6 +572,7 @@ void GamePanel::sendChatMessage(const std::string& text) {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDCHATMESSAGE;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     msg.payload["text"] = text;
 
     try {
@@ -642,43 +647,14 @@ void GamePanel::onEndTurn() {
     msg.type = rummikub::common::MessageType::ENDTURN;
     msg.payload = nlohmann::json::object();
 
-    /*nlohmann::json tableArray = nlohmann::json::array();
-
-    for (const auto& ts : tableSets) {
-        nlohmann::json currTs;
-        currTs["id"] = ts.id;
-        currTs["position"] = ts.position;
-        currTs["tiles"] = nlohmann::json::array();
-
-        for (const auto& t : ts.tiles) {
-            currTs["tiles"].push_back(t);
-        }
-
-        tableArray.push_back(currTs);
-    }
-
-    msg.payload["table"] = tableArray;
-
-    nlohmann::json rackArray = nlohmann::json::array();
-
-    for (const auto& r : rackTiles) {
-        nlohmann::json currRow = nlohmann::json::array();
-        for (const std::optional<rummikub::common::Tile>& t : r) {
-            if(t.has_value()) {
-                rackArray.push_back(*t);
-            }
-        }
-    }
-
-    msg.payload["rack"] = rackArray;*/
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Ending turn...");
+            //uiController.setNotificationColor(sf::Color::Green);
+            //uiController.displayNotification("Ending turn...");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to end turn");
@@ -719,8 +695,8 @@ void GamePanel::onResetTable() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Resetting table...");
+            //uiController.setNotificationColor(sf::Color::Green);
+            //uiController.displayNotification("Resetting table...");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to reset table");
@@ -761,8 +737,8 @@ void GamePanel::onTimerEnded() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Yellow);
-            uiController.displayNotification("Timer ended!");
+            //uiController.setNotificationColor(sf::Color::Yellow);
+            //uiController.displayNotification("Timer ended!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to send end of timer");
@@ -1789,9 +1765,7 @@ void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
 }
 
 void GamePanel::drawChat(sf::RenderWindow& window) {
-    if (!chatOpen && !chatHasUnread) {
-        return;
-    }
+    if (!chatOpen) return;
 
     sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
     darken.setFillColor(sf::Color(0, 0, 0, 150));

@@ -232,6 +232,7 @@ class GamePanel : public Panel {
         float rackAnimationDuration = 0.f;
         float rackAnimationStagger = 0.f;
         float rackAnimationEndTime = 0.f;
+        bool rackAnimationEnded = false;
 
         std::vector<RackAnimationSlot> rackAnimationSlots;
         std::unordered_map<int, float> rackAnimationStartTime;

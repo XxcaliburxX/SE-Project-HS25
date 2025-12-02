@@ -426,6 +426,15 @@ void MessageHandler::handleMessages() {
             }
         }
 
+        else if (msg.type == rummikub::common::MessageType::SERVERMESSAGE) {
+            std::cout << "MessageHandler: received SERVERMESSAGE from " << msg.sender << std::endl;
+
+            std::string text = msg.payload["text"].get<std::string>();
+
+            clientApp->getUiController()->setNotificationColor(sf::Color::Red);
+            clientApp->getUiController()->displayNotification(text);
+        }
+
         // Unknown message type
         else {
             std::cout << "MessageHandler: received unknown message type " << msg.type << " from " << msg.sender << std::endl;
