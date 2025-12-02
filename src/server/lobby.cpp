@@ -752,3 +752,108 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
         }
     }
 }
+
+bool Lobby::hasPlayer(int playerId) const {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+    return players.find(playerId) != players.end();
+}
+
+void Lobby::removeLeaderboardEntry(int playerId) {
+    leaderboardEntries.erase(std::remove_if(leaderboardEntries.begin(), leaderboardEntries.end(),
+        [playerId](const leaderboardEntry& e) {return e.playerId == playerId;}), leaderboardEntries.end());
+}
+
+bool Lobby::playerExit(int playerId, const std::string& reason) {
+    std::vector<int> remainingIds;
+    std::string disconnectName;
+
+    bool wasHost = false;
+    bool wasMidGame = false;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+
+        auto it = players.find(playerId);
+        if (it == players.end()) return players.empty();
+
+        disconnectName = it->second.getPlayerName();
+        wasHost = it->second.isHost;
+
+        players.erase(it);
+
+        if (wasHost && !players.empty()) {
+            auto nextPlayer = players.begin();
+            nextPlayer->second.isHost = true;
+            hostId = nextPlayer->first;
+        }
+
+        // does not acquire lock
+        removeLeaderboardEntry(playerId);
+
+        for (auto& [pid, _] : players) remainingIds.push_back(pid);
+
+        wasMidGame = lobbyState == State::RUNNING && matchActive && game != nullptr;
+    }
+
+    broadcastPlayers();
+    onLeaderBoard(playerId);
+
+    if (broadcaster && !remainingIds.empty()) {
+        Message m;
+        m.type = rummikub::common::MessageType::SERVERMESSAGE;
+        m.payload = nlohmann::json::object();
+        m.payload["text"] = disconnectName + " " + reason;
+        broadcaster(m, remainingIds);
+    }
+
+    if (wasMidGame && game) {
+        const bool shouldEndGame = game->removePlayer(playerId);
+
+        if (shouldEndGame) {
+            int winnerId = -1;
+            std::string winnerName;
+
+            {
+                std::lock_guard<std::mutex> lock(lobbyMutex);
+                if (!players.empty()) {
+                    winnerId = players.begin()->first;
+                    winnerName = players.begin()->second.getPlayerName();
+                }
+
+                lobbyState = State::FINISHED;
+                matchActive = false;
+                game.reset();
+            }
+
+            if (broadcaster && winnerId >= 0) {
+                Message endRoundMsg;
+                endRoundMsg.type = rummikub::common::MessageType::BROADCASTENDROUND;
+                endRoundMsg.payload = nlohmann::json::object();
+                endRoundMsg.payload["lobbyId"] = lobbyId;
+                endRoundMsg.payload["winnerId"] = winnerId;
+                endRoundMsg.payload["winnerName"] = winnerName;
+                endRoundMsg.payload["roundNumber"] = roundNumber;
+                broadcaster(endRoundMsg, {winnerId});
+
+                Message endGameMsg;
+                endGameMsg.type = rummikub::common::MessageType::BROADCASTENDOFGAME;
+                endGameMsg.payload = nlohmann::json::object();
+                endGameMsg.payload["lobbyId"] = lobbyId;
+                endGameMsg.payload["winnerId"] = winnerId;
+                endGameMsg.payload["winnerName"] = winnerName;
+                broadcaster(endGameMsg, {winnerId});
+            }
+
+            broadcastPlayers();
+            return remainingIds.empty();
+        }
+
+        updateGameState(-1);
+
+        for (int pid : remainingIds) {
+            sendPrivateState(pid);
+        }
+    }
+
+    return remainingIds.empty();
+}

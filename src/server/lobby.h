@@ -79,6 +79,9 @@ public:
     Game* getGame() {return game.get();}
     const Game* getGame() const {return game.get();}
 
+    bool hasPlayer(int playerId) const;
+    bool playerExit(int playerId, const std::string& reason);
+
 
 private:
     std::string lobbyId;
@@ -102,4 +105,5 @@ private:
     std::unique_ptr<Game> game;
 
     void setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName);
+    void removeLeaderboardEntry(int playerId);
 };

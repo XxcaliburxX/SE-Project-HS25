@@ -467,3 +467,39 @@ bool Game::applyClientState(int senderId, const std::vector<rummikub::common::Ta
 
   return true;
 }
+
+bool Game::removePlayer(int playerId) {
+  auto it = std::find_if(playerOrders.begin(), playerOrders.end(),
+    [playerId](const PlayerServerInfo& p){return p.getPlayerId() == playerId;});
+
+  if (it == playerOrders.end()) return playerOrders.size() < 2;
+
+  const bool wasCurrentTurn = currentPlayerId == playerId;
+  const std::size_t removedOrderIndex = static_cast<std::size_t>(it - playerOrders.begin());
+
+
+  if (wasCurrentTurn && !history.empty()) {
+    reset_game_to(history.back());
+  }
+
+  playerOrders.erase(it);
+  first_meld_done.erase(playerId);
+
+  if (playerOrders.size() < 2) {
+    currentPlayerId = playerOrders.empty() ? -1 : playerOrders[0].getPlayerId();
+    return true;
+  }
+
+  if (wasCurrentTurn) {
+    std::size_t nextOrderIndex = (removedOrderIndex >= playerOrders.size()) ? 0 : removedOrderIndex;
+    currentPlayerId = playerOrders[nextOrderIndex].getPlayerId();
+
+    auto [rounds, timer, extreme] = lobby->getSettings();
+
+    timerEnds = time(nullptr) + timer;
+
+    history.push_back(snapshot());
+  }
+
+  return false;
+}

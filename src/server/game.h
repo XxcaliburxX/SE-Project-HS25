@@ -31,19 +31,23 @@ class Game{
         void start();
         void endTurn(int playerId);
         void drawTile(int playerId);
-        void handleTimerEnds(int playerId);
+        //void handleTimerEnds(int playerId);
         TurnSnapshot snapshot();
         void resetTable(int playerId);
-        void computeResults();
-        void finishRound();
+        //void computeResults();
+        //void finishRound();
+
+        // need to implement these once reconnect manager logic exists
         void pauseGame();
         void resumeGame();
 
         Message create_gamestate_message();
         Message create_private_gamestate_message(int playerId);
 
-    bool applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
-        const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt);
+        bool applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
+            const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt);
+
+        bool removePlayer(int playerId);
 
     private:
         Lobby* lobby;

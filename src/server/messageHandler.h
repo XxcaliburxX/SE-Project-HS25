@@ -36,9 +36,14 @@ class MessageHandler {
 
         void setLobbyManager(LobbyManager* lm);
 
+        void notifyDisconnect(int playerId);
+
     private:
         std::queue<Message> queue;
         std::mutex queueMutex;
+
+        std::mutex disconnectMutex;
+        std::queue<int> disconnectQueue;
 
         BroadcasterFn broadcaster;
         LobbyManager* lobbyManager = nullptr;

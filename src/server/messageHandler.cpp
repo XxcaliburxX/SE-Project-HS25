@@ -23,6 +23,11 @@ void MessageHandler::setLobbyManager(LobbyManager* lm) {
     if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
 }
 
+void MessageHandler::notifyDisconnect(int playerId) {
+    std::lock_guard<std::mutex> lock(disconnectMutex);
+    disconnectQueue.push(playerId);
+}
+
 
 void MessageHandler::addMessage(const Message& msg) {
     {
@@ -49,6 +54,22 @@ void MessageHandler::sendServerMsgTo(int playerId, const std::string& text) {
 }
 
 void MessageHandler::handleMessages() {
+    std::queue<int> localDisconnect;
+
+    {
+        std::lock_guard<std::mutex> lock(disconnectMutex);
+        std::swap(localDisconnect, disconnectQueue);
+    }
+
+    while (!localDisconnect.empty()) {
+        int pid = localDisconnect.front();
+        localDisconnect.pop();
+
+        if (lobbyManager) {
+            lobbyManager->handlePlayerDisconnect(pid);
+        }
+    }
+
     std::queue<Message> localQ;
 
     {
@@ -297,7 +318,7 @@ void MessageHandler::handleMessages() {
                     errorMsg.payload["text"] = "Server error: Lobby not found";
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
-                    bool isEmptyNow = l->removePlayer(msg.sender);
+                    bool isEmptyNow = l->playerExit(msg.sender, "left the lobby");
                     if (isEmptyNow) {
                         lobbyManager->closeLobby(lobbyId);
                         std::cout << "MessageHandler: lobby " << lobbyId << " deleted, no more players" << std::endl;
