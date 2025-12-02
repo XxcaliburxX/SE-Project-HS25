@@ -408,6 +408,7 @@ void Lobby::startGame(int senderId) {
 
             for (auto& p : players) {
                 p.second.isReady = false;
+                p.second.rack.clear();
             }
 
             errorMsg = "Game reset. Please ready up to start a new game";

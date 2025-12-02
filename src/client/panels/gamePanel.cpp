@@ -161,6 +161,10 @@ void GamePanel::on_enter() {
 
     //rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
 
+    rackCols = rackMinCols;
+    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+    rackAnimationEnded = false;
+
     computeDimensions();
 
     timerRemaining = 30.f;
@@ -168,9 +172,9 @@ void GamePanel::on_enter() {
     timerRunning = true;
     sentTimerEnded = false;
 
-    //startRackAnimation();
-    rackAnimationEnded = false;
-
+    chatOpen = false;
+    chatInputActive = false;
+    chatHasUnread = false;
 
     {//send message to server to get gamestate
         NetworkClient* nc = uiController.getNetworkClient();
@@ -517,6 +521,7 @@ void GamePanel::handlePauseMenuLeave() {
         Message msg;
         msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
         msg.payload = nlohmann::json::object();
+        msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
         try {
             bool success = nc->sendMessage(msg);
@@ -1940,7 +1945,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
 
     const float chatTop    = bgRec.position.y + 190.f;
     const float chatBottom = inputFieldSquare.position.y - 10.f;
-    const float lineHeight = 22.f;
+    const float lineHeight = 37.f;
 
     auto maxLines = static_cast<std::size_t>((chatBottom - chatTop) / lineHeight);
 
@@ -2021,7 +2026,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
             ? cm.text
             : (cm.sender + ": " + cm.text);
 
-        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 20);
+        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 35);
 
         for (const std::string& l : wrapped) {
             visualLines.push_back({l, cm.self});
@@ -2038,7 +2043,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
 
         sf::Text chatTxt(*font);
         chatTxt.setString(currLine.text);
-        chatTxt.setCharacterSize(20);
+        chatTxt.setCharacterSize(35);
         chatTxt.setPosition({chatTextX, lineY});
 
         if (currLine.self) {

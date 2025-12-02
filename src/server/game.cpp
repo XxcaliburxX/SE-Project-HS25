@@ -94,6 +94,12 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* 
   this->startedAt = time(nullptr);
   this->timerEnds = startedAt + timer;
   this->ruleEngine = new RuleEngine(30,false);
+
+  first_meld_done.clear();
+
+  for (const PlayerServerInfo& player : this->playerOrders) {
+    first_meld_done[player.getPlayerId()] = false;
+  }
 }
 
 Game::~Game(){//destructor
@@ -106,6 +112,13 @@ void Game::broadcastState_to_all_players(){
 }
 
 void Game::start(){
+  table.clear();
+  history.clear();
+
+  for (PlayerServerInfo& player : playerOrders) {
+    player.rack.clear();
+  }
+
   currentPlayerId = playerOrders[0].getPlayerId();
 
   for (PlayerServerInfo& player : playerOrders) {

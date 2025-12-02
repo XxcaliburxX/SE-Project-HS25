@@ -239,9 +239,32 @@ void MessageHandler::handleMessages() {
                 } else {
                     std::cerr << "MessageHandler: lobby panel not found" << std::endl;
                 }
+
+                Panel* panel2 = clientApp->getUiController()->getPanel("game");
+                if (panel2) {
+                    auto* gamePanel = dynamic_cast<GamePanel*>(panel2);
+                    if (gamePanel) {
+                        std::vector<GamePanel::AvatarInfo> avatars;
+                        int localId = clientApp->getLocalId();
+
+                        for (const auto& p : players) {
+                            GamePanel::AvatarInfo a;
+                            a.id       = p.id;
+                            a.username = p.name;
+                            a.rackCount = 0;
+                            avatars.push_back(a);
+                        }
+
+                        gamePanel->setAvatars(avatars, localId);
+                    } else {
+                        std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                    }
+                }
             } else {
                 std::cerr << "MessageHandler: BROADCASTPLAYERS has invalid payload structure" << std::endl;
             }
+
+
         }
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {

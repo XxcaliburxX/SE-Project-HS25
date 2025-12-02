@@ -476,7 +476,7 @@ float DebugGamePanel::rackAnimationScale(int row, int col, float& out) const {
 void DebugGamePanel::sendChatMessage(const std::string& text) {
     if (text.empty()) return;
 
-    //appendChatMessage("You", text, true);
+    appendChatMessage("You", text, true);
 
     NetworkClient* nc = uiController.getNetworkClient();
 
@@ -1784,7 +1784,7 @@ void DebugGamePanel::drawChat(sf::RenderWindow& window) {
 
     const float chatTop    = bgRec.position.y + 190.f;
     const float chatBottom = inputFieldSquare.position.y - 10.f;
-    const float lineHeight = 22.f;
+    const float lineHeight = 37.f;
 
     auto maxLines = static_cast<std::size_t>((chatBottom - chatTop) / lineHeight);
 
@@ -1865,7 +1865,7 @@ void DebugGamePanel::drawChat(sf::RenderWindow& window) {
             ? cm.text
             : (cm.sender + ": " + cm.text);
 
-        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 20);
+        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 35);
 
         for (const std::string& l : wrapped) {
             visualLines.push_back({l, cm.self});
@@ -1882,7 +1882,7 @@ void DebugGamePanel::drawChat(sf::RenderWindow& window) {
 
         sf::Text chatTxt(*font);
         chatTxt.setString(currLine.text);
-        chatTxt.setCharacterSize(20);
+        chatTxt.setCharacterSize(35);
         chatTxt.setPosition({chatTextX, lineY});
 
         if (currLine.self) {
