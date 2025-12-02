@@ -1726,18 +1726,21 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
-    const std::size_t n = std::min(avatars.size(), MAX_AVATARS);
-    if (n == 0) return;
+    const std::size_t nRaw = std::min(avatars.size(), MAX_AVATARS);
+    if (nRaw == 0) return;
+
+    std::size_t nLayout = nRaw;
+    if (nLayout <= 2) nLayout = 3;
 
     const float x = 168.f;
     const float topY = 200.f;
     float bottomY = 750.f;
 
-    if (n == 4) bottomY = 800.f;
-    if (n == 5) bottomY = 850.f;
+    if (nLayout == 4) bottomY = 800.f;
+    if (nLayout == 5) bottomY = 850.f;
 
     const float height = bottomY - topY;
-    const float step = (n <= 1) ? 0.f : (height / static_cast<float>(n - 1));
+    const float step = (nLayout <= 1) ? 0.f : (height / static_cast<float>(nLayout - 1));
 
     float scaleFactor = step / 300.f;
     scaleFactor = std::clamp(scaleFactor, 0.5f, 1.0f);
@@ -1762,23 +1765,25 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
 
     const float groupTop = topY - usernameOffset - avatarHalfHeight;
-    const float groupBottom = (topY + step * (static_cast<float>(n - 1))) + rackCountOffset + avatarHalfHeight;
+    const float groupBottom = (topY + step * (static_cast<float>(nLayout - 1))) + rackCountOffset + avatarHalfHeight;
 
     const float containerMid = (containerTop + containerBottom) * 0.5f;
     const float groupMid = (groupTop + groupBottom) * 0.5f;
 
     float yShift = containerMid - groupMid;
 
-    if (n >= 4) {
-        const float t = (static_cast<float>(n) - 3.f) / (5.f - 3.f);
+    if (nLayout >= 4) {
+        const float t = (static_cast<float>(nLayout) - 3.f) / (5.f - 3.f);
         yShift -= 50.f * std::clamp(t, 0.f, 1.f);
     }
 
-    for (std::size_t i = 0; i < n; i++) {
+    for (std::size_t i = 0; i < nRaw; i++) {
         const AvatarInfo& currAvatar = avatars[i];
+
         const float y = (topY + step * static_cast<float>(i)) + yShift;
 
-        const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currAvatar.textureName));
+        const sf::Texture* texture = uiController.imageManager.getTexture(
+            uiController.imageManager.getIdFromFilename(currAvatar.textureName));
         if (!texture) return;
 
         sf::Sprite sprite(*texture);
@@ -1786,8 +1791,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         float textureX = static_cast<float>(texture->getSize().x);
         float textureY = static_cast<float>(texture->getSize().y);
 
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
+        sprite.setOrigin({textureX / 2.f, textureY / 2.f});
         sprite.setScale({avatarScale, avatarScale});
         sprite.setPosition({x, y});
 
@@ -1800,7 +1804,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         sf::FloatRect textBounds = nameTxt.getLocalBounds();
         nameTxt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
+                           textBounds.position.y + textBounds.size.y / 2.f});
         nameTxt.setPosition({x, y - usernameOffset});
         nameTxt.setFillColor(sf::Color::Black);
 
@@ -1816,7 +1820,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         sf::FloatRect rackTextBounds = rackTxt.getLocalBounds();
         rackTxt.setOrigin({rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
-               rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
+                           rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
         rackTxt.setPosition({x, y + rackCountOffset});
         rackTxt.setFillColor(sf::Color::Black);
         rackTxt.setOutlineColor(sf::Color::White);
