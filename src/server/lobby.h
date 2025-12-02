@@ -6,6 +6,7 @@
 #include <tuple>
 #include <mutex>
 #include <functional>
+#include <memory>
 
 #include "server/playerServerInfo.h"
 #include "common/message.h"
@@ -26,13 +27,13 @@ public:
     };
 
     struct leaderboardEntry {
-        std::string playerId;
+        int playerId;
         std::string playerName;
         std::vector<int> roundScores;
         int totalScore;
     };
 
-    Lobby(const std::string& id, const std::string& name, const std::string& password,
+    Lobby(std::string  id, std::string  name, std::string  password,
             int hostId);
 
     ~Lobby();
@@ -62,17 +63,34 @@ public:
     State getState() const {std::lock_guard<std::mutex> lock(lobbyMutex); return lobbyState;};
     int getHostId() const {std::lock_guard<std::mutex> lock(lobbyMutex); return hostId;}
     std::map<int, PlayerServerInfo> getPlayers() const {std::lock_guard<std::mutex> lock(lobbyMutex); return players;}
+    std::vector<int> getPlayerIdsExcept(int excludedId) const;
 
     void setBroadcaster(BroadcasterFn fn);
+
+    void broadcastServerMessage(const std::string& text) const;
+    void broadcastChatMessage(int senderId, const std::string& text) const;
+
+    int getRoundNumber() const {std::lock_guard<std::mutex> lock(lobbyMutex); return roundNumber;}
+    void applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& roundPlayers);
+    void setState(State newState) {std::lock_guard<std::mutex> lock(lobbyMutex); lobbyState = newState;}
+
+    bool isMatchActive() const {std::lock_guard<std::mutex> lock(lobbyMutex); return matchActive;}
+
+    Game* getGame() {return game.get();}
+    const Game* getGame() const {return game.get();}
+
+    bool hasPlayer(int playerId) const;
+    bool playerExit(int playerId, const std::string& reason);
+
 
 private:
     std::string lobbyId;
     std::string lobbyName;
     std::string lobbyPassword;
     int hostId;
-public:
-    Game game;
-private:
+
+    int roundNumber = 0;
+    bool matchActive = false;
     std::map<int, PlayerServerInfo> players;
     std::tuple<int, int, bool> settings {5, 120, false};
 
@@ -83,4 +101,9 @@ private:
     BroadcasterFn broadcaster;
 
     mutable std::mutex lobbyMutex;
+
+    std::unique_ptr<Game> game;
+
+    void setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName);
+    void removeLeaderboardEntry(int playerId);
 };

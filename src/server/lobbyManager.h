@@ -31,6 +31,8 @@ public:
 
     void broadcastLobbyList(const std::vector<int>& broadcastList);
 
+    void handlePlayerDisconnect(int playerId);
+
 private:
     std::map<std::string, std::unique_ptr<Lobby>> lobbies;
     int nextLobbyIdCounter;

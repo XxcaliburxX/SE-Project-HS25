@@ -103,14 +103,7 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
 
-    // TODO: hardcode avatars for now, implement after lobby panel is done
-    avatars = {
-        {1, "Flipi03", 7},
-        {2, "Rici666615", 12},
-        {3, "Jeff", 99},
-        //{4, "Player4", 14},
-        //{5, "Player5", 11},
-    };
+    avatars.clear();
 
     chatOpen = false;
     chatInputActive = false;
@@ -166,22 +159,22 @@ void GamePanel::on_enter() {
     movingPrevRackCol = -1;
     movingSprite.reset();
 
-    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
+    //rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackMinCols, std::nullopt));
 
-    //std::vector<rummikub::common::Tile> tilePool = buildTilePool();
-    std::vector<rummikub::common::Tile> tilePool;
-
-    //dealInitialTiles(tilePool, 14);
+    rackCols = rackMinCols;
+    rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+    rackAnimationEnded = false;
 
     computeDimensions();
 
-    timerRemaining = 10.f;
+    timerRemaining = 30.f;
     timerClock.restart();
     timerRunning = true;
     sentTimerEnded = false;
 
-    startRackAnimation();
-
+    chatOpen = false;
+    chatInputActive = false;
+    chatHasUnread = false;
 
     {//send message to server to get gamestate
         NetworkClient* nc = uiController.getNetworkClient();
@@ -217,6 +210,164 @@ void GamePanel::playCurrentGameMusic() {
             uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
         }
     }
+}
+
+void GamePanel::setTimerRemaining(float seconds) {
+    timerRemaining = std::max(0.f, seconds);
+    timerClock.restart();
+    timerRunning = timerRemaining > 0.f;
+
+    lowTimerActive = false;
+    blinkOn = false;
+    blinkTimer = 0.f;
+    sentTimerEnded = false;
+}
+
+void GamePanel::setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId) {
+    avatars.clear();
+    avatars.reserve(newAvatars.size());
+
+    for (const auto& a : newAvatars) {
+        if (a.id != localPlayerId) {
+            avatars.push_back(a);
+        }
+    }
+}
+
+void GamePanel::updateAvatarRackCounts(const std::vector<std::pair<int, int>>& rackCounts) {
+    for (const auto& rc : rackCounts) {
+        int pid = rc.first;
+        int count = rc.second;
+
+        for (auto& a : avatars) {
+            if (a.id == pid) {
+                a.rackCount = count;
+                break;
+            }
+        }
+    }
+}
+
+void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tiles) {
+    const int n = static_cast<int>(tiles.size());
+
+    if (rackRows <= 0) return;
+
+    bool rackCurrentlyEmpty = true;
+
+    for (int r = 0; r < rackRows; r++) {
+        for (const auto& c : rackTiles[r]) {
+            if (c.has_value()) {
+                rackCurrentlyEmpty = false;
+                break;
+            }
+        }
+        if (!rackCurrentlyEmpty) break;
+    }
+
+    bool isInitialRack = !rackAnimationEnded && rackCurrentlyEmpty && n == 14;
+
+    if (isInitialRack) {
+        rackTiles.assign(rackRows, std::vector<std::optional<rummikub::common::Tile>>(rackCols, std::nullopt));
+
+        for (int i = 0; i < n; i++) {
+            int row = i < 7 ? 0 : 1;
+            int col = i < 7 ? i : i - 7;
+
+            if (row >= rackRows) break;
+            if (col < 0 || col >= rackCols) continue;
+
+            rackTiles[row][col] = tiles[i];
+        }
+
+        computeRackDimensions();
+        computeRackPos();
+
+        startRackAnimation();      // cascade animation
+        rackAnimationEnded = true; // mark that we've done the initial animation
+        return;
+    }
+
+    std::unordered_set<std::string> oldIds;
+
+    for (int r = 0; r < rackRows; r++) {
+        for (auto & c : rackTiles[r]) {
+            if (c.has_value()) {
+                oldIds.insert(c->id);
+            }
+        }
+    }
+
+    std::vector<rummikub::common::Tile> newTiles;
+    newTiles.reserve(n);
+
+    for (const auto& t : tiles) {
+        if (!oldIds.contains(t.id)) {
+            newTiles.push_back(t);
+        }
+    }
+
+    if (newTiles.empty()) {
+        return;
+    }
+
+    const int firstRowLimit = std::min(12, rackCols);
+
+    for (int r = 0; r < rackRows; r++) {
+        if (static_cast<int>(rackTiles[r].size()) < rackCols) {
+            rackTiles[r].resize(rackCols, std::nullopt);
+        }
+    }
+
+    std::vector<std::pair<int, int>> newSlots;
+
+    for (const auto& t : newTiles) {
+        bool placed = false;
+
+        int row0Cols = std::min(firstRowLimit, static_cast<int>(rackTiles[0].size()));
+
+        for (int c = 0; c < row0Cols && !placed; c++) {
+            if (!rackTiles[0][c].has_value()) {
+                rackTiles[0][c] = t;
+                newSlots.emplace_back(0, c);
+                placed = true;
+            }
+        }
+
+        int row1Cols = static_cast<int>(rackTiles[1].size());
+        for (int c = 0; c < row1Cols && !placed; c++) {
+            if (!rackTiles[1][c].has_value()) {
+                rackTiles[1][c] = t;
+                newSlots.emplace_back(1, c);
+                placed = true;
+            }
+        }
+    }
+
+    computeRackDimensions();
+    computeRackPos();
+
+    if (!newSlots.empty()) {
+        startRackAnimationForSlots(newSlots);
+    }
+}
+
+void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
+    tableSets = newTable;
+
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    ensureSpace(maxCols - 1);
+    shrinkSpace();
+
+    moving = false;
+    movingFromTable = false;
+    movingFromRack = false;
+    movingPrevRow = -1;
+    movingPrevCol = -1;
+    movingPrevRackRow = -1;
+    movingPrevRackCol = -1;
+    movingSprite.reset();
 }
 
 
@@ -370,6 +521,7 @@ void GamePanel::handlePauseMenuLeave() {
         Message msg;
         msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
         msg.payload = nlohmann::json::object();
+        msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
         try {
             bool success = nc->sendMessage(msg);
@@ -456,6 +608,28 @@ void GamePanel::startRackAnimation() {
     rackAnimationEndTime = (rackAnimationSlots.empty() ? 0.f : (t + rackAnimationDuration));
 }
 
+void GamePanel::startRackAnimationForSlots(const std::vector<std::pair<int, int>>& slots) {
+    rackAnimationSlots.clear();
+    rackAnimationStartTime.clear();
+    animationSlotSoundPlayed.clear();
+
+    for (auto [r, c] : slots) {
+        RackAnimationSlot rs;
+        rs.row = r;
+        rs.col = c;
+        rs.start = 0.f;
+        rackAnimationSlots.push_back(rs);
+        rackAnimationStartTime[rackKey(rs.row, rs.col)] = rs.start;
+    }
+
+    rackAnimationDuration = 1.5f;
+    rackAnimationStagger = 0.f;
+
+    rackAnimationElapsed = 0.f;
+    rackAnimationActive = !rackAnimationSlots.empty();
+    rackAnimationEndTime = rackAnimationSlots.empty() ? 0.f : rackAnimationDuration;
+}
+
 float GamePanel::rackAnimationScale(int row, int col, float& out) const {
     out = 1.f;
 
@@ -505,6 +679,7 @@ void GamePanel::sendChatMessage(const std::string& text) {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDCHATMESSAGE;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     msg.payload["text"] = text;
 
     try {
@@ -543,8 +718,8 @@ void GamePanel::appendChatMessage(const std::string& sender, const std::string& 
         chatHasUnread = true;
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
 
-        uiController.setNotificationColor(sf::Color::Magenta);
-        uiController.displayNotification("You have new messages");
+        //uiController.setNotificationColor(sf::Color::Magenta);
+        //uiController.displayNotification("You have new messages");
     } else {
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
     }
@@ -579,54 +754,14 @@ void GamePanel::onEndTurn() {
     msg.type = rummikub::common::MessageType::ENDTURN;
     msg.payload = nlohmann::json::object();
 
-    nlohmann::json tableArray = nlohmann::json::array();
-
-    for (const auto& ts : tableSets) {
-        nlohmann::json currTs;
-        currTs["id"] = ts.id;
-        currTs["position"] = ts.position;
-        currTs["tiles"] = nlohmann::json::array();
-
-        for (const auto& t : ts.tiles) {
-            currTs["tiles"].push_back(t);
-        }
-
-        tableArray.push_back(currTs);
-    }
-
-    msg.payload["table"] = tableArray;
-
-    nlohmann::json rackArray = nlohmann::json::array();
-
-    for (const auto& r : rackTiles) {
-        // nlohmann::json currRow = nlohmann::json::array();
-
-        // for (const auto& t : r) {
-        //     if (t.has_value()) {
-        //         currRow.push_back(*t);
-        //     } else {
-        //         currRow.push_back(nullptr);
-        //     }
-        // }
-        //rackArray.push_back(currRow);
-
-        nlohmann::json currRow = nlohmann::json::array();
-        for (const std::optional<rummikub::common::Tile>& t : r) {
-            if(t.has_value()) {
-                rackArray.push_back(*t);
-            }
-        }
-    }
-
-    msg.payload["rack"] = rackArray;
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Ending turn...");
+            //uiController.setNotificationColor(sf::Color::Green);
+            //uiController.displayNotification("Ending turn...");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to end turn");
@@ -661,13 +796,14 @@ void GamePanel::onResetTable() {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDTABLERESET;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Green);
-            uiController.displayNotification("Resetting table...");
+            //uiController.setNotificationColor(sf::Color::Green);
+            //uiController.displayNotification("Resetting table...");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to reset table");
@@ -702,13 +838,14 @@ void GamePanel::onTimerEnded() {
     Message msg;
     msg.type = rummikub::common::MessageType::SENDTIMERENDED;
     msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
 
     try {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Yellow);
-            uiController.displayNotification("Timer ended!");
+            //uiController.setNotificationColor(sf::Color::Yellow);
+            //uiController.displayNotification("Timer ended!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to send end of timer");
@@ -721,8 +858,8 @@ void GamePanel::onTimerEnded() {
 
 void GamePanel::sendTableState() {
     if (!isPlayerTurn()) {
-        uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        //uiController.setNotificationColor(sf::Color::Red);
+        //uiController.displayNotification("Not your turn dumbass");
         return;
     }
 
@@ -747,15 +884,6 @@ void GamePanel::sendTableState() {
     nlohmann::json tableArray = nlohmann::json::array();
 
     for (const auto& ts : tableSets) {
-        // nlohmann::json currTs;
-        // currTs["id"] = ts.id;
-        // currTs["position"] = ts.position;
-        // currTs["tiles"] = nlohmann::json::array();
-
-        // for (const auto& t : ts.tiles) {
-        //     currTs["tiles"].push_back(t);
-        // }
-
         tableArray.push_back(ts);
     }
 
@@ -789,7 +917,6 @@ void GamePanel::sendTableState() {
     }
 }
 
-// TODO: change this after server side game class
 /* build tile pool locally for now, might need to be shifted to
  * server and only keep mapping (id -> tile/texture) client side
  //from ian: copied this code to server/game.cpp.
@@ -1510,8 +1637,15 @@ void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
     txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
            textBounds.position.y + textBounds.size.y / 2.f});
     txt.setPosition({x + w / 2.f, y + h / 2.f});
-    txt.setFillColor(sf::Color::Black);
-    txt.setOutlineColor(sf::Color::White);
+
+    if (isPlayerTurn()) {
+        txt.setFillColor(sf::Color::Green);
+        txt.setOutlineColor(sf::Color::Black);
+    } else {
+        txt.setFillColor(sf::Color::Black);
+        txt.setOutlineColor(sf::Color::White);
+    }
+
     txt.setOutlineThickness(5.f);
     window.draw(txt);
 }
@@ -1597,18 +1731,21 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
-    const std::size_t n = std::min(avatars.size(), MAX_AVATARS);
-    if (n == 0) return;
+    const std::size_t nRaw = std::min(avatars.size(), MAX_AVATARS);
+    if (nRaw == 0) return;
+
+    std::size_t nLayout = nRaw;
+    if (nLayout <= 2) nLayout = 3;
 
     const float x = 168.f;
     const float topY = 200.f;
     float bottomY = 750.f;
 
-    if (n == 4) bottomY = 800.f;
-    if (n == 5) bottomY = 850.f;
+    if (nLayout == 4) bottomY = 800.f;
+    if (nLayout == 5) bottomY = 850.f;
 
     const float height = bottomY - topY;
-    const float step = (n <= 1) ? 0.f : (height / static_cast<float>(n - 1));
+    const float step = (nLayout <= 1) ? 0.f : (height / static_cast<float>(nLayout - 1));
 
     float scaleFactor = step / 300.f;
     scaleFactor = std::clamp(scaleFactor, 0.5f, 1.0f);
@@ -1633,23 +1770,25 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
 
     const float groupTop = topY - usernameOffset - avatarHalfHeight;
-    const float groupBottom = (topY + step * (static_cast<float>(n - 1))) + rackCountOffset + avatarHalfHeight;
+    const float groupBottom = (topY + step * (static_cast<float>(nLayout - 1))) + rackCountOffset + avatarHalfHeight;
 
     const float containerMid = (containerTop + containerBottom) * 0.5f;
     const float groupMid = (groupTop + groupBottom) * 0.5f;
 
     float yShift = containerMid - groupMid;
 
-    if (n >= 4) {
-        const float t = (static_cast<float>(n) - 3.f) / (5.f - 3.f);
+    if (nLayout >= 4) {
+        const float t = (static_cast<float>(nLayout) - 3.f) / (5.f - 3.f);
         yShift -= 50.f * std::clamp(t, 0.f, 1.f);
     }
 
-    for (std::size_t i = 0; i < n; i++) {
+    for (std::size_t i = 0; i < nRaw; i++) {
         const AvatarInfo& currAvatar = avatars[i];
+
         const float y = (topY + step * static_cast<float>(i)) + yShift;
 
-        const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currAvatar.textureName));
+        const sf::Texture* texture = uiController.imageManager.getTexture(
+            uiController.imageManager.getIdFromFilename(currAvatar.textureName));
         if (!texture) return;
 
         sf::Sprite sprite(*texture);
@@ -1657,8 +1796,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         float textureX = static_cast<float>(texture->getSize().x);
         float textureY = static_cast<float>(texture->getSize().y);
 
-        // set origin to middle of texture
-        sprite.setOrigin({textureX / 2, textureY / 2});
+        sprite.setOrigin({textureX / 2.f, textureY / 2.f});
         sprite.setScale({avatarScale, avatarScale});
         sprite.setPosition({x, y});
 
@@ -1671,7 +1809,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         sf::FloatRect textBounds = nameTxt.getLocalBounds();
         nameTxt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-               textBounds.position.y + textBounds.size.y / 2.f});
+                           textBounds.position.y + textBounds.size.y / 2.f});
         nameTxt.setPosition({x, y - usernameOffset});
         nameTxt.setFillColor(sf::Color::Black);
 
@@ -1687,7 +1825,7 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
         sf::FloatRect rackTextBounds = rackTxt.getLocalBounds();
         rackTxt.setOrigin({rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
-               rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
+                           rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
         rackTxt.setPosition({x, y + rackCountOffset});
         rackTxt.setFillColor(sf::Color::Black);
         rackTxt.setOutlineColor(sf::Color::White);
@@ -1744,9 +1882,7 @@ void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
 }
 
 void GamePanel::drawChat(sf::RenderWindow& window) {
-    if (!chatOpen && !chatHasUnread) {
-        return;
-    }
+    if (!chatOpen) return;
 
     sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
     darken.setFillColor(sf::Color(0, 0, 0, 150));
@@ -1809,7 +1945,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
 
     const float chatTop    = bgRec.position.y + 190.f;
     const float chatBottom = inputFieldSquare.position.y - 10.f;
-    const float lineHeight = 22.f;
+    const float lineHeight = 37.f;
 
     auto maxLines = static_cast<std::size_t>((chatBottom - chatTop) / lineHeight);
 
@@ -1890,7 +2026,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
             ? cm.text
             : (cm.sender + ": " + cm.text);
 
-        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 20);
+        auto wrapped = wrapText(fullLine, chatTextWidth, *font, 35);
 
         for (const std::string& l : wrapped) {
             visualLines.push_back({l, cm.self});
@@ -1907,7 +2043,7 @@ void GamePanel::drawChat(sf::RenderWindow& window) {
 
         sf::Text chatTxt(*font);
         chatTxt.setString(currLine.text);
-        chatTxt.setCharacterSize(20);
+        chatTxt.setCharacterSize(35);
         chatTxt.setPosition({chatTextX, lineY});
 
         if (currLine.self) {
@@ -2556,6 +2692,7 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
     computeRackPos();
     ensureSpace(col + 1);
     shrinkSpace();
+    sendTableState();
 }
 
 

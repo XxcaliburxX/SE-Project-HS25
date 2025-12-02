@@ -132,3 +132,26 @@ void LobbyManager::broadcastLobbyList(const std::vector<int>& broadcastList) {
 
     if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
 }
+
+void LobbyManager::handlePlayerDisconnect(int playerId) {
+    Lobby* lobby = nullptr;
+    std::string lobbyId;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        for (auto& [id, l] : lobbies) {
+            if (l && l->hasPlayer(playerId)) {
+                lobby = l.get();
+                lobbyId = id;
+                break;
+            }
+        }
+    }
+
+    if (!lobby) return;
+
+    bool emptyNow = lobby->playerExit(playerId, "disconnected"); // unified exit
+    if (emptyNow) {
+        closeLobby(lobbyId);
+    }
+}

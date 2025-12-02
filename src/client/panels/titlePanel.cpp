@@ -41,7 +41,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
 
     gameButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "ui-click.mp3", "Debug", [&]() {
-        uiController.switchToPanel("game");
+        uiController.switchToPanel("debuggame");
     }, uiController);
 
     logoClock.restart();

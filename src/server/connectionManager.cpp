@@ -136,13 +136,17 @@ void ConnectionManager::handleEvents() {
     
     // Check clients
     std::vector<size_t> disconnectedIndices;
+    std::vector<int> disconnectedPlayerIds;
+
     {
         std::shared_lock lock(connectionsMutex);
         for (size_t i = 0; i < connections.size(); ++i) {
             if (fds[i + 2].revents & POLLIN) { // +2 because acceptor and pipe are first
-                if (!check_incoming_messages(i))
+                int pid = connections[i].playerId;
+                if (!check_incoming_messages(i)) {
                     disconnectedIndices.push_back(i);
-
+                    disconnectedPlayerIds.push_back(pid);
+                }
             }
 
             if (connections[i].needsWrite) {
@@ -150,18 +154,25 @@ void ConnectionManager::handleEvents() {
             }
         }
     }
-    
-    std::unique_lock unique_lock(connectionsMutex);
-    // Remove disconnected clients
-    for (auto it = disconnectedIndices.rbegin(); it != disconnectedIndices.rend(); ++it) {
-        size_t idx = *it;
-        std::cout << "Removing player " << connections[idx].playerId << std::endl;
 
-        connections[idx] = std::move(connections.back());
-        connections.pop_back();
+    {
+        std::unique_lock unique_lock(connectionsMutex);
+
+        // Remove disconnected clients
+        for (auto it = disconnectedIndices.rbegin(); it != disconnectedIndices.rend(); ++it) {
+            size_t idx = *it;
+            std::cout << "Removing player " << connections[idx].playerId << std::endl;
+
+            connections[idx] = std::move(connections.back());
+            connections.pop_back();
+
+            fds[idx + 2] = fds.back();
+            fds.pop_back();
+        }
+    }
     
-        fds[idx + 2] = fds.back();
-        fds.pop_back();
+    for (int pid : disconnectedPlayerIds) {
+        messageHandler.notifyDisconnect(pid);
     }
 }
 
