@@ -351,6 +351,11 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
 void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
     tableSets = newTable;
 
+    int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
+
+    ensureSpace(maxCols - 1);
+    shrinkSpace();
+
     moving = false;
     movingFromTable = false;
     movingFromRack = false;
@@ -848,8 +853,8 @@ void GamePanel::onTimerEnded() {
 
 void GamePanel::sendTableState() {
     if (!isPlayerTurn()) {
-        uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        //uiController.setNotificationColor(sf::Color::Red);
+        //uiController.displayNotification("Not your turn dumbass");
         return;
     }
 
@@ -1627,8 +1632,15 @@ void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
     txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
            textBounds.position.y + textBounds.size.y / 2.f});
     txt.setPosition({x + w / 2.f, y + h / 2.f});
-    txt.setFillColor(sf::Color::Black);
-    txt.setOutlineColor(sf::Color::White);
+
+    if (isPlayerTurn()) {
+        txt.setFillColor(sf::Color::Green);
+        txt.setOutlineColor(sf::Color::Black);
+    } else {
+        txt.setFillColor(sf::Color::Black);
+        txt.setOutlineColor(sf::Color::White);
+    }
+
     txt.setOutlineThickness(5.f);
     window.draw(txt);
 }
