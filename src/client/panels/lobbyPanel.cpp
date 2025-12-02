@@ -79,6 +79,19 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController                         // UiController reference
     );
 
+        // NEW: Leaderboard button (bottom left corner)
+    leaderboardButton = std::make_unique<Button>(
+        100, 1040,                           // x, y (bottom left)
+        0, 0,                                // width, height (use scale)
+        sf::Vector2f(0.24f, 0.24f),          // scale (small button)
+        "title_button.png",                  // texture
+        "ui-click.mp3",                      // click sound
+        "Leaderboard",                       // label
+        [&]() { handleLeaderboardButtonLogic(); }, // onClick callback
+        uiController                         // UiController reference
+    );
+
+
 }
 
 void LobbyPanel::on_enter() {
@@ -122,6 +135,9 @@ void LobbyPanel::tick() {
     }
     if(readyButton) {
         readyButton->tick();
+    }
+    if(leaderboardButton) {
+        leaderboardButton->tick();
     }
 
 }
@@ -170,6 +186,17 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     if(startButton) {
         startButton->draw(window);
     }
+
+        // NEW: Draw leaderboard button
+    if(leaderboardButton) {
+        leaderboardButton->draw(window);
+    }
+    
+    // NEW: Draw leaderboard overlay if shown
+    if(showLeaderboard) {
+        drawLeaderboardOverlay(window);
+    }
+
 
         // NEW: Draw ready button (only for NON-HOST players)
     if(readyButton && !isHost) {
@@ -471,6 +498,26 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         readyButton->handle_event(event, window);
     }
 
+        // NEW: Forward events to leaderboard button
+    if (leaderboardButton) {
+        leaderboardButton->handle_event(event, window);
+    }
+    
+    // NEW: Handle closing leaderboard on overlay click
+        // Close leaderboard with Escape
+        // Close leaderboard with Escape
+    if (showLeaderboard && event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->scancode == sf::Keyboard::Scan::Escape) {
+                showLeaderboard = false;
+                std::cout << "LobbyPanel: leaderboard hidden via Escape" << std::endl;
+                return; // optional
+            }
+        }
+    }
+
+
+
     
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
     if (event.is<sf::Event::MouseButtonPressed>()) {
@@ -675,6 +722,150 @@ void LobbyPanel::onReadyUpBroadcast() {
     // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("readyup.mp3"));
 }
 
+void LobbyPanel::handleLeaderboardButtonLogic() {
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+
+    // First time: request from server
+    if (leaderboardData.empty()) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::GETLEADERBOARD;
+        msg.payload = { {"lobbyId", lobbyId} };
+
+        try {
+            nc->sendMessage(msg);
+            std::cout << "LobbyPanel: requested leaderboard" << std::endl;
+        } catch (const std::exception& e) {
+            std::cout << "LobbyPanel: failed to request leaderboard: " << e.what() << std::endl;
+        }
+    } else {
+        // Later presses: just toggle visibility
+        showLeaderboard = !showLeaderboard;
+        std::cout << "LobbyPanel: leaderboard " << (showLeaderboard ? "shown" : "hidden") << std::endl;
+    }
+}
+
+
+void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries) {
+    leaderboardData = entries;
+    showLeaderboard = true;
+    
+    std::cout << "LobbyPanel: received leaderboard with " << entries.size() << " players" << std::endl;
+    for (const auto& entry : entries) {
+        std::cout << "  - " << entry.playerName << ": " << entry.totalScore << " points" << std::endl;
+    }
+}
+
+void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
+    // Draw semi-transparent overlay background
+    sf::RectangleShape overlay(sf::Vector2f(1920.f, 1080.f));
+    overlay.setFillColor(sf::Color(0, 0, 0, 200));  // Dark, 80% opaque
+    window.draw(overlay);
+    
+    // Draw leaderboard table background
+    float tableX = 300.f;
+    float tableY = 150.f;
+    float tableWidth = 1320.f;
+    float tableHeight = 780.f;
+    
+    sf::RectangleShape tableBackground(sf::Vector2f(tableWidth, tableHeight));
+    tableBackground.setPosition(sf::Vector2f(tableX, tableY));
+    tableBackground.setFillColor(sf::Color(50, 50, 50, 230));  // Dark grey
+    tableBackground.setOutlineColor(sf::Color::White);
+    tableBackground.setOutlineThickness(2.f);
+    window.draw(tableBackground);
+    
+    // Get font
+    sf::Font const* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    
+    if (!font) return;
+    
+    // Draw title
+    sf::Text title(*font);
+    title.setString("Leaderboard");
+    title.setCharacterSize(48);
+    title.setFillColor(sf::Color::White);
+    title.setOutlineColor(sf::Color::Black);
+    title.setOutlineThickness(2.f);
+    title.setPosition(sf::Vector2f(tableX + 20.f, tableY + 15.f));
+    window.draw(title);
+    
+    // Calculate column widths
+    float colWidth = (tableWidth - 40.f - 80.f) / (numRounds + 1);  // +1 for total column
+    float cellHeight = 50.f;
+    float headerY = tableY + 80.f;
+    
+    // Draw header row
+    sf::Text headerCell(*font);
+    headerCell.setCharacterSize(20);
+    headerCell.setFillColor(sf::Color::White);
+    
+    // Player name header
+    headerCell.setString("Player");
+    headerCell.setPosition(sf::Vector2f(tableX + 20.f, headerY));
+    window.draw(headerCell);
+    
+    // Round headers
+    for (int i = 0; i < numRounds; ++i) {
+        headerCell.setString("R" + std::to_string(i + 1));
+        float colX = tableX + 80.f + colWidth + (i * colWidth);
+        headerCell.setPosition(sf::Vector2f(colX, headerY));
+        window.draw(headerCell);
+    }
+    
+    // Total header
+    headerCell.setString("Total");
+    float totalX = tableX + 80.f + colWidth + (numRounds * colWidth);
+    headerCell.setPosition(sf::Vector2f(totalX, headerY));
+    window.draw(headerCell);
+    
+    // Draw separator line
+    sf::RectangleShape separator(sf::Vector2f(tableWidth - 40.f, 1.f));
+    separator.setPosition(sf::Vector2f(tableX + 20.f, headerY + cellHeight - 5.f));
+    separator.setFillColor(sf::Color::White);
+    window.draw(separator);
+    
+    // Draw player rows
+    sf::Text cellText(*font);
+    cellText.setCharacterSize(18);
+    cellText.setFillColor(sf::Color::White);
+    
+    for (size_t i = 0; i < leaderboardData.size(); ++i) {
+        float rowY = headerY + cellHeight + (i * cellHeight);
+        
+        const auto& entry = leaderboardData[i];
+        
+        // Player name
+        cellText.setString(entry.playerName);
+        cellText.setPosition(sf::Vector2f(tableX + 20.f, rowY));
+        window.draw(cellText);
+        
+        // Round scores
+        for (size_t j = 0; j < entry.roundScores.size() && j < (size_t)numRounds; ++j) {
+            cellText.setString(std::to_string(entry.roundScores[j]));
+            float colX = tableX + 80.f + colWidth + (j * colWidth);
+            cellText.setPosition(sf::Vector2f(colX, rowY));
+            window.draw(cellText);
+        }
+        
+        // Total score
+        cellText.setString(std::to_string(entry.totalScore));
+        cellText.setPosition(sf::Vector2f(totalX, rowY));
+        cellText.setFillColor(sf::Color::Yellow);  // Highlight total
+        window.draw(cellText);
+        cellText.setFillColor(sf::Color::White);
+    }
+    
+    // Draw close instruction
+    sf::Text closeText(*font);
+    closeText.setString("Click Leaderboard button to close");
+    closeText.setCharacterSize(16);
+    closeText.setFillColor(sf::Color(128, 128, 128));
+    closeText.setPosition(sf::Vector2f(tableX + 20.f, tableY + tableHeight - 30.f));
+    window.draw(closeText);
+}
+
 
 
 
@@ -752,6 +943,7 @@ void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode)
     settingsRounds = rounds;
     settingsTimerLength = timerLength;
     settingsExtremeMode = extremeMode;
+    numRounds = rounds; // Update for leaderboard display
 }
 
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
