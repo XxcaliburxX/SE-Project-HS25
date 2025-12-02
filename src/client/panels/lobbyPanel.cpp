@@ -45,7 +45,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleBackButtonLogic(); }, // onClick callback
         uiController                        // UiController reference
     );
-
+    // Start button
     startButton = std::make_unique<Button>(
         1200, 1002,                          // x, y
         0, 0,                               // width, height (use scale instead)
@@ -56,6 +56,29 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleStartButtonLogic(); }, // onClick callback
         uiController                        // UiController reference
     );
+        // NEW: Ready-Up button for HOST only (middle-right)
+    readyUpButton = std::make_unique<Button>(
+        1440, 870,                           // x, y (right side, middle)
+        0, 0,                                // width, height (use scale)
+        sf::Vector2f(0.28f, 0.28f),          // scale (slightly smaller)
+        "title_button.png",                  // texture
+        "ui-click.mp3",                      // click sound
+        "Ready Up",                          // label
+        [&]() { handleReadyUpButtonLogic(); }, // onClick callback
+        uiController                         // UiController reference
+    );
+        // NEW: Ready button for NON-HOST players (left side, middle)
+    readyButton = std::make_unique<Button>(
+        1200, 550,                           // x, y (left side, middle)
+        0, 0,                                // width, height (use scale)
+        sf::Vector2f(0.28f, 0.28f),          // scale (slightly smaller)
+        "title_button.png",                  // texture
+        "ui-click.mp3",                      // click sound
+        "Ready",                             // label
+        [&]() { handleReadyButtonLogic(); }, // onClick callback
+        uiController                         // UiController reference
+    );
+
 }
 
 void LobbyPanel::on_enter() {
@@ -94,6 +117,13 @@ void LobbyPanel::tick() {
     if(startButton) {
         startButton->tick();
     }
+    if(readyUpButton) {
+        readyUpButton->tick();
+    }
+    if(readyButton) {
+        readyButton->tick();
+    }
+
 }
 
 void LobbyPanel::draw(sf::RenderWindow& window) {
@@ -140,6 +170,35 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     if(startButton) {
         startButton->draw(window);
     }
+
+        // NEW: Draw ready button (only for NON-HOST players)
+    if(readyButton && !isHost) {
+        readyButton->draw(window);
+    }
+    
+        // NEW: Draw ready status circles in player list
+    for (size_t i = 0; i < currentPlayers.size(); ++i) {
+        const auto& player = currentPlayers[i];
+        if (i < readyButtonRects.size()) {
+            // Draw circle next to player name
+            float circleX = playerListContainerRect.position.x + playerListContainerRect.size.x - 80.f;
+            float circleY = readyButtonRects[i].position.y + readyButtonRects[i].size.y / 2.f;
+            
+            sf::CircleShape statusCircle(15.f);  // 30px diameter
+            statusCircle.setPosition(sf::Vector2f(circleX - 15.f, circleY - 15.f));
+            
+            // Green if ready, grey if not
+            if (player.isReady) {
+                statusCircle.setFillColor(sf::Color::Green);
+            } else {
+                statusCircle.setFillColor(sf::Color(128, 128, 128));  // Grey
+            }
+            
+            window.draw(statusCircle);
+        }
+    }
+
+
 }
 
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
@@ -403,6 +462,15 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     if (startButton) {
         startButton->handle_event(event, window);
     }
+
+    if (readyUpButton && isHost) {
+        readyUpButton->handle_event(event, window);
+    }
+
+    if (readyButton && !isHost) {
+        readyButton->handle_event(event, window);
+    }
+
     
     // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
     if (event.is<sf::Event::MouseButtonPressed>()) {
@@ -539,6 +607,14 @@ void LobbyPanel::handleBackButtonLogic() {
 void LobbyPanel::handleStartButtonLogic() {
     if (!isHost) return; // Only host can start the game
 
+    for (const auto& player : currentPlayers) {
+        if (!player.isHost && !player.isReady) {
+            uiController.setNotificationColor(sf::Color::Red);
+            uiController.displayNotification("Not all players are ready!");
+            return;
+        }
+    }
+
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc) return;
     if (!nc->isConnected()) return;
@@ -555,6 +631,50 @@ void LobbyPanel::handleStartButtonLogic() {
         std::cout << "LobbyPanel: failed to send start game request: " << e.what() << std::endl;
     }
 }
+
+void LobbyPanel::handleReadyUpButtonLogic() {
+    if (!isHost) return;  // Only host can send ready-up signal
+    
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+    
+    Message msg;
+    msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
+    msg.payload = {
+        {"lobbyId", lobbyId}
+    };
+    
+    try {
+        nc->sendMessage(msg);
+        std::cout << "LobbyPanel: sent NOTIFYREADYUP signal to all players" << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "LobbyPanel: failed to send NOTIFYREADYUP: " << e.what() << std::endl;
+    }
+}
+
+void LobbyPanel::handleReadyButtonLogic() {
+    if (isHost) return;  // Only non-host players can use this
+    
+    // Toggle ready status
+    isLocalPlayerReady = !isLocalPlayerReady;
+    
+    // Send ready status to server
+    sendReadyStatusUpdate(isLocalPlayerReady);
+}
+
+
+void LobbyPanel::onReadyUpBroadcast() {
+    // Host sent a "Ready Up!" signal to all players
+    std::cout << "LobbyPanel: Host says READY UP!" << std::endl;
+    
+    // Show notification to player
+    uiController.setNotificationColor(sf::Color::Green);
+    uiController.displayNotification("Host says: Ready Up!");
+    
+    // Optional: Play a sound effect
+    // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("readyup.mp3"));
+}
+
 
 
 
@@ -581,20 +701,24 @@ void LobbyPanel::sendSettingsUpdate() {
 void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc) return;
-
+    
     Message msg;
     msg.type = rummikub::common::MessageType::READYSTATUS;
     msg.payload = {
-        {"isReady", isReady}
+        {"isReady", isReady},
+        {"lobbyId", lobbyId}
     };
-
+    
     try {
         nc->sendMessage(msg);
-        std::cout << "LobbyPanel: sent ready status: " << (isReady ? "READY" : "NOT_READY") << std::endl;
+        std::cout << "LobbyPanel: sent ready status: " << (isReady ? "READY" : "NOT_READY") << " for lobby " << lobbyId << std::endl;
     } catch (const std::exception& e) {
         std::cout << "LobbyPanel: failed to send ready status: " << e.what() << std::endl;
     }
 }
+
+
+
 
 void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int newHostId) {
     
@@ -632,4 +756,17 @@ void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode)
 
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
     playerReadyStatus = readyStatus;
+    
+    std::cout << "LobbyPanel::onReadyStatusUpdate() - updating " << readyStatus.size() << " players" << std::endl;
+    
+    // Update the current players' ready states
+    for (auto& player : currentPlayers) {
+        auto it = readyStatus.find(player.id);
+        if (it != readyStatus.end()) {
+            player.isReady = it->second;
+            std::cout << "LobbyPanel: updated player " << player.id << " (" << player.name << ") ready=" << it->second << std::endl;
+        }
+    }
 }
+
+

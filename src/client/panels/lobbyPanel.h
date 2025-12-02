@@ -26,6 +26,7 @@ public:
                             int hostId);
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
+    void onReadyUpBroadcast(); // for players
 
 private:
     // Lobby state
@@ -58,9 +59,15 @@ private:
     float timeCursor = 0.f;
     bool showCursor = true;
 
-    // FEATURE 1: Back button (new)
+    // Buttons
     std::unique_ptr<Button> backButton;
     std::unique_ptr<Button> startButton;
+    std::unique_ptr<Button> readyUpButton; //for host
+    std::unique_ptr<Button> readyButton; //for players
+   // std::unique_ptr<Button> readyButton;
+    bool isLocalPlayerReady = false;
+    
+
 
     // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
@@ -72,8 +79,13 @@ private:
     void sendSettingsUpdate();
     void sendReadyStatusUpdate(bool isReady);
 
-    // FEATURE 1: Back button logic (new)
+    // Button logics 
     void handleBackButtonLogic();
 
     void handleStartButtonLogic();
+
+    void handleReadyUpButtonLogic(); // for host
+
+    void handleReadyButtonLogic(); // for players
+    
 };

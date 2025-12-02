@@ -162,12 +162,48 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYSTATUS) {
             std::cout << "MessageHandler: received BROADCASTREADYSTATUS from " << msg.sender << std::endl;
-            // TODO handle broadcast ready status
+            
+            if (msg.payload.contains("players") && msg.payload["players"].is_array()) {
+                std::map<int, bool> readyStatus;
+                
+                // Extract ready status for each player
+                for (const auto& playerStatus : msg.payload["players"]) {
+                    int playerId = playerStatus.value("playerId", -1);
+                    bool isReady = playerStatus.value("isReady", false);
+                    readyStatus[playerId] = isReady;
+                    
+                    std::cout << "MessageHandler: player " << playerId << " ready=" << isReady << std::endl;
+                }
+                
+                // Update lobby panel with ready statuses
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onReadyStatusUpdate(readyStatus);
+                    }
+                }
+            }
         }
+
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYUP) {
             std::cout << "MessageHandler: received BROADCASTREADYUP from " << msg.sender << std::endl;
-            // TODO handle broadcast ready up
+            
+            // Get the lobby panel and call the handler
+            Panel* panel = clientApp->getUiController()->getPanel("lobby");
+            if (panel) {
+                auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                if (lobbyPanel) {
+                    lobbyPanel->onReadyUpBroadcast();
+                } else {
+                    std::cerr << "MessageHandler: lobby panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: lobby panel not found" << std::endl;
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTSETTINGS) {
             std::cout << "MessageHandler: received BROADCASTSETTINGS from " << msg.sender << std::endl;
             // TODO handle broadcast settings
