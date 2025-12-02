@@ -47,7 +47,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     );
     // Start button
     startButton = std::make_unique<Button>(
-        1200, 1002,                          // x, y
+        1650, 650,                          // x, y
         0, 0,                               // width, height (use scale instead)
         sf::Vector2f(0.32f, 0.32f),         // scale, just like ConnectionPanel
         "title_button.png",                 // texture
@@ -58,7 +58,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     );
         // NEW: Ready-Up button for HOST only (middle-right)
     readyUpButton = std::make_unique<Button>(
-        1440, 870,                           // x, y (right side, middle)
+        1650, 870,                           // x, y (right side, middle)
         0, 0,                                // width, height (use scale)
         sf::Vector2f(0.28f, 0.28f),          // scale (slightly smaller)
         "title_button.png",                  // texture
@@ -69,7 +69,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     );
         // NEW: Ready button for NON-HOST players (left side, middle)
     readyButton = std::make_unique<Button>(
-        1200, 550,                           // x, y (left side, middle)
+        1650, 870,                           // x, y (left side, middle)
         0, 0,                                // width, height (use scale)
         sf::Vector2f(0.28f, 0.28f),          // scale (slightly smaller)
         "title_button.png",                  // texture
@@ -81,7 +81,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
         // NEW: Leaderboard button (bottom left corner)
     leaderboardButton = std::make_unique<Button>(
-        100, 1040,                           // x, y (bottom left)
+        200, 1040,                           // x, y (bottom left)
         0, 0,                                // width, height (use scale)
         sf::Vector2f(0.24f, 0.24f),          // scale (small button)
         "title_button.png",                  // texture
