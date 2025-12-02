@@ -5,9 +5,18 @@
 #include <algorithm>
 #include <random>
 
+/**
+* @brief Creates an AI Player.
+* @param id Unique AI Player ID
+* @param diff Denotes AI Player's difficulty setting
+*/
 AIPlayer::AIPlayer(int id, int diff) 
     : playerId(id), difficulty(diff) {}
 
+/**
+* @brief Function decides the best move based on the most recent snapshot.
+* @param currentSnapshot --> the most recent snapshot.
+*/
 void AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
     std::cout << "[AI " << playerId << "] Thinking (difficulty " << difficulty << ")...\n";
     
@@ -34,6 +43,12 @@ void AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
             break;
     }
 }
+
+/**
+* @brief Computes the optimal move based on the snapshot provided.
+* @param snapshot --> the current snapshot.
+* @return The best move.
+*/
 
 AIPlayer::Move AIPlayer::evaluateBestMove(const TurnSnapshot& snapshot) {
     // Strategy priority:
@@ -65,6 +80,12 @@ AIPlayer::Move AIPlayer::evaluateBestMove(const TurnSnapshot& snapshot) {
     return move;
 }
 
+/**
+* @brief AI Player tries to lay the first meld on the table.
+* @param snapshot --> the current snapshot.
+* @return The best move.
+*/
+
 AIPlayer::Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
     Move move;
     move.type = Move::DRAW_TILE; // default to draw if can't meld
@@ -78,6 +99,11 @@ AIPlayer::Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
     return move;
 }
 
+/**
+* @brief Function for trying any move that isn't the first move.
+* @param snapshot --> the current snapshot.
+* @return The best move.
+*/
 AIPlayer::Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     Move move;
     move.type = Move::DRAW_TILE;
@@ -104,6 +130,12 @@ AIPlayer::Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     return move;
 }
 
+/**
+* @brief Function tries to rearrange the tiles placed on the table.
+* @param snapshot --> the current snapshot.
+* @return The best move.
+*/
+
 AIPlayer::Move AIPlayer::tryRearrange(const TurnSnapshot& snapshot) {
     Move move;
     move.type = Move::DRAW_TILE;
@@ -114,8 +146,10 @@ AIPlayer::Move AIPlayer::tryRearrange(const TurnSnapshot& snapshot) {
     return move;
 }
 
+/**
+* @brief Simple time-delay function to simulate the thinking time of different difficulties of AI Players.
+*/
 void AIPlayer::simulateThinking() {
-    // Add realistic delay based on difficulty
     int delayMs = 0;
     switch (difficulty) {
         case 1: delayMs = 200 + (rand() % 300); break;  // 200-500ms
