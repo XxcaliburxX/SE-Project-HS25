@@ -538,7 +538,7 @@ void GamePanel::handlePauseMenuLeave() {
             uiController.displayNotification(std::string("Sending failed: ") + e.what());
         }
 
-        uiController.switchToPanel("lobbylist");
+        uiController.switchToPanel("connection");
     } else {
         uiController.setNotificationColor(sf::Color::Red);
         uiController.displayNotification("Not connected to server");
