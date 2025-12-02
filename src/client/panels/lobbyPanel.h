@@ -28,6 +28,23 @@ public:
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
     void onReadyUpBroadcast(); // for players
 
+    // Leaderboard data structure
+    struct LeaderboardEntry {
+        int playerId;
+        std::string playerName;
+        std::vector<int> roundScores;  // Score for each round
+        int totalScore;
+    };
+
+    std::vector<LeaderboardEntry> leaderboardData;
+    int numRounds = 3;  // Will be set from settings
+
+    // Helper functions
+    void handleLeaderboardButtonLogic();
+    void onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries);
+    void drawLeaderboardOverlay(sf::RenderWindow& window);
+
+
 private:
     // Lobby state
     std::string lobbyId;
@@ -58,6 +75,16 @@ private:
     // Timing (existing)
     float timeCursor = 0.f;
     bool showCursor = true;
+
+    /////////////// LEADERBOARD FEATURE ///////////////
+    // Leaderboard button and overlay
+    std::unique_ptr<Button> leaderboardButton;
+    bool showLeaderboard = false;
+
+    
+
+    
+    /////////////////////////////////////////////////
 
     // Buttons
     std::unique_ptr<Button> backButton;

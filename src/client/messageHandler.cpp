@@ -228,7 +228,39 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTLEADERBOARD) {
             std::cout << "MessageHandler: received BROADCASTLEADERBOARD from " << msg.sender << std::endl;
-            // TODO handle broadcast leaderboard
+            
+            if (msg.payload.contains("leaderboard") && msg.payload["leaderboard"].is_array()) {
+                std::vector<LobbyPanel::LeaderboardEntry> entries;
+                
+                // Extract leaderboard entries
+                for (const auto& entry : msg.payload["leaderboard"]) {
+                    LobbyPanel::LeaderboardEntry lb;
+                    
+                    lb.playerId = entry.value("playerId", -1);
+                    lb.playerName = entry.value("playerName", "Unknown");
+                    lb.totalScore = entry.value("totalScore", 0);
+                    
+                    // Extract round scores
+                    if (entry.contains("roundScores") && entry["roundScores"].is_array()) {
+                        for (const auto& score : entry["roundScores"]) {
+                            lb.roundScores.push_back(score.get<int>());
+                        }
+                    }
+                    
+                    entries.push_back(lb);
+                    std::cout << "MessageHandler: leaderboard entry - " << lb.playerName 
+                            << " (total: " << lb.totalScore << ")" << std::endl;
+                }
+                
+                // Update lobby panel with leaderboard
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onLeaderboardBroadcast(entries);
+                    }
+                }
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTPLAYERS) {
             std::cout << "MessageHandler: received BROADCASTPLAYERS from " << msg.sender << std::endl;
