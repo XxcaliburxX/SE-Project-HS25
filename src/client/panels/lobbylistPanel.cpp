@@ -257,8 +257,8 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
             text.setString(lobby.name);
             
             text.setCharacterSize(60);
-            text.setFillColor(sf::Color::Cyan);
-            text.setOutlineColor(sf::Color::Black);
+            text.setFillColor(darkBrown);
+            text.setOutlineColor(sf::Color::White);
             text.setOutlineThickness(5.f); // Added a small outline for better visibility
 
             // Center the origin
