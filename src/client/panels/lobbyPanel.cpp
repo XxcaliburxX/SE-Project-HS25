@@ -204,6 +204,11 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     if(readyButton && !isHost) {
         readyButton->draw(window);
     }
+
+    // NEW: Draw ready-up button (only for HOST)
+    if(readyUpButton && isHost) {
+        readyUpButton->draw(window);
+    }
     
         // NEW: Draw ready status circles in player list
     for (size_t i = 0; i < currentPlayers.size(); ++i) {
@@ -662,7 +667,9 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     
     Message msg;
     msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
-    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+    msg.payload = {
+        {"lobbyId", lobbyId}
+    };
     
     try {
         nc->sendMessage(msg);
@@ -671,6 +678,7 @@ void LobbyPanel::handleReadyUpButtonLogic() {
         std::cout << "LobbyPanel: failed to send NOTIFYREADYUP: " << e.what() << std::endl;
     }
 }
+
 
 void LobbyPanel::handleReadyButtonLogic() {
     if (isHost) return;  // Only non-host players can use this
