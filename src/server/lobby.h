@@ -238,7 +238,7 @@ private:
     std::map<int, PlayerServerInfo> players;
 
     /// @brief Current game settings: (rounds, timer, extreme mode)
-    std::tuple<int, int, bool> settings {5, 120, false};
+    std::tuple<int, int, bool> settings {3, 60, false};
 
     /// @brief List of leaderboard entries for players
     std::vector<leaderboardEntry> leaderboardEntries;

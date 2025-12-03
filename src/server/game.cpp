@@ -196,7 +196,7 @@ Message Game::create_private_gamestate_message(int playerId){
 
 /// @brief Creates a gamestate message for broadcasting to all players.
 /// @return A Message object containing the gamestate information.
-Message Game::create_gamestate_message(){
+Message Game::create_gamestate_message() {
   // get table state
   nlohmann::json tablesets = nlohmann::json::array();
   for (const rummikub::common::TableSet& set : table) {
@@ -214,11 +214,14 @@ Message Game::create_gamestate_message(){
 
   auto [rounds, timer, extreme] = lobby->getSettings();
 
+  std::time_t now = time(nullptr);
+  int timerRemaining = static_cast<int>(std::max<std::time_t>(0, timerEnds - now));
+
   nlohmann::json payload = {
   {"gameState", {
       {"tableSets", tablesets},
       {"currentPlayerId", currentPlayerId},
-      {"timerEnds", timerEnds},
+      {"timerEnds", timerRemaining},
       {"turnNumber", turnNumber},
       {"roundNumber", rounds},
       {"rackCounts", rackCounts}
