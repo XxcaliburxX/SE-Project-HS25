@@ -50,13 +50,11 @@ void MessageHandler::handleMessages() {
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             
-            std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
-            int playerId = msg.payload["playerId"].get<int>();
-            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            //std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
+            //int playerId = msg.payload["playerId"].get<int>();
+            //std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             
             if (clientApp) {
-                
-                clientApp->setLocalName(msg.payload.value("lobbyName", std::string("")));
                 if (msg.payload.contains("playerId")) {
                     int playerId = msg.payload["playerId"].get<int>();
                     clientApp->setLocalId(playerId);
@@ -67,6 +65,7 @@ void MessageHandler::handleMessages() {
                 }
                 if(msg.payload.contains("lobbyName")){
                     std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+                    clientApp->setLocalLobbyName(lobbyName);
                 }
             }
 
@@ -157,10 +156,24 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {
             std::cout << "MessageHandler: received JOINLOBBYDETAILS from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload["lobbyId"].get<std::string>();
+            std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+
+            clientApp->setLocalLobbyName(lobbyName);
+            clientApp->setLocalLobbyId(lobbyId);
+
             Panel* panel = clientApp->getUiController()->getPanel("lobbylist");
-            //static cast panel to lobbylist panel
-            LobbylistPanel* lobbyListPanel = dynamic_cast<LobbylistPanel*>(panel);
-            lobbyListPanel->onJoinLobbySuccess();
+
+            if (panel) {
+                auto* lobbyListPanel = dynamic_cast<LobbylistPanel*>(panel);
+
+                if (lobbyListPanel) {
+                    lobbyListPanel->onJoinLobbySuccess();
+                } else {
+                    std::cerr << "MessageHandler: lobbylist panel exists but has wrong type" << std::endl;
+                }
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYSTATUS) {
             std::cout << "MessageHandler: received BROADCASTREADYSTATUS from " << msg.sender << std::endl;
