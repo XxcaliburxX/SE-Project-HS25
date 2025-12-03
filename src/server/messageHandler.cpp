@@ -8,27 +8,55 @@
 #include "server/lobby.h"
 #include "server/playerServerInfo.h"
 
+/**
+* @file messageHandler.cpp
+* @brief Implementation of the MessageHandler class for handling server messages.
+* This class processes incoming messages from clients, manages player disconnections,
+* and interacts with the LobbyManager to handle lobby-related actions.
+*/
+
 MessageHandler::MessageHandler() = default;
 MessageHandler::~MessageHandler() = default;
 
+/**
+* @brief Sets the broadcaster function used to send messages to clients.
+* @param fn The broadcaster function to be used.
+* This function is stored and also passed to the LobbyManager if it exists.
+*/
 void MessageHandler::setBroadcastFunction(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 
     if (lobbyManager && broadcaster) lobbyManager->setBroadcaster(broadcaster);
 }
 
+/**
+* @brief Sets the LobbyManager for the MessageHandler.
+* @param lm Pointer to the LobbyManager instance.
+* This function stores the LobbyManager and also sets the broadcaster function
+* in the LobbyManager if both exist.
+*/
 void MessageHandler::setLobbyManager(LobbyManager* lm) {
     lobbyManager = lm;
 
     if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
 }
 
+/**
+* @brief Notifies the MessageHandler of a player disconnection.
+* @param playerId The ID of the disconnected player.
+* This function adds the player ID to a thread-safe queue for processing.
+*/
 void MessageHandler::notifyDisconnect(int playerId) {
     std::lock_guard<std::mutex> lock(disconnectMutex);
     disconnectQueue.push(playerId);
 }
 
 
+/**
+* @brief Adds a message to the processing queue.
+* @param msg The message to add.
+* This function adds the message to a thread-safe queue for processing.
+*/
 void MessageHandler::addMessage(const Message& msg) {
     {
         std::lock_guard<std::mutex> lock(queueMutex);
@@ -36,6 +64,12 @@ void MessageHandler::addMessage(const Message& msg) {
     }
 }
 
+/**
+* @brief Sends a message to specified clients.
+* @param msg The message to send.
+* @param broadcastList List of client IDs to send the message to.
+* This function uses the stored broadcaster function to send messages.
+*/
 void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& broadcastList) {
     if (!broadcaster) {
         std::cerr << "MessageHandler: broadcaster does not exist, cannot send messages!" << std::endl;
@@ -45,6 +79,12 @@ void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& b
     broadcaster(msg, broadcastList);
 }
 
+/**
+* @brief Sends a server message to a specific player.
+* @param playerId The ID of the player to send the message to.
+* @param text The text of the server message.
+* This function constructs a SERVERMESSAGE and sends it to the specified player.
+*/
 void MessageHandler::sendServerMsgTo(int playerId, const std::string& text) {
     Message msg;
     msg.type = rummikub::common::MessageType::SERVERMESSAGE;
@@ -53,6 +93,11 @@ void MessageHandler::sendServerMsgTo(int playerId, const std::string& text) {
     sendToClients(msg, std::vector<int>{playerId});
 }
 
+/**
+* @brief Handles incoming messages and player disconnections.
+* This function processes all messages in the queue and handles player disconnections
+* by interacting with the LobbyManager as necessary.
+*/
 void MessageHandler::handleMessages() {
     std::queue<int> localDisconnect;
 
