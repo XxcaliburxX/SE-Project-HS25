@@ -331,7 +331,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Text settingsLabel(*font);
     settingsLabel.setString("Settings");
     settingsLabel.setCharacterSize(44);
-    settingsLabel.setPosition(sf::Vector2f(250.f, 265.f));  // Top of circle
+    settingsLabel.setPosition(sf::Vector2f(230.f, 265.f));  // Top of circle
     settingsLabel.setFillColor(sf::Color::Black);
     settingsLabel.setOutlineColor(sf::Color::White);
     settingsLabel.setOutlineThickness(3.f);
@@ -434,7 +434,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         sf::Text playerName(*font);
         playerName.setString(player.name);
         playerName.setCharacterSize(38);  // INCREASED from 24
-        playerName.setPosition(sf::Vector2f(itemRect.position.x + 15, itemRect.position.y + 18));
+        playerName.setPosition(sf::Vector2f(itemRect.position.x + 15, itemRect.position.y + 9));
         playerName.setFillColor(sf::Color::Black);
         window.draw(playerName);
 
@@ -1050,7 +1050,7 @@ void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int 
         localPlayerName = app->getLocalName();
         localPlayerId = app->getLocalId();
         lobbyId = app->getLocalLobbyId();
-        //lobbyName = app->get
+        lobbyName = app->getLocalLobbyName();
         
         std::cout << "LobbyPanel::on_enter() - localPlayerId=" << localPlayerId 
                   << ", localPlayerName=" << localPlayerName << std::endl;

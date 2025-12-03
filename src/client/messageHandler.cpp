@@ -50,13 +50,11 @@ void MessageHandler::handleMessages() {
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             
-            std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
-            int playerId = msg.payload["playerId"].get<int>();
-            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            //std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
+            //int playerId = msg.payload["playerId"].get<int>();
+            //std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             
             if (clientApp) {
-                
-                clientApp->setLocalName(msg.payload.value("lobbyName", std::string("")));
                 if (msg.payload.contains("playerId")) {
                     int playerId = msg.payload["playerId"].get<int>();
                     clientApp->setLocalId(playerId);
@@ -67,6 +65,7 @@ void MessageHandler::handleMessages() {
                 }
                 if(msg.payload.contains("lobbyName")){
                     std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+                    clientApp->setLocalLobbyName(lobbyName);
                 }
             }
 
