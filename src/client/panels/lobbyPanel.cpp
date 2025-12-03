@@ -38,7 +38,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     // Settings container - CENTERED inside the circle
     float fieldWidth = 180.f;
     float fieldHeight = 70.f;
-    float padding = 35.f;
+    float padding = 42.f;
 
     // Center settings box inside circle
     float settingsBoxX = settingsCircleCenterX - (fieldWidth / 2.f);
@@ -320,7 +320,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         sf::Text txt(*font);
         txt.setString(display);
         txt.setCharacterSize(28);
-        txt.setPosition(sf::Vector2f(x + 18.f, y + 8.f));
+        txt.setPosition(sf::Vector2f(x + 75.f, y + 14.f));
         txt.setFillColor(sf::Color::Black);
         window.draw(txt);
     };
@@ -330,8 +330,8 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     // Draw "Settings" label at TOP of circle
     sf::Text settingsLabel(*font);
     settingsLabel.setString("Settings");
-    settingsLabel.setCharacterSize(36);
-    settingsLabel.setPosition(sf::Vector2f(150.f, 265.f));  // Top of circle
+    settingsLabel.setCharacterSize(44);
+    settingsLabel.setPosition(sf::Vector2f(250.f, 265.f));  // Top of circle
     settingsLabel.setFillColor(sf::Color::Black);
     settingsLabel.setOutlineColor(sf::Color::White);
     settingsLabel.setOutlineThickness(3.f);
@@ -361,7 +361,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Text lab(*font);
     lab.setString("Extreme Mode");
     lab.setCharacterSize(28);
-    lab.setPosition(sf::Vector2f(x, y - 45.f));
+    lab.setPosition(sf::Vector2f(x, y - 55.f));
     lab.setFillColor(sf::Color::Black);
     lab.setOutlineColor(sf::Color::White);
     lab.setOutlineThickness(3.f);
@@ -372,7 +372,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Text txt(*font);
     txt.setString(toggleText);
     txt.setCharacterSize(28);
-    txt.setPosition(sf::Vector2f(x + 18.f, y + 8.f));
+    txt.setPosition(sf::Vector2f(x + 70.f, y + 14.f));
     txt.setFillColor(toggleColor);
     window.draw(txt);
 }
@@ -433,7 +433,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         // Player name - BIGGER FONT
         sf::Text playerName(*font);
         playerName.setString(player.name);
-        playerName.setCharacterSize(32);  // INCREASED from 24
+        playerName.setCharacterSize(38);  // INCREASED from 24
         playerName.setPosition(sf::Vector2f(itemRect.position.x + 15, itemRect.position.y + 18));
         playerName.setFillColor(sf::Color::Black);
         window.draw(playerName);
@@ -549,30 +549,27 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         }
     }
 
+      //COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
+    if (event.is<sf::Event::MouseButtonPressed>()) {
+        sf::View view = window.getView();
+        // sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        // sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
+        sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
+        sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
-
-    
-    // COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
-    // if (event.is<sf::Event::MouseButtonPressed>()) {
-    //     sf::View view = window.getView();
-    //     sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-    //     sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
-    //     //sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-    //     //sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
-
-    //     // Only host can edit settings
-    //     if (true) {
-    //         if (roundsFieldSquare.contains(worldPos)) {
-    //             focusedSettingField = 0;
-    //         } else if (timerFieldSquare.contains(worldPos)) {
-    //             focusedSettingField = 1;
-    //         } else if (extremeToggleSquare.contains(worldPos)) {
-    //             focusedSettingField = 2;
-    //         } else {
-    //             focusedSettingField = -1;
-    //         }
-    //     }
-
+        //Only host can edit settings
+        if (true) {
+            if (roundsFieldSquare.contains(worldPos)) {
+                focusedSettingField = 0;
+            } else if (timerFieldSquare.contains(worldPos)) {
+                focusedSettingField = 1;
+            } else if (extremeToggleSquare.contains(worldPos)) {
+                focusedSettingField = 2;
+            } else {
+                focusedSettingField = -1;
+            }
+        }
+    }
     //     // Handle ready button clicks for non-host players
     //     if (!isHost) {
     //         for (size_t i = 0; i < readyButtonRects.size(); ++i) {
