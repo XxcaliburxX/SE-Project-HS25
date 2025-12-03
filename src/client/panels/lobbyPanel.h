@@ -128,4 +128,7 @@ private:
 
     std::map<int, ReadyAnimState> readyAnimations; // key: playerId
 
+    // Track previous players to detect joins/leaves -> for Soundeffects
+    std::vector<rummikub::common::PlayerInfo> previousPlayers;
+
 };

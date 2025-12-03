@@ -1059,19 +1059,56 @@ void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int 
                   << ", localPlayerName=" << localPlayerName << std::endl;
     }
     
+    // --- Detect joins and leaves (compare previousPlayers vs players) ---
+    std::set<int> prevIds;
+    std::set<int> newIds;
+
+    for (const auto& p : previousPlayers) {
+        prevIds.insert(p.id);
+    }
+    for (const auto& p : players) {
+        newIds.insert(p.id);
+    }
+
+    // Player joined: in newIds but not in prevIds
+    for (int id : newIds) {
+        if (!prevIds.count(id)) {
+            std::cout << "LobbyPanel: player " << id << " joined lobby\n";
+            int snd = uiController.soundManager.getIdFromFilename("clink.mp3");
+            if (snd >= 0) {
+                uiController.soundManager.play(snd);
+            }
+        }
+    }
+
+    // Player left: in prevIds but not in newIds
+    for (int id : prevIds) {
+        if (!newIds.count(id)) {
+            std::cout << "LobbyPanel: player " << id << " left lobby\n";
+            int snd = uiController.soundManager.getIdFromFilename("impactsound.mp3");
+            if (snd >= 0) {
+                uiController.soundManager.play(snd);
+            }
+        }
+    }
+
+    // --- Normal host / player update logic ---
     hostId = newHostId;
     isHost = (localPlayerId == hostId);
-    
     currentPlayers = players;
-    std::sort(currentPlayers.begin(), currentPlayers.end(), 
+
+    std::sort(currentPlayers.begin(), currentPlayers.end(),
         [this](const PlayerInfo& a, const PlayerInfo& b) {
             if (a.id == hostId) return true;
             if (b.id == hostId) return false;
             return a.id < b.id;
         });
 
-    std::cout << "LobbyPanel::onPlayerListUpdate() - hostId=" << hostId 
-              << ", I am " << (isHost ? "HOST" : "PLAYER") << std::endl;
+    std::cout << "LobbyPanel::onPlayerListUpdate() - hostId=" << hostId
+            << ", I am " << (isHost ? "HOST" : "PLAYER") << std::endl;
+
+    // Save snapshot for next comparison
+    previousPlayers = players;
 }
 
 void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode) {
