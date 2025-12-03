@@ -15,6 +15,7 @@ using rummikub::common::Message;
 
  /**
  * @file messageHandler.h
+ * @class MessageHandler
  * @brief Declaration of the MessageHandler class for handling server messages.
  * This class defines the message handler responsible for invoking other operations
  * based on the type of message received. Messages are received from the connection
@@ -35,7 +36,7 @@ class MessageHandler {
         * This function adds the message to a thread-safe queue for processing.
         */
         void addMessage(const Message& msg);
-        
+
         /**
         * @brief Sends a message to specified clients.
         * @param msg The message to send.
