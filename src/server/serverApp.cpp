@@ -8,6 +8,14 @@
 
 using rummikub::common::Message;
 
+/**
+* @file serverApp.cpp
+* @class ServerApp
+* @brief Implementation of the ServerApp class responsible for managing the server application.
+* This class defines the server app which is the high-level server application object.
+* It boots and manages all main server services.
+*/
+
 namespace {
     std::atomic<bool> terminate(false);
     extern "C" void handle_signal(int) {
@@ -15,13 +23,21 @@ namespace {
     }
 }
 
+/**
+* @brief Constructor for ServerApp.
+* @param address Server IP address to bind to.
+* @param port Server port to bind to.
+* @param reconnectTimeoutMs Timeout in milliseconds for client reconnections.
+*/
 ServerApp::ServerApp(const std::string& address, uint16_t port, int reconnectTimeoutMs)
     : serverAddress(address), serverPort(port), reconnectTimeoutMs(reconnectTimeoutMs) {}
 
+/// @brief Destructor for ServerApp.
 ServerApp::~ServerApp() {
     stop();
 }
 
+/// @brief Starts the server application.
 int ServerApp::start() {
     if (running) return 0;
 
@@ -85,6 +101,7 @@ int ServerApp::start() {
     return 0;
 }
 
+/// @brief Stops the server application.
 void ServerApp::stop() {
     if (!running) return;
     running = false;
@@ -110,14 +127,17 @@ void ServerApp::stop() {
     std::cout << "ServerApp: stopped." << std::endl;
 }
 
+/// @brief Gets the ConnectionManager instance.
 ConnectionManager* ServerApp::getConnectionManager() const {
     return connectionManager ? connectionManager.get() : nullptr;
 }
 
+/// @brief Gets the MessageHandler instance.
 MessageHandler* ServerApp::getMessageHandler() const {
     return messageHandler ? messageHandler.get() : nullptr;
 }
 
+/// @brief Gets the ReconnectManager instance.
 ReconnectManager* ServerApp::getReconnectManager() const {
     return reconnectManager ? reconnectManager.get() : nullptr;
 }
