@@ -802,8 +802,8 @@ void GamePanel::onResetTable() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            //uiController.setNotificationColor(sf::Color::Green);
-            //uiController.displayNotification("Resetting table...");
+            uiController.setNotificationColor(sf::Color::Blue);
+            uiController.displayNotification("Skill issue... Table reset!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to reset table");
