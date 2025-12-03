@@ -7,11 +7,25 @@
 #include "server/playerServerInfo.h"
 #include "server/turnSnapshot.h"
 #include "server/lobby.h"
-
 #include <set>
 #include <iterator>
 #include <random>
 
+/**
+* @file game.cpp
+* @brief Implements the Game class for managing game state and logic
+*
+* This source file contains the implementation of the Game class, which is responsible
+* for managing the state of a Rummikub game instance on the server side.
+*/
+
+/**
+* @brief Builds and returns a shuffled tile pool for the game
+* @return A vector containing the shuffled tile pool
+*
+* This function creates a standard Rummikub tile pool consisting of 106 tiles,
+* including two jokers. The tiles are then shuffled randomly before being returned.
+*/
 std::vector<rummikub::common::Tile> buildTilePool() {
     std::vector<rummikub::common::Tile> tilePool;
     tilePool.reserve(106);
@@ -77,6 +91,16 @@ std::vector<rummikub::common::Tile> buildTilePool() {
     return tilePool;
 }
 
+/**
+* @brief Constructs a Game object
+* @param lobby Pointer to the Lobby managing this game
+* @param playerOrders Vector of PlayerServerInfo representing the players in the game
+* @param aiManager Pointer to the AIManager for handling AI players
+* @param connectionManager Pointer to the ConnectionManager for managing player connections
+*
+* This constructor initializes the game state, including the tile pool, player orders,
+* and game settings based on the lobby configuration.
+*/
 Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* aiManager, ConnectionManager* connectionManager) {
   this->lobby = lobby;
   this->playerOrders = playerOrders;
@@ -102,15 +126,21 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* 
   }
 }
 
-Game::~Game(){//destructor
+/**
+* @brief Destructor for the Game class
+*
+* This destructor cleans up resources used by the Game instance.
+*/
+Game::~Game(){
   std::cout << "Game destructor called" << std::endl;//TODO
 }
 
-
+/// @brief Broadcasts the current game state to all players in the game
 void Game::broadcastState_to_all_players(){
   lobby->updateGameState(-1);
 }
 
+/// @brief Starts a new game by initializing the table, history, and player racks
 void Game::start(){
   table.clear();
   history.clear();
@@ -131,6 +161,8 @@ void Game::start(){
   history.push_back(snapshot());
 }
 
+/// @brief Creates a snapshot of the current game state
+/// @return A TurnSnapshot object representing the current game state
 TurnSnapshot Game::snapshot(){
   std::map<int, std::vector<rummikub::common::Tile>> racks;
 
@@ -141,6 +173,9 @@ TurnSnapshot Game::snapshot(){
   return TurnSnapshot (std::to_string(rand()), time(nullptr), table, racks, currentPlayerId, turnNumber, lobby->getRoundNumber());
 }
 
+/// @brief Creates a private gamestate message for a specific player.
+/// @param playerId The ID of the player for whom the message is created.
+/// @return A Message object containing the private gamestate information.
 Message Game::create_private_gamestate_message(int playerId){
   //{"type":"broadcastPrivateState", "tiles":["R1","O13","BLU10","BLK7"],"playerId":2}
   nlohmann::json payload = {
@@ -159,6 +194,8 @@ Message Game::create_private_gamestate_message(int playerId){
   return Message(rummikub::common::MessageType::BROADCASTPRIVATESTATE, payload);
 }
 
+/// @brief Creates a gamestate message for broadcasting to all players.
+/// @return A Message object containing the gamestate information.
 Message Game::create_gamestate_message(){
   // get table state
   nlohmann::json tablesets = nlohmann::json::array();
@@ -191,6 +228,8 @@ Message Game::create_gamestate_message(){
   return Message(rummikub::common::MessageType::BROADCASTGAMESTATE, payload);
 }
 
+/// @brief Handles a player's request to draw a tile from the tile pool.
+/// @param playerId The ID of the player requesting to draw a tile.
 void Game::drawTile(int playerId){
   if (playerId != currentPlayerId) {
     std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
@@ -212,6 +251,7 @@ void Game::drawTile(int playerId){
   }
 }
 
+/// @brief Advances the game to the next player's turn.
 void Game::advance_to_next_player(){
   turnNumber++;
   currentPlayerId = playerOrders[turnNumber % playerOrders.size()].getPlayerId();
@@ -226,6 +266,8 @@ void Game::advance_to_next_player(){
   broadcastState_to_all_players();
 }
 
+/// @brief Resets the game state to a previous turn snapshot.
+/// @param turnsnapshot The TurnSnapshot object representing the state to reset to.
 void Game::reset_game_to(TurnSnapshot turnsnapshot){
   table = turnsnapshot.tableCopy;
 
@@ -239,10 +281,16 @@ void Game::reset_game_to(TurnSnapshot turnsnapshot){
   }
 }
 
+/// @brief Converts a vector of Tiles to a set of Tiles.
+/// @param v The vector of Tiles to convert.
+/// @return A set containing the Tiles from the vector.
 static std::set<rummikub::common::Tile> toTileSet(const std::vector<rummikub::common::Tile>& v) {
   return {v.begin(), v.end()};
 }
 
+/// @brief Converts the table sets to a set of tiles.
+/// @param table The vector of TableSet objects representing the table.
+/// @return A set containing all the tiles on the table.
 static std::set<rummikub::common::Tile> getTableAsTiles(const std::vector<rummikub::common::TableSet>& table) {
   std::set<rummikub::common::Tile> res;
 
@@ -255,6 +303,10 @@ static std::set<rummikub::common::Tile> getTableAsTiles(const std::vector<rummik
   return res;
 }
 
+/// @brief Checks if two table structures are the same.
+/// @param a The first vector of TableSet objects.
+/// @param b The second vector of TableSet objects.
+/// @return True if the table structures are the same, false otherwise.
 static bool sameTableStructure(const std::vector<rummikub::common::TableSet>& a, const std::vector<rummikub::common::TableSet>& b) {
   if (a.size() != b.size()) return false;
 
@@ -274,6 +326,10 @@ static bool sameTableStructure(const std::vector<rummikub::common::TableSet>& a,
   return true;
 }
 
+/// @brief Determines which tiles were played from a player's rack.
+/// @param oldRack The player's rack before the turn.
+/// @param newRack The player's rack after the turn.
+/// @return A set of Tiles that were played from the rack.
 static std::set<rummikub::common::Tile> tilesPlayedFromRack(const std::vector<rummikub::common::Tile>& oldRack,
   const std::vector<rummikub::common::Tile>& newRack) {
   auto oldSet = toTileSet(oldRack);
@@ -287,6 +343,8 @@ static std::set<rummikub::common::Tile> tilesPlayedFromRack(const std::vector<ru
   return res;
 }
 
+/// @brief Handles a player's request to end their turn.
+/// @param playerId The ID of the player requesting to end their turn.
 void Game::endTurn(int playerId){
   std::cout << "Player " << playerId << " wants to end turn" << std::endl;
 
@@ -445,6 +503,8 @@ void Game::endTurn(int playerId){
   advance_to_next_player();
 }
 
+/// @brief Resets the game state to a previous turn snapshot.
+/// @param playerId The ID of the player requesting the reset.
 void Game::resetTable(int playerId){
   if(playerId != currentPlayerId){
     std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
@@ -454,6 +514,12 @@ void Game::resetTable(int playerId){
   broadcastState_to_all_players();
 }
 
+/// @brief Applies a client's proposed game state changes.
+/// @param senderId The ID of the player sending the new state.
+/// @param newTable The new table state proposed by the client.
+/// @param newRack The new rack state proposed by the client.
+/// @param errorTxt A string to hold any error messages.
+/// @return True if the state changes were applied successfully, false otherwise.
 bool Game::applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
                             const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt) {
   if (senderId != currentPlayerId) {
@@ -481,6 +547,9 @@ bool Game::applyClientState(int senderId, const std::vector<rummikub::common::Ta
   return true;
 }
 
+/// @brief Removes a player from the game.
+/// @param playerId The ID of the player to remove.
+/// @return True if the game should end (less than 2 players remain), false otherwise
 bool Game::removePlayer(int playerId) {
   auto it = std::find_if(playerOrders.begin(), playerOrders.end(),
     [playerId](const PlayerServerInfo& p){return p.getPlayerId() == playerId;});
