@@ -404,9 +404,7 @@ void MessageHandler::handleMessages() {
                         }
 
                         if (gs.contains("timerEnds")) {
-                            std::time_t serverTimerEnds = gs["timerEnds"].get<std::time_t>();
-                            std::time_t now = std::time(nullptr);
-                            float remaining = static_cast<float>(std::max<std::time_t>(0, serverTimerEnds - now));
+                            float remaining = static_cast<float>(gs["timerEnds"].get<int>());
                             gamePanel->setTimerRemaining(remaining);
                         }
 
