@@ -82,7 +82,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     );
 
     readyButton = std::make_unique<Button>(
-        rightButtonX, verticalMiddle + verticalGap,
+        rightButtonX, verticalMiddle,
         0, 0,
         sf::Vector2f(0.32f, 0.32f),
         "title_button.png",
@@ -94,7 +94,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     // Back button - CENTERED at bottom
     backButton = std::make_unique<Button>(
-        960.f, 1000.f,
+        960.f, 960.f,
         0, 0,
         sf::Vector2f(0.32f, 0.32f),
         "title_button.png",
@@ -106,7 +106,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     // Leaderboard button - BOTTOM LEFT, BIGGER to fit name
     leaderboardButton = std::make_unique<Button>(
-        250.f, 930.f,  // Bottom left
+        305.f, 960.f,  // Bottom left
         0, 0,
         sf::Vector2f(0.44f, 0.36f),  // BIGGER scale
         "title_button.png",
@@ -125,6 +125,7 @@ void LobbyPanel::on_enter() {
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
     
     lobbyId = uiController.getClientApp()->getLocalLobbyId();
+    lobbyName = uiController.getClientApp()->getLocalLobbyName();
     
     // Initialize lobby name - will be empty until server sends data
     // You can also use lobbyId as display name if lobbyName is empty
@@ -162,7 +163,7 @@ void LobbyPanel::tick() {
     if(backButton) {
         backButton->tick();
     }
-    if(startButton) {
+    if(startButton && isHost) {
         startButton->tick();
     }
     if(readyUpButton) {
@@ -246,7 +247,7 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
         backButton->draw(window);
     }
 
-    if(startButton) {
+    if(startButton && isHost) {
         startButton->draw(window);
     }
 
@@ -309,7 +310,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         sf::Text lab(*font);
         lab.setString(label);
         lab.setCharacterSize(32);
-        lab.setPosition(sf::Vector2f(x, y - 45.f));
+        lab.setPosition(sf::Vector2f(x + 15, y - 45.f));
         lab.setFillColor(sf::Color::Black);
         lab.setOutlineColor(sf::Color::White);
         lab.setOutlineThickness(3.f);
@@ -361,7 +362,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Text lab(*font);
     lab.setString("Extreme Mode");
     lab.setCharacterSize(28);
-    lab.setPosition(sf::Vector2f(x, y - 55.f));
+    lab.setPosition(sf::Vector2f(x + 15, y - 40.f));
     lab.setFillColor(sf::Color::Black);
     lab.setOutlineColor(sf::Color::White);
     lab.setOutlineThickness(3.f);
@@ -392,9 +393,9 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     // Draw title
     sf::Text listTitle(*font);
     listTitle.setString("Players in Lobby");
-    listTitle.setCharacterSize(36);
-    listTitle.setPosition(sf::Vector2f(playerListContainerRect.position.x + 20,
-                                       playerListContainerRect.position.y - 60));
+    listTitle.setCharacterSize(48);
+    listTitle.setPosition(sf::Vector2f(playerListContainerRect.position.x + 5,
+                                       playerListContainerRect.position.y - 70));
     listTitle.setFillColor(sf::Color::Black);
     listTitle.setOutlineColor(sf::Color::White);
     listTitle.setOutlineThickness(3.f);
@@ -519,7 +520,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         backButton->handle_event(event, window);
     }
 
-    if (startButton) {
+    if (startButton && isHost) {
         startButton->handle_event(event, window);
     }
 
@@ -558,7 +559,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
         //Only host can edit settings
-        if (true) {
+        if (isHost) {
             if (roundsFieldSquare.contains(worldPos)) {
                 focusedSettingField = 0;
             } else if (timerFieldSquare.contains(worldPos)) {
@@ -597,6 +598,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
                             if (std::to_string(settingsRounds).length() < 2) {
                                 settingsRounds = settingsRounds * 10 + (unicode - 48);
                                 if (settingsRounds > 99) settingsRounds = 99;
+                                sendSettingsUpdate();
                             }
                         }
                         break;
@@ -605,6 +607,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
                             if (std::to_string(settingsTimerLength).length() < 3) {
                                 settingsTimerLength = settingsTimerLength * 10 + (unicode - 48);
                                 if (settingsTimerLength > 999) settingsTimerLength = 999;
+                                sendSettingsUpdate();
                             }
                         }
                         break;
@@ -622,19 +625,29 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
             if (key->code == sf::Keyboard::Key::Backspace && focusedSettingField != -1 && isHost) {
                 switch (focusedSettingField) {
                     case 0: 
-                        if (settingsRounds > 0) settingsRounds = settingsRounds / 10;
+                        if (settingsRounds > 0) {
+                            settingsRounds = settingsRounds / 10;
+                            sendSettingsUpdate();
+                        }
                         break;
                     case 1:
-                        if (settingsTimerLength > 0) settingsTimerLength = settingsTimerLength / 10;
+                        if (settingsTimerLength > 0) {
+                            settingsTimerLength = settingsTimerLength / 10;
+                            sendSettingsUpdate();
+                        }
                         break;
                     case 2:
                         break;
                 }
             }
             // Toggle extreme mode with Enter
-            else if (key->code == sf::Keyboard::Key::Enter && focusedSettingField == 2 && isHost) {
-                settingsExtremeMode = !settingsExtremeMode;
-                sendSettingsUpdate();
+            else if (key->code == sf::Keyboard::Key::Enter && isHost) {
+                if (focusedSettingField == 2) {
+                    settingsExtremeMode = !settingsExtremeMode;
+                    sendSettingsUpdate();
+                } else {
+                    sendSettingsUpdate();
+                }
             }
         }
     }
@@ -717,9 +730,7 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     
     Message msg;
     msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
-    msg.payload = {
-        {"lobbyId", lobbyId}
-    };
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     
     try {
         nc->sendMessage(msg);
@@ -1007,11 +1018,10 @@ void LobbyPanel::sendSettingsUpdate() {
 
     Message msg;
     msg.type = rummikub::common::MessageType::UPDATESETTINGS;
-    msg.payload = {
-        {"rounds", settingsRounds},
-        {"timerLength", settingsTimerLength},
-        {"extremeMode", settingsExtremeMode}
-    };
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+    msg.payload["settingsRound"] = settingsRounds;
+    msg.payload["settingsTimer"] = settingsTimerLength;
+    msg.payload["settingsExtreme"] = settingsExtremeMode;
 
     try {
         nc->sendMessage(msg);
@@ -1027,10 +1037,8 @@ void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     
     Message msg;
     msg.type = rummikub::common::MessageType::READYSTATUS;
-    msg.payload = {
-        {"isReady", isReady},
-        {"lobbyId", lobbyId}
-    };
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+    msg.payload["isReady"] = isReady;
     
     try {
         nc->sendMessage(msg);
