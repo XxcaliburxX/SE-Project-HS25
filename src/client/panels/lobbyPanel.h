@@ -94,6 +94,8 @@ private:
    // std::unique_ptr<Button> readyButton;
     bool isLocalPlayerReady = false;
     
+    std::string lobbyName;  // Store lobby display name
+
 
 
     // Helper functions (existing)
@@ -115,4 +117,18 @@ private:
 
     void handleReadyButtonLogic(); // for players
     
+
+    // trying to add animations
+    // Ready status animation state
+    struct ReadyAnimState {
+        float timer = 0.f;      // seconds since animation started
+        bool active = false;    // whether animation is running
+        ReadyAnimState() : timer(0.f), active(false) {}
+    };
+
+    std::map<int, ReadyAnimState> readyAnimations; // key: playerId
+
+    // Track previous players to detect joins/leaves -> for Soundeffects
+    std::vector<rummikub::common::PlayerInfo> previousPlayers;
+
 };
