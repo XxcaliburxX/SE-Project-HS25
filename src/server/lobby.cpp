@@ -6,19 +6,41 @@
 #include <random>
 #include <utility>
 
+/**
+* @file lobby.cpp
+* @brief Implements the Lobby class for managing game lobbies
+*
+* This source file contains the implementation of the Lobby class, which is responsible
+* for managing game lobbies, including player management, game state, and communication.
+*/
+
 using rummikub::common::Message;
 
+/**
+* @brief Constructs a Lobby object
+* @param id The unique identifier for the lobby
+* @param name The name of the lobby
+* @param password The password for the lobby (if any)
+* @param hostId The ID of the host player
+*
+* This constructor initializes the lobby with the provided parameters.
+*/
 Lobby::Lobby(std::string id, std::string name,
              std::string password, int hostId)
     : lobbyId(std::move(id)), lobbyName(std::move(name)), lobbyPassword(std::move(password)), hostId(hostId), game(nullptr) {}
 
+/// @brief Destructor for the Lobby class
 Lobby::~Lobby() = default;
 
+/// @brief Sets the broadcaster function for sending messages to players.
+/// @param fn The broadcaster function to set.
 void Lobby::setBroadcaster(BroadcasterFn fn) {
     std::lock_guard<std::mutex> lock(lobbyMutex);
     broadcaster = std::move(fn);
 }
 
+/// @brief Adds the host player to the lobby.
+/// @param hostInfo The PlayerServerInfo of the host player.
 void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
     Message msg;
 
@@ -53,7 +75,15 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
         std::cerr << "Lobby: addHostPlayer, broadcaster does not exist!" << std::endl;
     }
 }
-
+/** 
+* @brief Adds a player to the lobby.
+* @param playerInfo The PlayerServerInfo of the player to add
+* @param password The password provided by the player
+* @param errorTxt A string to hold any error messages
+* @return True if the player was added successfully, false otherwise
+* This method checks if the lobby is running, if the password is correct,
+* if the player is already in the lobby, and if the lobby is full before adding the player.
+*/
 bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& password, std::string& errorTxt) {
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
@@ -132,7 +162,13 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
 
     return true;
 }
-
+/**
+* @brief Sets a new leaderboard entry for a player.
+* @param playerId The ID of the player
+* @param playerName The name of the player
+*
+* This method checks if the player already has a leaderboard entry. If not, it creates a new entry.
+*/
 void Lobby::setNewPlayerLeaderboardEntry(int playerId, const std::string& playerName) {
     for (auto& e : leaderboardEntries) {
         if (e.playerId == playerId) return;
@@ -153,7 +189,13 @@ void Lobby::setNewPlayerLeaderboardEntry(int playerId, const std::string& player
     leaderboardEntries.push_back(leaderboardEntry{playerId, playerName, worst->roundScores, worst->totalScore});
 }
 
-
+/**
+* @brief Removes a player from the lobby.
+* @param playerId The ID of the player to remove.
+* @return True if the lobby is empty after removal, false otherwise
+*
+* This method removes the player from the lobby and broadcasts the updated player list.
+*/
 bool Lobby::removePlayer(int playerId) {
     std::vector<int> broadcastList;
     bool isEmpty = false;
@@ -195,6 +237,17 @@ bool Lobby::removePlayer(int playerId) {
     return players.empty();
 }
 
+/**
+* @brief Kicks a player from the lobby.
+* @param senderId The ID of the player sending the kick request.
+* @param targetPlayerId The ID of the player to be kicked.
+* @param reason The reason for kicking the player.
+* @param errorTxt A string to hold any error messages.
+* @return True if the player was kicked successfully, false otherwise.
+*
+* This method checks if the sender is the host, if the target player is in the lobby,
+* and then removes the target player from the lobby, sending them a kick message.
+*/
 bool Lobby::kickPlayer(int senderId, int targetPlayerId, const std::string& reason, std::string& errorTxt) {
     Message msg;
 
@@ -227,6 +280,10 @@ bool Lobby::kickPlayer(int senderId, int targetPlayerId, const std::string& reas
     return true;
 }
 
+/**
+* @brief Broadcasts the current list of players in the lobby.
+* This method constructs a message containing the player details.
+*/
 void Lobby::broadcastPlayers() {
     Message msg;
     msg.type = rummikub::common::MessageType::BROADCASTPLAYERS;
@@ -263,6 +320,7 @@ void Lobby::broadcastPlayers() {
     if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
 }
 
+/// @brief Broadcasts the current lobby settings to all players.
 void Lobby::broadcastSettings() {
     Message msg;
     msg.type = rummikub::common::MessageType::BROADCASTSETTINGS;
@@ -292,6 +350,9 @@ void Lobby::broadcastSettings() {
     if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
 }
 
+/// @brief Sets the ready status of a player.
+/// @param playerId The ID of the player.
+/// @param ready The ready status to set.
 void Lobby::setReady(int playerId, bool ready) {
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
@@ -332,6 +393,8 @@ void Lobby::setReady(int playerId, bool ready) {
     }
 }
 
+/// @brief Handles a player's ready-up request.
+/// @param senderId The ID of the player sending the ready-up request.
 void Lobby::onReadyUp(int senderId) {
     std::vector<int> broadcastList;
     bool isHost = false;
@@ -358,6 +421,8 @@ void Lobby::onReadyUp(int senderId) {
 
 }
 
+/// @brief Handles a player's request to view the leaderboard.
+/// @param playerId The ID of the player requesting the leaderboard.
 void Lobby::onLeaderBoard(int playerId) {
     std::vector<int> broadcastList;
 
@@ -391,6 +456,8 @@ void Lobby::onLeaderBoard(int playerId) {
     }
 }
 
+/// @brief Starts the game in the lobby.
+/// @param senderId The ID of the player requesting to start the game.
 void Lobby::startGame(int senderId) {
     if (senderId != hostId) {
         std::cerr << "Lobby: cannot start game, sender " << senderId << " is not host: " << hostId << std::endl;
@@ -518,6 +585,8 @@ void Lobby::startGame(int senderId) {
 }
 
 // if parameter < 0: send to all players
+/// @brief Updates the game state for players in the lobby.
+/// @param playerId The ID of the player to update, or -1 to update all players.
 void Lobby::updateGameState(int playerId) {
     if (!broadcaster) return;
     if (!game) return;
@@ -541,6 +610,8 @@ void Lobby::updateGameState(int playerId) {
     if (!broadcastList.empty()) broadcaster(msg, broadcastList);
 }
 
+/// @brief Sends the private game state to a specific player.
+/// @param playerId The ID of the player to send the private state to.
 void Lobby::sendPrivateState(int playerId) {
     if (!game) return;
 
@@ -549,6 +620,13 @@ void Lobby::sendPrivateState(int playerId) {
     if(broadcaster) broadcaster(m, std::vector<int>{playerId});
 }
 
+/**
+* @brief Processes a player's turn in the game.
+* @param playerId The ID of the player taking the turn.
+* @param turnData The data representing the player's turn.
+* This method checks if the game is active and if it's the player's turn,
+* then processes the turn and updates the game state accordingly.
+*/
 void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings) {
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
@@ -568,6 +646,8 @@ void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings)
     broadcastSettings();
 }
 
+/// @brief Broadcasts a server message to all players in the lobby.
+/// @param text The message text to broadcast.
 void Lobby::broadcastServerMessage(const std::string& text) const {
     if (!broadcaster) return;
 
@@ -591,6 +671,10 @@ void Lobby::broadcastServerMessage(const std::string& text) const {
     broadcaster(msg, playerIds);
 }
 
+
+/// @brief Retrieves the IDs of all players except the specified one.
+/// @param excludedId The ID of the player to exclude.
+/// @return A vector of player IDs excluding the specified player.
 std::vector<int> Lobby::getPlayerIdsExcept(int excludedId) const {
     std::vector<int> ids;
 
@@ -607,6 +691,9 @@ std::vector<int> Lobby::getPlayerIdsExcept(int excludedId) const {
     return ids;
 }
 
+/// @brief Broadcasts a chat message from a player to all other players in the lobby.
+/// @param senderId The ID of the player sending the chat message.
+/// @param text The chat message text to broadcast.
 void Lobby::broadcastChatMessage(int senderId, const std::string& text) const {
     if (!broadcaster) return;
 
@@ -633,6 +720,9 @@ void Lobby::broadcastChatMessage(int senderId, const std::string& text) const {
     broadcaster(msg, ids);
 }
 
+/// @brief Calculates the total score of tiles in a player's rack.
+/// @param p The PlayerServerInfo object representing the player.
+/// @return The total score of the tiles in the player's rack.
 static int rackScoreSum(const PlayerServerInfo& p) {
     int sum = 0;
 
@@ -643,6 +733,9 @@ static int rackScoreSum(const PlayerServerInfo& p) {
     return sum;
 }
 
+/// @brief Applies the results of a round to the lobby's leaderboard.
+/// @param winnerId The ID of the player who won the round.
+/// @param roundPlayers The list of players who participated in the round.
 void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& roundPlayers) {
     int winnerPoints = 0;
     std::map<int, int> playerPenalty;
@@ -765,16 +858,25 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
     }
 }
 
+/// @brief Checks if a player is in the lobby.
+/// @param playerId The ID of the player to check.
+/// @return True if the player is in the lobby, false otherwise.
 bool Lobby::hasPlayer(int playerId) const {
     std::lock_guard<std::mutex> lock(lobbyMutex);
     return players.find(playerId) != players.end();
 }
 
+/// @brief Removes a player's entry from the leaderboard.
+/// @param playerId The ID of the player whose leaderboard entry is to be removed.
 void Lobby::removeLeaderboardEntry(int playerId) {
     leaderboardEntries.erase(std::remove_if(leaderboardEntries.begin(), leaderboardEntries.end(),
         [playerId](const leaderboardEntry& e) {return e.playerId == playerId;}), leaderboardEntries.end());
 }
 
+/// @brief Handles a player's exit from the lobby.
+/// @param playerId The ID of the player exiting the lobby.
+/// @param reason The reason for the player's exit.
+/// @return True if the lobby is empty after the player's exit, false otherwise.
 bool Lobby::playerExit(int playerId, const std::string& reason) {
     std::vector<int> remainingIds;
     std::string disconnectName;
