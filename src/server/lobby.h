@@ -172,7 +172,8 @@ public:
     
     /// @brief Broadcasts a server message to all players in the lobby.
     /// @param text The message text to broadcast.
-    void broadcastServerMessage(const std::string& text) const;
+    /// @param playerId -1 if sending to all players, else provide player ID
+    void broadcastServerMessage(const std::string& text, int playerId) const;
 
     /// @brief Broadcasts a chat message from a player to all other players in the lobby.
     /// @param senderId The ID of the player sending the chat message.
@@ -213,6 +214,11 @@ public:
     /// @param playerId The ID of the player to remove.
     /// @param reason The reason for the player's removal.
     bool playerExit(int playerId, const std::string& reason);
+
+    /// @brief broadcasts current end turn validation
+    /// @param playerId The ID of the player to send the message to.
+    /// @param valid true if table is valid, false if not.
+    void broadcastValidation(int playerId, bool valid) const;
 
 
 private:

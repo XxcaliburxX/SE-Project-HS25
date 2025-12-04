@@ -66,6 +66,8 @@ public:
     /// @param playerId The ID of the disconnected player.
     void handlePlayerDisconnect(int playerId);
 
+    int getActiveLobbies() const {return static_cast<int>(lobbies.size());}
+
 private:
     /// @brief Map of lobby IDs to Lobby instances
     std::map<std::string, std::unique_ptr<Lobby>> lobbies;

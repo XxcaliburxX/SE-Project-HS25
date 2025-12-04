@@ -533,7 +533,7 @@ void Lobby::startGame(int senderId) {
     }
 
     if (!errorMsg.empty()) {
-        broadcastServerMessage(errorMsg);
+        broadcastServerMessage(errorMsg, -1);
         if (resetMatchNow) {
             broadcastPlayers();
         }
@@ -639,7 +639,7 @@ void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings)
     }
 
     if (matchActive) {
-        broadcastServerMessage("Settings are locked, match is in progress");
+        broadcastServerMessage("Settings are locked, match is in progress", -1);
         return;
     }
 
@@ -648,17 +648,21 @@ void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings)
 
 /// @brief Broadcasts a server message to all players in the lobby.
 /// @param text The message text to broadcast.
-void Lobby::broadcastServerMessage(const std::string& text) const {
+void Lobby::broadcastServerMessage(const std::string& text, int playerId) const {
     if (!broadcaster) return;
 
     std::vector<int> playerIds;
 
-    {
-        std::lock_guard<std::mutex> lock(lobbyMutex);
+    if (playerId == -1) {
+        {
+            std::lock_guard<std::mutex> lock(lobbyMutex);
 
-        for (const auto& [pid, _] : players) {
-            playerIds.push_back(pid);
+            for (const auto& [pid, _] : players) {
+                playerIds.push_back(pid);
+            }
         }
+    } else {
+        playerIds.push_back(playerId);
     }
 
     if (playerIds.empty()) return;
@@ -833,7 +837,7 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
     }
 
     if (isLastRound && overallWinnerId >= 0) {
-        broadcastServerMessage("Game finished! Congratulations to " + overallWinnerName + "!");
+        broadcastServerMessage("Game finished! Congratulations to " + overallWinnerName + "!", -1);
 
         if (broadcaster) {
             Message msg;
@@ -970,4 +974,28 @@ bool Lobby::playerExit(int playerId, const std::string& reason) {
     }
 
     return remainingIds.empty();
+}
+
+void Lobby::broadcastValidation(int playerId, bool valid) const {
+    if (!broadcaster) return;
+
+    std::vector<int> ids;
+
+    {
+        std::lock_guard<std::mutex> lock(lobbyMutex);
+        for (const auto& [pid, _] : players) {
+            ids.push_back(pid);
+        }
+    }
+
+    if (ids.empty()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::BROADCASTVALIDATION;
+    msg.payload = nlohmann::json::object();
+    //msg.payload["lobbyId"]  = lobbyId;
+    //msg.payload["playerId"] = playerId;
+    msg.payload["isValid"] = valid;
+
+    broadcaster(msg, ids);
 }

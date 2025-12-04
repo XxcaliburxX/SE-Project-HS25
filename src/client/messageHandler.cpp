@@ -498,8 +498,23 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTVALIDATION) {
             std::cout << "MessageHandler: received BROADCASTVALIDATION from " << msg.sender << std::endl;
-            // TODO handle broadcast validation
+
+            bool valid = msg.payload.value("isValid", false);
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                if (gamePanel) {
+                    gamePanel->triggerTableFlash(valid);
+                } else {
+                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: game panel not found" << std::endl;
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTNEWTILE) {
             std::cout << "MessageHandler: received BROADCASTNEWTILE from " << msg.sender << std::endl;
             // TODO handle broadcast new tile

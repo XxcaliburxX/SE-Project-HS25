@@ -21,6 +21,12 @@
 /* Initial version of game panel for testing tile movement and grid system
  */
 
+struct TilePos {
+    int row;
+    int col;
+    rummikub::common::TileColor color;
+};
+
 class GamePanel : public Panel {
     public:
         explicit GamePanel(UiController& uiController);
@@ -53,6 +59,8 @@ class GamePanel : public Panel {
         bool isServerPausedGame() const {return serverPausedGame;}
 
         void appendChatMessage(const std::string& sender, const std::string& text, bool self = false);
+
+        void triggerTableFlash(bool valid);
 
     private:
         std::unique_ptr<Button> returnButton;
@@ -178,6 +186,7 @@ class GamePanel : public Panel {
         void drawPauseMenu(sf::RenderWindow& window);
         void drawChat(sf::RenderWindow& window);
         void drawNotification(sf::RenderWindow& window);
+        void drawTableFlash(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
         void rebuildTable(int row, const std::vector<RowTs>& rowSets);
@@ -193,7 +202,6 @@ class GamePanel : public Panel {
         bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
-    public:
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
 
         void ensureSpace(int col);
@@ -268,4 +276,20 @@ class GamePanel : public Panel {
         std::vector<int> gameMusicPlaylist;
         std::size_t currentGameMusicIndex = 0;
         void playCurrentGameMusic();
+
+        std::unordered_map<std::string, TilePos> computeTilePos();
+
+        bool suppressShockwave = false;
+        bool hadPreviousState = false;
+
+        struct TableFlash {
+            sf::Clock clock;
+            sf::Color color;
+            float duration = 0.5f;
+            float peakAlpha = 180.f;
+        };
+
+        std::optional<TableFlash> validationTableFlash;
+
+
 };
