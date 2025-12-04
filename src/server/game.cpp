@@ -373,14 +373,14 @@ void Game::endTurn(int playerId){
   }
 
   if (!currPlayer) {
-    lobby->broadcastServerMessage("Server error: current player not found");
+    lobby->broadcastServerMessage("Server error: current player not found", -1);
     return;
   }
 
 
   auto itOldRack = currSnap.playerRacksCopy.find(playerId);
   if (itOldRack == currSnap.playerRacksCopy.end()) {
-    lobby->broadcastServerMessage("Server error: no previous rack snapshot");
+    lobby->broadcastServerMessage("Server error: no previous rack snapshot", -1);
     return;
   }
 
@@ -411,7 +411,7 @@ void Game::endTurn(int playerId){
       newRackSet.begin(), newRackSet.end());
 
     if (rackHasMore) {
-      lobby->broadcastServerMessage("Illegal move: rack contains table tiles");
+      lobby->broadcastServerMessage("Illegal move: rack contains table tiles", playerId);
     } else if (!first_meld_done[playerId]) {
       // initial meld logic
       std::vector<rummikub::common::TableSet> newSets;
@@ -439,14 +439,14 @@ void Game::endTurn(int playerId){
       const bool tableValid = ruleEngine->validateTable(playerOrders, table, currSnap, playerId);
 
       if (!tableValid) {
-        lobby->broadcastServerMessage("Illegal move: table was modified");
+        lobby->broadcastServerMessage("Illegal move: table was modified", playerId);
       } else if (meldPoints < ruleEngine->getMinMeldPoints()) {
-        lobby->broadcastServerMessage("Meld invalid: needs at least 30 points");
+        lobby->broadcastServerMessage("Meld invalid: needs at least 30 points", playerId);
       } else {
         const bool meldValid = ruleEngine->validateMeld(playerOrders, table, currSnap, playerId);
 
         if (!meldValid) {
-          lobby->broadcastServerMessage("Meld invalid: table was modified");
+          lobby->broadcastServerMessage("Meld invalid: table was modified", playerId);
         } else {
           valid = true;
           first_meld_done[playerId] = true;
@@ -456,12 +456,12 @@ void Game::endTurn(int playerId){
       // normal turn logic
 
       if (!leastOne) {
-        lobby->broadcastServerMessage("Invalid move: must play at least one tile");
+        lobby->broadcastServerMessage("Invalid move: must play at least one tile", playerId);
       } else {
         const bool ok = ruleEngine->validateTable(playerOrders, table, currSnap, playerId);
 
         if (!ok) {
-          lobby->broadcastServerMessage("Invalid move: table is invalid");
+          lobby->broadcastServerMessage("Invalid move: table is invalid", playerId);
         } else {
           valid = true;
         }
@@ -472,11 +472,12 @@ void Game::endTurn(int playerId){
   // handle invalid
   if (!valid) {
     if (!timerEnded) {
+      lobby->broadcastValidation(playerId, false);
       return;
     }
 
     resetTable(playerId);
-    //drawTile(playerId);
+    drawTile(playerId);
     lobby->sendPrivateState(playerId);
     broadcastState_to_all_players();
     advance_to_next_player();
@@ -495,7 +496,7 @@ void Game::endTurn(int playerId){
 
   // player wins round logic
   if (rackSize == 0) {
-    lobby->broadcastServerMessage("Round finished! Player " + currPlayer->getPlayerName() + " won!");
+    lobby->broadcastServerMessage("Round finished! Player " + currPlayer->getPlayerName() + " won!", -1);
     lobby->applyRoundResult(playerId, playerOrders);
     lobby->setState(Lobby::State::WAITING);
 
@@ -503,6 +504,7 @@ void Game::endTurn(int playerId){
     return;
   }
 
+  lobby->broadcastValidation(playerId, true);
   advance_to_next_player();
 }
 

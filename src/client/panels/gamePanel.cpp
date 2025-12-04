@@ -352,12 +352,6 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
     }
 }
 
-struct TilePos {
-    int row;
-    int col;
-    rummikub::common::TileColor color;
-};
-
 std::unordered_map<std::string, TilePos> GamePanel::computeTilePos() {
     std::unordered_map<std::string, TilePos> result;
 
@@ -426,6 +420,29 @@ void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& new
     movingSprite.reset();
 }
 
+void GamePanel::triggerTableFlash(bool valid) {
+    TableFlash f;
+
+    int invalidSoundId = uiController.soundManager.getIdFromFilename("");
+    int validSoundId = uiController.soundManager.getIdFromFilename("");
+
+    if (valid) {
+        f.color = sf::Color::Green;
+        if (validSoundId >= 0) {
+            uiController.soundManager.play(validSoundId);
+        }
+    } else {
+        f.color = sf::Color::Red;
+        if (invalidSoundId >= 0) {
+            uiController.soundManager.play(invalidSoundId);
+        }
+    }
+
+    f.clock.restart();
+    validationTableFlash = f;
+}
+
+
 
 void GamePanel::tick() {
     if (pauseMenuOpen) {
@@ -449,6 +466,14 @@ void GamePanel::tick() {
             it = shockwaves.erase(it);
         } else {
             ++it;
+        }
+    }
+
+    // update table flash
+    if (validationTableFlash.has_value()) {
+        float t = validationTableFlash->clock.getElapsedTime().asSeconds();
+        if (t > validationTableFlash->duration) {
+            validationTableFlash.reset();
         }
     }
 
@@ -2232,6 +2257,40 @@ void GamePanel::drawNotification(sf::RenderWindow& window) {
     }
 }
 
+void GamePanel::drawTableFlash(sf::RenderWindow& window) {
+    if (!validationTableFlash.has_value()) return;
+
+    float t = validationTableFlash->clock.getElapsedTime().asSeconds();
+    float progress = std::clamp(t / validationTableFlash->duration, 0.f, 1.f);
+
+    float alphaFlash = validationTableFlash->peakAlpha * (1.f - progress);
+    if (alphaFlash <= 0.f) return;
+
+    auto alpha = static_cast<std::uint8_t>(std::round(alphaFlash));
+
+    sf::Color flashColor = validationTableFlash->color;
+    flashColor.a = alpha;
+
+    float horizontalPadding = slotPadding;
+    float verticalPadding   = slotPadding * ROW_DIST;
+
+    float innerOffX   = horizontalPadding * 0.5f;
+    float innerOffY   = verticalPadding * 0.5f;
+    float innerWidth  = std::max(1.f, slotWidth  - horizontalPadding);
+    float innerHeight = std::max(1.f, slotHeight - verticalPadding);
+
+    // Highlight ALL slots in the table grid
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            sf::FloatRect sb = slotBounds(r, c);
+
+            sf::RectangleShape rect({innerWidth, innerHeight});
+            rect.setPosition({sb.position.x + innerOffX, sb.position.y + innerOffY});
+            rect.setFillColor(flashColor);
+            window.draw(rect);
+        }
+    }
+}
 
 
 
@@ -2251,6 +2310,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawGrid(window);
 
     drawShockwave(window);
+
+    drawTableFlash(window);
 
     drawHighlight(window);
 
