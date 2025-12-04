@@ -1,0 +1,144 @@
+#include <gtest/gtest.h>
+#include "common/tile.h"
+#include <nlohmann/json.hpp>
+
+using namespace rummikub::common;
+
+// Test fixture for Tile tests
+class TileTest : public ::testing::Test {
+protected:
+    void SetUp() override {
+        // Common setup for all tests
+    }
+};
+
+// Test default constructor
+TEST_F(TileTest, DefaultConstructor) {
+    Tile tile;
+    EXPECT_EQ(tile.id, "");
+    EXPECT_EQ(tile.number, 0);
+    EXPECT_EQ(tile.color, TileColor::NONE);
+    EXPECT_FALSE(tile.isRack);
+    EXPECT_FALSE(tile.isJoker);
+    EXPECT_EQ(tile.specialType, SpecialType::NONE);
+    EXPECT_EQ(tile.value, 0);
+}
+
+// Test parameterized constructor
+TEST_F(TileTest, ParameterizedConstructor) {
+    Tile tile("R5", 5, TileColor::RED, true, false, SpecialType::NONE, 5);
+    
+    EXPECT_EQ(tile.id, "R5");
+    EXPECT_EQ(tile.number, 5);
+    EXPECT_EQ(tile.color, TileColor::RED);
+    EXPECT_TRUE(tile.isRack);
+    EXPECT_FALSE(tile.isJoker);
+    EXPECT_EQ(tile.specialType, SpecialType::NONE);
+    EXPECT_EQ(tile.value, 5);
+}
+
+// Test joker tile
+TEST_F(TileTest, JokerTile) {
+    Tile joker("joker_black", 0, TileColor::BLACK, false, true, SpecialType::NONE, 30);
+    
+    EXPECT_EQ(joker.id, "joker_black");
+    EXPECT_EQ(joker.number, 0);
+    EXPECT_TRUE(joker.isJoker);
+    EXPECT_EQ(joker.value, 30);
+}
+
+// Test JSON serialization
+TEST_F(TileTest, JsonSerialization) {
+    Tile original("B7", 7, TileColor::BLUE, false, false, SpecialType::NONE, 7);
+    
+    nlohmann::json j = original;
+    
+    EXPECT_EQ(j["id"], "B7");
+    EXPECT_EQ(j["number"], 7);
+    EXPECT_EQ(j["color"], "BLUE");
+    EXPECT_FALSE(j["isRack"]);
+    EXPECT_FALSE(j["isJoker"]);
+    EXPECT_EQ(j["specialType"], "NONE");
+    EXPECT_EQ(j["value"], 7);
+}
+
+// Test JSON deserialization
+TEST_F(TileTest, JsonDeserialization) {
+    nlohmann::json j = {
+        {"id", "Y10"},
+        {"number", 10},
+        {"color", "YELLOW"},
+        {"isRack", true},
+        {"isJoker", false},
+        {"specialType", "NONE"},
+        {"value", 10}
+    };
+    
+    Tile tile = j.get<Tile>();
+    
+    EXPECT_EQ(tile.id, "Y10");
+    EXPECT_EQ(tile.number, 10);
+    EXPECT_EQ(tile.color, TileColor::YELLOW);
+    EXPECT_TRUE(tile.isRack);
+    EXPECT_FALSE(tile.isJoker);
+    EXPECT_EQ(tile.value, 10);
+}
+
+// Test tile equality operator
+TEST_F(TileTest, EqualityOperator) {
+    Tile tile1("R5", 5, TileColor::RED);
+    Tile tile2("R5", 5, TileColor::RED);
+    Tile tile3("B5", 5, TileColor::BLUE);
+    
+    EXPECT_TRUE(tile1 == tile2);
+    EXPECT_FALSE(tile1 == tile3);
+}
+
+// Test tile comparison operator (for sorting)
+TEST_F(TileTest, ComparisonOperator) {
+    Tile tile1("R5", 5, TileColor::RED);
+    Tile tile2("B7", 7, TileColor::BLUE);
+    
+    EXPECT_TRUE(tile2 < tile1); // "B7" < "R5" lexicographically
+}
+
+// Test all tile colors
+TEST_F(TileTest, AllColors) {
+    Tile red("R1", 1, TileColor::RED);
+    Tile blue("B1", 1, TileColor::BLUE);
+    Tile yellow("Y1", 1, TileColor::YELLOW);
+    Tile black("K1", 1, TileColor::BLACK);
+    
+    EXPECT_EQ(red.color, TileColor::RED);
+    EXPECT_EQ(blue.color, TileColor::BLUE);
+    EXPECT_EQ(yellow.color, TileColor::YELLOW);
+    EXPECT_EQ(black.color, TileColor::BLACK);
+}
+
+// Test special tile types
+TEST_F(TileTest, SpecialTiles) {
+    Tile lock("LOCK1", 0, TileColor::NONE, false, false, SpecialType::LOCK, 15);
+    Tile bomb("BOMB1", 0, TileColor::NONE, false, false, SpecialType::BOMB, 15);
+    Tile poison("POISON1", 0, TileColor::NONE, false, false, SpecialType::POISON, 15);
+    
+    EXPECT_EQ(lock.specialType, SpecialType::LOCK);
+    EXPECT_EQ(bomb.specialType, SpecialType::BOMB);
+    EXPECT_EQ(poison.specialType, SpecialType::POISON);
+    EXPECT_EQ(lock.value, 15);
+}
+
+// Test round-trip JSON conversion
+TEST_F(TileTest, JsonRoundTrip) {
+    Tile original("joker_red", 0, TileColor::RED, true, true, SpecialType::NONE, 30);
+    
+    nlohmann::json j = original;
+    Tile restored = j.get<Tile>();
+    
+    EXPECT_EQ(original.id, restored.id);
+    EXPECT_EQ(original.number, restored.number);
+    EXPECT_EQ(original.color, restored.color);
+    EXPECT_EQ(original.isRack, restored.isRack);
+    EXPECT_EQ(original.isJoker, restored.isJoker);
+    EXPECT_EQ(original.specialType, restored.specialType);
+    EXPECT_EQ(original.value, restored.value);
+}

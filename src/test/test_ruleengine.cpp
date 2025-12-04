@@ -1,0 +1,357 @@
+#include <gtest/gtest.h>
+#include "server/ruleEngine.h"
+#include "common/tableSet.h"
+#include "common/tile.h"
+
+using namespace rummikub::common;
+
+class RuleEngineTest : public ::testing::Test {
+protected:
+    std::unique_ptr<RuleEngine> engine;
+    
+    void SetUp() override {
+        // Standard Rummikub rules: 30 points minimum meld
+        engine = std::make_unique<RuleEngine>(30, false);
+    }
+    
+    Tile createTile(const std::string& id, int number, TileColor color, bool isJoker = false) {
+        return Tile(id, number, color, false, isJoker, SpecialType::NONE, isJoker ? 30 : number);
+    }
+    
+    TableSet createSet(const std::string& id, const std::vector<Tile>& tiles, 
+                       TableSetType type = TableSetType::GROUP) {
+        return TableSet(id, tiles, 0, type, TableSetEffect::NONE);
+    }
+};
+
+// ============================================================================
+// RUN VALIDATION TESTS
+// ============================================================================
+
+TEST_F(RuleEngineTest, ValidRun_ThreeTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R3", 3, TileColor::RED),
+        createTile("R4", 4, TileColor::RED),
+        createTile("R5", 5, TileColor::RED)
+    };
+    
+    TableSet run = createSet("RUN1", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, ValidRun_LongSequence) {
+    std::vector<Tile> tiles = {
+        createTile("B7", 7, TileColor::BLUE),
+        createTile("B8", 8, TileColor::BLUE),
+        createTile("B9", 9, TileColor::BLUE),
+        createTile("B10", 10, TileColor::BLUE),
+        createTile("B11", 11, TileColor::BLUE)
+    };
+    
+    TableSet run = createSet("RUN2", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, ValidRun_WithJoker) {
+    std::vector<Tile> tiles = {
+        createTile("Y5", 5, TileColor::YELLOW),
+        createTile("joker", 0, TileColor::BLACK, true), // represents 6
+        createTile("Y7", 7, TileColor::YELLOW)
+    };
+    
+    TableSet run = createSet("RUN3", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, ValidRun_MultipleJokers) {
+    std::vector<Tile> tiles = {
+        createTile("K1", 1, TileColor::BLACK),
+        createTile("joker1", 0, TileColor::BLACK, true), // represents 2
+        createTile("joker2", 0, TileColor::RED, true),    // represents 3
+        createTile("K4", 4, TileColor::BLACK)
+    };
+    
+    TableSet run = createSet("RUN4", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, InvalidRun_TooFewTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R1", 1, TileColor::RED),
+        createTile("R2", 2, TileColor::RED)
+    };
+    
+    TableSet run = createSet("RUN5", tiles, TableSetType::RUN);
+    EXPECT_FALSE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, InvalidRun_TooManyTiles) {
+    std::vector<Tile> tiles;
+    for (int i = 1; i <= 14; ++i) {
+        tiles.push_back(createTile("R" + std::to_string(i), i, TileColor::RED));
+    }
+    
+    TableSet run = createSet("RUN6", tiles, TableSetType::RUN);
+    EXPECT_FALSE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, InvalidRun_NotConsecutive) {
+    std::vector<Tile> tiles = {
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("B6", 6, TileColor::BLUE),
+        createTile("B8", 8, TileColor::BLUE) // missing 7
+    };
+    
+    TableSet run = createSet("RUN7", tiles, TableSetType::RUN);
+    EXPECT_FALSE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, InvalidRun_MixedColors) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B6", 6, TileColor::BLUE),
+        createTile("R7", 7, TileColor::RED)
+    };
+    
+    TableSet run = createSet("RUN8", tiles, TableSetType::RUN);
+    EXPECT_FALSE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, InvalidRun_OnlyJokers) {
+    std::vector<Tile> tiles = {
+        createTile("joker1", 0, TileColor::BLACK, true),
+        createTile("joker2", 0, TileColor::RED, true),
+        createTile("joker3", 0, TileColor::BLACK, true)
+    };
+    
+    TableSet run = createSet("RUN9", tiles, TableSetType::RUN);
+    EXPECT_FALSE(engine->isValidRun(run));
+}
+
+// ============================================================================
+// GROUP VALIDATION TESTS
+// ============================================================================
+
+TEST_F(RuleEngineTest, ValidGroup_ThreeTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R7", 7, TileColor::RED),
+        createTile("B7", 7, TileColor::BLUE),
+        createTile("Y7", 7, TileColor::YELLOW)
+    };
+    
+    TableSet group = createSet("GROUP1", tiles, TableSetType::GROUP);
+    EXPECT_TRUE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, ValidGroup_FourTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R10", 10, TileColor::RED),
+        createTile("B10", 10, TileColor::BLUE),
+        createTile("Y10", 10, TileColor::YELLOW),
+        createTile("K10", 10, TileColor::BLACK)
+    };
+    
+    TableSet group = createSet("GROUP2", tiles, TableSetType::GROUP);
+    EXPECT_TRUE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, ValidGroup_WithJoker) {
+    std::vector<Tile> tiles = {
+        createTile("R13", 13, TileColor::RED),
+        createTile("B13", 13, TileColor::BLUE),
+        createTile("joker", 0, TileColor::BLACK, true)
+    };
+    
+    TableSet group = createSet("GROUP3", tiles, TableSetType::GROUP);
+    EXPECT_TRUE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_TooFewTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B5", 5, TileColor::BLUE)
+    };
+    
+    TableSet group = createSet("GROUP4", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_TooManyTiles) {
+    std::vector<Tile> tiles = {
+        createTile("R8", 8, TileColor::RED),
+        createTile("B8", 8, TileColor::BLUE),
+        createTile("Y8", 8, TileColor::YELLOW),
+        createTile("K8", 8, TileColor::BLACK),
+        createTile("R8_2", 8, TileColor::RED) // 5th tile
+    };
+    
+    TableSet group = createSet("GROUP5", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_DifferentNumbers) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B6", 6, TileColor::BLUE),
+        createTile("Y7", 7, TileColor::YELLOW)
+    };
+    
+    TableSet group = createSet("GROUP6", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_DuplicateColor) {
+    std::vector<Tile> tiles = {
+        createTile("R9_1", 9, TileColor::RED),
+        createTile("R9_2", 9, TileColor::RED),
+        createTile("B9", 9, TileColor::BLUE)
+    };
+    
+    TableSet group = createSet("GROUP7", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_OnlyOneNonJoker) {
+    std::vector<Tile> tiles = {
+        createTile("R11", 11, TileColor::RED),
+        createTile("joker1", 0, TileColor::BLACK, true),
+        createTile("joker2", 0, TileColor::RED, true)
+    };
+    
+    TableSet group = createSet("GROUP8", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+TEST_F(RuleEngineTest, InvalidGroup_OnlyJokers) {
+    std::vector<Tile> tiles = {
+        createTile("joker1", 0, TileColor::BLACK, true),
+        createTile("joker2", 0, TileColor::RED, true),
+        createTile("joker3", 0, TileColor::BLACK, true)
+    };
+    
+    TableSet group = createSet("GROUP9", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(group));
+}
+
+// ============================================================================
+// SET POINTS CALCULATION TESTS
+// ============================================================================
+/*
+TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
+    std::vector<Tile> tiles = {
+        createTile("R7", 7, TileColor::RED),
+        createTile("B7", 7, TileColor::BLUE),
+        createTile("Y7", 7, TileColor::YELLOW)
+    };
+    
+    TableSet group = createSet("GROUP_PTS1", tiles, TableSetType::GROUP);
+    EXPECT_EQ(engine->calculateSetPoints(group), 21); // 7 * 3
+}
+
+TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("R6", 6, TileColor::RED),
+        createTile("R7", 7, TileColor::RED)
+    };
+    
+    TableSet run = createSet("RUN_PTS1", tiles, TableSetType::RUN);
+    EXPECT_EQ(engine->calculateSetPoints(run), 18); // 5 + 6 + 7
+}
+
+TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
+    std::vector<Tile> tiles = {
+        createTile("B1", 1, TileColor::BLUE),
+        createTile("B2", 2, TileColor::BLUE),
+        createTile("B3", 3, TileColor::BLUE),
+        createTile("B4", 4, TileColor::BLUE),
+        createTile("B5", 5, TileColor::BLUE)
+    };
+    
+    TableSet run = createSet("RUN_PTS2", tiles, TableSetType::RUN);
+    EXPECT_EQ(engine->calculateSetPoints(run), 15); // 1+2+3+4+5
+}
+
+TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
+    std::vector<Tile> tiles = {
+        createTile("R13", 13, TileColor::RED),
+        createTile("B13", 13, TileColor::BLUE),
+        createTile("Y13", 13, TileColor::YELLOW),
+        createTile("K13", 13, TileColor::BLACK)
+    };
+    
+    TableSet group = createSet("GROUP_PTS2", tiles, TableSetType::GROUP);
+    EXPECT_EQ(engine->calculateSetPoints(group), 52); // 13 * 4
+}
+*/
+// ============================================================================
+// MINIMUM MELD TESTS
+// ============================================================================
+/*
+TEST_F(RuleEngineTest, MinMeldPoints_Standard) {
+    EXPECT_EQ(engine->getMinMeldPoints(), 30);
+}
+*/
+/*
+TEST_F(RuleEngineTest, MinMeldPoints_Custom) {
+    RuleEngine customEngine(50, false);
+    EXPECT_EQ(customEngine.getinMeldPoints(), 50);
+}
+*/
+// ============================================================================
+// EXTREME MODE TESTS
+// ============================================================================
+
+TEST_F(RuleEngineTest, ExtremeMode_Disabled) {
+    RuleEngine normalEngine(30, false);
+    // Extreme mode tests would go here once implemented
+}
+
+TEST_F(RuleEngineTest, ExtremeMode_Enabled) {
+    RuleEngine extremeEngine(30, true);
+    // Extreme mode tests would go here once implemented
+}
+
+// ============================================================================
+// EDGE CASES
+// ============================================================================
+
+TEST_F(RuleEngineTest, EdgeCase_MinimumRun) {
+    std::vector<Tile> tiles = {
+        createTile("R1", 1, TileColor::RED),
+        createTile("R2", 2, TileColor::RED),
+        createTile("R3", 3, TileColor::RED)
+    };
+    
+    TableSet run = createSet("EDGE_RUN1", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, EdgeCase_MaximumRun) {
+    std::vector<Tile> tiles;
+    for (int i = 1; i <= 13; ++i) {
+        tiles.push_back(createTile("Y" + std::to_string(i), i, TileColor::YELLOW));
+    }
+    
+    TableSet run = createSet("EDGE_RUN2", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, EdgeCase_HighNumbers) {
+    std::vector<Tile> tiles = {
+        createTile("K11", 11, TileColor::BLACK),
+        createTile("K12", 12, TileColor::BLACK),
+        createTile("K13", 13, TileColor::BLACK)
+    };
+    
+    TableSet run = createSet("EDGE_RUN3", tiles, TableSetType::RUN);
+    EXPECT_TRUE(engine->isValidRun(run));
+}
+
+TEST_F(RuleEngineTest, EdgeCase_EmptySet) {
+    std::vector<Tile> tiles;
+    
+    TableSet empty = createSet("EMPTY", tiles, TableSetType::GROUP);
+    EXPECT_FALSE(engine->isValidGroup(empty));
+    EXPECT_FALSE(engine->isValidRun(empty));
+}
