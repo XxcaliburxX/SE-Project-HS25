@@ -287,6 +287,17 @@ TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
     EXPECT_EQ(engine->getSetPoints(run), 15); // 1+2+3+4+5
 }
 
+TEST_F(RuleEngineTest, CalculateSetPoints_RunWithJoker) {
+    std::vector<Tile> tiles = {
+        createTile("Y9", 9, TileColor::YELLOW),
+        createTile("joker", 0, TileColor::BLACK, false, true), // represents 10
+        createTile("Y11", 11, TileColor::YELLOW)
+    };
+    
+    TableSet run = createSet("RUN_PTS3", tiles, TableSetType::RUN);
+    EXPECT_EQ(engine->getSetPoints(run), 30); // 9 + 10 + 11
+}
+
 TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
     std::vector<Tile> tiles = {
         createTile("R13", 13, TileColor::RED),
