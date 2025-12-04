@@ -21,6 +21,8 @@
 /* Initial version of game panel for testing tile movement and grid system
  */
 
+struct TilePos;
+
 class GamePanel : public Panel {
     public:
         explicit GamePanel(UiController& uiController);
@@ -193,7 +195,6 @@ class GamePanel : public Panel {
         bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
-    public:
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
 
         void ensureSpace(int col);
@@ -268,4 +269,9 @@ class GamePanel : public Panel {
         std::vector<int> gameMusicPlaylist;
         std::size_t currentGameMusicIndex = 0;
         void playCurrentGameMusic();
+
+        std::unordered_map<std::string, TilePos> computeTilePos();
+
+        bool suppressShockwave = false;
+        bool hadPreviousState = false;
 };
