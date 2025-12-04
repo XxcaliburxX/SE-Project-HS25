@@ -201,17 +201,28 @@ void MessageHandler::handleMessages() {
                 errorMsg.payload["text"] = "Server error: LobbyManager not available";
                 sendToClients(errorMsg, std::vector<int>{msg.sender});
             } else {
-                std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword);
-                std::cout << "MessageHandler: created lobby " << lobbyId << " for player " << msg.sender << std::endl;
+                int currentActive = lobbyManager->getActiveLobbies();
 
-                Message infoMsg;
-                infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
-                infoMsg.payload = nlohmann::json::object();
-                infoMsg.payload["playerId"] = msg.sender;
-                infoMsg.payload["playerName"] = username;
-                infoMsg.payload["lobbyId"] = lobbyId;
+                // we allow max 4 active lobbies
+                if (currentActive >= 4) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Maximum active lobbies reached";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword);
+                    std::cout << "MessageHandler: created lobby " << lobbyId << " for player " << msg.sender << std::endl;
 
-                sendToClients(infoMsg, std::vector<int>{msg.sender});
+                    Message infoMsg;
+                    infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
+                    infoMsg.payload = nlohmann::json::object();
+                    infoMsg.payload["playerId"] = msg.sender;
+                    infoMsg.payload["playerName"] = username;
+                    infoMsg.payload["lobbyId"] = lobbyId;
+
+                    sendToClients(infoMsg, std::vector<int>{msg.sender});
+                }
             }
 
         } else if(msg.type == rummikub::common::MessageType::GETLOBBIESREQUEST) {
