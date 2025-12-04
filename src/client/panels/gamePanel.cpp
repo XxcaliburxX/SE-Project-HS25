@@ -798,7 +798,7 @@ void GamePanel::appendChatMessage(const std::string& sender, const std::string& 
 
     if (!chatOpen && !self) {
         chatHasUnread = true;
-        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("notificationSound.mp3"));
 
         //uiController.setNotificationColor(sf::Color::Magenta);
         //uiController.displayNotification("You have new messages");
