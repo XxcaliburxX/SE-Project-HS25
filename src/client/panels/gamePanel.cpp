@@ -802,7 +802,7 @@ void GamePanel::onResetTable() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Blue);
+            uiController.setNotificationColor(sf::Color::Magenta);
             uiController.displayNotification("Skill issue... Table reset!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
