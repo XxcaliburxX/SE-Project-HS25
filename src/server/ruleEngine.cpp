@@ -330,7 +330,7 @@ void RuleEngine::applySpecialTileRules() {
 * @return Points of the given set.
 */
 int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const {
-
+/*
     bool is_group = true;
     int number = -1;
     for(const Tile& tile : set.tiles){
@@ -343,10 +343,10 @@ int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const 
             }
         }
     }
-
-    if(is_group){
+*/
+    if(set.type == rummikub::common::TableSetType::GROUP){
         //all tiles have same number
-        return number * set.tiles.size();
+        return set.tiles[0].value * set.tiles.size();
     }else{//is run
         int first_number = -1;
         for(int i=0;i<set.tiles.size();i++){
