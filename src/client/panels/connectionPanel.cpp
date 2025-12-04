@@ -36,7 +36,7 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
                 if (nc->isConnected()) {
 
                     // FOR NOW: send own leave lobby and disconnect from server when leaving connection panel
-                    Message msg;
+                    /*Message msg;
                     msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
                     nlohmann::json payload;
                     payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
@@ -54,7 +54,7 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
                     } catch (const std::exception& e) {
                         uiController.setNotificationColor(sf::Color::Red);
                         uiController.displayNotification(std::string("Send failed: ") + e.what());
-                    }
+                    }*/
 
                     nc->disconnectServer();
                     uiController.setNotificationColor(sf::Color::Red);
@@ -77,9 +77,15 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
 /// @brief Called when entering the connection panel.
 void ConnectionPanel::on_enter() {
-    uiController.soundManager.stopAllMusic();
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+
+    if (uiController.inLobby) {
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.inLobby = false;
+    } else {
+        uiController.soundManager.stopAllMusic();
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+    }
 }
 
 /// @brief Called when exiting the connection panel.

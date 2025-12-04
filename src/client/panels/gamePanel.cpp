@@ -120,6 +120,7 @@ void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.inGame = true;
 
     lowTimerMusicId = uiController.soundManager.getIdFromFilename("timer_beep.mp3");
     animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
@@ -352,13 +353,63 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
     }
 }
 
+std::unordered_map<std::string, TilePos> GamePanel::computeTilePos() {
+    std::unordered_map<std::string, TilePos> result;
+
+    for (int r = 0; r < rows; r++) {
+        std::vector<RowTs> rowSets = buildRowTs(r);
+
+        for (const auto& rs : rowSets) {
+            for (std::size_t i = 0; i < rs.tiles.size(); i++) {
+                const auto& t = rs.tiles[i];
+                int c = rs.startCol + static_cast<int>(i);
+
+                result[t.id] = TilePos{r, c, t.color};
+            }
+        }
+    }
+
+    return result;
+}
+
 void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
+    const std::vector<rummikub::common::TableSet> oldTable = tableSets;
+    const bool hadTiles = !oldTable.empty();
+
+    std::unordered_map<std::string, TilePos> oldPositions;
+    if (hadTiles) {
+        auto temp = tableSets;
+        tableSets   = oldTable;
+        oldPositions = computeTilePos();
+        tableSets   = temp;
+    }
+
+
     tableSets = newTable;
 
     int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
 
     ensureSpace(maxCols - 1);
     shrinkSpace();
+
+    std::unordered_map<std::string, TilePos> newPositions = computeTilePos();
+
+    bool shouldDisplay = hadPreviousState && !suppressShockwave;
+    suppressShockwave = false;
+    hadPreviousState = true;
+
+    if (shouldDisplay) {
+        for (const auto& [id, newPos] : newPositions) {
+            auto it = oldPositions.find(id);
+            bool isNewTile = it == oldPositions.end();
+            bool moved     = !isNewTile && (it->second.row != newPos.row || it->second.col != newPos.col);
+
+            if (isNewTile || moved) {
+                createShockwave(newPos.row, newPos.col, newPos.color);
+                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("impactsound.mp3"));
+            }
+        }
+    }
 
     moving = false;
     movingFromTable = false;
@@ -369,6 +420,29 @@ void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& new
     movingPrevRackCol = -1;
     movingSprite.reset();
 }
+
+void GamePanel::triggerTableFlash(bool valid) {
+    TableFlash f;
+
+    int invalidSoundId = uiController.soundManager.getIdFromFilename("invalidSound.mp3");
+    int validSoundId = uiController.soundManager.getIdFromFilename("validSound.mp3");
+
+    if (valid) {
+        f.color = sf::Color::Green;
+        if (validSoundId >= 0) {
+            uiController.soundManager.play(validSoundId);
+        }
+    } else {
+        f.color = sf::Color::Red;
+        if (invalidSoundId >= 0) {
+            uiController.soundManager.play(invalidSoundId);
+        }
+    }
+
+    f.clock.restart();
+    validationTableFlash = f;
+}
+
 
 
 void GamePanel::tick() {
@@ -393,6 +467,14 @@ void GamePanel::tick() {
             it = shockwaves.erase(it);
         } else {
             ++it;
+        }
+    }
+
+    // update table flash
+    if (validationTableFlash.has_value()) {
+        float t = validationTableFlash->clock.getElapsedTime().asSeconds();
+        if (t > validationTableFlash->duration) {
+            validationTableFlash.reset();
         }
     }
 
@@ -716,7 +798,7 @@ void GamePanel::appendChatMessage(const std::string& sender, const std::string& 
 
     if (!chatOpen && !self) {
         chatHasUnread = true;
-        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("notificationSound.mp3"));
 
         //uiController.setNotificationColor(sf::Color::Magenta);
         //uiController.displayNotification("You have new messages");
@@ -802,7 +884,7 @@ void GamePanel::onResetTable() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Blue);
+            uiController.setNotificationColor(sf::Color::Magenta);
             uiController.displayNotification("Skill issue... Table reset!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
@@ -844,8 +926,6 @@ void GamePanel::onTimerEnded() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            //uiController.setNotificationColor(sf::Color::Yellow);
-            //uiController.displayNotification("Timer ended!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to send end of timer");
@@ -858,8 +938,6 @@ void GamePanel::onTimerEnded() {
 
 void GamePanel::sendTableState() {
     if (!isPlayerTurn()) {
-        //uiController.setNotificationColor(sf::Color::Red);
-        //uiController.displayNotification("Not your turn dumbass");
         return;
     }
 
@@ -907,6 +985,7 @@ void GamePanel::sendTableState() {
         if (success) {
             //uiController.setNotificationColor(sf::Color::Yellow);
             //uiController.displayNotification("Sent table state");
+            suppressShockwave = true;
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to send table state");
@@ -2177,6 +2256,40 @@ void GamePanel::drawNotification(sf::RenderWindow& window) {
     }
 }
 
+void GamePanel::drawTableFlash(sf::RenderWindow& window) {
+    if (!validationTableFlash.has_value()) return;
+
+    float t = validationTableFlash->clock.getElapsedTime().asSeconds();
+    float progress = std::clamp(t / validationTableFlash->duration, 0.f, 1.f);
+
+    float alphaFlash = validationTableFlash->peakAlpha * (1.f - progress);
+    if (alphaFlash <= 0.f) return;
+
+    auto alpha = static_cast<std::uint8_t>(std::round(alphaFlash));
+
+    sf::Color flashColor = validationTableFlash->color;
+    flashColor.a = alpha;
+
+    float horizontalPadding = slotPadding;
+    float verticalPadding   = slotPadding * ROW_DIST;
+
+    float innerOffX   = horizontalPadding * 0.5f;
+    float innerOffY   = verticalPadding * 0.5f;
+    float innerWidth  = std::max(1.f, slotWidth  - horizontalPadding);
+    float innerHeight = std::max(1.f, slotHeight - verticalPadding);
+
+    // Highlight ALL slots in the table grid
+    for (int r = 0; r < rows; r++) {
+        for (int c = 0; c < cols; c++) {
+            sf::FloatRect sb = slotBounds(r, c);
+
+            sf::RectangleShape rect({innerWidth, innerHeight});
+            rect.setPosition({sb.position.x + innerOffX, sb.position.y + innerOffY});
+            rect.setFillColor(flashColor);
+            window.draw(rect);
+        }
+    }
+}
 
 
 
@@ -2196,6 +2309,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawGrid(window);
 
     drawShockwave(window);
+
+    drawTableFlash(window);
 
     drawHighlight(window);
 

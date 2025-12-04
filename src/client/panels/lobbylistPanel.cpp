@@ -88,7 +88,8 @@ void LobbylistPanel::tick() {
 }
 
 void LobbylistPanel::on_enter() {
-   // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.inLobby = true;
 }
 
 void LobbylistPanel::on_exit() {

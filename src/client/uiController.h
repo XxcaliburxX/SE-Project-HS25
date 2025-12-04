@@ -34,6 +34,8 @@ class UiController{
         FontManager fontManager;
 
         bool inSettings = false;
+        bool inLobby = false;
+        bool inGame = false;
 
         // main ui loop, runs until window is closed
         void loop();

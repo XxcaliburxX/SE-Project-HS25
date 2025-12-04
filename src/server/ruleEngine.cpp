@@ -193,55 +193,59 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
 * A valid run consists of at least three consecutive tiles of the same color.
 */
 bool RuleEngine::isValidRun(const rummikub::common::TableSet& set) const {
-    // Assuming rummikub::common::TableSet has tiles() method
     std::vector<rummikub::common::Tile> tiles = set.tiles;
-    
+
     if (tiles.size() < 3 || tiles.size() > 13) {
         return false;
     }
 
-    // All tiles must be same color (assuming color is stored as member variable)
-    rummikub::common::TileColor color = tiles[0].color;
-    for(const auto& tile : tiles) {
-        if (tile.color != color || tile.isJoker) {
-            // Skip jokers in color check, handle them separately
-            if (!tile.isJoker) {
-                if (tile.color != color) {
-                    return false;
-                }
-            }
-        }
-    }
-
-
-    // // Sort by number and check consecutive (handle jokers)
-    // std::sort(tiles.begin(), tiles.end(), 
-    //     [](const auto& a, const auto& b) { 
-    //         // Put jokers at the end for now, handle them in validation
-    //         if (a.isJoker && !b.isJoker) return false;
-    //         if (!a.isJoker && b.isJoker) return true;
-    //         return a.number < b.number; 
-    //     });
-
-    int expectedNumber = -1;
-    for(int i=0;i<tiles.size();i++){
-        if(!tiles[i].isJoker){
-            expectedNumber = tiles[i].number - i;
+    std::optional<rummikub::common::TileColor> baseColor;
+    for (const auto& tile : tiles) {
+        if (!tile.isJoker) {
+            baseColor = tile.color;
             break;
         }
     }
 
-    if(expectedNumber == -1){//all jokers
+    if (!baseColor.has_value()) {
         return false;
     }
 
-    for(size_t i = 0; i < tiles.size(); ++i) {
+    for (const auto& tile : tiles) {
+        if (!tile.isJoker && tile.color != *baseColor) {
+            return false;
+        }
+    }
+
+    int startNumber = -1;
+    for (std::size_t i = 0; i < tiles.size(); i++) {
         if (!tiles[i].isJoker) {
-            if (tiles[i].number != expectedNumber) {
+            startNumber = tiles[i].number - static_cast<int>(i);
+            break;
+        }
+    }
+
+    if (startNumber == -1) {
+        return false;
+    }
+
+    if (startNumber < 1) {
+        return false;
+    }
+
+    int endNumber = startNumber + static_cast<int>(tiles.size()) - 1;
+    if (endNumber > 13) {
+        return false;
+    }
+
+    int expected = startNumber;
+    for (std::size_t i = 0; i < tiles.size(); i++) {
+        if (!tiles[i].isJoker) {
+            if (tiles[i].number != expected) {
                 return false;
             }
         }
-        expectedNumber++;
+        expected++;
     }
 
     return true;

@@ -120,9 +120,17 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
 
 void LobbyPanel::on_enter() {
-    uiController.soundManager.stopAllMusic();
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+
+    if (uiController.inGame) {
+        uiController.soundManager.stopAllMusic();
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+        uiController.inLobby = true;
+        uiController.inGame = false;
+    } else {
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.inLobby = true;
+    }
     
     lobbyId = uiController.getClientApp()->getLocalLobbyId();
     lobbyName = uiController.getClientApp()->getLocalLobbyName();
@@ -445,7 +453,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             hostBadge.setFillColor(sf::Color(200, 100, 255));
             hostBadge.setOutlineColor(sf::Color::Black);
             hostBadge.setOutlineThickness(1.f);
-            hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 250,
+            hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 590,
                                               itemRect.position.y + 24));
             window.draw(hostBadge);
 
@@ -456,7 +464,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             sf::FloatRect hostLabelBounds = hostLabel.getLocalBounds();
             hostLabel.setOrigin({hostLabelBounds.position.x + hostLabelBounds.size.x / 2.f,
                                 hostLabelBounds.position.y + hostLabelBounds.size.y / 2.f});
-            hostLabel.setPosition(sf::Vector2f(itemRect.position.x + 262,
+            hostLabel.setPosition(sf::Vector2f(itemRect.position.x + 602,
                                              itemRect.position.y + 36));
             window.draw(hostLabel);
         }
@@ -492,8 +500,8 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         readyIndicator.setOutlineThickness(1.f);
         // Position so that the circle stays centered while scaling
         readyIndicator.setPosition(sf::Vector2f(
-            readyIndicatorX - baseRadius * (scale - 1.f),
-            readyIndicatorY - baseRadius * (scale - 1.f)
+            readyIndicatorX - baseRadius * (scale - 1.f) + 40.f,
+            readyIndicatorY - baseRadius * (scale - 1.f) - 1.8f
         ));
 
         window.draw(readyIndicator);
