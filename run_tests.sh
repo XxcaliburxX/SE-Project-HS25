@@ -34,9 +34,43 @@ echo ""
 echo "=========================================="
 echo "Running Tests"
 echo "=========================================="
-./rummikub_tests_exec
+./rummikub_tests_exec | tee test_results.txt
 
+# Calculate test statistics
 echo ""
 echo "=========================================="
-echo "All tests completed!"
+echo "Test Statistics"
+echo "=========================================="
+
+awk '
+/^\[==========\] Running [0-9]+ tests/ { 
+    match($0, /Running ([0-9]+) tests/, arr)
+    total = arr[1]
+}
+/^\[  PASSED  \] ([0-9]+) tests/ { 
+    match($0, /PASSED  \] ([0-9]+)/, arr)
+    passed = arr[1]
+}
+/^\[  FAILED  \] ([0-9]+) tests/ { 
+    match($0, /FAILED  \] ([0-9]+)/, arr)
+    failed = arr[1]
+}
+END {
+    if (total > 0) {
+        if (failed == "") failed = 0
+        if (passed == "") passed = total
+        percentage = (passed / total) * 100
+        printf "Total Tests:  %d\n", total
+        printf "Passed:       %d\n", passed
+        printf "Failed:       %d\n", failed
+        printf "Success Rate: %.2f%%\n", percentage
+        
+        if (percentage == 100) {
+            printf "\n✓ All tests passed!\n"
+        } else {
+            printf "\n✗ Some tests failed.\n"
+        }
+    }
+}' test_results.txt
+
 echo "=========================================="
