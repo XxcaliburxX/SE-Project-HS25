@@ -2,6 +2,8 @@
 #include "server/ruleEngine.h"
 #include "common/tableSet.h"
 #include "common/tile.h"
+#include <nlohmann/json.hpp>
+#include "server/lobby.h"
 
 using namespace rummikub::common;
 
@@ -236,7 +238,7 @@ TEST_F(RuleEngineTest, InvalidGroup_OnlyJokers) {
 // ============================================================================
 // SET POINTS CALCULATION TESTS
 // ============================================================================
-/*
+
 TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
     std::vector<Tile> tiles = {
         createTile("R7", 7, TileColor::RED),
@@ -245,7 +247,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
     };
     
     TableSet group = createSet("GROUP_PTS1", tiles, TableSetType::GROUP);
-    EXPECT_EQ(engine->calculateSetPoints(group), 21); // 7 * 3
+    EXPECT_EQ(engine->getSetPoints(group), 21); // 7 * 3
 }
 
 TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
@@ -256,7 +258,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
     };
     
     TableSet run = createSet("RUN_PTS1", tiles, TableSetType::RUN);
-    EXPECT_EQ(engine->calculateSetPoints(run), 18); // 5 + 6 + 7
+    EXPECT_EQ(engine->getSetPoints(run), 18); // 5 + 6 + 7
 }
 
 TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
@@ -269,7 +271,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
     };
     
     TableSet run = createSet("RUN_PTS2", tiles, TableSetType::RUN);
-    EXPECT_EQ(engine->calculateSetPoints(run), 15); // 1+2+3+4+5
+    EXPECT_EQ(engine->getSetPoints(run), 15); // 1+2+3+4+5
 }
 
 TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
@@ -281,23 +283,22 @@ TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
     };
     
     TableSet group = createSet("GROUP_PTS2", tiles, TableSetType::GROUP);
-    EXPECT_EQ(engine->calculateSetPoints(group), 52); // 13 * 4
+    EXPECT_EQ(engine->getSetPoints(group), 52); // 13 * 4
 }
-*/
+
 // ============================================================================
 // MINIMUM MELD TESTS
 // ============================================================================
-/*
+
 TEST_F(RuleEngineTest, MinMeldPoints_Standard) {
     EXPECT_EQ(engine->getMinMeldPoints(), 30);
 }
-*/
-/*
+
 TEST_F(RuleEngineTest, MinMeldPoints_Custom) {
     RuleEngine customEngine(50, false);
-    EXPECT_EQ(customEngine.getinMeldPoints(), 50);
+    EXPECT_EQ(customEngine.getMinMeldPoints(), 50);
 }
-*/
+
 // ============================================================================
 // EXTREME MODE TESTS
 // ============================================================================
