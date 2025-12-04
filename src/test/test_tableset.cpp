@@ -1,0 +1,244 @@
+#include <gtest/gtest.h>
+#include "common/tableSet.h"
+#include "common/tile.h"
+#include <nlohmann/json.hpp>
+
+using namespace rummikub::common;
+
+class TableSetTest : public ::testing::Test {
+protected:
+    Tile createTile(const std::string& id, int number, TileColor color, bool isJoker = false) {
+        return Tile(id, number, color, false, isJoker, SpecialType::NONE, isJoker ? 30 : number);
+    }
+};
+
+// Test default constructor
+TEST_F(TableSetTest, DefaultConstructor) {
+    TableSet set;
+    
+    EXPECT_EQ(set.id, "");
+    EXPECT_TRUE(set.tiles.empty());
+    EXPECT_EQ(set.position, 0);
+    EXPECT_EQ(set.type, TableSetType::GROUP);
+    EXPECT_EQ(set.effect, TableSetEffect::NONE);
+    EXPECT_EQ(set.size(), 0);
+}
+
+// Test parameterized constructor
+TEST_F(TableSetTest, ParameterizedConstructor) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("Y5", 5, TileColor::YELLOW)
+    };
+    
+    TableSet set("SET1", tiles, 100, TableSetType::GROUP, TableSetEffect::NONE);
+    
+    EXPECT_EQ(set.id, "SET1");
+    EXPECT_EQ(set.tiles.size(), 3);
+    EXPECT_EQ(set.position, 100);
+    EXPECT_EQ(set.type, TableSetType::GROUP);
+    EXPECT_EQ(set.effect, TableSetEffect::NONE);
+    EXPECT_EQ(set.size(), 3);
+}
+
+// Test group of same number, different colors
+TEST_F(TableSetTest, ValidGroup) {
+    std::vector<Tile> tiles = {
+        createTile("R7", 7, TileColor::RED),
+        createTile("B7", 7, TileColor::BLUE),
+        createTile("K7", 7, TileColor::BLACK)
+    };
+    
+    TableSet group("GROUP1", tiles, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    
+    EXPECT_EQ(group.type, TableSetType::GROUP);
+    EXPECT_EQ(group.size(), 3);
+    
+    // All tiles should have same number
+    for (const auto& tile : group.tiles) {
+        EXPECT_EQ(tile.number, 7);
+    }
+}
+
+// Test run of consecutive numbers, same color
+TEST_F(TableSetTest, ValidRun) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("R6", 6, TileColor::RED),
+        createTile("R7", 7, TileColor::RED),
+        createTile("R8", 8, TileColor::RED)
+    };
+    
+    TableSet run("RUN1", tiles, 200, TableSetType::RUN, TableSetEffect::NONE);
+    
+    EXPECT_EQ(run.type, TableSetType::RUN);
+    EXPECT_EQ(run.size(), 4);
+    EXPECT_EQ(run.position, 200);
+    
+    // All tiles should have same color
+    for (const auto& tile : run.tiles) {
+        EXPECT_EQ(tile.color, TileColor::RED);
+    }
+}
+
+// Test group with joker
+TEST_F(TableSetTest, GroupWithJoker) {
+    std::vector<Tile> tiles = {
+        createTile("R10", 10, TileColor::RED),
+        createTile("B10", 10, TileColor::BLUE),
+        createTile("joker_black", 0, TileColor::BLACK, true)
+    };
+    
+    TableSet group("GROUP_JOKER", tiles, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    
+    EXPECT_EQ(group.size(), 3);
+    EXPECT_TRUE(group.tiles[2].isJoker);
+}
+
+// Test run with joker
+TEST_F(TableSetTest, RunWithJoker) {
+    std::vector<Tile> tiles = {
+        createTile("B3", 3, TileColor::BLUE),
+        createTile("joker_red", 0, TileColor::RED, true),
+        createTile("B5", 5, TileColor::BLUE)
+    };
+    
+    TableSet run("RUN_JOKER", tiles, 0, TableSetType::RUN, TableSetEffect::NONE);
+    
+    EXPECT_EQ(run.size(), 3);
+    EXPECT_TRUE(run.tiles[1].isJoker);
+}
+
+// Test JSON serialization
+TEST_F(TableSetTest, JsonSerialization) {
+    std::vector<Tile> tiles = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("R6", 6, TileColor::RED),
+        createTile("R7", 7, TileColor::RED)
+    };
+    
+    TableSet original("RUN123", tiles, 300, TableSetType::RUN, TableSetEffect::LOCKED);
+    
+    nlohmann::json j = original;
+    
+    EXPECT_EQ(j["id"], "RUN123");
+    EXPECT_EQ(j["position"], 300);
+    EXPECT_EQ(j["type"], "RUN");
+    EXPECT_EQ(j["effect"], "LOCKED");
+    EXPECT_EQ(j["tiles"].size(), 3);
+}
+
+// Test JSON deserialization
+TEST_F(TableSetTest, JsonDeserialization) {
+    nlohmann::json j = {
+        {"id", "GROUP456"},
+        {"tiles", nlohmann::json::array({
+            {{"id", "R8"}, {"number", 8}, {"color", "RED"}, {"isRack", false}, 
+             {"isJoker", false}, {"specialType", "NONE"}, {"value", 8}},
+            {{"id", "B8"}, {"number", 8}, {"color", "BLUE"}, {"isRack", false}, 
+             {"isJoker", false}, {"specialType", "NONE"}, {"value", 8}},
+            {{"id", "Y8"}, {"number", 8}, {"color", "YELLOW"}, {"isRack", false}, 
+             {"isJoker", false}, {"specialType", "NONE"}, {"value", 8}}
+        })},
+        {"position", 500},
+        {"type", "GROUP"},
+        {"effect", "POISONED"}
+    };
+    
+    TableSet set = j.get<TableSet>();
+    
+    EXPECT_EQ(set.id, "GROUP456");
+    EXPECT_EQ(set.size(), 3);
+    EXPECT_EQ(set.position, 500);
+    EXPECT_EQ(set.type, TableSetType::GROUP);
+    EXPECT_EQ(set.effect, TableSetEffect::POISONED);
+}
+
+// Test has_same_tiles function
+TEST_F(TableSetTest, HasSameTiles) {
+    std::vector<Tile> tiles1 = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("Y5", 5, TileColor::YELLOW)
+    };
+    
+    std::vector<Tile> tiles2 = {
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("Y5", 5, TileColor::YELLOW),
+        createTile("R5", 5, TileColor::RED)
+    };
+    
+    std::vector<Tile> tiles3 = {
+        createTile("R5", 5, TileColor::RED),
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("K5", 5, TileColor::BLACK)
+    };
+    
+    TableSet set1("SET1", tiles1, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    TableSet set2("SET2", tiles2, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    TableSet set3("SET3", tiles3, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    
+    EXPECT_TRUE(has_same_tiles(set1, set2));  // Same tiles, different order
+    EXPECT_FALSE(has_same_tiles(set1, set3)); // Different tiles
+}
+
+// Test special effects
+TEST_F(TableSetTest, SpecialEffects) {
+    std::vector<Tile> tiles = {
+        createTile("R1", 1, TileColor::RED),
+        createTile("R2", 2, TileColor::RED),
+        createTile("R3", 3, TileColor::RED)
+    };
+    
+    TableSet locked("LOCKED", tiles, 0, TableSetType::RUN, TableSetEffect::LOCKED);
+    TableSet poisoned("POISONED", tiles, 0, TableSetType::RUN, TableSetEffect::POISONED);
+    TableSet normal("NORMAL", tiles, 0, TableSetType::RUN, TableSetEffect::NONE);
+    
+    EXPECT_EQ(locked.effect, TableSetEffect::LOCKED);
+    EXPECT_EQ(poisoned.effect, TableSetEffect::POISONED);
+    EXPECT_EQ(normal.effect, TableSetEffect::NONE);
+}
+
+// Test empty set
+TEST_F(TableSetTest, EmptySet) {
+    std::vector<Tile> tiles;
+    TableSet empty("EMPTY", tiles, 0, TableSetType::GROUP, TableSetEffect::NONE);
+    
+    EXPECT_EQ(empty.size(), 0);
+    EXPECT_TRUE(empty.tiles.empty());
+}
+
+// Test large run
+TEST_F(TableSetTest, LargeRun) {
+    std::vector<Tile> tiles;
+    for (int i = 1; i <= 13; ++i) {
+        tiles.push_back(createTile("R" + std::to_string(i), i, TileColor::RED));
+    }
+    
+    TableSet longRun("LONG_RUN", tiles, 0, TableSetType::RUN, TableSetEffect::NONE);
+    
+    EXPECT_EQ(longRun.size(), 13);
+    EXPECT_EQ(longRun.tiles[0].number, 1);
+    EXPECT_EQ(longRun.tiles[12].number, 13);
+}
+
+// Test round-trip JSON conversion
+TEST_F(TableSetTest, JsonRoundTrip) {
+    std::vector<Tile> tiles = {
+        createTile("K11", 11, TileColor::BLACK),
+        createTile("K12", 12, TileColor::BLACK),
+        createTile("K13", 13, TileColor::BLACK)
+    };
+    
+    TableSet original("ROUNDTRIP", tiles, 999, TableSetType::RUN, TableSetEffect::LOCKED);
+    
+    nlohmann::json j = original;
+    TableSet restored = j.get<TableSet>();
+    
+    EXPECT_EQ(original.id, restored.id);
+    EXPECT_EQ(original.size(), restored.size());
+    EXPECT_EQ(original.position, restored.position);
+    EXPECT_EQ(original.type, restored.type);
+    EXPECT_EQ(original.effect, restored.effect);
+}

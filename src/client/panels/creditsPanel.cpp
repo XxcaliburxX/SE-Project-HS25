@@ -12,6 +12,11 @@
 #include <algorithm>
 #include <cmath>
 
+/**
+* @file creditsPanel.cpp
+* @brief Implements the CreditsPanel class for displaying game credits.
+*/
+
 static const std::string names[] = {"Filip Cvijanovic", "Lina De Windt", "Ian Ganz", "Samuel Gomes Lopes", "Lea Meissner", "Ricardo Monteiro Bastos"};
 static const std::string roles[] = {"Project Manager", "Lead Developer", "Game Designer", "Backend Developer", "Artist", "QA Tester"};
 static const std::string startmessages[] = {"Thank you for playing our game!", "We hope you enjoyed it!",
@@ -41,6 +46,8 @@ static const std::string images[] = {
 };
 static const size_t numImages = std::size(images);
 
+/// @struct Animation_state
+/// @brief Represents the state of an animation at a given time.
 struct Animation_state {
     float x;
     float y;
@@ -49,6 +56,10 @@ struct Animation_state {
     sf::Color color;
 };
 
+/**
+* @brief Various animation functions returning Animation_state based on time t.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state static_animation(float t){
     float x = 0.5;
     float y = 0.5;
@@ -57,6 +68,11 @@ Animation_state static_animation(float t){
     sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
+
+/**
+* @brief Various animation functions returning Animation_state based on time t.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state rotation_animation(float t){
     float x = 0.5;
     float y = 0.5;
@@ -65,6 +81,11 @@ Animation_state rotation_animation(float t){
     sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
+
+/**
+* @brief Various animation functions returning Animation_state based on time t.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state sine_wave_animation(float t){
     float x = (t*1.5)-0.25;                     // moves from left (0) to right (1)
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 2); // sine wave in y
@@ -74,6 +95,10 @@ Animation_state sine_wave_animation(float t){
     return {x, y, rotation, size, color};
 }
 
+/**
+* @brief Various animation functions returning Animation_state based on time t.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state pulsing_animation(float t){
     float x = 0.5;
     float y = 0.5;
@@ -83,7 +108,10 @@ Animation_state pulsing_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Circle moving in a circular path
+/**
+* @brief Circle moving in a circular path.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state circular_animation(float t){
     float radius = 0.25;
     float x = 0.5 + radius * cos(t * 2 * 3.14159);
@@ -93,8 +121,11 @@ Animation_state circular_animation(float t){
     sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
-
-// Bouncing up and down
+    
+/**
+* @brief Bouncing up and down animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state bouncing_animation(float t){
     float x = 0.5;
     float y = 0.5 + 0.25 * abs(sin(t * 2 * 3.14159 * 2)); // bounces up and down
@@ -103,8 +134,11 @@ Animation_state bouncing_animation(float t){
     sf::Color color = sf::Color::White;
     return {x, y, rotation, size, color};
 }
-
-// Rotating in place with color cycling
+ 
+/**
+* @brief Rotating in place with color cycling animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state color_rotation_animation(float t){
     float x = 0.5;
     float y = 0.5;
@@ -117,7 +151,10 @@ Animation_state color_rotation_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Zig-zag left to right
+/**
+* @brief Zig-zag left to right animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state zigzag_animation(float t){
     float x = t; // moves left to right
     float y = 0.5 + 0.25 * sin(t * 2 * 3.14159 * 4); // faster sine for zig-zag
@@ -127,7 +164,10 @@ Animation_state zigzag_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Shrinking and growing with rotation
+/**
+* @brief Shrinking and growing with rotation animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state pulse_rotate_animation(float t){
     float x = 0.5;
     float y = 0.5;
@@ -137,7 +177,10 @@ Animation_state pulse_rotate_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Spiral moving out from center
+/**
+* @brief Spiral moving out from center animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state spiral_animation(float t){
     float angle = t * 2 * 3.14159 * 2;
     float radius = 0.25 * t; // grows over time
@@ -149,7 +192,10 @@ Animation_state spiral_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Random wiggly movement
+/**
+* @brief Random wiggly movement animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state wiggly_animation(float t){
     float x = 0.7 + 0.2 * sin(t * 2 * 3.14159 * 3 + 1.0);
     float y = 0.5 + 0.2 * sin(t * 2 * 3.14159 * 5 + 2.0);
@@ -159,7 +205,10 @@ Animation_state wiggly_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Simple parabolic jump from left to right
+/**
+* @brief Parabolic jump from left to right animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state parabola_animation(float t){
     float x = t;                    // left to right
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25; // parabola peak at t=0.5
@@ -169,7 +218,10 @@ Animation_state parabola_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Parabola with rotation
+/**
+* @brief Parabolic jump with rotation animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state parabola_rotate_animation(float t){
     float x = t;
     float y = 0.6 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
@@ -179,7 +231,10 @@ Animation_state parabola_rotate_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Parabola with pulsing size
+/**
+* @brief Parabolic jump with pulsing size animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state parabola_pulse_animation(float t){
     float x = t;
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
@@ -189,7 +244,10 @@ Animation_state parabola_pulse_animation(float t){
     return {x, y, rotation, size, color};
 }
 
-// Parabola with color shift
+/**
+* @brief Parabolic jump with color cycling animation.
+* @param t Normalized time parameter (0.0 to 1.0).
+*/
 Animation_state parabola_color_animation(float t){
     float x = t;
     float y = 0.5 + 0.25 * 4 * (t - 0.5) * (t - 0.5) + 0.25;
@@ -202,10 +260,14 @@ Animation_state parabola_color_animation(float t){
     return {x, y, rotation, size, color};
 }
 
+/// @brief Array of animation functions.
 static const std::function<Animation_state(float)> animations[] = { static_animation, rotation_animation, sine_wave_animation, pulsing_animation, circular_animation, bouncing_animation, color_rotation_animation, zigzag_animation, pulse_rotate_animation, spiral_animation, wiggly_animation, parabola_animation, parabola_rotate_animation, parabola_pulse_animation, parabola_color_animation };
 size_t num_animations = sizeof(animations) / sizeof(animations[0]);
 
-
+/**
+* @brief Constructor for the CreditsPanel class.
+* @param uiController Reference to the UI controller for resource management.
+*/
 CreditsPanel::CreditsPanel(UiController& uiController)
     : Panel(uiController) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
@@ -221,6 +283,7 @@ CreditsPanel::CreditsPanel(UiController& uiController)
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 }
 
+/// @brief Updates the credits panel state.
 void CreditsPanel::tick() {
     returnButton->tick();
     testButton->tick();
@@ -257,6 +320,8 @@ void CreditsPanel::tick() {
     animation_timer = static_cast<float>(current_time - start_time_animation) / static_cast<float>(animation_duration);
 }
 
+/// @brief Renders the credits panel on the given window.
+/// @param window Reference to the SFML render window.
 void CreditsPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -327,11 +392,17 @@ void CreditsPanel::draw(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+/**
+* @brief Handles SFML events for the credits panel.
+* @param event The SFML event to handle.
+* @param window Reference to the SFML render window for coordinate mapping.
+*/
 void CreditsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     testButton->handle_event(event, window);
 }
 
+/// @brief Called when entering the credits panel.
 void CreditsPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("Heap Heap Hurray!.mp3"));
@@ -346,6 +417,7 @@ void CreditsPanel::on_enter() {
     imageAnimation = 0;
 }
 
+/// @brief Called when exiting the credits panel.
 void CreditsPanel::on_exit() {
     // Any cleanup when exiting the credits panel
     uiController.soundManager.stopAllMusic();

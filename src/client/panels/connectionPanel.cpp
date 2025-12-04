@@ -11,8 +11,17 @@
 #include "client/networkClient.h"
 #include "common/message.h"
 
+/**
+* @file connectionPanel.cpp
+* @brief Implements the ConnectionPanel class for hosting or joining lobbies.
+*/
+
 using rummikub::common::Message;
 
+/**
+* @brief Constructs a ConnectionPanel object.
+* @param uiController Reference to the UI controller for resource management.
+*/
 ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiController) {
     connectButton = std::make_unique<Button>(960, 872, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "ui-click.mp3", "Connect", [&]() {
@@ -66,15 +75,18 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
 }
 
+/// @brief Called when entering the connection panel.
 void ConnectionPanel::on_enter() {
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
 }
 
+/// @brief Called when exiting the connection panel.
 void ConnectionPanel::on_exit() {
 }
 
+/// @brief Updates the connection panel state.
 void ConnectionPanel::tick() {
     connectButton->tick();
     backButton->tick();
@@ -88,6 +100,9 @@ void ConnectionPanel::tick() {
     }
 }
 
+
+/// @brief Renders the connection panel on the given window.
+/// @param window Reference to the SFML render window.
 void ConnectionPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -130,7 +145,13 @@ void ConnectionPanel::draw(sf::RenderWindow& window) {
     /////////////////////////    
 
     
-    // Adapted roundedRectangle to accept fillColor
+    
+/**
+* @brief Draws a rounded rectangle with the specified fill color and focus state.
+* @param rec The rectangle bounds.
+* @param fillColor The fill color of the rectangle.
+* @param focused Whether the rectangle is focused (affects outline thickness).
+*/
 auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
     sf::Vector2f position = rec.position;
     sf::Vector2f size = rec.size;
@@ -157,7 +178,14 @@ auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool 
     //sf::RectangleShape rightOutline(sf::Vector2f(thickness, h - 2 * radius)); rightOutline.setFillColor(outlineColor); rightOutline.setPosition(sf::Vector2f(x + w - thickness / 2, y + radius)); window.draw(rightOutline);
 };
 
-// Adapted drawField with nested calls
+/**
+* @brief Draws an input field with label and value, handling focus state.
+* @param rec The rectangle bounds for the input field.
+* @param label The label text for the input field.
+* @param value The current value of the input field.
+* @param focused Whether the input field is focused.
+* Adapted drawField with nested calls
+*/
 auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const std::string& value, bool focused) {
     sf::Vector2f position = rec.position;
     sf::Vector2f size = rec.size;
@@ -228,6 +256,11 @@ auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const s
     }
 }
 
+/**
+* @brief Handles SFML events for the connection panel.
+* @param event The SFML event to handle.
+* @param window Reference to the SFML render window for coordinate mapping.
+*/
 void ConnectionPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::MouseButtonPressed>()) {
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
@@ -298,14 +331,17 @@ void ConnectionPanel::handle_event(const sf::Event& event, sf::RenderWindow& win
     backButton->handle_event(event, window);
 }
 
+/// @brief Handles the connection logic when the connect button is pressed.
 void ConnectionPanel::toggleHost() {
     mode = Mode::HOST;
 }
 
+/// @brief Sets the mode to join.
 void ConnectionPanel::toggleJoin() {
     mode = Mode::JOIN;
 }
 
+/// @brief Handles the connection logic when the connect button is pressed.
 void ConnectionPanel::handleConnect() {
     if (addressField.empty() || portField.empty() || nameField.empty()) {
         uiController.setNotificationColor(sf::Color::Red);
