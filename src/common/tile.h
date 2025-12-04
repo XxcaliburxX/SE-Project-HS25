@@ -49,7 +49,7 @@ namespace rummikub::common {
     * @param SpecialType0 Type of special tile
     * @param value0 Point value of the tile 
     */
-    Tile(std::string id0, int number0, TileColor color0, bool isRack0 = false,
+    Tile(std::string id0, int number0, TileColor color0 = TileColor::BLACK, bool isRack0 = false,
       bool isJoker0 = false, SpecialType SpecialType0 = SpecialType::NONE,
       int value0 = 0)
     : id(std::move(id0)), number(number0), color(color0), isRack(isRack0),
