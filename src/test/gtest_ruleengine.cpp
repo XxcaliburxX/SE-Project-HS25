@@ -16,8 +16,9 @@ protected:
         engine = std::make_unique<RuleEngine>(30, false);
     }
     
-    Tile createTile(const std::string& id, int number, TileColor color, bool isJoker = false) {
-        return Tile(id, number, color, false, isJoker, SpecialType::NONE, isJoker ? 30 : number);
+    Tile createTile(const std::string& id, int number, TileColor color, bool isRack = false, bool isJoker = false) {
+        int value = isJoker ? 30 : number;
+        return Tile(id, number, color, isRack, isJoker, SpecialType::NONE, value);
     }
     
     TableSet createSet(const std::string& id, const std::vector<Tile>& tiles, 
@@ -57,7 +58,7 @@ TEST_F(RuleEngineTest, ValidRun_LongSequence) {
 TEST_F(RuleEngineTest, ValidRun_WithJoker) {
     std::vector<Tile> tiles = {
         createTile("Y5", 5, TileColor::YELLOW),
-        createTile("joker", 0, TileColor::BLACK, true), // represents 6
+        createTile("joker", 0, TileColor::BLACK, false, true), // represents 6
         createTile("Y7", 7, TileColor::YELLOW)
     };
     
@@ -68,8 +69,8 @@ TEST_F(RuleEngineTest, ValidRun_WithJoker) {
 TEST_F(RuleEngineTest, ValidRun_MultipleJokers) {
     std::vector<Tile> tiles = {
         createTile("K1", 1, TileColor::BLACK),
-        createTile("joker1", 0, TileColor::BLACK, true), // represents 2
-        createTile("joker2", 0, TileColor::RED, true),    // represents 3
+        createTile("joker1", 0, TileColor::BLACK, false, true), // represents 2
+        createTile("joker2", 0, TileColor::RED, false, true),    // represents 3
         createTile("K4", 4, TileColor::BLACK)
     };
     
@@ -121,9 +122,9 @@ TEST_F(RuleEngineTest, InvalidRun_MixedColors) {
 
 TEST_F(RuleEngineTest, InvalidRun_OnlyJokers) {
     std::vector<Tile> tiles = {
-        createTile("joker1", 0, TileColor::BLACK, true),
-        createTile("joker2", 0, TileColor::RED, true),
-        createTile("joker3", 0, TileColor::BLACK, true)
+        createTile("joker1", 0, TileColor::BLACK, false, true),
+        createTile("joker2", 0, TileColor::RED, false, true),
+        createTile("joker3", 0, TileColor::BLACK, false, true)
     };
     
     TableSet run = createSet("RUN9", tiles, TableSetType::RUN);
@@ -161,7 +162,7 @@ TEST_F(RuleEngineTest, ValidGroup_WithJoker) {
     std::vector<Tile> tiles = {
         createTile("R13", 13, TileColor::RED),
         createTile("B13", 13, TileColor::BLUE),
-        createTile("joker", 0, TileColor::BLACK, true)
+        createTile("joker", 0, TileColor::BLACK, false, true)
     };
     
     TableSet group = createSet("GROUP3", tiles, TableSetType::GROUP);
@@ -216,8 +217,8 @@ TEST_F(RuleEngineTest, InvalidGroup_DuplicateColor) {
 TEST_F(RuleEngineTest, InvalidGroup_OnlyOneNonJoker) {
     std::vector<Tile> tiles = {
         createTile("R11", 11, TileColor::RED),
-        createTile("joker1", 0, TileColor::BLACK, true),
-        createTile("joker2", 0, TileColor::RED, true)
+        createTile("joker1", 0, TileColor::BLACK, false, true),
+        createTile("joker2", 0, TileColor::RED, false, true)
     };
     
     TableSet group = createSet("GROUP8", tiles, TableSetType::GROUP);
@@ -226,9 +227,9 @@ TEST_F(RuleEngineTest, InvalidGroup_OnlyOneNonJoker) {
 
 TEST_F(RuleEngineTest, InvalidGroup_OnlyJokers) {
     std::vector<Tile> tiles = {
-        createTile("joker1", 0, TileColor::BLACK, true),
-        createTile("joker2", 0, TileColor::RED, true),
-        createTile("joker3", 0, TileColor::BLACK, true)
+        createTile("joker1", 0, TileColor::BLACK, false, true),
+        createTile("joker2", 0, TileColor::RED, false, true),
+        createTile("joker3", 0, TileColor::BLACK, false, true)
     };
     
     TableSet group = createSet("GROUP9", tiles, TableSetType::GROUP);
@@ -248,6 +249,18 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
     
     TableSet group = createSet("GROUP_PTS1", tiles, TableSetType::GROUP);
     EXPECT_EQ(engine->getSetPoints(group), 21); // 7 * 3
+}
+
+TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup2){
+    std::vector<Tile> tiles = {
+        createTile("R4", 4, TileColor::RED),
+        createTile("B4", 4, TileColor::BLUE),
+        createTile("Y4", 4, TileColor::YELLOW),
+        createTile("K4", 4, TileColor::BLACK)
+    };
+    
+    TableSet group = createSet("GROUP_PTS2", tiles, TableSetType::GROUP);
+    EXPECT_EQ(engine->getSetPoints(group), 16); // 4 * 4
 }
 
 TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
