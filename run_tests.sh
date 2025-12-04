@@ -43,15 +43,15 @@ echo "Test Statistics"
 echo "=========================================="
 
 awk '
-/^\[==========\] Running [0-9]+ tests/ { 
-    match($0, /Running ([0-9]+) tests/, arr)
+/^\[==========\] Running [0-9]+ test/ { 
+    match($0, /Running ([0-9]+) test/, arr)
     total = arr[1]
 }
-/^\[  PASSED  \] ([0-9]+) tests/ { 
+/^\[  PASSED  \] [0-9]+ test/ { 
     match($0, /PASSED  \] ([0-9]+)/, arr)
     passed = arr[1]
 }
-/^\[  FAILED  \] ([0-9]+) tests/ { 
+/^\[  FAILED  \] [0-9]+ test/ { 
     match($0, /FAILED  \] ([0-9]+)/, arr)
     failed = arr[1]
 }
