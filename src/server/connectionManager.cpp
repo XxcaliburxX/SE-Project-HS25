@@ -9,9 +9,16 @@
 #include <thread>
 #include <errno.h>
 
-
-
-//constructor. Will start up the acceptor and worker thread
+/**
+* @brief Constructs a ConnectionManager object
+* @param address The address to bind the acceptor to
+* @param reconnectTimeoutMs The timeout for reconnections
+* @param messageHandler Reference to the MessageHandler
+* @param reconnectManager Reference to the ReconnectManager
+*
+* The constructor initializes the ConnectionManager, sets up the acceptor,
+* and starts the worker thread to handle incoming connections and messages.
+*/
 ConnectionManager::ConnectionManager(sockpp::inet_address address, long reconnectTimeoutMs, MessageHandler& messageHandler, ReconnectManager& reconnectManager): address(address), reconnectTimeoutMs(reconnectTimeoutMs), messageHandler(messageHandler), reconnectManager(reconnectManager) {
     pipe(pipefd);
     acceptor = sockpp::tcp_acceptor(address);
@@ -34,7 +41,11 @@ ConnectionManager::ConnectionManager(sockpp::inet_address address, long reconnec
     });
 }
 
-//destructor. Will stop thread and close acceptor
+/**
+* @brief Destructs the ConnectionManager object
+*
+* Cleans up resources and stops the worker thread.
+*/
 ConnectionManager::~ConnectionManager() {
     stopThread = true;
     write(pipefd[1], "x", 1); // wake up poll
@@ -44,7 +55,9 @@ ConnectionManager::~ConnectionManager() {
     close(pipefd[1]);
 }
 
-//check for new connections and adds them to the list
+/**
+* @brief Checks for new connections and adds them to the list
+*/
 void ConnectionManager::check_new_connections(){
     sockpp::tcp_socket newSock = acceptor.accept();
     if (newSock) {
@@ -63,9 +76,16 @@ void ConnectionManager::check_new_connections(){
     }
 }
 
-//checks if client i has incoming messages.
 //TODO : and prints them to the console for now.
-//return false if disconnected
+
+/**
+* @brief Checks for incoming messages from a client.
+* @param i The index of the client in the connections list.
+* @return true if the client is still connected, false if disconnected.
+*
+* This method reads incoming messages from the client at index i. If the client has disconnected,
+* it returns false. Otherwise, it processes any complete messages received.
+*/
 bool ConnectionManager::check_incoming_messages(int i) {
     std::shared_lock lock(connectionsMutex);
     ConnectionInfo& conn = connections[i];
@@ -111,8 +131,11 @@ bool ConnectionManager::check_incoming_messages(int i) {
     return true;
 }
 
-/*
-This method waits for events on all connections using the poll system call. (The thread will not consume unneccessary CPU while waiting.)
+/**
+* @brief Waits for events on all connections using poll.
+* 
+* This method waits for events on all connections using the poll system call. 
+* (The thread will not consume unneccessary CPU while waiting.)
 */
 void ConnectionManager::waitForEvents() {
 
@@ -126,8 +149,12 @@ void ConnectionManager::waitForEvents() {
     }
 }
 
-/*
-When the thread is woken up by poll, this method checks which events occured and handles them.
+
+/**
+* @brief Handles events that occurred on the connections.
+* 
+* This method checks which events occurred on the connections after being woken up by poll.
+* It processes new connections, incoming messages, and outgoing messages as needed.
 */
 void ConnectionManager::handleEvents() {
     // Check acceptor first
@@ -136,13 +163,17 @@ void ConnectionManager::handleEvents() {
     
     // Check clients
     std::vector<size_t> disconnectedIndices;
+    std::vector<int> disconnectedPlayerIds;
+
     {
         std::shared_lock lock(connectionsMutex);
         for (size_t i = 0; i < connections.size(); ++i) {
             if (fds[i + 2].revents & POLLIN) { // +2 because acceptor and pipe are first
-                if (!check_incoming_messages(i))
+                int pid = connections[i].playerId;
+                if (!check_incoming_messages(i)) {
                     disconnectedIndices.push_back(i);
-
+                    disconnectedPlayerIds.push_back(pid);
+                }
             }
 
             if (connections[i].needsWrite) {
@@ -150,22 +181,37 @@ void ConnectionManager::handleEvents() {
             }
         }
     }
-    
-    std::unique_lock unique_lock(connectionsMutex);
-    // Remove disconnected clients
-    for (auto it = disconnectedIndices.rbegin(); it != disconnectedIndices.rend(); ++it) {
-        size_t idx = *it;
-        std::cout << "Removing player " << connections[idx].playerId << std::endl;
 
-        connections[idx] = std::move(connections.back());
-        connections.pop_back();
+    {
+        std::unique_lock unique_lock(connectionsMutex);
+
+        // Remove disconnected clients
+        for (auto it = disconnectedIndices.rbegin(); it != disconnectedIndices.rend(); ++it) {
+            size_t idx = *it;
+            std::cout << "Removing player " << connections[idx].playerId << std::endl;
+
+            connections[idx] = std::move(connections.back());
+            connections.pop_back();
+
+            fds[idx + 2] = fds.back();
+            fds.pop_back();
+        }
+    }
     
-        fds[idx + 2] = fds.back();
-        fds.pop_back();
+    for (int pid : disconnectedPlayerIds) {
+        messageHandler.notifyDisconnect(pid);
     }
 }
 
-//sends message to client by playerId
+/**
+* @brief Sends a message to a client identified by playerId.
+* @param playerId The ID of the player to send the message to.
+* @param msg The message to send.
+* @return true if the message was queued successfully, false if the playerId was not found
+* 
+* This method finds the connection corresponding to the given playerId and queues the message
+* for sending. It also wakes up the poll thread to handle the outgoing message.
+*/
 bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
     std::shared_lock lock(connectionsMutex);
     bool found = false;
@@ -191,8 +237,14 @@ bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
     }
 }
 
-//actually sends the messasge to client i
-//manages the wakeup from poll aswell.
+
+/**
+* @brief Flushes outgoing messages to a client.
+* @param i The index of the client in the connections list.
+*
+* This method attempts to send all queued outgoing messages to the client i.
+* It handles partial writes and updates the poll events accordingly.
+*/
 void ConnectionManager::flush_outgoing(size_t i) {
     std::shared_lock shared_lock(connectionsMutex);
     ConnectionInfo& conn = connections[i];

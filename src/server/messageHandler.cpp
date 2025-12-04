@@ -1,26 +1,62 @@
 #include <iostream>
 #include <nlohmann/json.hpp>
 #include "server/messageHandler.h"
+#include "common/customTypes.h"
+#include "common/tableSet.h"
+#include "common/tile.h"
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
 #include "server/playerServerInfo.h"
 
+/**
+* @file messageHandler.cpp
+* @brief Implementation of the MessageHandler class for handling server messages.
+* This class processes incoming messages from clients, manages player disconnections,
+* and interacts with the LobbyManager to handle lobby-related actions.
+*/
+
 MessageHandler::MessageHandler() = default;
 MessageHandler::~MessageHandler() = default;
 
+/**
+* @brief Sets the broadcaster function used to send messages to clients.
+* @param fn The broadcaster function to be used.
+* This function is stored and also passed to the LobbyManager if it exists.
+*/
 void MessageHandler::setBroadcastFunction(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 
     if (lobbyManager && broadcaster) lobbyManager->setBroadcaster(broadcaster);
 }
 
+/**
+* @brief Sets the LobbyManager for the MessageHandler.
+* @param lm Pointer to the LobbyManager instance.
+* This function stores the LobbyManager and also sets the broadcaster function
+* in the LobbyManager if both exist.
+*/
 void MessageHandler::setLobbyManager(LobbyManager* lm) {
     lobbyManager = lm;
 
     if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
 }
 
+/**
+* @brief Notifies the MessageHandler of a player disconnection.
+* @param playerId The ID of the disconnected player.
+* This function adds the player ID to a thread-safe queue for processing.
+*/
+void MessageHandler::notifyDisconnect(int playerId) {
+    std::lock_guard<std::mutex> lock(disconnectMutex);
+    disconnectQueue.push(playerId);
+}
 
+
+/**
+* @brief Adds a message to the processing queue.
+* @param msg The message to add.
+* This function adds the message to a thread-safe queue for processing.
+*/
 void MessageHandler::addMessage(const Message& msg) {
     {
         std::lock_guard<std::mutex> lock(queueMutex);
@@ -28,6 +64,12 @@ void MessageHandler::addMessage(const Message& msg) {
     }
 }
 
+/**
+* @brief Sends a message to specified clients.
+* @param msg The message to send.
+* @param broadcastList List of client IDs to send the message to.
+* This function uses the stored broadcaster function to send messages.
+*/
 void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& broadcastList) {
     if (!broadcaster) {
         std::cerr << "MessageHandler: broadcaster does not exist, cannot send messages!" << std::endl;
@@ -37,8 +79,42 @@ void MessageHandler::sendToClients(const Message& msg, const std::vector<int>& b
     broadcaster(msg, broadcastList);
 }
 
+/**
+* @brief Sends a server message to a specific player.
+* @param playerId The ID of the player to send the message to.
+* @param text The text of the server message.
+* This function constructs a SERVERMESSAGE and sends it to the specified player.
+*/
+void MessageHandler::sendServerMsgTo(int playerId, const std::string& text) {
+    Message msg;
+    msg.type = rummikub::common::MessageType::SERVERMESSAGE;
+    msg.payload = nlohmann::json::object();
+    msg.payload["text"] = text;
+    sendToClients(msg, std::vector<int>{playerId});
+}
 
+/**
+* @brief Handles incoming messages and player disconnections.
+* This function processes all messages in the queue and handles player disconnections
+* by interacting with the LobbyManager as necessary.
+*/
 void MessageHandler::handleMessages() {
+    std::queue<int> localDisconnect;
+
+    {
+        std::lock_guard<std::mutex> lock(disconnectMutex);
+        std::swap(localDisconnect, disconnectQueue);
+    }
+
+    while (!localDisconnect.empty()) {
+        int pid = localDisconnect.front();
+        localDisconnect.pop();
+
+        if (lobbyManager) {
+            lobbyManager->handlePlayerDisconnect(pid);
+        }
+    }
+
     std::queue<Message> localQ;
 
     {
@@ -156,7 +232,7 @@ void MessageHandler::handleMessages() {
             std::cout << "MessageHandler: received READYSTATUS from " << msg.sender << std::endl;
 
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
-            bool ready = msg.payload.value("ready", false);
+            bool ready = msg.payload.value("isReady", false);
 
             if (!lobbyManager) {
                 Message errorMsg;
@@ -287,7 +363,7 @@ void MessageHandler::handleMessages() {
                     errorMsg.payload["text"] = "Server error: Lobby not found";
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
-                    bool isEmptyNow = l->removePlayer(msg.sender);
+                    bool isEmptyNow = l->playerExit(msg.sender, "left the lobby");
                     if (isEmptyNow) {
                         lobbyManager->closeLobby(lobbyId);
                         std::cout << "MessageHandler: lobby " << lobbyId << " deleted, no more players" << std::endl;
@@ -392,24 +468,138 @@ void MessageHandler::handleMessages() {
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
                     l->updateGameState(msg.sender);
+                    l->sendPrivateState(msg.sender);
                 }
             }
 
         } else if(msg.type == rummikub::common::MessageType::SENDTABLESTATE) {
             std::cout << "MessageHandler: received SENDTABLESTATE from " << msg.sender << std::endl;
-            //TODO handle send table state
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            std::vector<rummikub::common::TableSet> newTable;
+            newTable.reserve(msg.payload["table"].size());
+
+            for (const auto& setJson : msg.payload["table"]) {
+                newTable.push_back(setJson.get<rummikub::common::TableSet>());
+            }
+
+            std::vector<rummikub::common::Tile> newRack;
+            newRack.reserve(msg.payload["rack"].size());
+
+            for (const auto& tileJson : msg.payload["rack"]) {
+                newRack.push_back(tileJson.get<rummikub::common::Tile>());
+            }
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    std::string err;
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        if (!g->applyClientState(msg.sender, newTable, newRack, err)) {
+                            sendServerMsgTo(msg.sender, err);
+                        }
+                    }
+
+                    l->updateGameState(-1);
+                    //l->sendPrivateState(msg.sender);
+                }
+            }
+        
         } else if(msg.type == rummikub::common::MessageType::ENDTURN) {
             std::cout << "MessageHandler: received ENDTURN from " << msg.sender << std::endl;
-            //TODO handle end turn
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->endTurn(msg.sender);
+                    }
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDTIMERENDED) {
             std::cout << "MessageHandler: received SENDTIMERENDED from " << msg.sender << std::endl;
-            //TODO handle send timer ended
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->endTurn(msg.sender);
+                    }
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDTABLERESET) {
             std::cout << "MessageHandler: received SENDTABLERESET from " << msg.sender << std::endl;
-            //TODO handle send table reset
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    Game* g = l->getGame();
+                    if (!g) {
+                        sendServerMsgTo(msg.sender, "Server error: Game not found");
+                    } else {
+                        g->resetTable(msg.sender);
+                    }
+                    l->sendPrivateState(msg.sender);
+                    l->updateGameState(-1);
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDCHATMESSAGE) {
             std::cout << "MessageHandler: received SENDCHATMESSAGE from " << msg.sender << std::endl;
-            //TODO handle send chat message
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            std::string text    = msg.payload.value("text", std::string(""));
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    sendServerMsgTo(msg.sender, "Server error: Lobby not found");
+                } else {
+                    l->broadcastChatMessage(msg.sender, text);
+                }
+            }
+
         } else if(msg.type == rummikub::common::MessageType::SENDREACTION) {
             std::cout << "MessageHandler: received SENDREACTION from " << msg.sender << std::endl;
             //TODO handle send reaction

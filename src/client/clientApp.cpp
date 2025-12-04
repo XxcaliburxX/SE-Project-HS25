@@ -73,6 +73,14 @@ const std::string& ClientApp::getLocalLobbyId() const {
     return localLobbyId;
 }
 
+void ClientApp::setLocalLobbyName(const std::string& name) {
+    localLobbyName = name;
+}
+
+const std::string& ClientApp::getLocalLobbyName() const {
+    return localLobbyName;
+}
+
 /*void ClientApp::setGameState(const GameState& gs) {
     gameState = gs;
 }*/

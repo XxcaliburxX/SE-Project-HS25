@@ -6,15 +6,42 @@
 #include <set>
 #include <iostream>
 
+/**
+* @file ruleEngine.cpp
+* @class RuleEngine
+* @brief Implementation of the RuleEngine class responsible for validating game rules.
+* The RuleEngine class provides methods to validate melds and the game table,
+* check for valid runs and groups, compute scores, and apply special tile rules.
+* It ensures that the game adheres to the defined rules and manages scoring based on
+* the current game mode (e.g., extreme mode).
+*/
+
+
+/**
+* @brief Constructor for RuleEngine.
+* @param minMeldPoints Minimum points required for a valid meld.
+* @param extremeMode Boolean flag indicating if extreme mode rules are applied.
+*/
 RuleEngine::RuleEngine(int minMeldPoints, bool extremeMode) 
     : minMeldPoints(minMeldPoints), extremeMode(extremeMode) {}
 
+/// @brief Destructor for RuleEngine.
 RuleEngine::~RuleEngine() {}
 
 //const std::vector<rummikub::common::TableSet>& proposedSets
+/**
+* @brief Validates a meld based on the current game state.
+* @param players Vector of PlayerServerInfo representing the players.
+* @param table Vector of TableSet representing the current game table.
+* @param history TurnSnapshot representing the history of turns.
+* @param currentPlayerId ID of the current player.
+* @return True if the meld is valid, false otherwise.
+* Function checks if the proposed meld adheres to game rules, including set validity and minimum points.
+*/
 bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
-    validateTable(players, table, history, currentPlayerId);
-
+    
+    if(!validateTable(players, table, history, currentPlayerId)) return false;
+    
     //test if oldsets are untouched
     for(const rummikub::common::TableSet &set_old: history.tableCopy){
         bool found = false;
@@ -28,7 +55,6 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
             return false;
         }
     }
-
 
     // construct proposed sets by comparing current table with history
     std::vector<rummikub::common::TableSet> proposedSets;
@@ -69,8 +95,19 @@ bool RuleEngine::validateMeld(const std::vector<PlayerServerInfo>& players, cons
     return true;
 }
 
-// Validate each set on the table and ensure no illegal tile movements
+// 
+/**
+* @brief Validates the game table based on the current game state.
+* @param rack Vector of PlayerServerInfo representing the player's rack.
+* @param table Vector of TableSet representing the current game table.
+* @param history TurnSnapshot representing the history of turns.
+* @param currentPlayerId ID of the current player.
+* @return True if the table is valid, false otherwise.
+* Validate each set on the table and ensure no illegal tile movements occurred.
+*/
 bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, const std::vector<rummikub::common::TableSet>& table, TurnSnapshot history, int currentPlayerId) const {
+
+
     for (size_t i = 0; i < table.size(); ++i) {
         if (!isValidRun(table[i]) && !isValidGroup(table[i])) {
             std::cerr << "[RuleEngine] Invalid set at position " << i << "\n";
@@ -92,18 +129,38 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
         }
     }
 
+    int currentPlayerId_turn_index = -1;
+    {
+    int i=0;
+        for(const auto& player: players){
+            if(player.playerId == currentPlayerId){
+                currentPlayerId_turn_index = i;
+                break;
+            }
+            i++;
+        }
+    }
+    if(currentPlayerId_turn_index == -1){
+        std::cout << "currentPlayerId_turn_index not found" << std::endl;
+        return false;
+    }
+
+
     std::set<rummikub::common::Tile> old_player_rack{
         history.playerRacksCopy[currentPlayerId].begin(),
         history.playerRacksCopy[currentPlayerId].end()
     };
+
     std::set<rummikub::common::Tile> new_player_rack{
-        players[currentPlayerId].rack.begin(),
-        players[currentPlayerId].rack.end()
+        players[currentPlayerId_turn_index].rack.begin(),
+        players[currentPlayerId_turn_index].rack.end()
     };
 
     //player can only use tiles from their rack to the table
-    bool valid = std::includes(new_player_rack.begin(), new_player_rack.end(),
-                               old_player_rack.begin(), old_player_rack.end());
+    // bool valid = std::includes(new_player_rack.begin(), new_player_rack.end(),
+    //                            old_player_rack.begin(), old_player_rack.end());
+    bool valid = std::includes(old_player_rack.begin(), old_player_rack.end(),
+                                new_player_rack.begin(), new_player_rack.end());
     
     std::set<rummikub::common::Tile> tiles_played;//what player played
     std::set_difference(old_player_rack.begin(), old_player_rack.end(),
@@ -116,9 +173,9 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
                    tiles_played.begin(), tiles_played.end(),
                    std::inserter(combined_tiles, combined_tiles.begin()));
     
-    valid = valid && std::equal(combined_tiles.begin(), combined_tiles.end(),
-                                new_table_tiles.begin());
 
+
+    valid = valid && combined_tiles == new_table_tiles;
 
     // TODO: Check for duplicates?
     // if (!checkNoDuplicateTiles(table)) {
@@ -129,6 +186,12 @@ bool RuleEngine::validateTable(const std::vector<PlayerServerInfo>& players, con
     return valid;
 }
 
+/**
+* @brief Checks if a given TableSet is a valid run.
+* @param set TableSet to be validated.
+* @return True if the set is a valid run, false otherwise.
+* A valid run consists of at least three consecutive tiles of the same color.
+*/
 bool RuleEngine::isValidRun(const rummikub::common::TableSet& set) const {
     // Assuming rummikub::common::TableSet has tiles() method
     std::vector<rummikub::common::Tile> tiles = set.tiles;
@@ -184,6 +247,12 @@ bool RuleEngine::isValidRun(const rummikub::common::TableSet& set) const {
     return true;
 }
 
+/**
+* @brief Checks if a given TableSet is a valid group.
+* @param set TableSet to be validated.
+* @return True if the set is a valid group, false otherwise.
+* A valid group consists of 3 or 4 tiles of the same number but different colors
+*/
 bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
     std::vector<rummikub::common::Tile> tiles = set.tiles;
     
@@ -207,6 +276,7 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
         return false;
     }
 
+    
     // At least two non-joker tiles needed to form a valid group.. else we count it as a run
     if(num_tiles <= 1){
         return false;
@@ -217,7 +287,6 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
             return false;
         }
     }
-
 
     // All tiles must have different colors (excluding jokers)
     std::set<rummikub::common::TileColor> colors;
@@ -233,6 +302,10 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
     return true;
 }
 
+/**
+ * @brief Computes the scores for the current game state.
+ * @return True if the scores were successfully computed, false otherwise.
+ */
 bool RuleEngine::computeScores() {
     // TODO: Implement score computation logic
     // Should it not include table sets of each player?
@@ -243,11 +316,19 @@ bool RuleEngine::computeScores() {
     return true;
 }
 
+/**
+ * @brief Applies special tile rules based on the current game mode.
+*/
 void RuleEngine::applySpecialTileRules() {
     // TODO: Implement joker/special tile rules
 }
 
 // Private helper methods
+/**
+* @brief Calculates the points for a given TableSet.
+* @param set TableSet for which points are to be calculated.
+* @return Points of the given set.
+*/
 int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const {
 
     bool is_group = true;
@@ -293,6 +374,12 @@ int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const 
     // return points;
 }
 
+/**
+* @brief Checks for duplicate tiles on the game table.
+* @param table Vector of TableSet representing the current game table.
+* @return True if no duplicate tiles are found, false otherwise.
+* Duplicates are determined by tile ID, excluding jokers.
+*/
 bool RuleEngine::checkNoDuplicateTiles(const std::vector<rummikub::common::TableSet>& table) const {
     std::vector<rummikub::common::Tile> allTiles;
     
@@ -314,6 +401,12 @@ bool RuleEngine::checkNoDuplicateTiles(const std::vector<rummikub::common::Table
     return true;
 }
 
+/**
+* @brief Compares two tiles for equality based on their ID.
+* @param a First tile.
+* @param b Second tile.
+* @return True if the tiles are equal, false otherwise.
+*/
 bool RuleEngine::tilesEqual(const rummikub::common::Tile& a, const rummikub::common::Tile& b) const {
     return a.id == b.id;
 }

@@ -6,36 +6,77 @@
 #include "common/tile.h"
 #include "common/tableSet.h"
 
+/**
+ * @class AIPlayer
+ * @brief Represents an AI-controlled player that decides moves based on the game state.
+ *
+ * The AIPlayer evaluates the current turn snapshot and chooses a suitable action
+ * such as laying tiles, drawing a tile, or ending the turn. Different difficulty 
+ * settings influence the behavior and reaction speed of the AI.
+ */
+
 class AIPlayer {
     public:
-        AIPlayer(int playerId, int difficulty); // Constructor
-        ~AIPlayer(); // Destructor
+        /**
+        * @brief Constructs a new AI player.
+        * @param playerId Unique identifier for the AI player.
+        * @param difficulty Difficulty level influencing AI behavior and delays.
+        */
+        AIPlayer(int playerId, int difficulty);
+
+        ///@brief Destructor
+        ~AIPlayer();
 
         // Getters --> needed?
         // int getId() const;
         // const std::string& getName() const;
 
         // Add AI logic methods here
+        /**
+        * @brief Computes and executes the AI's next move based on the current snapshot.
+        * @param currentSnapshot Current state of the game turn.
+        */
         void decideMove(TurnSnapshot& currentSnapshot);
 
     private:
+        /// @brief Unique identifier for the AI player.
         int playerId;
+
+        /// @brief Difficulty level (affects decision-making speed and strategy).
         int difficulty;
 
         // Decision helpers
         // TODO: Discuss helpers
+
+        /**
+        * @brief Represents a move the AI can perform.
+        *
+        * A move may consist of laying tiles, creating new table sets,
+        * drawing a tile, or ending the turn.
+        */
         struct Move {
+            /// @brief Types of moves an AI can perform.
             enum Type { LAY_TILES, DRAW_TILE, END_TURN } type;
             std::vector<rummikub::common::Tile> tilesToLay;
             std::vector<rummikub::common::TableSet> newSets;
         };
 
-        
+        /**
+        * @brief Evaluates the best possible move for the current snapshot.
+        * @param snapshot Immutable view of the current game state.
+        * @return The best move found.
+        */
         Move evaluateBestMove(const TurnSnapshot& snapshot);
+
+        /// @brief Attempts to lay the initial meld if possible.
         Move tryLayInitialMeld(const TurnSnapshot& snapshot);
+
+        /// @brief Attempts to lay additional tiles after the initial meld.
         Move tryLayAdditional(const TurnSnapshot& snapshot);
+
+        /// @brief Attempts to rearrange existing table sets to enable new plays.
         Move tryRearrange(const TurnSnapshot& snapshot);
         
-        // Difficulty-based delays (for realism)
+        /// @brief Simulates thinking time depending on difficulty. (Realism effect).
         void simulateThinking();
 };

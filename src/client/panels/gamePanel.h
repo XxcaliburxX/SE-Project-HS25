@@ -26,6 +26,13 @@ class GamePanel : public Panel {
         explicit GamePanel(UiController& uiController);
         ~GamePanel() override;
 
+        struct AvatarInfo {
+            int id = -1;
+            std::string username;
+            int rackCount = 0;
+            std::string textureName = "avatar2.png";
+        };
+
         void tick() override;
         void draw(sf::RenderWindow& window) override;
         void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
@@ -34,6 +41,13 @@ class GamePanel : public Panel {
 
         void setCurrentTurn(int t) {currentTurn = t;}
         void setCurrentPlayerTurn(int id) {currentPlayerIdTurn = id;}
+
+        void setTimerRemaining(float seconds);
+        void setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId);
+        void updateAvatarRackCounts(const std::vector<std::pair<int, int>>& rackCounts);
+        void setRackFromTiles(const std::vector<rummikub::common::Tile>& tiles);
+
+        void setTableState(const std::vector<rummikub::common::TableSet>& newTable);
 
         void setServerPausedGame(bool paused);
         bool isServerPausedGame() const {return serverPausedGame;}
@@ -53,9 +67,11 @@ class GamePanel : public Panel {
         rummikub::common::GameStatePhase state = rummikub::common::GameStatePhase::LOBBY;
 
         std::vector<rummikub::common::TableSet> tableSets;
-
+    
+    public:
         std::vector<std::vector<std::optional<rummikub::common::Tile>>> rackTiles;
 
+    private:
         int currentTurn = 1;
         int currentRound = 0;
         int currentPlayerIdTurn = -1;
@@ -75,8 +91,7 @@ class GamePanel : public Panel {
 
         void sendTableState();
 
-        // TODO: add after game class is done
-        void onEndGame();
+        //void onEndGame();
 
         sf::FloatRect turnIndicator;
         void drawTurnIndicator(sf::RenderWindow& window);
@@ -178,6 +193,7 @@ class GamePanel : public Panel {
         bool placeTile(int row, int col, const rummikub::common::Tile& tile);
 
         void removeRackTile(int row, int col);
+    public:
         void placeRackTile(int row, int col, const rummikub::common::Tile& tile);
 
         void ensureSpace(int col);
@@ -202,13 +218,6 @@ class GamePanel : public Panel {
 
         void createShockwave(int row, int col, rummikub::common::TileColor tileColor);
 
-        struct AvatarInfo {
-            int id = -1;
-            std::string username;
-            int rackCount = 0;
-            std::string textureName = "avatar2.png";
-        };
-
         std::vector<AvatarInfo> avatars;
 
         struct RackAnimationSlot {
@@ -222,6 +231,7 @@ class GamePanel : public Panel {
         float rackAnimationDuration = 0.f;
         float rackAnimationStagger = 0.f;
         float rackAnimationEndTime = 0.f;
+        bool rackAnimationEnded = false;
 
         std::vector<RackAnimationSlot> rackAnimationSlots;
         std::unordered_map<int, float> rackAnimationStartTime;
@@ -229,6 +239,7 @@ class GamePanel : public Panel {
         void startRackAnimation();
         float rackAnimationScale(int row, int col, float& out) const;
         bool rackAnimationHasSlot(int row, int col) const;
+        void startRackAnimationForSlots(const std::vector<std::pair<int, int>>& slots);
 
         int animationSoundId = -1;
         std::unordered_set<int> animationSlotSoundPlayed;

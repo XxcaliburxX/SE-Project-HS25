@@ -4,28 +4,52 @@
 #include <nlohmann/json.hpp>
 #include "customTypes.h"
 
-/* Defines the default communication object exchanged between server and client.
- * Every event, action or update is transmitted as a Message object serialized
- * into JSON format.
- */
+/**
+* @file message.h
+* @brief Defines the default communication object exchanged between server and client.
+* Defines the default communication object exchanged between server and client.
+* Every event, action or update is transmitted as a Message object serialized
+* into JSON format.
+*/
 
 namespace rummikub::common {
-
+  /**
+  * @struct Message
+  * @brief Represents a communication message exchanged between server and client.
+  */
   struct Message {
-    std::string type;             // unique message type identifier
-    nlohmann::json payload;       // arbitrary message data
-    int sender;           // player username
+    /// @brief Unique message type identifier
+    std::string type;
+
+    /// @brief Message payload, arbitrary JSON data
+    nlohmann::json payload;
+
+    /// @brief Sender player username
+    int sender;
+
+    /// @brief Timestamp when the message was created
     std::int64_t timestamp = 0;
 
-    // constructors
+    /// @brief Default constructor
     Message() = default;
 
+    /**
+    * @brief Parameterized constructor
+    * @param type0 Message type identifier
+    * @param payload0 Message payload (default: empty JSON object)
+    * @param sender0 Sender player username (default: -1)
+    */
     Message(std::string type0, nlohmann::json payload0 = {},
       int sender0 = -1)
     : type(std::move(type0)), payload(std::move(payload0)),
       sender(std::move(sender0)), timestamp(unixTimestamp()) {}
   };
 
+  /**
+  * @brief Serializes a Message object to JSON.
+  * @param j JSON object to populate
+  * @param m Message object to serialize
+  */
   inline void to_json(nlohmann::json& j, const Message& m) {
     j = nlohmann::json{
       {"type", m.type},
@@ -35,6 +59,11 @@ namespace rummikub::common {
     };
   }
 
+  /**
+  * @brief Deserializes a JSON object to a Message object.
+  * @param j JSON object to deserialize
+  * @param m Message object to populate
+  */
   inline void from_json(const nlohmann::json& j, Message& m) {
     j.at("type").get_to(m.type);
     if (j.contains("payload")) j.at("payload").get_to(m.payload);
@@ -42,6 +71,9 @@ namespace rummikub::common {
     j.at("timestamp").get_to(m.timestamp);
   }
 
+  /// @namespace MessageType
+  /// @brief Contains constant string identifiers for different message types.
+  /// One may refer to the SDS documentation for details about each message type.
   namespace MessageType {
     inline constexpr char SERVERMESSAGE[] = "SERVERMESSAGE";//debug purpose TODO TODELETE
 

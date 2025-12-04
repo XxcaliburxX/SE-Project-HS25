@@ -3,6 +3,14 @@
 #include <mutex>
 #include <deque>
 
+/**
+* @struct ConnectionInfo
+* @brief Manages player connection info
+*
+* This header file lists all the necessary structures for storing and managing
+* the connnection information of players running an instance of the game.
+*/
+
 struct ConnectionInfo {
     int playerId;
     sockpp::tcp_socket clientSocket;
@@ -15,8 +23,10 @@ struct ConnectionInfo {
     bool needsWrite = false;//indicates if there is data to write to client
 
 
-    //constructors
+    ///@brief Constructs a ConnectionInfo object
     ConnectionInfo() = default;
+
+    ///@brief Move constructor
     ConnectionInfo(ConnectionInfo&& other) noexcept : playerId(other.playerId), needsWrite(other.needsWrite),
           clientSocket(std::move(other.clientSocket)),
           playerUsername(std::move(other.playerUsername)),
@@ -26,6 +36,7 @@ struct ConnectionInfo {
         outgoingQueue = std::move(other.outgoingQueue);
     }
 
+    ///@brief Move assignment operator
     ConnectionInfo& operator=(ConnectionInfo&& other) noexcept {
         if (this != &other) {
             std::lock_guard<std::mutex> lockThis(outgoingMutex);

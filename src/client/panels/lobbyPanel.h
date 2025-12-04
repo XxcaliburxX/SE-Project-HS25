@@ -26,6 +26,24 @@ public:
                             int hostId);
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
+    void onReadyUpBroadcast(); // for players
+
+    // Leaderboard data structure
+    struct LeaderboardEntry {
+        int playerId;
+        std::string playerName;
+        std::vector<int> roundScores;  // Score for each round
+        int totalScore;
+    };
+
+    std::vector<LeaderboardEntry> leaderboardData;
+    int numRounds = 3;  // Will be set from settings
+
+    // Helper functions
+    void handleLeaderboardButtonLogic();
+    void onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries);
+    void drawLeaderboardOverlay(sf::RenderWindow& window);
+
 
 private:
     // Lobby state
@@ -58,8 +76,27 @@ private:
     float timeCursor = 0.f;
     bool showCursor = true;
 
-    // FEATURE 1: Back button (new)
+    /////////////// LEADERBOARD FEATURE ///////////////
+    // Leaderboard button and overlay
+    std::unique_ptr<Button> leaderboardButton;
+    bool showLeaderboard = false;
+
+    
+
+    
+    /////////////////////////////////////////////////
+
+    // Buttons
     std::unique_ptr<Button> backButton;
+    std::unique_ptr<Button> startButton;
+    std::unique_ptr<Button> readyUpButton; //for host
+    std::unique_ptr<Button> readyButton; //for players
+   // std::unique_ptr<Button> readyButton;
+    bool isLocalPlayerReady = false;
+    
+    std::string lobbyName;  // Store lobby display name
+
+
 
     // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
@@ -71,6 +108,27 @@ private:
     void sendSettingsUpdate();
     void sendReadyStatusUpdate(bool isReady);
 
-    // FEATURE 1: Back button logic (new)
+    // Button logics 
     void handleBackButtonLogic();
+
+    void handleStartButtonLogic();
+
+    void handleReadyUpButtonLogic(); // for host
+
+    void handleReadyButtonLogic(); // for players
+    
+
+    // trying to add animations
+    // Ready status animation state
+    struct ReadyAnimState {
+        float timer = 0.f;      // seconds since animation started
+        bool active = false;    // whether animation is running
+        ReadyAnimState() : timer(0.f), active(false) {}
+    };
+
+    std::map<int, ReadyAnimState> readyAnimations; // key: playerId
+
+    // Track previous players to detect joins/leaves -> for Soundeffects
+    std::vector<rummikub::common::PlayerInfo> previousPlayers;
+
 };

@@ -18,50 +18,50 @@ using rummikub::common::Message;
 
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
-    refreshButton = std::make_unique<Button>(1750, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+    refreshButton = std::make_unique<Button>(1750, 1015, 240, 100, sf::Vector2f(0, 0),"title_button.png",
 
         "pen-click.mp3", "Refresh", [&]() {
         refresh();
     }, uiController);
 
-    connectButton0 = std::make_unique<Button>(500, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect to Lobby", [&]() {
+    connectButton0 = std::make_unique<Button>(520, 480, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[0].id);
             lobbyPasswordField = lobbyPasswordField0;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton1 = std::make_unique<Button>(1400, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect to Lobby", [&]() {
+    connectButton1 = std::make_unique<Button>(1390, 480, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[1].id);
             lobbyPasswordField = lobbyPasswordField1;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton2 = std::make_unique<Button>(500, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect to Lobby", [&]() {
+    connectButton2 = std::make_unique<Button>(520, 860, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[2].id);
             lobbyPasswordField = lobbyPasswordField2;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton3 = std::make_unique<Button>(1400, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
-        "pen-click.mp3", "Connect to Lobby", [&]() {
+    connectButton3 = std::make_unique<Button>(1390, 860, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+        "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[3].id);
             lobbyPasswordField = lobbyPasswordField3;
             if (!isConnecting) joinLobby();
     }, uiController);
 
 
-    returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),"title_button.png",
+    returnButton = std::make_unique<Button>(150, 1015, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "ui-click.mp3", "Back", [&]() {
         uiController.switchToPanel("connection");
     }, uiController);  
 
-    lobbyPasswordFieldSquare0 = sf::FloatRect({350, 360}, {300, 50});
-    lobbyPasswordFieldSquare1 = sf::FloatRect({1250, 360}, {300, 50});
-    lobbyPasswordFieldSquare2 = sf::FloatRect({350, 740}, {300, 50});
-    lobbyPasswordFieldSquare3 = sf::FloatRect({1250, 740}, {300, 50});
+    lobbyPasswordFieldSquare0 = sf::FloatRect({370, 360}, {300, 50});
+    lobbyPasswordFieldSquare1 = sf::FloatRect({1240, 360}, {300, 50});
+    lobbyPasswordFieldSquare2 = sf::FloatRect({370, 740}, {300, 50});
+    lobbyPasswordFieldSquare3 = sf::FloatRect({1240, 740}, {300, 50});
 
     focusField = -1;
 }
@@ -69,10 +69,14 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 void LobbylistPanel::tick() {
     returnButton->tick();
     refreshButton->tick();
-    connectButton0->tick();
-    connectButton1->tick();
-    connectButton2->tick();
-    connectButton3->tick();
+
+    const std::size_t count = lobbies.size();
+
+    if (count > 0) connectButton0->tick();
+    if (count > 1) connectButton1->tick();
+    if (count > 2) connectButton2->tick();
+    if (count > 3) connectButton3->tick();
+
 
     timeCursor += 1.f / 60.f;
 
@@ -104,25 +108,33 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         window.draw(sprite);
     }
 
-    //returnButton
     returnButton->draw(window);
     refreshButton->draw(window);
-    connectButton0->draw(window);
-    connectButton1->draw(window);
-    connectButton2->draw(window);
-    connectButton3->draw(window);
+
+    const std::size_t count = lobbies.size();
+    if (count > 0) connectButton0->draw(window);
+    if (count > 1) connectButton1->draw(window);
+    if (count > 2) connectButton2->draw(window);
+    if (count > 3) connectButton3->draw(window);
+
+    const sf::Color darkBrown(74, 36, 22);
+    const sf::Color goldNormal(254, 189, 59);
+    const sf::Color goldFocused(255, 209, 63);
+    const sf::Color creamNormal(254, 233, 198);
+    const sf::Color creamFocused(255, 255, 219);
+
 
     // draw title text
     sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
     sf::Text title(*font); // a font is required to make a text object
-    title.setString("Lobby List");
+    title.setString("Active Lobbies");
     title.setCharacterSize(60);
 
     sf::FloatRect titleBounds = title.getLocalBounds();
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
                    titleBounds.position.y + titleBounds.size.y / 2.f});
     title.setPosition({960, 150});
-    title.setFillColor(sf::Color::Black);
+    title.setFillColor(darkBrown);
     title.setOutlineColor(sf::Color::White);
     title.setOutlineThickness(5.f);
     window.draw(title);
@@ -192,9 +204,10 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         sf::Text lab(*font);
         lab.setString(label);
         lab.setCharacterSize(40);
-        lab.setPosition(sf::Vector2f(x, y - 55.f));
-        lab.setFillColor(sf::Color::Black);
-        lab.setOutlineColor(sf::Color::White);
+
+        lab.setPosition(sf::Vector2f(x + 45, y - 65.f));
+        lab.setFillColor(sf::Color::White);
+        lab.setOutlineColor(sf::Color::Black);
         lab.setOutlineThickness(5.f);
         window.draw(lab);
 
@@ -209,17 +222,23 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         window.draw(txt);
     };
 
-    drawField(lobbyPasswordFieldSquare0, "Lobby Password", lobbyPasswordField0, focusField == 0);
-    drawField(lobbyPasswordFieldSquare1, "Lobby Password", lobbyPasswordField1, focusField == 1);
-    drawField(lobbyPasswordFieldSquare2, "Lobby Password", lobbyPasswordField2, focusField == 2);
-    drawField(lobbyPasswordFieldSquare3, "Lobby Password", lobbyPasswordField3, focusField == 3);
+    if (count > 0)
+        drawField(lobbyPasswordFieldSquare0, "Password", lobbyPasswordField0, focusField == 0);
+    if (count > 1)
+        drawField(lobbyPasswordFieldSquare1, "Password", lobbyPasswordField1, focusField == 1);
+    if (count > 2)
+        drawField(lobbyPasswordFieldSquare2, "Password", lobbyPasswordField2, focusField == 2);
+    if (count > 3)
+        drawField(lobbyPasswordFieldSquare3, "Password", lobbyPasswordField3, focusField == 3);
+
+
     ///////////////////////////////////
     // Lobby Display Positions 
     const std::vector<sf::Vector2f> lobbyPositions = {
-        {500, 250},
-        {1400, 250},
-        {500, 630},
-        {1400, 630}
+        {520, 260},
+        {1390, 260},
+        {520, 640},
+        {1390, 640}
     };
 
     if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
@@ -238,9 +257,9 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
             text.setString(lobby.name);
             
             text.setCharacterSize(60);
-            text.setFillColor(sf::Color::Black);
+            text.setFillColor(darkBrown);
             text.setOutlineColor(sf::Color::White);
-            text.setOutlineThickness(2.f); // Added a small outline for better visibility
+            text.setOutlineThickness(5.f); // Added a small outline for better visibility
 
             // Center the origin
             sf::FloatRect textBounds = text.getLocalBounds();
@@ -263,14 +282,17 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
         sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
+
+        const std::size_t count = lobbies.size();
+
         // change focused field based on mouse position
-        if (lobbyPasswordFieldSquare0.contains(worldPos)) {
+        if (count > 0 && lobbyPasswordFieldSquare0.contains(worldPos)) {
             focusField = 0;
-        } else if (lobbyPasswordFieldSquare1.contains(worldPos)) {
+        } else if (count > 1 && lobbyPasswordFieldSquare1.contains(worldPos)) {
             focusField = 1;
-        } else if (lobbyPasswordFieldSquare2.contains(worldPos)) {
+        } else if (count > 2 && lobbyPasswordFieldSquare2.contains(worldPos)) {
             focusField = 2;
-        } else if (lobbyPasswordFieldSquare3.contains(worldPos)) {
+        } else if (count > 3 && lobbyPasswordFieldSquare3.contains(worldPos)) {
             focusField = 3;
         } else {
             focusField = -1;
@@ -279,6 +301,9 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 
       // check if fields are valid and store them
     if (event.is<sf::Event::TextEntered>() && focusField != -1) {
+        const std::size_t count = lobbies.size();
+        if (focusField >= static_cast<int>(count)) return;
+
         if (const auto* entered = event.getIf<sf::Event::TextEntered>()) {
             uint32_t unicode = entered->unicode;
 
@@ -310,6 +335,9 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
     if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Backspace && focusField != -1) {
+                const std::size_t count = lobbies.size();
+                if (focusField >= static_cast<int>(count)) return;
+
                 switch (focusField) {
                 case 0: if (!lobbyPasswordField0.empty()) lobbyPasswordField0.pop_back(); break;
                 case 1: if (!lobbyPasswordField1.empty()) lobbyPasswordField1.pop_back(); break;
@@ -323,10 +351,12 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
     
     returnButton->handle_event(event, window);
     refreshButton->handle_event(event, window);
-    connectButton0->handle_event(event, window);
-    connectButton1->handle_event(event, window);
-    connectButton2->handle_event(event, window);
-    connectButton3->handle_event(event, window);
+
+    const std::size_t count = lobbies.size();
+    if (count > 0) connectButton0->handle_event(event, window);
+    if (count > 1) connectButton1->handle_event(event, window);
+    if (count > 2) connectButton2->handle_event(event, window);
+    if (count > 3) connectButton3->handle_event(event, window);
 }
 
 //void LobbylistPanel::show() {}
@@ -334,8 +364,8 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 void LobbylistPanel::refresh() {
     std::cout << "Called: Refresh" << std::endl;
     isLoading = true;
-    uiController.setNotificationColor(sf::Color::Black);
-    uiController.displayNotification("is Loading...");
+    uiController.setNotificationColor(sf::Color::White);
+    uiController.displayNotification("Refreshing...");
 
     NetworkClient* nc = uiController.getNetworkClient();
 
@@ -366,6 +396,13 @@ void LobbylistPanel::refresh() {
 void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     this->lobbies = newLobbies;  // stored 
     this->isLoading = false;
+
+    lobbyPasswordField0.clear();
+    lobbyPasswordField1.clear();
+    lobbyPasswordField2.clear();
+    lobbyPasswordField3.clear();
+    lobbyPasswordField.clear();
+    focusField = -1;
 }
 
 void LobbylistPanel::selectLobby(std::string lobbyId) {
@@ -380,8 +417,8 @@ void LobbylistPanel::joinLobby() {
 
     isConnecting = true;
 
-    uiController.setNotificationColor(sf::Color::Red);
-    uiController.displayNotification("Uno!");
+    //uiController.setNotificationColor(sf::Color::Red);
+    //uiController.displayNotification("Uno!");
 
     NetworkClient* nc = uiController.getNetworkClient();
 
@@ -392,8 +429,8 @@ void LobbylistPanel::joinLobby() {
         return;
         }
     
-    uiController.setNotificationColor(sf::Color::Green);
-    uiController.displayNotification("Uno!"); 
+    //uiController.setNotificationColor(sf::Color::Green);
+    //uiController.displayNotification("Uno!");
     isConnecting = false;
 
     Message msg;
@@ -419,4 +456,8 @@ void LobbylistPanel::joinLobby() {
 }
 
 
-//void LobbylistPanel::onJoinLobbySuccess() {}
+void LobbylistPanel::onJoinLobbySuccess() {
+    uiController.setNotificationColor(sf::Color::Green);
+    uiController.displayNotification("Joined lobby!");
+    uiController.switchToPanel("lobby");
+}

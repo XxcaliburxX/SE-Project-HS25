@@ -1,3 +1,19 @@
+/**
+ * @file main.cpp
+ * @brief Entry point for the Rummikub server application.
+ *
+ * This program starts the server application, optionally using command-line
+ * arguments to configure the server address, port, and reconnect timeout.
+ *
+ * Usage:
+ *   ./server [address] [port] [reconnect_timeout_ms]
+ *
+ * Examples:
+ *   ./server
+ *   ./server 0.0.0.0 12345
+ *   ./server 192.168.0.10 23456 15000
+ */
+
 #include <iostream>
 #include "server/serverApp.h"
 #include "common/message.h"
@@ -5,6 +21,20 @@
 #include "server/connectionManager.h"
 #include "server/reconnectManager.h"
 
+
+/**
+ * @brief Program entry point for the server application.
+ *
+ * Initializes server configuration based on command-line arguments
+ * and starts the ServerApp.
+ *
+ * @param argc Number of command-line arguments.
+ * @param argv Array of C-strings representing the arguments.
+ *             - argv[1] (optional): server address (default: "127.0.0.1")
+ *             - argv[2] (optional): server port (default: 12345)
+ *             - argv[3] (optional): reconnect timeout in milliseconds (default: 10000)
+ * @return Exit code of the application. Returns the result of ServerApp::start().
+ */
 int main(int argc, char** argv) {
     std::cout << "Hello, from Server!" << std::endl;
 

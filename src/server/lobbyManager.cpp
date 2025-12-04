@@ -6,13 +6,32 @@
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
 
+/**
+* @file lobbyManager.cpp
+* @class LobbyManager
+* @brief Implementation of the LobbyManager class for managing multiple game lobbies
+* This source file contains the implementation of the LobbyManager class, which is responsible
+* for managing multiple game lobbies, including creation, deletion, and player management.
+*/
+
 using rummikub::common::Message;
 
+/**
+* @brief Creates a unique lobby ID.
+* @return A unique lobby ID as a string.
+* This method generates a unique lobby ID using a counter.
+*/
 LobbyManager::LobbyManager(int nextLobbyIdCounter)
     : nextLobbyIdCounter(nextLobbyIdCounter) {}
 
+/// @brief Destructor for the LobbyManager class
 LobbyManager::~LobbyManager() = default;
 
+/**
+* @brief Sets the broadcaster function for sending messages to players.
+* @param fn The broadcaster function to set.
+* This method sets the broadcaster function and updates all existing lobbies with it.
+*/
 void LobbyManager::setBroadcaster(BroadcasterFn fn) {
     std::vector<Lobby*> lobbyList;
 
@@ -32,6 +51,11 @@ void LobbyManager::setBroadcaster(BroadcasterFn fn) {
     }
 }
 
+/**
+* @brief Creates a unique lobby ID.
+* @return A unique lobby ID as a string.
+* This method generates a unique lobby ID using a counter.
+*/
 std::string LobbyManager::createLobbyId() {
     std::lock_guard<std::mutex> lock(mutex);
     std::ostringstream os;
@@ -40,6 +64,15 @@ std::string LobbyManager::createLobbyId() {
     return os.str();
 }
 
+/**
+* @brief Creates a new lobby.
+* @param hostPlayerId The ID of the host player.
+* @param hostPlayerName The name of the host player.
+* @param lobbyName The name of the lobby.
+* @param lobbyPassword The password for the lobby.
+* @return The unique ID of the newly created lobby.
+* This method creates a new lobby with the specified parameters and adds the host player to it.
+*/
 std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostPlayerName, const std::string& lobbyName, const std::string& lobbyPassword) {
     std::string id = createLobbyId();
 
@@ -74,6 +107,11 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
     return id;
 }
 
+/**
+* @brief Closes an existing lobby.
+* @param lobbyId The unique ID of the lobby to close.
+* This method closes the specified lobby and kicks all players from it.
+*/
 void LobbyManager::closeLobby(const std::string& lobbyId) {
     std::lock_guard<std::mutex> lock(mutex);
 
@@ -91,6 +129,12 @@ void LobbyManager::closeLobby(const std::string& lobbyId) {
     lobbies.erase(lobbyId);
 }
 
+/**
+* @brief Retrieves a lobby by its ID.
+* @param lobbyId The unique ID of the lobby to retrieve.
+* @return A pointer to the Lobby instance, or nullptr if not found.
+* This method looks up and returns the lobby with the specified ID.
+*/
 Lobby* LobbyManager::getLobby(const std::string& lobbyId) {
     std::lock_guard<std::mutex> lock(mutex);
 
@@ -100,6 +144,12 @@ Lobby* LobbyManager::getLobby(const std::string& lobbyId) {
     return it->second.get();
 }
 
+/**
+* @brief Broadcasts the list of lobbies to a specified list of players.
+* @param broadcastList The list of player IDs to broadcast the lobby list to.
+* This method constructs a message containing the details of all lobbies 
+* and sends it to the specified players.
+*/
 void LobbyManager::broadcastLobbyList(const std::vector<int>& broadcastList) {
     Message msg;
     msg.type = rummikub::common::MessageType::LOBBIESDETAILS;
@@ -131,4 +181,33 @@ void LobbyManager::broadcastLobbyList(const std::vector<int>& broadcastList) {
     msg.payload = payload;
 
     if (broadcaster && !broadcastList.empty()) broadcaster(msg, broadcastList);
+}
+
+/** 
+* @brief Handles the disconnection of a player.
+* @param playerId The ID of the disconnected player.
+* This method finds the lobby the player was in, removes them from it,
+* and closes the lobby if it becomes empty.
+*/
+void LobbyManager::handlePlayerDisconnect(int playerId) {
+    Lobby* lobby = nullptr;
+    std::string lobbyId;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        for (auto& [id, l] : lobbies) {
+            if (l && l->hasPlayer(playerId)) {
+                lobby = l.get();
+                lobbyId = id;
+                break;
+            }
+        }
+    }
+
+    if (!lobby) return;
+
+    bool emptyNow = lobby->playerExit(playerId, "disconnected"); // unified exit
+    if (emptyNow) {
+        closeLobby(lobbyId);
+    }
 }

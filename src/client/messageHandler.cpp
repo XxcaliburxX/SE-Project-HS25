@@ -1,4 +1,5 @@
 #include <iostream>
+#include <ctime>
 #include "client/messageHandler.h"
 #include "clientApp.h"
 #include "client/panels/lobbylistPanel.h"
@@ -8,6 +9,8 @@
 #include "client/panels/lobbyPanel.h"
 
 #include "panels/gamePanel.h"
+#include "common/tile.h"
+#include "common/tableSet.h"
 
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
@@ -47,13 +50,11 @@ void MessageHandler::handleMessages() {
         if(msg.type == rummikub::common::MessageType::HOSTLOBBYDETAILS) {
             std::cout << "MessageHandler: received HOSTLOBBYDETAILS from " << msg.sender << std::endl;
             
-            std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
-            int playerId = msg.payload["playerId"].get<int>();
-            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            //std::string lobbyName = msg.payload.value("lobbyName", std::string(""));
+            //int playerId = msg.payload["playerId"].get<int>();
+            //std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             
             if (clientApp) {
-                
-                clientApp->setLocalName(msg.payload.value("lobbyName", std::string("")));
                 if (msg.payload.contains("playerId")) {
                     int playerId = msg.payload["playerId"].get<int>();
                     clientApp->setLocalId(playerId);
@@ -64,6 +65,7 @@ void MessageHandler::handleMessages() {
                 }
                 if(msg.payload.contains("lobbyName")){
                     std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+                    clientApp->setLocalLobbyName(lobbyName);
                 }
             }
 
@@ -154,16 +156,69 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::JOINLOBBYDETAILS) {
             std::cout << "MessageHandler: received JOINLOBBYDETAILS from " << msg.sender << std::endl;
-            // TODO handle join lobby details
+
+            std::string lobbyId = msg.payload["lobbyId"].get<std::string>();
+            std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
+
+            clientApp->setLocalLobbyName(lobbyName);
+            clientApp->setLocalLobbyId(lobbyId);
+
+            Panel* panel = clientApp->getUiController()->getPanel("lobbylist");
+
+            if (panel) {
+                auto* lobbyListPanel = dynamic_cast<LobbylistPanel*>(panel);
+
+                if (lobbyListPanel) {
+                    lobbyListPanel->onJoinLobbySuccess();
+                } else {
+                    std::cerr << "MessageHandler: lobbylist panel exists but has wrong type" << std::endl;
+                }
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYSTATUS) {
             std::cout << "MessageHandler: received BROADCASTREADYSTATUS from " << msg.sender << std::endl;
-            // TODO handle broadcast ready status
+            
+            if (msg.payload.contains("players") && msg.payload["players"].is_array()) {
+                std::map<int, bool> readyStatus;
+                
+                // Extract ready status for each player
+                for (const auto& playerStatus : msg.payload["players"]) {
+                    int playerId = playerStatus.value("playerId", -1);
+                    bool isReady = playerStatus.value("isReady", false);
+                    readyStatus[playerId] = isReady;
+                    
+                    std::cout << "MessageHandler: player " << playerId << " ready=" << isReady << std::endl;
+                }
+                
+                // Update lobby panel with ready statuses
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onReadyStatusUpdate(readyStatus);
+                    }
+                }
+            }
         }
+
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTREADYUP) {
             std::cout << "MessageHandler: received BROADCASTREADYUP from " << msg.sender << std::endl;
-            // TODO handle broadcast ready up
+            
+            // Get the lobby panel and call the handler
+            Panel* panel = clientApp->getUiController()->getPanel("lobby");
+            if (panel) {
+                auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                if (lobbyPanel) {
+                    lobbyPanel->onReadyUpBroadcast();
+                } else {
+                    std::cerr << "MessageHandler: lobby panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: lobby panel not found" << std::endl;
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTSETTINGS) {
             std::cout << "MessageHandler: received BROADCASTSETTINGS from " << msg.sender << std::endl;
             // TODO handle broadcast settings
@@ -188,7 +243,39 @@ void MessageHandler::handleMessages() {
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTLEADERBOARD) {
             std::cout << "MessageHandler: received BROADCASTLEADERBOARD from " << msg.sender << std::endl;
-            // TODO handle broadcast leaderboard
+            
+            if (msg.payload.contains("leaderboard") && msg.payload["leaderboard"].is_array()) {
+                std::vector<LobbyPanel::LeaderboardEntry> entries;
+                
+                // Extract leaderboard entries
+                for (const auto& entry : msg.payload["leaderboard"]) {
+                    LobbyPanel::LeaderboardEntry lb;
+                    
+                    lb.playerId = entry.value("playerId", -1);
+                    lb.playerName = entry.value("playerName", "Unknown");
+                    lb.totalScore = entry.value("totalScore", 0);
+                    
+                    // Extract round scores
+                    if (entry.contains("roundScores") && entry["roundScores"].is_array()) {
+                        for (const auto& score : entry["roundScores"]) {
+                            lb.roundScores.push_back(score.get<int>());
+                        }
+                    }
+                    
+                    entries.push_back(lb);
+                    std::cout << "MessageHandler: leaderboard entry - " << lb.playerName 
+                            << " (total: " << lb.totalScore << ")" << std::endl;
+                }
+                
+                // Update lobby panel with leaderboard
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onLeaderboardBroadcast(entries);
+                    }
+                }
+            }
         }
         else if(msg.type == rummikub::common::MessageType::BROADCASTPLAYERS) {
             std::cout << "MessageHandler: received BROADCASTPLAYERS from " << msg.sender << std::endl;
@@ -233,23 +320,178 @@ void MessageHandler::handleMessages() {
                 } else {
                     std::cerr << "MessageHandler: lobby panel not found" << std::endl;
                 }
+
+                Panel* panel2 = clientApp->getUiController()->getPanel("game");
+                if (panel2) {
+                    auto* gamePanel = dynamic_cast<GamePanel*>(panel2);
+                    if (gamePanel) {
+                        std::vector<GamePanel::AvatarInfo> avatars;
+                        int localId = clientApp->getLocalId();
+
+                        for (const auto& p : players) {
+                            GamePanel::AvatarInfo a;
+                            a.id       = p.id;
+                            a.username = p.name;
+                            a.rackCount = 0;
+                            avatars.push_back(a);
+                        }
+
+                        gamePanel->setAvatars(avatars, localId);
+                    } else {
+                        std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                    }
+                }
             } else {
                 std::cerr << "MessageHandler: BROADCASTPLAYERS has invalid payload structure" << std::endl;
             }
+
+
         }
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {
             std::cout << "MessageHandler: received BROADCASTGAMESTART from " << msg.sender << std::endl;
-            // TODO handle broadcast game state
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                if (gamePanel) {
+                    if (msg.payload.contains("playerOrder") && msg.payload["playerOrder"].is_array()) {
+                        std::vector<GamePanel::AvatarInfo> avatars;
+                        int localId = clientApp->getLocalId();
+
+                        for (const auto& currP : msg.payload["playerOrder"]) {
+                            GamePanel::AvatarInfo a;
+                            a.id = currP.value("playerId", -1);
+                            a.username = currP.value("playerName", std::string("Player"));
+                            a.rackCount = 0;
+                            avatars.push_back(a);
+                        }
+
+                        gamePanel->setAvatars(avatars, localId);
+                    }
+                } else {
+                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: game panel not found" << std::endl;
+            }
+
+            clientApp->getUiController()->switchToPanel("game");
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTATE) {
             std::cout << "MessageHandler: received BROADCASTGAMESTATE from " << msg.sender << std::endl;
-            // TODO handle broadcast game state
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                if (gamePanel) {
+                    if (msg.payload.contains("gameState") && msg.payload["gameState"].is_object()) {
+                        const auto& gs = msg.payload["gameState"];
+                        std::cout << "Current GameState: " << gs.dump() << std::endl;
+
+                        if (gs.contains("currentPlayerId")) {
+                            int currpid = gs["currentPlayerId"].get<int>();
+                            gamePanel->setCurrentPlayerTurn(currpid);
+                            std::cout << "current player id set to " << currpid << std::endl;
+                        }
+
+                        if (gs.contains("turnNumber")) {
+                            int turnNumber = gs["turnNumber"].get<int>();
+                            gamePanel->setCurrentTurn(turnNumber + 1);
+                        }
+
+                        if (gs.contains("timerEnds")) {
+                            float remaining = static_cast<float>(gs["timerEnds"].get<int>());
+                            gamePanel->setTimerRemaining(remaining);
+                        }
+
+                        if (gs.contains("rackCounts") && gs["rackCounts"].is_array()) {
+                            std::vector<std::pair<int, int>> rackCounts;
+
+                            for (const auto& rcJson : gs["rackCounts"]) {
+                                int pid   = rcJson.value("playerId", -1);
+                                int count = rcJson.value("rackCount", 0);
+                                if (pid >= 0) rackCounts.emplace_back(pid, count);
+                            }
+                            gamePanel->updateAvatarRackCounts(rackCounts);
+                        }
+
+                        if (gs.contains("tableSets") && gs["tableSets"].is_array()) {
+                            std::vector<rummikub::common::TableSet> newTable;
+                            newTable.reserve(gs["tableSets"].size());
+
+                            for (const auto& setJson : gs["tableSets"]) {
+                                newTable.push_back(setJson.get<rummikub::common::TableSet>());
+                            }
+
+                            gamePanel->setTableState(newTable);
+                        }
+                    }
+                } else {
+                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: game panel not found" << std::endl;
+            }
         }
+
         else if(msg.type == rummikub::common::MessageType::BROADCASTPRIVATESTATE) {
             std::cout << "MessageHandler: received BROADCASTPRIVATESTATE from " << msg.sender << std::endl;
-            // TODO handle broadcast private state
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (panel) {
+                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
+                if (gamePanel) {
+                    if (msg.payload.contains("tiles") && msg.payload["tiles"].is_array()) {
+                        std::vector<rummikub::common::Tile> tiles;
+                        tiles.reserve(msg.payload["tiles"].size());
+
+                        for (const auto& currT : msg.payload["tiles"]) {
+                            std::cout << currT << std::endl;
+                            rummikub::common::Tile tile;
+                            from_json(currT, tile);
+                            tiles.push_back(tile);
+                        }
+
+                        gamePanel->setRackFromTiles(tiles);
+                    }
+                } else {
+                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
+                }
+            } else {
+                std::cerr << "MessageHandler: game panel not found" << std::endl;
+            }
         }
+
+        else if (msg.type == rummikub::common::MessageType::BROADCASTENDROUND) {
+            std::cout << "MessageHandler: received BROADCASTENDROUND from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int winnerId = msg.payload.value("winnerId", -1);
+            std::string winnerName = msg.payload.value("winnerName", std::string("Player"));
+            int roundNumber = msg.payload.value("roundNumber", 0);
+
+            clientApp->getUiController()->setNotificationColor(sf::Color::Magenta);
+            clientApp->getUiController()->displayNotification(winnerName + " won round " + std::to_string(roundNumber) + "!");
+            clientApp->getUiController()->switchToPanel("lobby");
+        }
+
+        else if (msg.type == rummikub::common::MessageType::BROADCASTENDOFGAME) {
+            std::cout << "MessageHandler: received BROADCASTENDOFGAME from " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int winnerId = msg.payload.value("winnerId", -1);
+            std::string winnerName = msg.payload.value("winnerName", std::string("Player"));
+
+            clientApp->getUiController()->setNotificationColor(sf::Color::Magenta);
+            clientApp->getUiController()->displayNotification("Game finished! Congratulations to " + winnerName + "!");
+        }
+
+        // the following besides chat message can be implemented through server message and game state
         else if(msg.type == rummikub::common::MessageType::BROADCASTTABLESTATE) {
             std::cout << "MessageHandler: received BROADCASTTABLESTATE from " << msg.sender << std::endl;
             // TODO handle broadcast table state
@@ -284,6 +526,15 @@ void MessageHandler::handleMessages() {
                     std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
                 }
             }
+        }
+
+        else if (msg.type == rummikub::common::MessageType::SERVERMESSAGE) {
+            std::cout << "MessageHandler: received SERVERMESSAGE from " << msg.sender << std::endl;
+
+            std::string text = msg.payload["text"].get<std::string>();
+
+            clientApp->getUiController()->setNotificationColor(sf::Color::Red);
+            clientApp->getUiController()->displayNotification(text);
         }
 
         // Unknown message type

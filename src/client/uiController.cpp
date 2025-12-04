@@ -22,6 +22,7 @@
 #include "panels/gamePanel.h"
 #include "panels/videoPanel.h"
 #include "client/panels/lobbyPanel.h"
+#include "client/panels/debugGamePanel.h"
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath) {
@@ -187,6 +188,8 @@ void UiController::loop(){
             panels["settings"] = new SettingsPanel(*this);
             panels["credits"] = new CreditsPanel(*this);
             panels["game"] = new GamePanel(*this);
+            panels["debuggame"] = new DebugGamePanel(*this);
+
 
             panelsInitialized = true;
             assetsLoaded.store(true);
