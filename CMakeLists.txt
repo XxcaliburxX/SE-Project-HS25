@@ -109,13 +109,20 @@ target_link_libraries(manual_tests PRIVATE
 
 # gtest-based tests: files that contain TEST(..) but NO main()
 file(GLOB_RECURSE GTEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/gtest_*.cpp")
-add_executable(rummikub_tests_exec ${GTEST_SOURCES})
+
+# Add server implementation files needed for tests (exclude main.cpp)
+file(GLOB_RECURSE SERVER_TEST_SOURCES "${CMAKE_SOURCE_DIR}/src/server/*.cpp")
+list(FILTER SERVER_TEST_SOURCES EXCLUDE REGEX ".*main\\.cpp$")
+
+add_executable(rummikub_tests_exec ${GTEST_SOURCES} ${SERVER_TEST_SOURCES})
 target_link_libraries(rummikub_tests_exec PRIVATE
     nlohmann_json::nlohmann_json
     sockpp
     CommonLib
     GTest::gtest_main
+    pthread
 )
+
 
 add_test(NAME rummikub_tests COMMAND rummikub_tests_exec)
 
