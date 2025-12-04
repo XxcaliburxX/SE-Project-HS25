@@ -1,5 +1,9 @@
 # Rummikub Extreme!
 
+## MISSING TESTCASES:
+
+* Validate points distribution after game has finished (e.g. 4 players, 1 winner, check if joker tiles count 30, rest count normal)
+
 ## Setting up the Environment on your local device:
 ### Windows:
 
@@ -49,12 +53,33 @@ Usage:\
 ## Deadlines:
 
 * ~SDS Submission: Friday, October 24th at 23:59 --> Final version by Wednesday Evening! (pdf by Mail to Nicolas Klose)~
-* Testing Schedule: Friday, November 28th at 23:59 (pdf by Mail to Nicolas Klose)
+* Testing Schedule: Friday, December 05th at 23:59 (pdf by Mail to Nicolas Klose)
 * Full Version of Game: Sunday, December 14th at 23:59 (final git push to main branch)
 
 
 ## Git Must-Knows:
 
-* Update your device with changes made to project: ```git pull```
-* Add all changed files to your commit: ```git commit -a -m "<Some pretty info you wish to share with the group>"```
-* Update the repository with your changes: ```git push```
+### Start at proxy branch
+* git add *
+* git commit -m "message"
+* ⁠git push origin proxy
+
+### If it’s ready to merge with main:
+* git checkout main
+* git pull⁠
+* git merge proxy
+* ⁠git push origin main
+* ⁠git checkout proxy
+
+### If proxy branch behind main:
+* git fetch origin
+* ⁠git rebase origin/main
+* ⁠git push origin proxy
+
+### If main was updated but proxy not:
+* git checkout main
+* ⁠git pull
+* ⁠git checkout proxy
+* ⁠git fetch origin
+* ⁠git rebase origin/main
+* ⁠git push proxy
