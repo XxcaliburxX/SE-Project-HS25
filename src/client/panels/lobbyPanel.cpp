@@ -120,10 +120,17 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
 
 void LobbyPanel::on_enter() {
-    //iController.soundManager.stopAllMusic();
-    uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
-    uiController.inLobby = true;
-    //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+
+    if (uiController.inGame) {
+        uiController.soundManager.stopAllMusic();
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("newLobbyMusic.mp3"));
+        uiController.inLobby = true;
+        uiController.inGame = false;
+    } else {
+        uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+        uiController.inLobby = true;
+    }
     
     lobbyId = uiController.getClientApp()->getLocalLobbyId();
     lobbyName = uiController.getClientApp()->getLocalLobbyName();

@@ -120,6 +120,7 @@ void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
     uiController.soundManager.stopAllMusic();
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
+    uiController.inGame = true;
 
     lowTimerMusicId = uiController.soundManager.getIdFromFilename("timer_beep.mp3");
     animationSoundId = uiController.soundManager.getIdFromFilename("clink.mp3");
@@ -423,8 +424,8 @@ void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& new
 void GamePanel::triggerTableFlash(bool valid) {
     TableFlash f;
 
-    int invalidSoundId = uiController.soundManager.getIdFromFilename("");
-    int validSoundId = uiController.soundManager.getIdFromFilename("");
+    int invalidSoundId = uiController.soundManager.getIdFromFilename("invalidSound.mp3");
+    int validSoundId = uiController.soundManager.getIdFromFilename("validSound.mp3");
 
     if (valid) {
         f.color = sf::Color::Green;
