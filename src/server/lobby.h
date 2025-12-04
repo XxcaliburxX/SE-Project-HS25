@@ -41,7 +41,7 @@ public:
         std::vector<int> roundScores;
         int totalScore;
     };
-
+2
     /**
     * @brief Constructs a Lobby object
     * @param id The unique identifier for the lobby

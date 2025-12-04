@@ -926,8 +926,6 @@ void GamePanel::onTimerEnded() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            //uiController.setNotificationColor(sf::Color::Yellow);
-            //uiController.displayNotification("Timer ended!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to send end of timer");
