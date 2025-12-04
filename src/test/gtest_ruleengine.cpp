@@ -251,12 +251,12 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
     EXPECT_EQ(engine->getSetPoints(group), 21); // 7 * 3
 }
 
-TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup2){
+TEST_F(RuleEngineTest, CalculateSetPoints_JokerGroup){
     std::vector<Tile> tiles = {
         createTile("R4", 4, TileColor::RED),
         createTile("B4", 4, TileColor::BLUE),
         createTile("Y4", 4, TileColor::YELLOW),
-        createTile("K4", 4, TileColor::BLACK)
+        createTile("joker", 0, TileColor::BLACK, false, true)
     };
     
     TableSet group = createSet("GROUP_PTS2", tiles, TableSetType::GROUP);
