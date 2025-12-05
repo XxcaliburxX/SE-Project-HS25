@@ -172,7 +172,7 @@ pages:
   script:
     - mkdir -p public
     - cp -r build_coverage/coverage_html/* public/
-    - echo "Coverage report available at https://your-gitlab-domain/your-project/public"
+    - echo "Coverage report available at "https://gitlab.inf.ethz.ch/course-secse-2025/heap-heap-hurray"
   artifacts:
     paths:
       - public
