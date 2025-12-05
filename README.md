@@ -49,34 +49,44 @@ You can build and run the client easily using the provided RunClient.sh script. 
 Usage:\
 ```bash RunClient.sh```
 
+### Running the Server
+You can build and run a server instance easily using the provided RunServer.sh script. This script is very similar to RunClient.sh and it handles creating the build directory (if none exists), compiling the server and starting it. As a default the server address `127.0.0.1` and server port `12345` is configured.
+Usage:\
+```bash RunServer.sh```
 
-## Deadlines:
+### Running Test Cases
+
+To execute all testing suites, one may call the run_tests.sh script. This script handles creating the build directory (if none exists), running cmake, building and running the tests and calculating/displaying the statistics.
+Usage:\
+```bash run_tests.sh```
+
+## Deadlines
 
 * ~SDS Submission: Friday, October 24th at 23:59 --> Final version by Wednesday Evening! (pdf by Mail to Nicolas Klose)~
 * Testing Schedule: Friday, December 05th at 23:59 (pdf by Mail to Nicolas Klose)
 * Full Version of Game: Sunday, December 14th at 23:59 (final git push to main branch)
 
 
-## Git Must-Knows:
+## Git Must-Knows
 
 ### Start at proxy branch
 * git add *
 * git commit -m "message"
 * ⁠git push origin proxy
 
-### If it’s ready to merge with main:
+### If it’s ready to merge with main
 * git checkout main
 * git pull⁠
 * git merge proxy
 * ⁠git push origin main
 * ⁠git checkout proxy
 
-### If proxy branch behind main:
+### If proxy branch behind main
 * git fetch origin
 * ⁠git rebase origin/main
 * ⁠git push origin proxy
 
-### If main was updated but proxy not:
+### If main was updated but proxy not
 * git checkout main
 * ⁠git pull
 * ⁠git checkout proxy
