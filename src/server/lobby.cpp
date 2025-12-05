@@ -116,17 +116,17 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
         }
 
         if (!lobbyPassword.empty() && lobbyPassword != password) {
-            errorTxt = "Lobby: invalid password!";
+            errorTxt = "Invalid password!";
             return false;
         }
 
         if (players.contains(playerInfo.getPlayerId())) {
-            errorTxt = "Lobby: player already in lobby!";
+            errorTxt = "Player already in lobby!";
             return false;
         }
 
         if (static_cast<int>(players.size()) == 6) {
-            errorTxt = "Lobby: already full!";
+            errorTxt = "Already full!";
             return false;
         }
 
@@ -299,13 +299,13 @@ bool Lobby::kickPlayer(int senderId, int targetPlayerId, const std::string& reas
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
         if (senderId != hostId) {
-            errorTxt = "Lobby: only the host can kick players!";
+            errorTxt = "Only the host can kick players!";
             return false;
         }
 
         auto it = players.find(targetPlayerId);
         if (it == players.end()) {
-            errorTxt = "Lobby: player not in lobby, cannot kick!";
+            errorTxt = "Player not in lobby, cannot kick!";
             return false;
         }
 
@@ -556,17 +556,17 @@ void Lobby::startGame(int senderId) {
         }
 
         if (lobbyState == State::RUNNING) {
-            errorMsg = "Lobby: game is already running";
+            errorMsg = "Game is already running";
             goto end_locked;
         }
 
         if (matchActive && roundNumber >= maxRounds) {
-            errorMsg = "Lobby: cannot play any more rounds";
+            errorMsg = "Cannot play any more rounds";
             goto end_locked;
         }
 
         if (players.size() < 2) {
-            errorMsg = "Lobby: cannot start game, need at least 2 players";
+            errorMsg = "Cannot start game, need at least 2 players";
             goto end_locked;
         }
 
