@@ -1,0 +1,181 @@
+# This file is a CI/CD configuration file for the project "Rummikub Extreme!"
+# It includes 4 stages
+# GitLab CI/CD Pipeline for Rummikub Game
+# This pipeline builds the project, runs tests, and generates coverage reports
+
+stages:
+  - build
+  - test
+  - coverage
+  - deploy
+
+variables:
+  # Use ccache for faster builds
+  CMAKE_BUILD_TYPE: "Release"
+  GIT_SUBMODULE_STRATEGY: recursive
+
+# Define base Docker image with required dependencies
+.base_image:
+  image: ubuntu:22.04
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq 
+        cmake 
+        g++ 
+        make 
+        git 
+        libsfml-dev 
+        libudev-dev
+        lcov
+        gcovr
+    - cmake --version
+    - g++ --version
+
+# ============================================================================
+# BUILD STAGE
+# ============================================================================
+
+build:debug:
+  extends: .base_image
+  stage: build
+  script:
+    - echo "Building project in Debug mode..."
+    - mkdir -p build
+    - cd build
+    - cmake -DCMAKE_BUILD_TYPE=Debug ..
+    - make -j$(nproc)
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1 hour
+  only:
+    - branches
+    - merge_requests
+
+build:release:
+  extends: .base_image
+  stage: build
+  script:
+    - echo "Building project in Release mode..."
+    - mkdir -p build_release
+    - cd build_release
+    - cmake -DCMAKE_BUILD_TYPE=Release ..
+    - make -j$(nproc)
+  artifacts:
+    paths:
+      - build_release/
+    expire_in: 1 hour
+  only:
+    - main
+    - tags
+
+# ============================================================================
+# TEST STAGE
+# ============================================================================
+
+test:unit:
+  extends: .base_image
+  stage: test
+  dependencies:
+    - build:debug
+  script:
+    - echo "Running unit tests..."
+    - cd build
+    - ./rummikub_tests_exec --gtest_output=xml:test_results.xml
+  artifacts:
+    reports:
+      junit: build/test_results.xml
+    paths:
+      - build/test_results.xml
+    expire_in: 1 week
+  only:
+    - branches
+    - merge_requests
+
+test:module:
+  extends: .base_image
+  stage: test
+  dependencies:
+    - build:debug
+  script:
+    - echo "Running module tests..."
+    - cd build
+    - ./rummikub_tests_exec --gtest_filter="TileTest.*:TableSetTest.*:CustomTypesTest.*:SnapshotTest.*" --gtest_output=xml:module_results.xml
+  artifacts:
+    reports:
+      junit: build/module_results.xml
+    expire_in: 1 week
+  only:
+    - branches
+    - merge_requests
+
+test:integration:
+  extends: .base_image
+  stage: test
+  dependencies:
+    - build:debug
+  script:
+    - echo "Running integration tests..."
+    - cd build
+    - ./rummikub_tests_exec --gtest_filter="RuleEngineTest.*:SystemTest.*" --gtest_output=xml:integration_results.xml
+  artifacts:
+    reports:
+      junit: build/integration_results.xml
+    expire_in: 1 week
+  only:
+    - branches
+    - merge_requests
+
+# ============================================================================
+# COVERAGE STAGE
+# ============================================================================
+
+coverage:
+  extends: .base_image
+  stage: coverage
+  dependencies:
+    - build:debug
+  script:
+    - echo "Generating code coverage report..."
+    - mkdir -p build_coverage
+    - cd build_coverage
+    - cmake -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON ..
+    - make -j$(nproc)
+    - ./rummikub_tests_exec
+    - lcov --capture --directory . --output-file coverage.info
+    - lcov --remove coverage.info '/usr/*' '*/_deps/*' '*/test/*' --output-file coverage_filtered.info
+    - lcov --list coverage_filtered.info
+    - genhtml coverage_filtered.info --output-directory coverage_html
+    - echo "Coverage report generated in coverage_html/"
+  coverage: '/lines\.*:\s+(\d+\.\d+)%/'
+  artifacts:
+    paths:
+      - build_coverage/coverage_html/
+      - build_coverage/coverage_filtered.info
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: build_coverage/coverage_filtered.info
+    expire_in: 1 month
+  only:
+    - main
+    - merge_requests
+
+# ============================================================================
+# DEPLOY STAGE (Optional)
+# ============================================================================
+
+pages:
+  stage: deploy
+  dependencies:
+    - coverage
+  script:
+    - mkdir -p public
+    - cp -r build_coverage/coverage_html/* public/
+    - echo "Coverage report available at https://your-gitlab-domain/your-project/public"
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  only:
+    - main
