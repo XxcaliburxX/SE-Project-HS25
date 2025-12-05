@@ -25,7 +25,7 @@
 #include "client/panels/debugGamePanel.h"
 
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
-    : clientApp(app), assetsPath(assetPath) {
+    : clientApp(app), assetsPath(assetPath), chatOverlay(*this) {
     std::cout << "Starting uiController..." << std::endl;
 
     std::cout << "Creating window..." << std::endl;

@@ -538,17 +538,8 @@ void MessageHandler::handleMessages() {
             std::string from = msg.payload["from"].get<std::string>();
             std::string text = msg.payload["text"].get<std::string>();
 
-            Panel* panel = clientApp->getUiController()->getPanel("game");
-
-            if (panel) {
-                auto* gamePanel = dynamic_cast<GamePanel*>(panel);
-
-                if (gamePanel) {
-                    gamePanel->appendChatMessage(from, text, false);
-                } else {
-                    std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
-                }
-            }
+            auto& ui = *clientApp->getUiController();
+            ui.getChatOverlay().appendMessage(from, text, false);
         }
 
         else if (msg.type == rummikub::common::MessageType::SERVERMESSAGE) {

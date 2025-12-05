@@ -184,8 +184,6 @@ class GamePanel : public Panel {
         void drawAvatars(sf::RenderWindow& window);
         void drawServerPausedGame(sf::RenderWindow& window);
         void drawPauseMenu(sf::RenderWindow& window);
-        void drawChat(sf::RenderWindow& window);
-        void drawNotification(sf::RenderWindow& window);
         void drawTableFlash(sf::RenderWindow& window);
 
         std::vector<RowTs> buildRowTs(int row) const;
@@ -252,26 +250,6 @@ class GamePanel : public Panel {
         int animationSoundId = -1;
         std::unordered_set<int> animationSlotSoundPlayed;
 
-        struct ChatMessage {
-            std::string sender;
-            std::string text;
-            bool self = false;
-            std::chrono::system_clock::time_point timestamp;
-        };
-
-        bool chatOpen = false;
-        bool chatInputActive = false;
-        bool chatHasUnread = false;
-
-        std::string chatInputText;
-        std::deque<ChatMessage> chatMessages;
-        std::size_t maxChatMessages = 128;
-
-        float chatTimeCursor = 0.f;
-        bool chatShowCursor = false;
-
-        void sendChatMessage(const std::string& text);
-
         int gameMusicId = -1;
         std::vector<int> gameMusicPlaylist;
         std::size_t currentGameMusicIndex = 0;
@@ -290,6 +268,4 @@ class GamePanel : public Panel {
         };
 
         std::optional<TableFlash> validationTableFlash;
-
-
 };

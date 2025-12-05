@@ -104,9 +104,9 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController
     );
 
-    // Leaderboard button - BOTTOM LEFT, BIGGER to fit name
+    // Leaderboard button - BIGGER to fit name
     leaderboardButton = std::make_unique<Button>(
-        305.f, 960.f,  // Bottom left
+        rightButtonX, 960.f,
         0, 0,
         sf::Vector2f(0.44f, 0.36f),  // BIGGER scale
         "title_button.png",
@@ -115,6 +115,11 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleLeaderboardButtonLogic(); },
         uiController
     );
+
+    chatButton = std::make_unique<Button>(310, 950, 0, 0, sf::Vector2f(0.28,0.28),
+        "chatLogo.png", "ui-click.mp3", "", [&]() {
+            uiController.getChatOverlay().toggleOpen();
+        }, uiController);
 
 }
 
@@ -188,6 +193,13 @@ void LobbyPanel::tick() {
     if(leaderboardButton) {
         leaderboardButton->tick();
     }
+
+    if (chatButton) {
+        chatButton->tick();
+    }
+
+    uiController.getChatOverlay().tick(1.f / 60.f);
+
     // Update ready status animations
     const float dt = 1.f / 60.f;
     for (auto& kv : readyAnimations) {
@@ -276,9 +288,15 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
         leaderboardButton->draw(window);
     }
 
+    if(chatButton) {
+        chatButton->draw(window);
+    }
+
     if(showLeaderboard) {
         drawLeaderboardOverlay(window);
     }
+
+    uiController.getChatOverlay().draw(window);
 }
 
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
@@ -538,8 +556,9 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         }
     }
 
-    if (showLeaderboard) return;
+    uiController.getChatOverlay().handle_event(event, window);
 
+    if (showLeaderboard || uiController.getChatOverlay().isOpen()) return;
     
     if (backButton) {
         backButton->handle_event(event, window);
@@ -559,6 +578,10 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
 
     if (leaderboardButton) {
         leaderboardButton->handle_event(event, window);
+    }
+
+    if (chatButton) {
+        chatButton->handle_event(event, window);
     }
 
       //COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS

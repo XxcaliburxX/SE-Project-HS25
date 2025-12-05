@@ -92,6 +92,7 @@ private:
     std::unique_ptr<Button> startButton;
     std::unique_ptr<Button> readyUpButton; //for host
     std::unique_ptr<Button> readyButton; //for players
+    std::unique_ptr<Button> chatButton; //for players
    // std::unique_ptr<Button> readyButton;
     bool isLocalPlayerReady = false;
     

@@ -12,6 +12,7 @@
 #include "panels/panel.h"
 #include "common/gameState.h"
 #include "common/message.h"
+#include "client/chatOverlay.h"
 
 class NetworkClient;
 class Panel;
@@ -60,6 +61,8 @@ class UiController{
 
         bool areAssetsLoaded() const {return assetsLoaded.load();}
 
+        ChatOverlay& getChatOverlay() {return chatOverlay;}
+
     private:
         // calls handleMessages() from message handler
         void processMessages() const;
@@ -89,4 +92,6 @@ class UiController{
         bool customCursorInitialized = false;
 
         void initCustomCursor();
+
+        ChatOverlay chatOverlay;
 };
