@@ -27,6 +27,13 @@ struct TilePos {
     rummikub::common::TileColor color;
 };
 
+struct TileShineState {
+    bool active = false;
+    float elapsed = 0.f;
+    float duration = 1.f;
+    std::uint64_t lastFrame = 0;
+};
+
 class GamePanel : public Panel {
     public:
         explicit GamePanel(UiController& uiController);
@@ -57,8 +64,6 @@ class GamePanel : public Panel {
 
         void setServerPausedGame(bool paused);
         bool isServerPausedGame() const {return serverPausedGame;}
-
-        void appendChatMessage(const std::string& sender, const std::string& text, bool self = false);
 
         void triggerTableFlash(bool valid);
 
@@ -268,4 +273,18 @@ class GamePanel : public Panel {
         };
 
         std::optional<TableFlash> validationTableFlash;
+
+
+        std::unordered_map<std::string, TileShineState> tileShines;
+
+        sf::RenderTexture shineRT;
+        sf::Vector2u shineRTSize{0, 0};
+
+        std::mt19937 shineRD{std::random_device{}()};
+        std::uniform_real_distribution<float> dist01{0.f, 1.f};
+
+        std::uint64_t shineFrameCounter = 0;
+
+        void updateTileShines(float dt);
+        void drawTileShine(sf::RenderWindow& window, const sf::Sprite& tileSprite, const std::string& tileId);
 };

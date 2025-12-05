@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <random>
 #include <sstream>
+#include <SFML/Graphics.hpp>
 
 #include "client/panels/gamePanel.h"
 
@@ -183,6 +184,10 @@ static int rackKey(int row, int col) {
     return (row << 16) ^ col;
 }
 
+static float lerp(float a, float b, float t) {return a + (b - a) * t;}
+
+static float clamp01(float t) {return std::max(0.f, std::min(1.f, t));}
+
 void GamePanel::playCurrentGameMusic() {
     if (gameMusicPlaylist.empty()) return;
 
@@ -231,6 +236,32 @@ void GamePanel::updateAvatarRackCounts(const std::vector<std::pair<int, int>>& r
                 a.rackCount = count;
                 break;
             }
+        }
+    }
+}
+
+void GamePanel::updateTileShines(float dt) {
+    shineFrameCounter++;
+
+    // update
+    for (auto& [id, tst] : tileShines) {
+        if (!tst.active) continue;
+
+        tst.elapsed += dt;
+        if (tst.elapsed >= tst.duration) {
+            tst.active = false;
+            tst.elapsed = 0.f;
+        }
+    }
+
+    // cleanup
+    const std::uint64_t deleteAfter = 600;
+    for (auto it = tileShines.begin(); it != tileShines.end();) {
+        const auto& st = it->second;
+        if (!st.active && shineFrameCounter - st.lastFrame > deleteAfter) {
+            it = tileShines.erase(it);
+        } else {
+            ++it;
         }
     }
 }
@@ -554,6 +585,8 @@ void GamePanel::tick() {
     }
 
     uiController.getChatOverlay().tick(1.f / 60.f);
+
+    updateTileShines(1.f / 60.f);
 }
 
 bool GamePanel::isPlayerTurn() {
@@ -1413,6 +1446,7 @@ void GamePanel::drawTable(sf::RenderWindow& window) {
             tileSprite.setPosition({px, py});
 
             window.draw(tileSprite);
+            drawTileShine(window, tileSprite, t.id);
         }
     }
 }
@@ -1422,13 +1456,6 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
     int currCols = std::max(1, rackCols);
 
     sf::Vector2f renderRackSize(static_cast<float>(currCols) * rackSlotWidth, static_cast<float>(rackRows) * rackSlotHeight);
-
-    /*sf::RectangleShape bgRack({renderRackSize});
-    bgRack.setPosition(rackPos);
-    bgRack.setFillColor(sf::Color(255, 255, 255, 10));
-    bgRack.setOutlineColor(sf::Color(255, 255, 255, 50));
-    bgRack.setOutlineThickness(5.f);
-    window.draw(bgRack);*/
 
     float horizontalPadding = rackSlotPadding;
     float verticalPadding = rackSlotPadding * ROW_DIST;
@@ -1490,6 +1517,7 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
             tileSprite.setPosition({px, py});
 
             window.draw(tileSprite);
+            drawTileShine(window, tileSprite, t.id);
         }
     }
 }
@@ -1907,6 +1935,68 @@ void GamePanel::drawTableFlash(sf::RenderWindow& window) {
     }
 }
 
+void GamePanel::drawTileShine(sf::RenderWindow& window, const sf::Sprite& tileSprite, const std::string& tileId) {
+    if (tileId.empty()) return;
+
+    auto& st = tileShines[tileId];
+    st.lastFrame = shineFrameCounter;
+
+    if (!st.active && dist01(shineRD) < 0.001f) {
+        st.active = true;
+        st.elapsed = 0.f;
+
+        st.duration = 0.55f + dist01(shineRD) * 0.45f;
+    }
+
+    if (!st.active) return;
+
+    sf::FloatRect gb = tileSprite.getGlobalBounds();
+    if (gb.size.x <= 1.f || gb.size.y <= 1.f) return;
+
+    const unsigned int width = std::max(1u, static_cast<unsigned int>(std::ceil(gb.size.x)));
+    const unsigned int height = std::max(1u, static_cast<unsigned int>(std::ceil(gb.size.y)));
+
+    if (shineRTSize.x != width || shineRTSize.y != height) {
+        shineRTSize = {width, height};
+
+        shineRT = sf::RenderTexture({width, height});
+    }
+
+    const float progress = clamp01(st.elapsed / st.duration);
+
+    // swipe from left to right
+    const float startX = -0.6f * static_cast<float>(width);
+    const float endX   =  1.6f * static_cast<float>(width);
+    const float x = lerp(startX, endX, progress);
+    const float y = 0.5f * static_cast<float>(height);
+
+
+    const float thickness = std::max(6.f, static_cast<float>(width) * 0.12f);
+    const float length    = static_cast<float>(height) * 2.2f;
+
+    // fade in and out
+    const float fade = std::sin(progress * 3.14159265f);
+    const auto alpha = static_cast<std::uint8_t>(std::round(120.f * fade));
+
+    shineRT.clear(sf::Color(0, 0, 0, 0));
+
+    sf::RectangleShape bar({thickness, length});
+    bar.setOrigin({thickness * 0.5f, length * 0.5f});
+    bar.setPosition({x, y});
+    bar.setRotation(sf::degrees(45.f));
+    bar.setFillColor(sf::Color(255, 255, 255, alpha));
+
+    shineRT.draw(bar);
+    shineRT.display();
+
+    sf::Sprite overlay(shineRT.getTexture());
+    overlay.setPosition(gb.position);
+
+    // use additive blending
+    window.draw(overlay, sf::RenderStates(sf::BlendAdd));
+}
+
+
 
 
 // MAIN DRAW FUNCTION
@@ -1945,6 +2035,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
     // draw moving tile
     if (moving && movingSprite.has_value()) {
         window.draw(*movingSprite);
+        drawTileShine(window, *movingSprite, movingTile.id);
     }
 
     if (serverPausedGame) {
