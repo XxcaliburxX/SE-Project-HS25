@@ -120,6 +120,11 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
 
 void LobbyPanel::on_enter() {
+    playerReadyStatus.clear();
+    readyAnimations.clear();
+    isLocalPlayerReady = false;
+    leaderboardRequested = false;
+    showLeaderboard = false;
 
     if (uiController.inGame) {
         uiController.soundManager.stopAllMusic();
@@ -523,6 +528,18 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
 
 
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
+    if (showLeaderboard && event.is<sf::Event::KeyPressed>()) {
+        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
+            if (key->scancode == sf::Keyboard::Scan::Escape) {
+                showLeaderboard = false;
+                std::cout << "LobbyPanel: leaderboard hidden via Escape" << std::endl;
+                return;
+            }
+        }
+    }
+
+    if (showLeaderboard) return;
+
     
     if (backButton) {
         backButton->handle_event(event, window);
@@ -540,22 +557,8 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         readyButton->handle_event(event, window);
     }
 
-        // NEW: Forward events to leaderboard button
     if (leaderboardButton) {
         leaderboardButton->handle_event(event, window);
-    }
-    
-    // NEW: Handle closing leaderboard on overlay click
-        // Close leaderboard with Escape
-        // Close leaderboard with Escape
-    if (showLeaderboard && event.is<sf::Event::KeyPressed>()) {
-        if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
-            if (key->scancode == sf::Keyboard::Scan::Escape) {
-                showLeaderboard = false;
-                std::cout << "LobbyPanel: leaderboard hidden via Escape" << std::endl;
-                return; // optional
-            }
-        }
     }
 
       //COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
@@ -785,6 +788,7 @@ void LobbyPanel::handleLeaderboardButtonLogic() {
         try {
             nc->sendMessage(msg);
             std::cout << "LobbyPanel: requested leaderboard" << std::endl;
+            leaderboardRequested = true;
         } catch (const std::exception& e) {
             std::cout << "LobbyPanel: failed to request leaderboard: " << e.what() << std::endl;
         }
@@ -798,7 +802,11 @@ void LobbyPanel::handleLeaderboardButtonLogic() {
 
 void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries) {
     leaderboardData = entries;
-    showLeaderboard = true;
+
+    if (leaderboardRequested) {
+        showLeaderboard = true;
+        leaderboardRequested = false;
+    }
     
     std::cout << "LobbyPanel: received leaderboard with " << entries.size() << " players" << std::endl;
     for (const auto& entry : entries) {
@@ -1005,7 +1013,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
 
     // Bottom hint
     sf::Text closeText(*font);
-    closeText.setString("Press Esc or click the Leaderboard button again to close");
+    closeText.setString("Press Esc to close");
     closeText.setCharacterSize(18);
     closeText.setFillColor(sf::Color(180, 180, 180));
     closeText.setOutlineColor(sf::Color::Black);
@@ -1110,6 +1118,14 @@ void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int 
     isHost = (localPlayerId == hostId);
     currentPlayers = players;
 
+    playerReadyStatus.clear();
+
+    for (const auto& p : players) {
+        playerReadyStatus[p.id] = p.isReady;
+    }
+
+    isLocalPlayerReady = playerReadyStatus.count(localPlayerId) > 0 && playerReadyStatus[localPlayerId];
+
     std::sort(currentPlayers.begin(), currentPlayers.end(),
         [this](const PlayerInfo& a, const PlayerInfo& b) {
             if (a.id == hostId) return true;
@@ -1129,6 +1145,10 @@ void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode)
     settingsTimerLength = timerLength;
     settingsExtremeMode = extremeMode;
     numRounds = rounds; // Update for leaderboard display
+
+    leaderboardData.clear();
+    leaderboardRequested = false;
+    showLeaderboard     = false;
 }
 
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {

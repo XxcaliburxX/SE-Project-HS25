@@ -269,4 +269,7 @@ private:
     /// @brief Removes a player's entry from the leaderboard.
     /// @param playerId The ID of the player whose leaderboard entry is to be removed.
     void removeLeaderboardEntry(int playerId);
+
+    /// @brief Rebuilds the leaderboard according to the current players and settings
+    void rebuildLeaderboard();
 };

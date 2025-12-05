@@ -80,6 +80,7 @@ private:
     // Leaderboard button and overlay
     std::unique_ptr<Button> leaderboardButton;
     bool showLeaderboard = false;
+    bool leaderboardRequested = false;
 
     
 

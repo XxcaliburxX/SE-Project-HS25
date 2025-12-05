@@ -69,29 +69,22 @@ void MessageHandler::handleMessages() {
                 }
             }
 
-            if (msg.payload.contains("settings") && msg.payload["settings"].is_array()) {
-                
-                // Iterate over the array of lobbies
-                for (const auto& group : msg.payload["settings"]) {
-                    // Check if all required fields exist and have the correct type
-                    if (group.contains("settingsRound") && group["settingsRound"].is_number_integer() &&
-                        group.contains("settingsTimer") && group["settingsTimer"].is_number_integer() &&
-                        group.contains("settingsExtreme") && group["settingsExtreme"].is_boolean()) {
-                        // Extract the details
-                        int rounds = group["settingsRound"].get<int>();
-                        int timerLength = group["settingsTimer"].get<int>();
-                        bool extremeMode = group["settingsExtreme"].get<bool>();
-                        
-                        Panel* panel = clientApp->getUiController()->getPanel("lobby");
-                        if (panel) {
-                            auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
-                            if (lobbyPanel) {
-                                lobbyPanel->onSettingsUpdate(rounds, timerLength, extremeMode);
-                            }
-                        }
+            if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
+                const auto& s = msg.payload["settings"];
+
+                int rounds      = s.value("settingsRound", 3);
+                int timerLength = s.value("settingsTimer", 60);
+                bool extremeMode = s.value("settingsExtreme", false);
+
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onSettingsUpdate(rounds, timerLength, extremeMode);
                     }
                 }
             }
+
             clientApp->getUiController()->switchToPanel("lobby");
         }    
 
@@ -162,6 +155,21 @@ void MessageHandler::handleMessages() {
 
             clientApp->setLocalLobbyName(lobbyName);
             clientApp->setLocalLobbyId(lobbyId);
+
+            if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
+                const auto& s = msg.payload["settings"];
+                int rounds      = s.value("settingsRound", 3);
+                int timerLength = s.value("settingsTimer", 60);
+                bool extremeMode = s.value("settingsExtreme", false);
+
+                Panel* panel = clientApp->getUiController()->getPanel("lobby");
+                if (panel) {
+                    auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+                    if (lobbyPanel) {
+                        lobbyPanel->onSettingsUpdate(rounds, timerLength, extremeMode);
+                    }
+                }
+            }
 
             Panel* panel = clientApp->getUiController()->getPanel("lobbylist");
 

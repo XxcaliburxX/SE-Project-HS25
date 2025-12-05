@@ -39,6 +39,24 @@ void Lobby::setBroadcaster(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 }
 
+/// @brief Rebuilds the leaderboard according to the current players and settings
+void Lobby::rebuildLeaderboard() {
+    leaderboardEntries.clear();
+
+    int maxRounds = std::get<0>(settings);
+    if (maxRounds <= 0) return;
+
+    for (const auto& [pid, info] : players) {
+        leaderboardEntries.push_back(leaderboardEntry{
+            pid,
+            info.getPlayerName(),
+            std::vector<int>(maxRounds, 0),
+            0
+        });
+    }
+}
+
+
 /// @brief Adds the host player to the lobby.
 /// @param hostInfo The PlayerServerInfo of the host player.
 void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
@@ -51,6 +69,10 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
         std::cout << "Added player " << hostInfo.getPlayerId() << " as host to lobby " << lobbyId << std::endl;
 
         hostId = hostInfo.getPlayerId();
+
+        if (!matchActive && roundNumber == 0) {
+            rebuildLeaderboard();
+        }
 
         msg.type = rummikub::common::MessageType::HOSTLOBBYDETAILS;
         nlohmann::json payload;
@@ -113,6 +135,10 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
         }
 
         players.emplace(playerInfo.getPlayerId(), playerInfo);
+
+        if (!matchActive && roundNumber == 0) {
+            rebuildLeaderboard();
+        }
     }
 
     Message msg;
@@ -174,8 +200,16 @@ void Lobby::setNewPlayerLeaderboardEntry(int playerId, const std::string& player
         if (e.playerId == playerId) return;
     }
 
+    int maxRounds = std::get<0>(settings);
+    if (maxRounds < 0) maxRounds = 0;
+
     if (leaderboardEntries.empty()) {
-        leaderboardEntries.push_back(leaderboardEntry{playerId, playerName, std::vector<int>(roundNumber, 0), 0});
+        leaderboardEntries.push_back(leaderboardEntry{
+            playerId,
+            playerName,
+            std::vector<int>(maxRounds, 0),
+            0
+        });
         return;
     }
 
@@ -186,7 +220,17 @@ void Lobby::setNewPlayerLeaderboardEntry(int playerId, const std::string& player
         if (e.totalScore < worst->totalScore) worst = &e;
     }
 
-    leaderboardEntries.push_back(leaderboardEntry{playerId, playerName, worst->roundScores, worst->totalScore});
+    leaderboardEntry newEntry = *worst;
+    newEntry.playerId   = playerId;
+    newEntry.playerName = playerName;
+
+    if (static_cast<int>(newEntry.roundScores.size()) < maxRounds) {
+        newEntry.roundScores.resize(maxRounds, 0);
+    } else if (static_cast<int>(newEntry.roundScores.size()) > maxRounds) {
+        newEntry.roundScores.resize(maxRounds);
+    }
+
+    leaderboardEntries.push_back(std::move(newEntry));
 }
 
 /**
@@ -425,10 +469,26 @@ void Lobby::onReadyUp(int senderId) {
 /// @param playerId The ID of the player requesting the leaderboard.
 void Lobby::onLeaderBoard(int playerId) {
     std::vector<int> broadcastList;
+    std::vector<leaderboardEntry> localEntries;
+    int maxRounds = 0;
 
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
         if (leaderboardEntries.empty()) return;
+
+        maxRounds = std::get<0>(settings);
+        if (maxRounds < 0) maxRounds = 0;
+
+        for (auto& e : leaderboardEntries) {
+            if (static_cast<int>(e.roundScores.size()) < maxRounds) {
+                e.roundScores.resize(maxRounds, 0);
+            } else if (static_cast<int>(e.roundScores.size()) > maxRounds) {
+                e.roundScores.resize(maxRounds);
+            }
+        }
+
+        localEntries = leaderboardEntries;
+
         for (const auto& player : players) {
             broadcastList.push_back(player.first);
         }
@@ -488,6 +548,8 @@ void Lobby::startGame(int senderId) {
                 p.second.isReady = false;
                 p.second.rack.clear();
             }
+
+            rebuildLeaderboard();
 
             errorMsg = "Game reset. Please ready up to start a new game";
             goto end_locked;
@@ -635,6 +697,10 @@ void Lobby::updateSettings(int senderId, std::tuple<int, int, bool> newSettings)
 
         if (!matchActive) {
             settings = newSettings;
+
+            if (roundNumber == 0) {
+                rebuildLeaderboard();
+            }
         }
     }
 
@@ -761,12 +827,28 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
     {
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
+        const int currentRoundIndex = (roundNumber > 0) ? (roundNumber - 1) : 0;
+
+        int maxRounds = std::get<0>(settings);
+        if (maxRounds < 0) maxRounds = 0;
+
         auto ensureLeaderboardEntry = [&](int pid, const std::string& name) -> leaderboardEntry& {
             for (auto& e : leaderboardEntries) {
-                if (e.playerId == pid) return e;
+                if (e.playerId == pid) {
+                    if (static_cast<int>(e.roundScores.size()) < maxRounds) {
+                        e.roundScores.resize(maxRounds, 0);
+                    }
+                    return e;
+                }
             }
 
-            leaderboardEntries.push_back(leaderboardEntry{pid, name, {}, 0});
+            leaderboardEntries.push_back(leaderboardEntry{
+                pid,
+                name,
+                std::vector<int>(maxRounds, 0),
+                0
+            });
+
             return leaderboardEntries.back();
         };
 
@@ -775,12 +857,19 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
             int roundScore = (pid == winnerId) ? winnerPoints : -playerPenalty[pid];
 
             auto& e = ensureLeaderboardEntry(pid, p.getPlayerName());
-            e.roundScores.push_back(roundScore);
+
+            int idx = currentRoundIndex;
+            if (idx < 0) idx = 0;
+            if (idx >= static_cast<int>(e.roundScores.size())) {
+                e.roundScores.resize(idx + 1, 0);
+            }
+
+            e.roundScores[idx] = roundScore;
             e.totalScore += roundScore;
         }
 
-        int maxRounds = std::get<0>(settings);
-        isLastRound = matchActive && roundNumber >= maxRounds;
+        int maxRoundsSetting = std::get<0>(settings);
+        isLastRound = matchActive && roundNumber >= maxRoundsSetting;
 
         if (isLastRound && !leaderboardEntries.empty()) {
             const leaderboardEntry* best = &leaderboardEntries[0];
