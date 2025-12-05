@@ -1,6 +1,8 @@
 #include <gtest/gtest.h>
 #include "common/customTypes.h"
 #include <nlohmann/json.hpp>
+#include <thread>
+#include <chrono>
 
 using namespace rummikub::common;
 
@@ -227,14 +229,14 @@ TEST(CustomTypesTest, UnixTimestamp_ReturnsValue) {
     EXPECT_GT(ts, 0);
 }
 
-/*
+
 TEST(CustomTypesTest, UnixTimestamp_Increasing) {
     std::int64_t ts1 = unixTimestamp();
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::int64_t ts2 = unixTimestamp();
     EXPECT_GE(ts2, ts1);
 }
-*/
+
 // ============================================================================
 // ROUND-TRIP CONVERSION TESTS
 // ============================================================================
