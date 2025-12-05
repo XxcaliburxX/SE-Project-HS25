@@ -24,8 +24,10 @@ variables:
         g++ 
         make 
         git 
-        libsfml-dev 
+        libsfml-dev
+        libsndfile1-dev 
         libudev-dev
+        libvorbis-dev
         lcov
         gcovr
     - cmake --version
