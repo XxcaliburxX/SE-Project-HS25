@@ -46,17 +46,22 @@ git clone https://gitlab.inf.ethz.ch/course-secse-2025/heap-heap-hurray.git
 
 ## Running the Client
 You can build and run the client easily using the provided RunClient.sh script. This script handles creating the build directory, compiling the client, and running it.
+
 Usage:\
 ```bash RunClient.sh```
 
-### Running the Server
-You can build and run a server instance easily using the provided RunServer.sh script. This script is very similar to RunClient.sh and it handles creating the build directory (if none exists), compiling the server and starting it. As a default the server address `127.0.0.1` and server port `12345` is configured.
+## Running the Server
+You can build and run a server instance easily using the provided RunServer.sh script. This script is very similar to RunClient.sh and it handles creating the build directory (if none exists), compiling the server and starting it. As a default, the script selects:
+* the server address `127.0.0.1`
+* the server port `12345`
+
 Usage:\
 ```bash RunServer.sh```
 
-### Running Test Cases
+## Running Test Cases
 
 To execute all testing suites, one may call the run_tests.sh script. This script handles creating the build directory (if none exists), running cmake, building and running the tests and calculating/displaying the statistics.
+
 Usage:\
 ```bash run_tests.sh```
 
