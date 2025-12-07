@@ -21,7 +21,7 @@ variables:
     - export DEBIAN_FRONTEND=noninteractive
     - apt-get update
     - apt-get install -y --no-install-recommends tzdata
-    - apt-get install -y -qq cmake g++ make git libsfml-dev libsndfile1-dev libudev-dev libvorbis-dev lcov gcovr libxrandr-dev libxcursor-dev libxi-dev libx11-dev
+    - apt-get install -y -qq cmake g++ make git libsfml-dev libsndfile1-dev libudev-dev libvorbis-dev lcov gcovr libxrandr-dev libxcursor-dev libxi-dev libx11-dev libfreetype6-dev
     - cmake --version
     - g++ --version
 
