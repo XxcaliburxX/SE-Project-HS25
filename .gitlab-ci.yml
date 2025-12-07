@@ -18,9 +18,7 @@ variables:
 .base_image:
   image: ubuntu:22.04
   before_script:
-    - echo 'debconf debconf/frontend select Noninteractive' | sudo debconf-set-selections
     - DEBIAN_FRONTEND=noninteractive sudo apt-get update && sudo apt-get -y --no-install-recommends install tzdata
-    - sudo cp /usr/share/zoneinfo/Europe/Zurich /etc/localtime
     - apt-get install -y -qq 
         cmake 
         g++ 
