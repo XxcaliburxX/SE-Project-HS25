@@ -19,7 +19,6 @@ variables:
   image: ubuntu:22.04
   before_script:
     - DEBIAN_FRONTEND=noninteractive apt-get update
-    - apt-get update -qq
     - apt-get install -y -qq 
         cmake 
         g++ 
