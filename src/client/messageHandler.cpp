@@ -301,6 +301,7 @@ void MessageHandler::handleMessages() {
                     player.isReady = playerJson.value("isReady", false);
                     player.isConnected = playerJson.value("isConnected", true);
                     player.isAI = playerJson.value("isAI", false);
+                    player.avatar = playerJson.value("avatar", std::string(""));
                     
                     std::cout << "  - Player: id=" << player.id << ", name=" << player.name 
                             << ", isHost=" << player.isHost << ", isReady=" << player.isReady << std::endl;
@@ -341,6 +342,7 @@ void MessageHandler::handleMessages() {
                             a.id       = p.id;
                             a.username = p.name;
                             a.rackCount = 0;
+                            a.avatarTexture = p.avatar;
                             avatars.push_back(a);
                         }
 
@@ -373,6 +375,7 @@ void MessageHandler::handleMessages() {
                             a.id = currP.value("playerId", -1);
                             a.username = currP.value("playerName", std::string("Player"));
                             a.rackCount = 0;
+                            a.avatarTexture = currP.value("avatar", std::string(""));
                             avatars.push_back(a);
                         }
 

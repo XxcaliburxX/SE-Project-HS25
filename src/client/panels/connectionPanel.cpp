@@ -34,28 +34,6 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
 
             if (nc) {
                 if (nc->isConnected()) {
-
-                    // FOR NOW: send own leave lobby and disconnect from server when leaving connection panel
-                    /*Message msg;
-                    msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
-                    nlohmann::json payload;
-                    payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
-
-                    msg.payload = payload;
-
-                    try {
-                        bool success = nc->sendMessage(msg);
-
-                        if (!success) {
-                            std::cout << "Could not send message of type: " << msg.type << std::endl;
-                        } else {
-                            std::cout << "Sent message of type: " << msg.type << std::endl;
-                        }
-                    } catch (const std::exception& e) {
-                        uiController.setNotificationColor(sf::Color::Red);
-                        uiController.displayNotification(std::string("Send failed: ") + e.what());
-                    }*/
-
                     nc->disconnectServer();
                     uiController.setNotificationColor(sf::Color::Red);
                     uiController.displayNotification("Disconnected from server");
@@ -73,6 +51,37 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
     lobbyPasswordFieldSquare = sf::FloatRect({600, 740}, {720, 50});
     nameFieldSquare = sf::FloatRect({600, 520}, {720, 50});
 
+    avatarFiles = {
+        "avatar_8_100.png",
+        "avatar_1_100.png",
+        "avatar_2_100.png",
+        "avatar_3_100.png",
+        "avatar_4_100.png",
+        "avatar_5_100.png",
+        "avatar_6_100.png",
+        "avatar_7_100.png"
+    };
+
+    // 2x4 avatar grid layout
+    const float startX = 1495.f;
+    const float startY = 285.f;
+    const float size   = 100.f;
+    const float gapX   = 40.f;
+    const float gapY   = 40.f;
+
+    for (int row = 0; row < 4; row++) {
+        for (int col = 0; col < 2; col++) {
+            int idx = row * 2 + col;
+            float x = startX + col * (size + gapX);
+            float y = startY + row * (size + gapY);
+            avatarRects[idx] = sf::FloatRect({x, y}, {size, size});
+        }
+    }
+
+    selectedAvatarIndex = 0;
+    if (auto* app = uiController.getClientApp()) {
+        if (!avatarFiles.empty()) app->setLocalAvatar(avatarFiles[selectedAvatarIndex]);
+    }
 }
 
 /// @brief Called when entering the connection panel.
@@ -260,6 +269,47 @@ auto drawField = [&](const sf::FloatRect& rec, const std::string& label, const s
         connecting.setPosition(sf::Vector2f(960.f - connecting.getLocalBounds().size.x / 2.f, 760.f));
         window.draw(connecting);
     }
+
+    // draw avatar title
+    sf::Text avatarTitle(*font);
+    avatarTitle.setString("Select Avatar");
+    avatarTitle.setCharacterSize(60);
+
+    sf::FloatRect avatarTitleBounds = avatarTitle.getLocalBounds();
+    avatarTitle.setOrigin({avatarTitleBounds.position.x + avatarTitleBounds.size.x / 2.f,
+                   avatarTitleBounds.position.y + avatarTitleBounds.size.y / 2.f});
+    avatarTitle.setPosition({1615, 215});
+    avatarTitle.setFillColor(sf::Color(74, 36, 22));
+    avatarTitle.setOutlineColor(sf::Color(255, 255, 255));
+    avatarTitle.setOutlineThickness(5.f);
+    window.draw(avatarTitle);
+
+    // draw avatar grid
+    for (std::size_t i = 0; i < avatarFiles.size() && i < avatarRects.size(); i++) {
+        const auto& rect = avatarRects[i];
+
+        const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(avatarFiles[i]));
+        if (!tex) continue;
+
+        sf::Sprite sprite(*tex);
+        sf::Vector2f center(rect.position.x + rect.size.x * 0.5f, rect.position.y + rect.size.y * 0.5f);
+
+        sprite.setOrigin({static_cast<float>(tex->getSize().x) * 0.5f, static_cast<float>(tex->getSize().y) * 0.5f});
+        sprite.setPosition(center);
+
+        window.draw(sprite);
+
+        // border outline
+        sf::RectangleShape border(rect.size);
+        border.setPosition(rect.position);
+        border.setFillColor(sf::Color::Transparent);
+
+        bool selected = static_cast<int>(i) == selectedAvatarIndex;
+        border.setOutlineThickness(5.f);
+        border.setOutlineColor(selected ? sf::Color::Cyan : sf::Color::Black);
+
+        window.draw(border);
+    }
 }
 
 /**
@@ -285,6 +335,18 @@ void ConnectionPanel::handle_event(const sf::Event& event, sf::RenderWindow& win
             focusField = 4;
         } else {
             focusField = -1;
+        }
+
+        // avatar selection
+        for (std::size_t i = 0; i < avatarRects.size(); i++) {
+            if (avatarRects[i].contains(worldPos)) {
+                selectedAvatarIndex = static_cast<int>(i);
+                if (auto* app = uiController.getClientApp()) {
+                    if (i < avatarFiles.size()) app->setLocalAvatar(avatarFiles[i]);
+                }
+                uiController.soundManager.play(uiController.soundManager.getIdFromFilename("ui-click.mp3"));
+                break;
+            }
         }
     }
 
@@ -451,10 +513,15 @@ void ConnectionPanel::handleConnect() {
     if (mode == Mode::HOST) {
         Message msg;
         msg.type = rummikub::common::MessageType::HOSTLOBBYREQUEST;
+
+        std::string avatar;
+        if (auto* app = uiController.getClientApp()) avatar = app->getLocalAvatar();
+
         msg.payload = {
             {"username", nameField},
             {"name", lobbyField},
-            {"password", lobbyPasswordField}
+            {"password", lobbyPasswordField},
+            {"avatar", avatar}
         };
 
         try {

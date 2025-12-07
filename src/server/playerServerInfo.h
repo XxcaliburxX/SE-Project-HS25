@@ -98,4 +98,10 @@ class PlayerServerInfo {
 
         /// @brief The player's scores per round, a mapping from round number to points scored.
         std::map<int, int> roundScores;
+
+        /// @brief player avatar string and getters/setters
+        std::string avatar = "avatar_0_100.png";
+
+        void setAvatar(const std::string& avatar0) { avatar = avatar0; }
+        const std::string& getAvatar() const {return avatar;}
 };

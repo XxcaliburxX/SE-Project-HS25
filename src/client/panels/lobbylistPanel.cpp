@@ -438,10 +438,14 @@ void LobbylistPanel::joinLobby() {
     msg.type = rummikub::common::MessageType::JOINLOBBYREQUEST;
 
     nlohmann::json payload;
+
+    std::string avatar;
+    if (auto* app = uiController.getClientApp()) avatar = app->getLocalAvatar();
     
     payload["lobbyId"] = selectedLobbyId;
     payload["playerName"] = uiController.getClientApp()->getLocalName();
     payload["password"] = lobbyPasswordField;
+    payload["avatar"]     = avatar;
 
     msg.payload = payload;
 

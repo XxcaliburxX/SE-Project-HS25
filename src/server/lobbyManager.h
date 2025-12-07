@@ -47,7 +47,7 @@ public:
     * @return The unique ID of the newly created lobby.
     */
     std::string createLobby(int hostPlayerId, const std::string& hostPlayerName,
-        const std::string& lobbyName, const std::string& lobbyPassword);
+        const std::string& lobbyName, const std::string& lobbyPassword, const std::string& avatar);
     
     /// @brief Closes an existing lobby.
     /// @param lobbyId The unique ID of the lobby to close.

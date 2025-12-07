@@ -160,7 +160,8 @@ bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& pas
             {"isHost", currInfo.isHost},
             {"isReady", currInfo.isReady},
             {"isConnected", currInfo.isConnected},
-            {"isAI", currInfo.isAI}
+            {"isAI", currInfo.isAI},
+            {"avatar", currInfo.getAvatar()}
             });
         }
     }
@@ -350,7 +351,8 @@ void Lobby::broadcastPlayers() {
             {"isHost", currInfo.isHost},
             {"isReady", currInfo.isReady},
             {"isConnected", currInfo.isConnected},
-            {"isAI", currInfo.isAI}
+            {"isAI", currInfo.isAI},
+            {"avatar", currInfo.getAvatar()}
             });
 
             broadcastList.push_back(player.first);
@@ -622,7 +624,8 @@ void Lobby::startGame(int senderId) {
         for (const auto& psi : playerOrders) {
             order.push_back({
                 {"playerId", psi.getPlayerId()},
-                {"playerName", psi.getPlayerName()}
+                {"playerName", psi.getPlayerName()},
+                {"avatar", psi.getAvatar()},
             });
         }
 

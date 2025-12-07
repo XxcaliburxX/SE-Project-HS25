@@ -73,7 +73,7 @@ std::string LobbyManager::createLobbyId() {
 * @return The unique ID of the newly created lobby.
 * This method creates a new lobby with the specified parameters and adds the host player to it.
 */
-std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostPlayerName, const std::string& lobbyName, const std::string& lobbyPassword) {
+std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostPlayerName, const std::string& lobbyName, const std::string& lobbyPassword, const std::string& avatar) {
     std::string id = createLobbyId();
 
     {
@@ -99,6 +99,8 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
     }
 
     PlayerServerInfo hostInfo(hostPlayerId, hostPlayerName, true, false, true, false);
+
+    hostInfo.setAvatar(avatar);
 
     newLobby->addHostPlayer(hostInfo);
 

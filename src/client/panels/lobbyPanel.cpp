@@ -462,11 +462,42 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         itemBg.setOutlineThickness(2.f);
         window.draw(itemBg);
 
+        // player avatar
+        float avatarSize = 60.f;
+        float avatarCenterX = itemRect.position.x + 35.f;
+        float avatarCenterY = itemRect.position.y + itemRect.size.y / 2;
+
+        if (!player.avatar.empty()) {
+            const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(player.avatar));
+
+            if (tex) {
+                sf::Sprite avatarSprite(*tex);
+
+                float scaleX = avatarSize / static_cast<float>(tex->getSize().x);
+                float scaleY = avatarSize / static_cast<float>(tex->getSize().y);
+                avatarSprite.setScale({scaleX, scaleY});
+
+                avatarSprite.setOrigin({static_cast<float>(tex->getSize().x) * 0.5f, static_cast<float>(tex->getSize().y) * 0.5f});
+                avatarSprite.setPosition({avatarCenterX, avatarCenterY});
+
+                window.draw(avatarSprite);
+
+                sf::RectangleShape avatarBorder({avatarSize, avatarSize});
+                avatarBorder.setOrigin({avatarSize * 0.5f, avatarSize * 0.5f});
+                avatarBorder.setPosition({avatarCenterX, avatarCenterY});
+                avatarBorder.setFillColor(sf::Color::Transparent);
+                avatarBorder.setOutlineColor(sf::Color::Black);
+                avatarBorder.setOutlineThickness(2.f);
+
+                window.draw(avatarBorder);
+            }
+        }
+
         // Player name - BIGGER FONT
         sf::Text playerName(*font);
         playerName.setString(player.name);
-        playerName.setCharacterSize(38);  // INCREASED from 24
-        playerName.setPosition(sf::Vector2f(itemRect.position.x + 15, itemRect.position.y + 9));
+        playerName.setCharacterSize(38);
+        playerName.setPosition(sf::Vector2f(itemRect.position.x + 75, itemRect.position.y + 9));
         playerName.setFillColor(sf::Color::Black);
         window.draw(playerName);
 

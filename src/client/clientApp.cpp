@@ -81,10 +81,10 @@ const std::string& ClientApp::getLocalLobbyName() const {
     return localLobbyName;
 }
 
-/*void ClientApp::setGameState(const GameState& gs) {
-    gameState = gs;
-}*/
+void ClientApp::setLocalAvatar(const std::string& avatar) {
+    localAvatar = avatar;
+}
 
-/*const GameState& ClientApp::getGameState() const {
-    return gameState;
-}*/
+const std::string& ClientApp::getLocalAvatar() const {
+    return localAvatar;
+}

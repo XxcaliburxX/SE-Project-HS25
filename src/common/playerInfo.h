@@ -35,6 +35,9 @@ namespace rummikub::common {
     /// @brief Flag indicating if the player is an AI
     bool isAI = false;
 
+    /// @brief string of the avatar image filename
+    std::string avatar;
+
     /// @brief Default constructor
     PlayerInfo() = default;
 

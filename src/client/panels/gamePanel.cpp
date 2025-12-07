@@ -1747,7 +1747,8 @@ void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
 }
 
 void GamePanel::drawAvatars(sf::RenderWindow& window) {
-    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    sf::Font const* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     if (!font) return;
 
     const std::size_t nRaw = std::min(avatars.size(), MAX_AVATARS);
@@ -1780,13 +1781,17 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
 
     const float outlineThickness = std::max(2.f, 3.f * scaleFactor);
 
-    const sf::Texture* refTexture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("avatar2.png"));
+    const float avatarYOffset = 42.f * scaleFactor;
+
+    const sf::Texture* refTexture = uiController.imageManager.getTexture(
+        uiController.imageManager.getIdFromFilename("avatar2.png"));
     if (!refTexture) return;
 
     float avatarHalfHeight = (static_cast<float>(refTexture->getSize().y) * avatarScale) * 0.5f;
 
     const float containerTop = topY - 135.f - (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
-    const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale * 0.5f);
+    const float containerBottom = bottomY + 45.f + (static_cast<float>(refTexture->getSize().y) * baseAvatarScale *
+        0.5f);
 
     const float groupTop = topY - usernameOffset - avatarHalfHeight;
     const float groupBottom = (topY + step * (static_cast<float>(nLayout - 1))) + rackCountOffset + avatarHalfHeight;
@@ -1827,15 +1832,56 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         nameTxt.setCharacterSize(usernameSize);
 
         sf::FloatRect textBounds = nameTxt.getLocalBounds();
-        nameTxt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-                           textBounds.position.y + textBounds.size.y / 2.f});
+        nameTxt.setOrigin({
+            textBounds.position.x + textBounds.size.x / 2.f,
+            textBounds.position.y + textBounds.size.y / 2.f
+        });
         nameTxt.setPosition({x, y - usernameOffset});
-        nameTxt.setFillColor(sf::Color::Black);
 
         const bool isTurn = (currAvatar.id == currentPlayerIdTurn);
-        nameTxt.setOutlineColor(isTurn ? sf::Color::Green : sf::Color::White);
+
+        if (isTurn) {
+            nameTxt.setFillColor(sf::Color::Green);
+            nameTxt.setOutlineColor(sf::Color::Black);
+        }
+        else {
+            nameTxt.setFillColor(sf::Color::Black);
+            nameTxt.setOutlineColor(sf::Color::White);
+        }
+
         nameTxt.setOutlineThickness(outlineThickness);
         window.draw(nameTxt);
+
+        // player avatar icon
+        float avatarSize = 50.f;
+        float avatarCenterX = x;
+        float avatarCenterY = y - avatarYOffset;
+
+        if (!currAvatar.avatarTexture.empty()) {
+            const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(currAvatar.avatarTexture));
+
+            if (tex) {
+                sf::Sprite avatarSprite(*tex);
+
+                float scaleX = avatarSize / static_cast<float>(tex->getSize().x);
+                float scaleY = avatarSize / static_cast<float>(tex->getSize().y);
+                avatarSprite.setScale({scaleX, scaleY});
+
+                avatarSprite.setOrigin({static_cast<float>(tex->getSize().x) * 0.5f, static_cast<float>(tex->getSize().y) * 0.5f});
+                avatarSprite.setPosition({avatarCenterX, avatarCenterY});
+
+                window.draw(avatarSprite);
+
+                sf::RectangleShape avatarBorder({avatarSize, avatarSize});
+                avatarBorder.setOrigin({avatarSize * 0.5f, avatarSize * 0.5f});
+                avatarBorder.setPosition({avatarCenterX, avatarCenterY});
+                avatarBorder.setFillColor(sf::Color::Transparent);
+                avatarBorder.setOutlineColor(sf::Color::Black);
+                avatarBorder.setOutlineThickness(2.f);
+
+                window.draw(avatarBorder);
+            }
+        }
 
         // draw rack count
         sf::Text rackTxt(*font);
@@ -1843,8 +1889,10 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
         rackTxt.setCharacterSize(rackCountSize);
 
         sf::FloatRect rackTextBounds = rackTxt.getLocalBounds();
-        rackTxt.setOrigin({rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
-                           rackTextBounds.position.y + rackTextBounds.size.y / 2.f});
+        rackTxt.setOrigin({
+            rackTextBounds.position.x + rackTextBounds.size.x / 2.f,
+            rackTextBounds.position.y + rackTextBounds.size.y / 2.f
+        });
         rackTxt.setPosition({x, y + rackCountOffset});
         rackTxt.setFillColor(sf::Color::Black);
         rackTxt.setOutlineColor(sf::Color::White);

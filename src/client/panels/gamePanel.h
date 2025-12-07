@@ -44,6 +44,7 @@ class GamePanel : public Panel {
             std::string username;
             int rackCount = 0;
             std::string textureName = "avatar2.png";
+            std::string avatarTexture = "avatar_0_100.png";
         };
 
         void tick() override;

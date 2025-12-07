@@ -100,6 +100,11 @@ class ConnectionPanel : public Panel {
         /// @brief Input field for player name
         sf::FloatRect nameFieldSquare;
 
+        /// @brief Avatar selection fields
+        std::vector<std::string> avatarFiles;
+        std::array<sf::FloatRect, 8> avatarRects{};
+        int selectedAvatarIndex = 0;
+
         /// @brief Summarised field validation and connection handling here
         void handleConnect();
 };

@@ -144,6 +144,7 @@ void MessageHandler::handleMessages() {
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             std::string playerName = msg.payload.value("playerName", std::string("player"));
             std::string lobbyPassword = msg.payload.value("password", std::string(""));
+            std::string avatar = msg.payload.value("avatar", std::string(""));
 
             if (!lobbyManager) {
                 Message errorMsg;
@@ -162,6 +163,7 @@ void MessageHandler::handleMessages() {
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
                     PlayerServerInfo newPlayer(msg.sender, playerName, false, false, true, false);
+                    newPlayer.setAvatar(avatar);
                     std::string errorTxt;
 
                     bool success = l->addPlayer(newPlayer, lobbyPassword, errorTxt);
@@ -193,6 +195,7 @@ void MessageHandler::handleMessages() {
             std::string username = msg.payload.value("username", std::string("player"));
             std::string lobbyName = msg.payload.value("name", std::string("Lobby"));
             std::string lobbyPassword = msg.payload.value("password", std::string(""));
+            std::string avatar = msg.payload.value("avatar", std::string(""));
 
             if (!lobbyManager) {
                 Message errorMsg;
@@ -211,7 +214,7 @@ void MessageHandler::handleMessages() {
                     errorMsg.payload["text"] = "Maximum active lobbies reached";
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
-                    std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword);
+                    std::string lobbyId = lobbyManager->createLobby(msg.sender, username, lobbyName, lobbyPassword, avatar);
                     std::cout << "MessageHandler: created lobby " << lobbyId << " for player " << msg.sender << std::endl;
 
                     Message infoMsg;
