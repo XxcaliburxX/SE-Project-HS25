@@ -9,36 +9,12 @@ stages:
   - coverage
   - deploy
 
-variables:
-  # Use ccache for faster builds
-  CMAKE_BUILD_TYPE: "Release"
-  GIT_SUBMODULE_STRATEGY: recursive
-
-# Define base Docker image with required dependencies
-.base_image:
-  image: ubuntu:22.04
-  before_script:
-    - apt-get update -qq
-    - apt-get install -y -qq 
-        cmake 
-        g++ 
-        make 
-        git 
-        libsfml-dev
-        libsndfile1-dev 
-        libudev-dev
-        libvorbis-dev
-        lcov
-        gcovr
-    - cmake --version
-    - g++ --version
-
 # ============================================================================
 # BUILD STAGE
 # ============================================================================
 
 build:debug:
-  extends: .base_image
+
   stage: build
   script:
     - echo "Building project in Debug mode..."
@@ -55,7 +31,7 @@ build:debug:
     - merge_requests
 
 build:release:
-  extends: .base_image
+
   stage: build
   script:
     - echo "Building project in Release mode..."
@@ -76,7 +52,7 @@ build:release:
 # ============================================================================
 
 test:unit:
-  extends: .base_image
+
   stage: test
   dependencies:
     - build:debug
@@ -95,7 +71,7 @@ test:unit:
     - merge_requests
 
 test:module:
-  extends: .base_image
+
   stage: test
   dependencies:
     - build:debug
@@ -112,7 +88,7 @@ test:module:
     - merge_requests
 
 test:integration:
-  extends: .base_image
+
   stage: test
   dependencies:
     - build:debug
@@ -133,7 +109,7 @@ test:integration:
 # ============================================================================
 
 coverage:
-  extends: .base_image
+
   stage: coverage
   dependencies:
     - build:debug
