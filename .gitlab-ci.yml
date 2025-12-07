@@ -38,7 +38,7 @@ build:debug:
     - mkdir -p build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Debug ..
-    - make -j$(nproc)
+    - make -j2
   artifacts:
     paths:
       - build/
@@ -55,7 +55,7 @@ build:release:
     - mkdir -p build_release
     - cd build_release
     - cmake -DCMAKE_BUILD_TYPE=Release ..
-    - make -j$(nproc)
+    - make -j2
   artifacts:
     paths:
       - build_release/
@@ -135,7 +135,7 @@ coverage:
     - mkdir -p build_coverage
     - cd build_coverage
     - cmake -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON ..
-    - make -j$(nproc)
+    - make -j2
     - ./rummikub_tests_exec
     - lcov --capture --directory . --output-file coverage.info
     - lcov --remove coverage.info '/usr/*' '*/_deps/*' '*/test/*' --output-file coverage_filtered.info
