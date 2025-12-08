@@ -23,72 +23,112 @@
 * @brief Builds and returns a shuffled tile pool for the game
 * @return A vector containing the shuffled tile pool
 *
-* This function creates a standard Rummikub tile pool consisting of 106 tiles,
-* including two jokers. The tiles are then shuffled randomly before being returned.
+* This function creates a standard Rummikub tile pool consisting of 106 tiles (extended to 160),
+* including two (extended to four) jokers. The tiles are then shuffled randomly before being returned.
 */
-std::vector<rummikub::common::Tile> buildTilePool() {
-    std::vector<rummikub::common::Tile> tilePool;
-    tilePool.reserve(106);
+std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers) {
+  using TC = rummikub::common::TileColor;
 
-    using TC = rummikub::common::TileColor;
+  const bool extendedPool       = numPlayers >= 5;
+  const int  numCopies   = extendedPool ? 3 : 2;
+  const int  jokerCopies = extendedPool ? 2 : 1;
+  const int  numColors          = 4;
+  const int  numPerColor    = 13;
 
-    auto addTwo = [&](TC color, int number) {
-        for (int i = 0; i < 2; i++) {
-            rummikub::common::Tile t;
-            std::ostringstream os;
+  const int totalNormalTiles = numColors * numPerColor * numCopies;
+  const int totalJokers = 2 * jokerCopies;
 
-            char prefix = 'b';
+  std::vector<rummikub::common::Tile> tilePool;
+  tilePool.reserve(totalNormalTiles + totalJokers);
 
-            switch (color) {
-            case TC::BLACK: prefix = 'b'; break;
-            case TC::BLUE: prefix = 'u'; break; // u for blue
-            case TC::RED: prefix = 'r'; break;
-            case TC::YELLOW: prefix = 'y'; break;
-            default: prefix = 'x'; break;
-            }
+  using TC = rummikub::common::TileColor;
 
-            os << prefix << "_" << number << "_" << i;
-            t.id = os.str();
-            t.number = number;
-            t.color = color;
-            t.isRack = false;
-            t.isJoker = false;
-            t.value = number;
-            tilePool.push_back(std::move(t));
-        }
-    };
+  auto addCopies = [&](TC color, int number) {
+      for (int i = 0; i < numCopies; i++) {
+          rummikub::common::Tile t;
+          std::ostringstream os;
 
-    // fill pool with normal tiles
-    for (int i = 1; i <= 13; i++) {
-        addTwo(TC::BLACK, i);
-        addTwo(TC::BLUE, i);
-        addTwo(TC::RED, i);
-        addTwo(TC::YELLOW, i);
-    }
+          char prefix = 'b';
 
+          switch (color) {
+          case TC::BLACK: prefix = 'b'; break;
+          case TC::BLUE: prefix = 'u'; break; // u for blue
+          case TC::RED: prefix = 'r'; break;
+          case TC::YELLOW: prefix = 'y'; break;
+          default: prefix = 'x'; break;
+          }
+
+          os << prefix << "_" << number << "_" << i;
+          t.id = os.str();
+          t.number = number;
+          t.color = color;
+          t.isRack = false;
+          t.isJoker = false;
+          t.value = number;
+          tilePool.push_back(std::move(t));
+      }
+  };
+
+  // fill pool with normal tiles
+  for (int i = 1; i <= numPerColor; i++) {
+      addCopies(TC::BLACK, i);
+      addCopies(TC::BLUE, i);
+      addCopies(TC::RED, i);
+      addCopies(TC::YELLOW, i);
+  }
+
+  // fill pool with jokers
+  if (!extendedPool) {
     rummikub::common::Tile jokerBlack;
-    jokerBlack.id = "joker_black";
-    jokerBlack.number = 0;
-    jokerBlack.color = TC::BLACK;
-    jokerBlack.isRack = false;
+    jokerBlack.id      = "joker_black";
+    jokerBlack.number  = 0;
+    jokerBlack.color   = TC::BLACK;
+    jokerBlack.isRack  = false;
     jokerBlack.isJoker = true;
-    jokerBlack.value = 30;
+    jokerBlack.value   = 30;
     tilePool.push_back(std::move(jokerBlack));
 
     rummikub::common::Tile jokerRed;
-    jokerRed.id = "joker_red";
-    jokerRed.number = 0;
-    jokerRed.color = TC::RED;
-    jokerRed.isRack = false;
+    jokerRed.id      = "joker_red";
+    jokerRed.number  = 0;
+    jokerRed.color   = TC::RED;
+    jokerRed.isRack  = false;
     jokerRed.isJoker = true;
-    jokerRed.value = 30;
+    jokerRed.value   = 30;
     tilePool.push_back(std::move(jokerRed));
+  } else {
+    for (int i = 0; i < jokerCopies; i++) {
+      rummikub::common::Tile jokerBlack;
+      std::ostringstream os;
+      os << "joker_black_" << i;
 
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::shuffle(tilePool.begin(), tilePool.end(), gen);
+      jokerBlack.id      = os.str();
+      jokerBlack.number  = 0;
+      jokerBlack.color   = TC::BLACK;
+      jokerBlack.isRack  = false;
+      jokerBlack.isJoker = true;
+      jokerBlack.value   = 30;
+      tilePool.push_back(std::move(jokerBlack));
 
-    return tilePool;
+      rummikub::common::Tile jokerRed;
+      std::ostringstream os2;
+      os2 << "joker_red_" << i;
+
+      jokerRed.id      = os2.str();
+      jokerRed.number  = 0;
+      jokerRed.color   = TC::RED;
+      jokerRed.isRack  = false;
+      jokerRed.isJoker = true;
+      jokerRed.value   = 30;
+      tilePool.push_back(std::move(jokerRed));
+    }
+  }
+
+  std::random_device rd;
+  std::mt19937 gen(rd());
+  std::shuffle(tilePool.begin(), tilePool.end(), gen);
+
+  return tilePool;
 }
 
 /**
@@ -106,7 +146,7 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* 
   this->playerOrders = playerOrders;
   this->connectionManager = connectionManager;
   this->currentPlayerId = -1;
-  this->tilePool = buildTilePool();
+  this->tilePool = buildTilePool(this->playerOrders.size());
   turnNumber = 0;
 
   for (const PlayerServerInfo& player : playerOrders) {
