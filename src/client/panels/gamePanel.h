@@ -119,6 +119,7 @@ class GamePanel : public Panel {
         float blinkTimer = 0.f;
         int lowTimerMusicId = -1;
         void drawTimerIndicator(sf::RenderWindow& window);
+        void changeMusicVolumeTimer();
 
         int rackRows = 2;
         int rackCols = 10;

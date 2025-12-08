@@ -195,13 +195,7 @@ void GamePanel::playCurrentGameMusic() {
 
     uiController.soundManager.playMusic(gameMusicId, false);
 
-    if (uiController.soundManager.getGlobalMusicOn()) {
-        if (lowTimerActive) {
-            uiController.soundManager.setMusicVolume(gameMusicId, std::min(10.f, uiController.soundManager.settingsVolume));
-        } else {
-            uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
-        }
-    }
+    changeMusicVolumeTimer();
 }
 
 void GamePanel::setTimerRemaining(float seconds) {
@@ -213,6 +207,19 @@ void GamePanel::setTimerRemaining(float seconds) {
     blinkOn = false;
     blinkTimer = 0.f;
     sentTimerEnded = false;
+
+    changeMusicVolumeTimer();
+}
+
+void GamePanel::changeMusicVolumeTimer() {
+    if (!uiController.soundManager.getGlobalMusicOn()) return;
+    if (gameMusicId < 0) return;
+
+    if (lowTimerActive && isPlayerTurn() && uiController.soundManager.settingsVolume >= 20.f) {
+        uiController.soundManager.setMusicVolume(gameMusicId, 20.f);
+    } else {
+        uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
+    }
 }
 
 void GamePanel::setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId) {
@@ -531,9 +538,7 @@ void GamePanel::tick() {
         blinkTimer = 0.f;
         blinkOn = true;
 
-        if (uiController.soundManager.settingsVolume >= 20.f && uiController.soundManager.getGlobalMusicOn()) {
-            uiController.soundManager.setMusicVolume(gameMusicId, 20.f);
-        }
+        changeMusicVolumeTimer();
     }
 
     // update blink behaviour and end low timer
@@ -554,9 +559,7 @@ void GamePanel::tick() {
             blinkOn = false;
             blinkTimer = 0.f;
 
-            if (uiController.soundManager.getGlobalMusicOn()) {
-                uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
-            }
+            changeMusicVolumeTimer();
         }
     }
 
