@@ -116,11 +116,20 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController
     );
 
-    chatButton = std::make_unique<Button>(310, 950, 0, 0, sf::Vector2f(0.28,0.28),
+    chatButton = std::make_unique<Button>(300, 950, 0, 0, sf::Vector2f(0.28,0.28),
         "chatLogo.png", "ui-click.mp3", "", [&]() {
             uiController.getChatOverlay().toggleOpen();
         }, uiController);
 
+
+    roundIndicator.size = {280.f, 80.f};
+
+    sf::Vector2f roundCenter(300.f, 170.f);
+    roundIndicator.position.x = roundCenter.x - roundIndicator.size.x * 0.5f;
+    roundIndicator.position.y = roundCenter.y - roundIndicator.size.y * 0.5f;
+
+    currentRound = 0;
+    gameEnded = false;
 }
 
 
@@ -138,6 +147,8 @@ void LobbyPanel::on_enter() {
         uiController.inLobby = true;
         uiController.inGame = false;
     } else {
+        currentRound = 0;
+        gameEnded = false;
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
         uiController.inLobby = true;
     }
@@ -267,6 +278,8 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     // Draw player list
     drawPlayerList(window);
 
+    drawRoundIndicator(window);
+
     // Draw buttons
     if(backButton) {
         backButton->draw(window);
@@ -296,7 +309,7 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
         drawLeaderboardOverlay(window);
     }
 
-    uiController.getChatOverlay().draw(window, 392, 880);
+    uiController.getChatOverlay().draw(window, 382, 880);
 }
 
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
@@ -585,6 +598,81 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     }
 }
 
+void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
+    sf::Font const* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size     = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+        (void)focused;
+
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
+
+        sf::RectangleShape topRect   (sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect  (sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect (sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
+    };
+
+    sf::Vector2f position = roundIndicator.position;
+    sf::Vector2f size     = roundIndicator.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+    float padding = 6.f;
+
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
+
+    // Decide label
+    std::string label;
+    if (gameEnded) {
+        label = "Game End";
+    } else if (currentRound <= 0) {
+        label = "Pre-Game";
+    } else {
+        std::ostringstream os;
+        os << "Round " << currentRound;
+        label = os.str();
+    }
+
+    sf::Text txt(*font);
+    txt.setString(label);
+    txt.setCharacterSize(50);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+                   textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({x + w / 2.f, y + h / 2.f});
+
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+
+    window.draw(txt);
+}
+
+void LobbyPanel::onRoundEnded(int roundNumber) {
+    gameEnded = false;
+    currentRound = roundNumber;
+}
+
+void LobbyPanel::onGameEnded() {
+    gameEnded = true;
+}
 
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (showLeaderboard && event.is<sf::Event::KeyPressed>()) {

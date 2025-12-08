@@ -486,6 +486,13 @@ void MessageHandler::handleMessages() {
             std::string winnerName = msg.payload.value("winnerName", std::string("Player"));
             int roundNumber = msg.payload.value("roundNumber", 0);
 
+            Panel* panel = clientApp->getUiController()->getPanel("lobby");
+            if (panel) {
+                if (auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel)) {
+                    lobbyPanel->onRoundEnded(roundNumber);
+                }
+            }
+
             clientApp->getUiController()->setNotificationColor(sf::Color::Magenta);
             clientApp->getUiController()->displayNotification(winnerName + " won round " + std::to_string(roundNumber) + "!");
             clientApp->getUiController()->switchToPanel("lobby");
@@ -497,6 +504,13 @@ void MessageHandler::handleMessages() {
             std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
             int winnerId = msg.payload.value("winnerId", -1);
             std::string winnerName = msg.payload.value("winnerName", std::string("Player"));
+
+            Panel* panel = clientApp->getUiController()->getPanel("lobby");
+            if (panel) {
+                if (auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel)) {
+                    lobbyPanel->onGameEnded();
+                }
+            }
 
             clientApp->getUiController()->setNotificationColor(sf::Color::Magenta);
             clientApp->getUiController()->displayNotification("Game finished! Congratulations to " + winnerName + "!");

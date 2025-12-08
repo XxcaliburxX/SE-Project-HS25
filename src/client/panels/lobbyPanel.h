@@ -44,6 +44,8 @@ public:
     void onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries);
     void drawLeaderboardOverlay(sf::RenderWindow& window);
 
+    void onRoundEnded(int roundNumber);
+    void onGameEnded();
 
 private:
     // Lobby state
@@ -130,4 +132,14 @@ private:
     // Track previous players to detect joins/leaves -> for Soundeffects
     std::vector<rummikub::common::PlayerInfo> previousPlayers;
 
+    struct RoundIndicatorBox {
+        sf::Vector2f position;
+        sf::Vector2f size;
+    };
+
+    RoundIndicatorBox roundIndicator;
+    int  currentRound = 0;
+    bool gameEnded = false;
+
+    void drawRoundIndicator(sf::RenderWindow& window);
 };
