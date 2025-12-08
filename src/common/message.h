@@ -125,6 +125,7 @@ namespace rummikub::common {
     inline constexpr char BROADCASTRESUMEGAME[] = "BROADCASTRESUMEGAME";
     inline constexpr char BROADCASTSHUTDOWN[] = "BROADCASTSHUTDOWN";
     inline constexpr char SENDPLAYERINFO[] = "SENDPLAYERINFO";
+    inline constexpr char SERVERDISCONNECTED[] = "SERVERDISCONNECTED";
   }
 
   // enum MessageType {

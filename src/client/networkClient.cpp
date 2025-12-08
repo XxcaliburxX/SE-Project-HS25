@@ -131,6 +131,13 @@ void NetworkClient::messageListener() {
             }
         } else if (bytesReceived == 0) {
             std::cerr << "NetworkClient: connection got closed" << std::endl;
+
+            Message m;
+            m.type = rummikub::common::MessageType::SERVERDISCONNECTED;
+            m.payload = nlohmann::json::object();
+            m.payload["reason"] = "Connection to server lost";
+            messageHandler.addMessage(m);
+
             break;
         } else {
             // issue reading, sleep thread and retry
