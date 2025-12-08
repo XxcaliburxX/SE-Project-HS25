@@ -49,5 +49,10 @@ class LobbylistPanel: public Panel {
         sf::FloatRect lobbyPasswordFieldSquare2;
         sf::FloatRect lobbyPasswordFieldSquare3;
 
+        sf::FloatRect lobbySquare0;
+        sf::FloatRect lobbySquare1;
+        sf::FloatRect lobbySquare2;
+        sf::FloatRect lobbySquare3;
+
         std::vector<LobbyInfo> lobbies;
 };

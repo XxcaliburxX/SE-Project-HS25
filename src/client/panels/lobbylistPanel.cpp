@@ -19,7 +19,6 @@ using rummikub::common::Message;
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
     refreshButton = std::make_unique<Button>(1750, 1015, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-
         "pen-click.mp3", "Refresh", [&]() {
         refresh();
     }, uiController);
@@ -63,6 +62,11 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
     lobbyPasswordFieldSquare2 = sf::FloatRect({370, 740}, {300, 50});
     lobbyPasswordFieldSquare3 = sf::FloatRect({1240, 740}, {300, 50});
 
+    lobbySquare0 = sf::FloatRect({400, 100}, {600, 300});
+    lobbySquare1 = sf::FloatRect({1200, 250}, {600, 300});
+    lobbySquare2 = sf::FloatRect({350, 740}, {600, 300});
+    lobbySquare3 = sf::FloatRect({1200, 740}, {600, 300});
+
     focusField = -1;
 }
 
@@ -98,25 +102,15 @@ void LobbylistPanel::on_exit() {
 void LobbylistPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
-    // draw background image
-    if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradient_lobbylist.png"))) {
+    // Draw background image
+    if (const sf::Texture* texture = uiController.imageManager.getTexture(
+        uiController.imageManager.getIdFromFilename("gradient.png"))) {
         sf::Sprite sprite(*texture);
-
         sf::Vector2f targetSize(1920, 1080);
         sf::FloatRect bounds = sprite.getLocalBounds();
         sprite.setScale(sf::Vector2f(targetSize.x / bounds.size.x, targetSize.y / bounds.size.y));
-
         window.draw(sprite);
     }
-
-    returnButton->draw(window);
-    refreshButton->draw(window);
-
-    const std::size_t count = lobbies.size();
-    if (count > 0) connectButton0->draw(window);
-    if (count > 1) connectButton1->draw(window);
-    if (count > 2) connectButton2->draw(window);
-    if (count > 3) connectButton3->draw(window);
 
     const sf::Color darkBrown(74, 36, 22);
     const sf::Color goldNormal(254, 189, 59);
@@ -126,10 +120,10 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
 
 
     // draw title text
-    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"));
+    sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
     sf::Text title(*font); // a font is required to make a text object
     title.setString("Active Lobbies");
-    title.setCharacterSize(60);
+    title.setCharacterSize(90);
 
     sf::FloatRect titleBounds = title.getLocalBounds();
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
@@ -146,12 +140,6 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     box.setFillColor(sf::Color(30, 30, 30, 200));
     box.setOutlineColor(sf::Color::Red);
     box.setOutlineThickness(2.f);
-
-
-
-    //////////////////
-    
-    /////////////////////////    
 
     
     // Adapted roundedRectangle to accept fillColor
@@ -222,16 +210,39 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         txt.setFillColor(sf::Color::Black);
         window.draw(txt);
     };
+    
+    auto drawFieldBox = [&](const sf::FloatRect& rec, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
 
+        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(255, 255, 219), focused);
+    };
+
+    drawFieldBox(lobbySquare0, focusField == 6);
+    drawFieldBox(lobbySquare1, focusField == 7);
+    drawFieldBox(lobbySquare2, focusField == 4);
+    drawFieldBox(lobbySquare3, focusField == 5);
+
+    const std::size_t count = lobbies.size();
     if (count > 0)
         drawField(lobbyPasswordFieldSquare0, "Password", lobbyPasswordField0, focusField == 0);
+        connectButton0->draw(window);
     if (count > 1)
         drawField(lobbyPasswordFieldSquare1, "Password", lobbyPasswordField1, focusField == 1);
+        connectButton1->draw(window);
     if (count > 2)
         drawField(lobbyPasswordFieldSquare2, "Password", lobbyPasswordField2, focusField == 2);
+        connectButton2->draw(window);
     if (count > 3)
         drawField(lobbyPasswordFieldSquare3, "Password", lobbyPasswordField3, focusField == 3);
+        connectButton3->draw(window);
 
+    returnButton->draw(window);
+    refreshButton->draw(window);
 
     ///////////////////////////////////
     // Lobby Display Positions 
@@ -277,6 +288,7 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         }
     }
 }
+
 
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::MouseButtonPressed>()) {
