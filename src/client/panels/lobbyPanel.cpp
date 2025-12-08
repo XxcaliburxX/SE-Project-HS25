@@ -296,7 +296,7 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
         drawLeaderboardOverlay(window);
     }
 
-    uiController.getChatOverlay().draw(window);
+    uiController.getChatOverlay().draw(window, 392, 880);
 }
 
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
@@ -498,7 +498,17 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         playerName.setString(player.name);
         playerName.setCharacterSize(38);
         playerName.setPosition(sf::Vector2f(itemRect.position.x + 75, itemRect.position.y + 9));
-        playerName.setFillColor(sf::Color::Black);
+
+        if (player.id == localPlayerId) {
+            playerName.setFillColor(sf::Color::Cyan);
+            playerName.setOutlineColor(sf::Color::Black);
+            playerName.setOutlineThickness(2.f);
+        } else {
+            playerName.setFillColor(sf::Color::Black);
+            playerName.setOutlineColor(sf::Color::White);
+            playerName.setOutlineThickness(2.f);
+        }
+
         window.draw(playerName);
 
         // Host indicator (violet badge)
@@ -1027,7 +1037,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
         // Player name
         nameText.setString(entry.playerName);
         nameText.setFillColor(entry.playerId == localId
-                              ? sf::Color(150, 220, 255)
+                              ? sf::Color::Cyan
                               : sf::Color::White);
         nameText.setPosition(sf::Vector2f(nameColX, rowTopY + 8.f));
         window.draw(nameText);

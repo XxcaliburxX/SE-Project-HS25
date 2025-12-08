@@ -2078,7 +2078,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     drawAvatars(window);
 
-    uiController.getChatOverlay().draw(window);
+    uiController.getChatOverlay().draw(window, 250, 895);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {

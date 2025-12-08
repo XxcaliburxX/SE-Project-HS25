@@ -20,7 +20,7 @@ public:
     explicit ChatOverlay(UiController& ui);
 
     void tick(float dt);
-    void draw(sf::RenderWindow& window);
+    void draw(sf::RenderWindow& window, float notiX, float notiY);
     void handle_event(const sf::Event& event, sf::RenderWindow& window);
 
     void appendMessage(const std::string& sender, const std::string& text, bool self);
@@ -47,5 +47,5 @@ private:
     bool chatShowCursor = true;
 
     void drawChat(sf::RenderWindow& window);
-    void drawNotification(sf::RenderWindow& window);
+    void drawNotification(sf::RenderWindow& window, float notiX, float notiY);
 };

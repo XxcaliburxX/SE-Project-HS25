@@ -374,7 +374,7 @@ void ChatOverlay::drawChat(sf::RenderWindow& window) {
     drawChatField(inputFieldSquare, chatInputText, chatInputActive);
 }
 
-void ChatOverlay::drawNotification(sf::RenderWindow& window) {
+void ChatOverlay::drawNotification(sf::RenderWindow& window, float notiX, float notiY) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("notiCircle.png"))) {
         sf::Sprite sprite(*texture);
         float textureX = static_cast<float>(texture->getSize().x);
@@ -383,7 +383,7 @@ void ChatOverlay::drawNotification(sf::RenderWindow& window) {
         // set origin to middle of texture
         sprite.setOrigin({textureX / 2, textureY / 2});
 
-        sprite.setPosition(sf::Vector2f(static_cast<float>(250), static_cast<float>(895)));
+        sprite.setPosition(sf::Vector2f(static_cast<float>(notiX), static_cast<float>(notiY)));
 
         float scale = 0.08f;
 
@@ -393,9 +393,9 @@ void ChatOverlay::drawNotification(sf::RenderWindow& window) {
     }
 }
 
-void ChatOverlay::draw(sf::RenderWindow& window) {
+void ChatOverlay::draw(sf::RenderWindow& window, float notiX, float notiY) {
     if (chatHasUnread) {
-        drawNotification(window);
+        drawNotification(window, notiX, notiY);
     }
 
     drawChat(window);
