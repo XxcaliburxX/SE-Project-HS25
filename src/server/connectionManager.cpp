@@ -55,6 +55,12 @@ ConnectionManager::~ConnectionManager() {
     close(pipefd[1]);
 }
 
+
+int ConnectionManager::get_new_playerid(){
+    std::lock_guard<std::mutex> lock(playerIdMutex);
+    return nextPlayerId++;
+}
+
 /**
 * @brief Checks for new connections and adds them to the list
 */
@@ -64,7 +70,7 @@ void ConnectionManager::check_new_connections(){
         newSock.set_non_blocking(true);
         ConnectionInfo newConn;
         newConn.clientSocket = std::move(newSock);
-        newConn.playerId = nextPlayerId++;
+        newConn.playerId = get_new_playerid();
 
         std::unique_lock lock(connectionsMutex);
         // add to poll fds

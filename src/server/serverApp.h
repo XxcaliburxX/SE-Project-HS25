@@ -50,6 +50,9 @@ class ServerApp {
         /// @brief Gets the ReconnectManager instance.
         ReconnectManager* getReconnectManager() const;
 
+        /// @brief Unique pointer to the ConnectionManager instance.
+        std::unique_ptr<ConnectionManager> connectionManager;
+        
     private:
         /// @brief Server IP address.
         std::string serverAddress;
@@ -62,9 +65,6 @@ class ServerApp {
 
         /// @brief Indicates if the server is running.
         bool running = false;
-        
-        /// @brief Unique pointer to the ConnectionManager instance.
-        std::unique_ptr<ConnectionManager> connectionManager;
 
         /// @brief Unique pointer to the MessageHandler instance.
         std::unique_ptr<MessageHandler> messageHandler;

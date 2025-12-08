@@ -51,7 +51,7 @@ int ServerApp::start() {
 
     messageHandler = std::make_unique<MessageHandler>();
     reconnectManager = std::make_unique<ReconnectManager>(std::map<int, std::pair<long, std::string>>(), 10000);
-    lobbyManager = std::make_unique<LobbyManager>(1);
+    lobbyManager = std::make_unique<LobbyManager>(1, this);
 
     try {
         sockpp::inet_address addr(serverAddress.c_str(), serverPort);

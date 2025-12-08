@@ -27,7 +27,8 @@ using rummikub::common::Message;
 */
 Lobby::Lobby(std::string id, std::string name,
              std::string password, int hostId)
-    : lobbyId(std::move(id)), lobbyName(std::move(name)), lobbyPassword(std::move(password)), hostId(hostId), game(nullptr) {}
+    : lobbyId(std::move(id)), lobbyName(std::move(name)), lobbyPassword(std::move(password)), hostId(hostId), game(nullptr) {
+    }
 
 /// @brief Destructor for the Lobby class
 Lobby::~Lobby() = default;
@@ -108,6 +109,7 @@ void Lobby::addHostPlayer(const PlayerServerInfo& hostInfo) {
 */
 bool Lobby::addPlayer(const PlayerServerInfo& playerInfo, const std::string& password, std::string& errorTxt) {
     {
+        std::cout << "Lobby: adding player " << playerInfo.getPlayerName() << " to lobby " << lobbyId << std::endl;
         std::lock_guard<std::mutex> lock(lobbyMutex);
 
         if (lobbyState == State::RUNNING) {

@@ -103,9 +103,6 @@ private:
     // Helper functions (existing)
     void drawSettingsPanel(sf::RenderWindow& window);
     void drawPlayerList(sf::RenderWindow& window);
-    void handleSettingsInput(const sf::Event& event, sf::RenderWindow& window);
-    void handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window);
-    void updateMouseHover(sf::RenderWindow& window);
 
     void sendSettingsUpdate();
     void sendReadyStatusUpdate(bool isReady);

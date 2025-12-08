@@ -18,6 +18,7 @@
 */
 
 class Lobby;
+class ServerApp;
 
 using rummikub::common::Message;
 
@@ -29,7 +30,7 @@ public:
     * @param nextLobbyIdCounter The initial counter for generating unique lobby IDs
     * This constructor initializes the LobbyManager with the provided lobby ID counter.
     */
-    LobbyManager(int nextLobbyIdCounter = 0);
+    LobbyManager(int nextLobbyIdCounter, ServerApp* serverApp);
 
     /// @brief Destructor for the LobbyManager class
     ~LobbyManager();
@@ -69,6 +70,9 @@ public:
     int getActiveLobbies() const {return static_cast<int>(lobbies.size());}
 
 private:
+    /// @brief Pointer to the ServerApp instance
+    ServerApp* serverApp;
+
     /// @brief Map of lobby IDs to Lobby instances
     std::map<std::string, std::unique_ptr<Lobby>> lobbies;
 

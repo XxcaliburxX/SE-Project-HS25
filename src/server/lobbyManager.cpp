@@ -5,6 +5,7 @@
 
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
+#include "server/serverApp.h"
 
 /**
 * @file lobbyManager.cpp
@@ -21,8 +22,9 @@ using rummikub::common::Message;
 * @return A unique lobby ID as a string.
 * This method generates a unique lobby ID using a counter.
 */
-LobbyManager::LobbyManager(int nextLobbyIdCounter)
-    : nextLobbyIdCounter(nextLobbyIdCounter) {}
+LobbyManager::LobbyManager(int nextLobbyIdCounter, ServerApp* serverApp): nextLobbyIdCounter(nextLobbyIdCounter), serverApp(serverApp) {
+
+    }
 
 /// @brief Destructor for the LobbyManager class
 LobbyManager::~LobbyManager() = default;
@@ -106,6 +108,10 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
 
     std::cout << "Added player " << hostInfo.getPlayerId() << " as a host to lobby " << newLobby->getId() << std::endl;
 
+    const PlayerServerInfo botInfo(serverApp->getConnectionManager()->get_new_playerid(), "Bot", false, true, false, true);
+    std::string s;
+    newLobby->addPlayer(botInfo, newLobby->getPassword(), s);
+    
     return id;
 }
 

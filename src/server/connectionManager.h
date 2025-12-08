@@ -43,9 +43,18 @@ public:
     */
     bool send_to_client(int playerId, const Message& msg);
 
+    /**
+    * @brief Gets a new unique player ID.
+    * @return A unique player ID as an integer.
+    */
+    int get_new_playerid();
+
 private:
     ///@brief Next player ID to assign
     int nextPlayerId = 1;
+    
+    ///@brief Mutex to protect nextPlayerId
+    std::mutex playerIdMutex;
 
     ///@brief Address to bind the acceptor to
     sockpp::inet_address address;
