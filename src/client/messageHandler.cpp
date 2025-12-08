@@ -554,6 +554,17 @@ void MessageHandler::handleMessages() {
             clientApp->getUiController()->displayNotification(text);
         }
 
+        else if (msg.type == rummikub::common::MessageType::SERVERDISCONNECTED) {
+            std::cout << "MessageHandler: received SERVERDISCONNECTED from " << msg.sender << std::endl;
+
+            auto* ui = clientApp->getUiController();
+
+            ui->setNotificationColor(sf::Color::Red);
+            ui->displayNotification("Connection to server lost");
+
+            ui->switchToPanel("title");
+        }
+
         // Unknown message type
         else {
             std::cout << "MessageHandler: received unknown message type " << msg.type << " from " << msg.sender << std::endl;

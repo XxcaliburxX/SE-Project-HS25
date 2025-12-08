@@ -540,6 +540,9 @@ void Lobby::startGame(int senderId) {
         maxRounds = std::get<0>(settings);
 
         if (lobbyState == State::FINISHED) {
+
+            if (game) game.reset();
+
             resetMatchNow = true;
             leaderboardEntries.clear();
             roundNumber = 0;
@@ -888,7 +891,6 @@ void Lobby::applyRoundResult(int winnerId, const std::vector<PlayerServerInfo>& 
 
             lobbyState = State::FINISHED;
             matchActive = false;
-            game.reset();
         } else if (matchActive) {
             lobbyState = State::WAITING;
         }
@@ -1017,9 +1019,13 @@ bool Lobby::playerExit(int playerId, const std::string& reason) {
     }
 
     if (wasMidGame && game) {
+        std::cout << "Lobby::playerExit: playerId = " << playerId << "left mid game, remaining players = " << remainingIds.size() << std::endl;
+
         const bool shouldEndGame = game->removePlayer(playerId);
 
         if (shouldEndGame) {
+            std::cout << "Lobby::playerExit: game needs to end now, only 1 player remaining" << std::endl;
+
             int winnerId = -1;
             std::string winnerName;
 

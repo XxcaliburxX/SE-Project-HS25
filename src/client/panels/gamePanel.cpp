@@ -164,9 +164,9 @@ void GamePanel::on_enter() {
     timerRunning = true;
     sentTimerEnded = false;
 
-    {//send message to server to get gamestate
+    {
         NetworkClient* nc = uiController.getNetworkClient();
-        if(nc){
+        if (nc && nc->isConnected()) {
             Message msg;
             msg.type = rummikub::common::MessageType::GETGAMESTATE;;
             msg.payload = nlohmann::json::object();

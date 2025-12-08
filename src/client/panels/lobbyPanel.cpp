@@ -153,7 +153,7 @@ void LobbyPanel::on_enter() {
 
     // Request current player list
     NetworkClient* nc = uiController.getNetworkClient();
-    if (nc) {
+    if (nc && nc->isConnected()) {
         Message msg;
         msg.type = rummikub::common::MessageType::GETPLAYERSREQUEST;
         msg.payload = nlohmann::json::object();
@@ -791,7 +791,7 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     if (!isHost) return;  // Only host can send ready-up signal
     
     NetworkClient* nc = uiController.getNetworkClient();
-    if (!nc) return;
+    if (!nc || !nc->isConnected()) return;
     
     Message msg;
     msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
@@ -831,7 +831,7 @@ void LobbyPanel::onReadyUpBroadcast() {
 
 void LobbyPanel::handleLeaderboardButtonLogic() {
     NetworkClient* nc = uiController.getNetworkClient();
-    if (!nc) return;
+    if (!nc || !nc->isConnected()) return;
 
     // First time: request from server
     if (leaderboardData.empty()) {
@@ -1084,7 +1084,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
 
 void LobbyPanel::sendSettingsUpdate() {
     NetworkClient* nc = uiController.getNetworkClient();
-    if (!nc) return;
+    if (!nc || !nc->isConnected()) return;
 
     Message msg;
     msg.type = rummikub::common::MessageType::UPDATESETTINGS;
@@ -1103,7 +1103,7 @@ void LobbyPanel::sendSettingsUpdate() {
 
 void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     NetworkClient* nc = uiController.getNetworkClient();
-    if (!nc) return;
+    if (!nc || !nc->isConnected()) return;
     
     Message msg;
     msg.type = rummikub::common::MessageType::READYSTATUS;
