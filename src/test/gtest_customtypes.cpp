@@ -232,7 +232,7 @@ TEST(CustomTypesTest, UnixTimestamp_ReturnsValue) {
 
 TEST(CustomTypesTest, UnixTimestamp_Increasing) {
     std::int64_t ts1 = unixTimestamp();
-    std::this_thread::sleep_for(std::chrono::seconds(1));
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
     std::int64_t ts2 = unixTimestamp();
     EXPECT_GE(ts2, ts1);
 }
