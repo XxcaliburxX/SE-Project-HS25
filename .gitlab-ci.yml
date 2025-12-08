@@ -132,10 +132,6 @@ coverage:
     - build:debug
   script:
     - echo "Generating code coverage report..."
-    - mkdir -p build_coverage
-    - cd build_coverage
-    - cmake -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON ..
-    - make -j2
     - ./rummikub_tests_exec
     - lcov --capture --directory . --output-file coverage.info
     - lcov --remove coverage.info '/usr/*' '*/_deps/*' '*/test/*' --output-file coverage_filtered.info
