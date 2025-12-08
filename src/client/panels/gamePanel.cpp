@@ -941,70 +941,6 @@ void GamePanel::sendTableState() {
     }
 }
 
-/* build tile pool locally for now, might need to be shifted to
- * server and only keep mapping (id -> tile/texture) client side
- //from ian: copied this code to server/game.cpp.
- */
-std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
-    std::vector<rummikub::common::Tile> tilePool;
-    tilePool.reserve(106);
-
-    using TC = rummikub::common::TileColor;
-
-    auto addTwo = [&](TC color, int number) {
-        for (int i = 0; i < 2; i++) {
-            rummikub::common::Tile t;
-            std::ostringstream os;
-
-            char prefix = 'b';
-
-            switch (color) {
-            case TC::BLACK: prefix = 'b'; break;
-            case TC::BLUE: prefix = 'u'; break; // u for blue
-            case TC::RED: prefix = 'r'; break;
-            case TC::YELLOW: prefix = 'y'; break;
-            default: prefix = 'x'; break;
-            }
-
-            os << prefix << "_" << number << "_" << i;
-            t.id = os.str();
-            t.number = number;
-            t.color = color;
-            t.isRack = false;
-            t.isJoker = false;
-            t.value = number;
-            tilePool.push_back(std::move(t));
-        }
-    };
-
-    // fill pool with normal tiles
-    for (int i = 1; i <= 13; i++) {
-        addTwo(TC::BLACK, i);
-        addTwo(TC::BLUE, i);
-        addTwo(TC::RED, i);
-        addTwo(TC::YELLOW, i);
-    }
-
-    rummikub::common::Tile jokerBlack;
-    jokerBlack.id = "joker_black";
-    jokerBlack.number = 0;
-    jokerBlack.color = TC::BLACK;
-    jokerBlack.isRack = false;
-    jokerBlack.isJoker = true;
-    jokerBlack.value = 30;
-    tilePool.push_back(std::move(jokerBlack));
-
-    rummikub::common::Tile jokerRed;
-    jokerRed.id = "joker_red";
-    jokerRed.number = 0;
-    jokerRed.color = TC::RED;
-    jokerRed.isRack = false;
-    jokerRed.isJoker = true;
-    jokerRed.value = 30;
-    tilePool.push_back(std::move(jokerRed));
-
-    return tilePool;
-}
 
 const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub::common::Tile& t) {
     if (t.isJoker) {
@@ -1035,35 +971,6 @@ const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub
     }
 
     return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename(fileName));
-}
-
-void GamePanel::dealInitialTiles(std::vector<rummikub::common::Tile>& tilePool, int n) {
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::shuffle(tilePool.begin(), tilePool.end(), gen);
-
-    for (int r = 0; r < rackRows; r++) {
-        if (static_cast<int>(rackTiles[r].size()) < rackMinCols) {
-            rackTiles[r].resize(rackMinCols, std::nullopt);
-        }
-    }
-
-    int perRow = (n + rackRows - 1) / rackRows;
-    int tilesPlaced = 0;
-
-    for (int r = 0; r < rackRows && tilesPlaced < n; r++) {
-        for (int c = 0; c < perRow && tilesPlaced < n; c++) {
-            if (tilePool.empty()) break;
-
-            rummikub::common::Tile t = tilePool.back();
-            tilePool.pop_back();
-
-            t.isRack = true;
-
-            placeRackTile(r, c, t);
-            tilesPlaced++;
-        }
-    }
 }
 
 void GamePanel::computeDimensions() {
