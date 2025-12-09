@@ -23,51 +23,51 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
         refresh();
     }, uiController);
 
-    connectButton0 = std::make_unique<Button>(520, 480, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+    connectButton0 = std::make_unique<Button>(530, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[0].id);
             lobbyPasswordField = lobbyPasswordField0;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton1 = std::make_unique<Button>(1390, 480, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+    connectButton1 = std::make_unique<Button>(1390, 500, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[1].id);
             lobbyPasswordField = lobbyPasswordField1;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton2 = std::make_unique<Button>(520, 860, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+    connectButton2 = std::make_unique<Button>(530, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[2].id);
             lobbyPasswordField = lobbyPasswordField2;
             if (!isConnecting) joinLobby();
     }, uiController);
 
-    connectButton3 = std::make_unique<Button>(1390, 860, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
+    connectButton3 = std::make_unique<Button>(1390, 880, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "pen-click.mp3", "Connect", [&]() {
             selectLobby(lobbies[3].id);
             lobbyPasswordField = lobbyPasswordField3;
-            if (!isConnecting) joinLobby();
+            if (!isConnecting) joinLobby();  
     }, uiController);
-
 
     returnButton = std::make_unique<Button>(150, 1015, 240, 100, sf::Vector2f(0, 0),"title_button.png",
         "ui-click.mp3", "Back", [&]() {
         uiController.switchToPanel("connection");
     }, uiController);  
 
-    lobbyPasswordFieldSquare0 = sf::FloatRect({370, 360}, {300, 50});
+    lobbyPasswordFieldSquare0 = sf::FloatRect({380, 360}, {300, 50});
     lobbyPasswordFieldSquare1 = sf::FloatRect({1240, 360}, {300, 50});
-    lobbyPasswordFieldSquare2 = sf::FloatRect({370, 740}, {300, 50});
+    lobbyPasswordFieldSquare2 = sf::FloatRect({380, 740}, {300, 50});
     lobbyPasswordFieldSquare3 = sf::FloatRect({1240, 740}, {300, 50});
 
-    lobbySquare0 = sf::FloatRect({400, 100}, {600, 300});
-    lobbySquare1 = sf::FloatRect({1200, 250}, {600, 300});
-    lobbySquare2 = sf::FloatRect({350, 740}, {600, 300});
-    lobbySquare3 = sf::FloatRect({1200, 740}, {600, 300});
+    lobbySquare0 = sf::FloatRect({120, 210}, {820, 350});
+    lobbySquare1 = sf::FloatRect({980, 210}, {820, 350});
+    lobbySquare2 = sf::FloatRect({120, 590}, {820, 350});
+    lobbySquare3 = sf::FloatRect({980, 590}, {820, 350});
 
     focusField = -1;
+
 }
 
 void LobbylistPanel::tick() {
@@ -194,7 +194,7 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         lab.setString(label);
         lab.setCharacterSize(40);
 
-        lab.setPosition(sf::Vector2f(x + 45, y - 65.f));
+        lab.setPosition(sf::Vector2f(x + 70, y - 60.f));
         lab.setFillColor(sf::Color::White);
         lab.setOutlineColor(sf::Color::Black);
         lab.setOutlineThickness(5.f);
@@ -219,7 +219,7 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
         float w = size.x;
         float h = size.y;
 
-        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(255, 255, 219), focused);
+        roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(254, 189, 59), focused);
     };
 
     drawFieldBox(lobbySquare0, focusField == 6);
@@ -227,30 +227,31 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     drawFieldBox(lobbySquare2, focusField == 4);
     drawFieldBox(lobbySquare3, focusField == 5);
 
-    const std::size_t count = lobbies.size();
-    if (count > 0)
-        drawField(lobbyPasswordFieldSquare0, "Password", lobbyPasswordField0, focusField == 0);
-        connectButton0->draw(window);
-    if (count > 1)
-        drawField(lobbyPasswordFieldSquare1, "Password", lobbyPasswordField1, focusField == 1);
-        connectButton1->draw(window);
-    if (count > 2)
-        drawField(lobbyPasswordFieldSquare2, "Password", lobbyPasswordField2, focusField == 2);
-        connectButton2->draw(window);
-    if (count > 3)
-        drawField(lobbyPasswordFieldSquare3, "Password", lobbyPasswordField3, focusField == 3);
-        connectButton3->draw(window);
-
     returnButton->draw(window);
     refreshButton->draw(window);
+
+    const std::size_t count = lobbies.size();
+    if (count > 0) connectButton0->draw(window);
+    if (count > 1) connectButton1->draw(window);
+    if (count > 2) connectButton2->draw(window);
+    if (count > 3) connectButton3->draw(window);
+
+    if (count > 0)
+        drawField(lobbyPasswordFieldSquare0, "Password", lobbyPasswordField0, focusField == 0);
+    if (count > 1)
+        drawField(lobbyPasswordFieldSquare1, "Password", lobbyPasswordField1, focusField == 1);
+    if (count > 2)
+        drawField(lobbyPasswordFieldSquare2, "Password", lobbyPasswordField2, focusField == 2);
+    if (count > 3)
+        drawField(lobbyPasswordFieldSquare3, "Password", lobbyPasswordField3, focusField == 3);
 
     ///////////////////////////////////
     // Lobby Display Positions 
     const std::vector<sf::Vector2f> lobbyPositions = {
-        {520, 260},
-        {1390, 260},
-        {520, 640},
-        {1390, 640}
+        {530, 250},
+        {1390, 250},
+        {530, 630},
+        {1390, 630}
     };
 
     if (const sf::Font* ft = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("MuseoModerno-Bold.ttf"))) {
