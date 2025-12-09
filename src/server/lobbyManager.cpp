@@ -108,11 +108,11 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
 
     std::cout << "Added player " << hostInfo.getPlayerId() << " as a host to lobby " << newLobby->getId() << std::endl;
 
+#ifdef ADDBOTTOLOBBY
     const PlayerServerInfo botInfo(serverApp->getConnectionManager()->get_new_playerid(), "Bot", false, true, false, true);
-    std::string s;
-    
+    std::string s;    
     newLobby->addPlayer(botInfo, newLobby->getPassword(), s);
-    
+#endif
     return id;
 }
 
