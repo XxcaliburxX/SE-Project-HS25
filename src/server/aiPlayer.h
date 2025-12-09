@@ -15,6 +15,13 @@
  * settings influence the behavior and reaction speed of the AI.
  */
 
+struct Move {
+    /// @brief Types of moves an AI can perform.
+    enum Type { LAY_TILES, DRAW_TILE, END_TURN } type;
+    std::vector<rummikub::common::Tile> rackTiles;
+    std::vector<rummikub::common::TableSet> newSets;
+};
+
 class AIPlayer {
     public:
         /**
@@ -36,7 +43,7 @@ class AIPlayer {
         * @brief Computes and executes the AI's next move based on the current snapshot.
         * @param currentSnapshot Current state of the game turn.
         */
-        void decideMove(TurnSnapshot& currentSnapshot);
+        Move decideMove(TurnSnapshot& currentSnapshot);
 
     private:
         /// @brief Unique identifier for the AI player.
@@ -54,12 +61,6 @@ class AIPlayer {
         * A move may consist of laying tiles, creating new table sets,
         * drawing a tile, or ending the turn.
         */
-        struct Move {
-            /// @brief Types of moves an AI can perform.
-            enum Type { LAY_TILES, DRAW_TILE, END_TURN } type;
-            std::vector<rummikub::common::Tile> tilesToLay;
-            std::vector<rummikub::common::TableSet> newSets;
-        };
 
         /**
         * @brief Evaluates the best possible move for the current snapshot.

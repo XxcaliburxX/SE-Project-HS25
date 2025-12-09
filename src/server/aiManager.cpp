@@ -43,6 +43,25 @@ void AIManager::makeMove(int playerId){
     auto it = aiPlayers.find(playerId);
     if (it != aiPlayers.end()) {
         TurnSnapshot snapshot = game->snapshot();
-        it->second->decideMove(snapshot);
+        Move move = it->second->decideMove(snapshot);
+
+        // Apply the move to the game
+        if(move.type == Move::END_TURN){
+            std::cout << "[AI " << playerId << "] Ending turn.\n";
+            game->endTurn(playerId);
+            return;
+        }
+        else if(move.type == Move::DRAW_TILE){
+            std::cout << "[AI " << playerId << "] Drawing a tile.\n";
+            game->resetTable(playerId);
+            game->endTurn(playerId);
+            return;
+        }
+        else if(move.type == Move::LAY_TILES) {
+            std::cout << "[AI " << playerId << "] Laying tiles.\n";
+            std::string errorTxt;
+            game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
+            std::cout << errorTxt << std::endl;
+        }
     }
 }
