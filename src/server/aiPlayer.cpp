@@ -2,6 +2,7 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include "highs/Highs.h"
 #include <algorithm>
 #include <random>
 
@@ -26,6 +27,49 @@ Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
     
     return evaluateBestMove(currentSnapshot); 
 }
+
+std::vector<std::vector<int>> generate_possible_sets(){
+
+}
+void test_ip() {
+    HighsModel model;
+
+    model.lp_.num_col_ = 2;
+    model.lp_.num_row_ = 3;
+    model.lp_.sense_   = ObjSense::kMinimize;
+    model.lp_.offset_  = 3;
+
+    model.lp_.col_cost_  = {1.0, 1.0};
+    model.lp_.col_lower_ = {0.0, 1.0};
+    model.lp_.col_upper_ = {4.0, 1e30};
+
+    model.lp_.row_lower_ = {-1e30, 5.0, 6.0};
+    model.lp_.row_upper_ = {7.0, 15.0, 1e30};
+
+    model.lp_.a_matrix_.format_ = MatrixFormat::kColwise;
+    model.lp_.a_matrix_.start_  = {0, 2, 5};
+    model.lp_.a_matrix_.index_  = {1, 2, 0, 1, 2};
+    model.lp_.a_matrix_.value_  = {1.0, 3.0, 1.0, 2.0, 2.0};
+
+    // Make both variables integer
+    model.lp_.integrality_.assign(model.lp_.num_col_, HighsVarType::kInteger);
+
+    Highs highs;
+
+    // 🔇 Disable all HiGHS solver printing
+    highs.setOptionValue("output_flag", false);
+
+    highs.passModel(model);
+    highs.run();
+
+    const HighsSolution& sol = highs.getSolution();
+
+    std::cout << "x0=" << sol.col_value[0]
+              << " x1=" << sol.col_value[1] << "\n";
+
+    highs.resetGlobalScheduler(true);
+}
+
 
 /**
 * @brief Computes the optimal move based on the snapshot provided.
@@ -60,6 +104,7 @@ Move AIPlayer::evaluateBestMove(const TurnSnapshot& snapshot) {
     
     // Default: draw a tile
     move.type = Move::DRAW_TILE;
+    test_ip();
     return move;
 }
 

@@ -43,6 +43,13 @@ set(SFML_BUILD_EXAMPLES OFF)
 set(SFML_BUILD_TESTS OFF)
 FetchContent_MakeAvailable(SFML)
 
+# HiGHS
+CPMAddPackage(
+  NAME highs
+  GIT_REPOSITORY https://github.com/ERGO-Code/HiGHS.git
+  GIT_TAG 869cbd4df4eba475f5df0774036dce1fce490c14
+  GIT_SHALLOW ON
+)
 
 # Add nlohmann/json for JSON parsing.
 CPMAddPackage(
@@ -95,6 +102,7 @@ add_executable(server ${SERVER_SOURCES})
 # Link nlohmann_json and sockpp to server
 target_link_libraries(server PRIVATE nlohmann_json::nlohmann_json)
 target_link_libraries(server PRIVATE sockpp)
+target_link_libraries(server PRIVATE highs)
 
 
 
@@ -121,6 +129,7 @@ target_link_libraries(rummikub_tests_exec PRIVATE
     CommonLib
     GTest::gtest_main
     pthread
+    highs
 )
 
 
@@ -141,8 +150,6 @@ target_link_libraries(rummikub_tests_exec PRIVATE CommonLib)
 # Pthread (for Linux)
 target_link_libraries(server PRIVATE pthread)
 target_link_libraries(client PRIVATE pthread)
-
-
 
 # Generate compile_commands.json automatically
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE BOOL "" FORCE)
