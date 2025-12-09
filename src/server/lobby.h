@@ -12,6 +12,7 @@
 #include "common/message.h"
 
 #include "server/game.h"
+#include "server/aiManager.h"
 
 // Attributes: settings, chatMessages, leaderboardEEntries (roundscore) might be wrong
 // (samuel) adjusted lobby header (not final), need to add description
@@ -220,6 +221,7 @@ public:
     /// @param valid true if table is valid, false if not.
     void broadcastValidation(int playerId, bool valid) const;
 
+    void checkAIPlayers();
 
 private:
     /// @brief Unique identifier for the lobby

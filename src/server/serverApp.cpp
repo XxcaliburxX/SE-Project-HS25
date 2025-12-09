@@ -88,6 +88,11 @@ int ServerApp::start() {
     while (running && !terminate.load()) {
         if (messageHandler) messageHandler->handleMessages();
 
+        //check for ai players to make moves
+        if (lobbyManager) {
+            lobbyManager->checkAIPlayers();
+        }
+
         std::this_thread::sleep_for(std::chrono::milliseconds(25));
     }
 

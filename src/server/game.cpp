@@ -2,6 +2,7 @@
 #include "common/message.h"
 #include "common/tableSet.h"
 #include "common/tile.h"
+#include "server/aiPlayer.h"
 #include "server/messageHandler.h"
 #include "server/connectionManager.h"
 #include "server/playerServerInfo.h"
@@ -10,6 +11,7 @@
 #include <set>
 #include <iterator>
 #include <random>
+#include "server/aiManager.h"
 
 /**
 * @file game.cpp
@@ -141,7 +143,7 @@ std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers) {
 * This constructor initializes the game state, including the tile pool, player orders,
 * and game settings based on the lobby configuration.
 */
-Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* aiManager, ConnectionManager* connectionManager) {
+Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager) {
   this->lobby = lobby;
   this->playerOrders = playerOrders;
   this->connectionManager = connectionManager;
@@ -164,6 +166,15 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* 
   for (const PlayerServerInfo& player : this->playerOrders) {
     first_meld_done[player.getPlayerId()] = false;
   }
+
+  //initalize aiManager
+  std::map<int, AIPlayer*> map;
+  for (const auto& psi : playerOrders) {
+    if(psi.isAI){
+      map[psi.getPlayerId()] = new AIPlayer(psi.playerId, 0);
+    }
+  }
+  this->aiManager = new AIManager(true, map, this);
 }
 
 /**
@@ -173,6 +184,8 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* 
 */
 Game::~Game(){
   std::cout << "Game destructor called" << std::endl;//TODO
+  delete ruleEngine;
+  delete aiManager;
 }
 
 /// @brief Broadcasts the current game state to all players in the game
@@ -629,4 +642,17 @@ bool Game::removePlayer(int playerId) {
   }
 
   return false;
+}
+
+
+void Game::checkAIPlayers(){
+  for (const PlayerServerInfo& player : playerOrders) {
+    if (player.isAI) {
+      if(player.playerId != currentPlayerId) {
+        continue;
+      }
+      int aiId = player.getPlayerId();
+      this->aiManager->makeMove(aiId);
+    }
+  }
 }

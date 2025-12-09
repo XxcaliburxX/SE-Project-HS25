@@ -220,3 +220,13 @@ void LobbyManager::handlePlayerDisconnect(int playerId) {
         closeLobby(lobbyId);
     }
 }
+
+void LobbyManager::checkAIPlayers(){
+    std::lock_guard<std::mutex> lock(mutex);
+
+    for (auto& [id, l] : lobbies) {
+        if (l) {
+            l->checkAIPlayers();
+        }
+    }
+}

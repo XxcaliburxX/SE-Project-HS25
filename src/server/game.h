@@ -35,12 +35,11 @@ class Game{
         * @brief Constructs a Game object
         * @param lobby Pointer to the Lobby managing this game
         * @param playerOrders Vector of PlayerServerInfo representing the players in the game
-        * @param aiManager Pointer to the AIManager for handling AI players
         * @param connectionManager Pointer to the ConnectionManager for managing player connections
         * This constructor initializes the game state, including the tile pool, player orders,
         * and game settings based on the lobby configuration.
         */
-        Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, AIManager* aiManager, ConnectionManager* connectionManager);//constructor
+        Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager);//constructor
         
         /**
         * @brief Destructor for the Game class
@@ -110,6 +109,8 @@ class Game{
         /// @param playerId The ID of the player to remove.
         /// @return True if the game should end (less than 2 players remain), false otherwise.
         bool removePlayer(int playerId);
+
+        void checkAIPlayers();
 
     private:
         /// @brief Pointer to the Lobby managing this game

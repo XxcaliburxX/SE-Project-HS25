@@ -1,6 +1,7 @@
 #include <algorithm>
 #include "server/lobby.h"
 #include "common/message.h"
+#include "server/aiManager.h"
 #include <nlohmann/json.hpp>
 #include <iostream>
 #include <random>
@@ -609,7 +610,7 @@ void Lobby::startGame(int senderId) {
     std::mt19937 gen(rd());
     std::shuffle(playerOrders.begin(), playerOrders.end(), gen);
 
-    game = std::make_unique<Game>(this, playerOrders, nullptr, nullptr);
+    game = std::make_unique<Game>(this, playerOrders, nullptr);
     game->start();
 
     // send game start, then game state and then private state
@@ -1093,4 +1094,11 @@ void Lobby::broadcastValidation(int playerId, bool valid) const {
     msg.payload["isValid"] = valid;
 
     broadcaster(msg, ids);
+}
+
+
+void Lobby::checkAIPlayers(){
+    if (game) {
+        game->checkAIPlayers();
+    }
 }

@@ -69,6 +69,8 @@ public:
 
     int getActiveLobbies() const {return static_cast<int>(lobbies.size());}
 
+    void checkAIPlayers();
+
 private:
     /// @brief Pointer to the ServerApp instance
     ServerApp* serverApp;

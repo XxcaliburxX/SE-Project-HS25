@@ -13,6 +13,8 @@
 AIPlayer::AIPlayer(int id, int diff) 
     : playerId(id), difficulty(diff) {}
 
+AIPlayer::~AIPlayer() {}
+
 /**
 * @brief Function decides the best move based on the most recent snapshot.
 * @param currentSnapshot The most recent snapshot.

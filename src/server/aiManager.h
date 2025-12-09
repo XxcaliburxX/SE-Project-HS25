@@ -1,9 +1,9 @@
 #pragma once
 
-#include <SFML/Network.hpp>
 #include <vector>
 #include <map>
 #include "aiPlayer.h"
+#include "game.h"
 
 /**
  * @class AIManager
@@ -19,7 +19,7 @@ class AIManager {
         * @param active Whether the AI manager is currently active.
         * @param aiPlayers Initial mapping of player IDs to AIPlayer instances.
         */
-        AIManager(bool active, std::map<int, AIPlayer*> aiPlayers);
+        AIManager(bool active, std::map<int, AIPlayer*> aiPlayers, Game* game);
 
         /// @brief Destructor that handles cleanup of managed AI players.
         ~AIManager();
@@ -62,4 +62,6 @@ class AIManager {
 
         /// @brief Maps player IDs to their associated AIPlayer instances.
         std::map<int, AIPlayer*> aiPlayers;
+
+        Game* game;
 };
