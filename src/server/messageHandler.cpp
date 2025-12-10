@@ -27,6 +27,8 @@ void MessageHandler::setBroadcastFunction(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 
     if (lobbyManager && broadcaster) lobbyManager->setBroadcaster(broadcaster);
+
+    if (reconnectManager && broadcaster) reconnectManager->setBroadcaster(broadcaster);
 }
 
 /**
@@ -39,6 +41,18 @@ void MessageHandler::setLobbyManager(LobbyManager* lm) {
     lobbyManager = lm;
 
     if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
+}
+
+/**
+       * @brief Sets the ReconnectManager for the MessageHandler.
+       * @param rm Pointer to the ReconnectManager instance.
+       * This function stores the ReconnectManager and also sets the broadcaster function
+       * in the ReconnectManager if both exist.
+       */
+void MessageHandler::setReconnectManager(ReconnectManager* rm) {
+    reconnectManager = rm;
+
+    if (broadcaster && reconnectManager) reconnectManager->setBroadcaster(broadcaster);
 }
 
 /**

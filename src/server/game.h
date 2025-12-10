@@ -110,6 +110,9 @@ class Game{
         /// @return True if the game should end (less than 2 players remain), false otherwise.
         bool removePlayer(int playerId);
 
+        /// @brief Broadcasts the current game state to all players in the game
+        void broadcastState_to_all_players();
+
         void checkAIPlayers();
 
     private:
@@ -161,8 +164,5 @@ class Game{
 
         /// @brief Advances the game to the next player's turn.
         void advance_to_next_player();
-
-        /// @brief Broadcasts the current game state to all players in the game
-        void broadcastState_to_all_players();
 };
 
