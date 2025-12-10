@@ -226,10 +226,7 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
     if(sets.empty()){
         //no melds found
         Move move;
-        move.type = Move::END_TURN;
-        if(random()%10 == 0){
-            move.type = Move::DRAW_TILE;
-        }
+        move.type = Move::DRAW_TILE;
         return move;
     }
 
