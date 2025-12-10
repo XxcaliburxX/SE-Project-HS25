@@ -5,6 +5,8 @@
 #include "uiController.h"
 #include "networkClient.h"
 
+static constexpr int RECONNECT_WINDOW_SECONDS = 30;
+
 ClientApp::ClientApp(const std::filesystem::path& assetsPath) : assetsPath(assetsPath) {}
 
 ClientApp::~ClientApp() {
@@ -15,8 +17,6 @@ ClientApp::~ClientApp() {
 int ClientApp::start(bool noSound) {
     if (started) return 0;
     started = true;
-
-    loadReconnectInfo();
 
     uiController = std::make_unique<UiController>(assetsPath, this);
 
@@ -107,73 +107,4 @@ void ClientApp::setUsedServerPort(const int& port) {
 
 const int& ClientApp::getUsedServerPort() const {
     return usedServerPort;
-}
-
-std::filesystem::path ClientApp::reconnectInfoPath() const {
-    return assetsPath / "reconnect_session.json";
-}
-
-void ClientApp::loadReconnectInfo() {
-    reconnectInfo = ReconnectInfo{};
-
-    auto path = reconnectInfoPath();
-
-    if (!std::filesystem::exists(path)) {
-        std::cout << "Reconnect info path does not exist" << std::endl;
-        return;
-    }
-
-    std::ifstream in(path);
-    nlohmann::json j;
-    in >> j;
-
-    reconnectInfo.disconnected = j.value("disconnected", false);
-    reconnectInfo.wasInGame = j.value("wasInGame", false);
-    reconnectInfo.address = j.value("address", std::string(""));
-    reconnectInfo.port = j.value("port", -1);
-    reconnectInfo.playerId = j.value("playerId", -1);
-    reconnectInfo.lobbyId = j.value("lobbyId", std::string(""));
-    reconnectInfo.playerName = j.value("playerName", std::string(""));
-    reconnectInfo.avatar = j.value("avatar", std::string(""));
-}
-
-void ClientApp::saveReconnectInfo() const {
-    auto path = reconnectInfoPath();
-
-    nlohmann::json j;
-    j["disconnected"] = reconnectInfo.disconnected;
-    j["wasInGame"] = reconnectInfo.wasInGame;
-    j["address"] = reconnectInfo.address;
-    j["port"] = reconnectInfo.port;
-    j["playerId"] = reconnectInfo.playerId;
-    j["lobbyId"] = reconnectInfo.lobbyId;
-    j["playerName"] = reconnectInfo.playerName;
-    j["avatar"] = reconnectInfo.avatar;
-
-    std::ofstream out(path);
-    out << j.dump(2);
-}
-
-void ClientApp::updateReconnectInfo(bool inGame) {
-    if (localId < 0 || localLobbyId.empty()) {
-        reconnectInfo = ReconnectInfo{};
-        saveReconnectInfo();
-        return;
-    }
-
-    reconnectInfo.disconnected = true;
-    reconnectInfo.wasInGame = inGame;
-    reconnectInfo.address = usedServerAddress;
-    reconnectInfo.port = usedServerPort;
-    reconnectInfo.playerId = localId;
-    reconnectInfo.lobbyId = localLobbyId;
-    reconnectInfo.playerName = localName;
-    reconnectInfo.avatar = localAvatar;
-
-    saveReconnectInfo();
-}
-
-void ClientApp::clearReconnectInfo() {
-    reconnectInfo = ReconnectInfo{};
-    saveReconnectInfo();
 }

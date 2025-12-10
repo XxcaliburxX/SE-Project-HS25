@@ -1,0 +1,11 @@
+{
+  "address": "",
+  "avatar": "",
+  "disconnected": false,
+  "lobbyId": "",
+  "playerId": -1,
+  "playerName": "",
+  "port": 0,
+  "reconnectExpiresAt": 0,
+  "wasInGame": false
+}

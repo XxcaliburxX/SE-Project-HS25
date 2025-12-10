@@ -46,56 +46,6 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
         uiController.switchToPanel("debuggame");
     }, uiController);
 
-    reconnectButton = std::make_unique<Button>(300, 700, 240, 100, sf::Vector2f(0, 0),"title_button.png",
-        "ui-click.mp3", "Reconnect", [&]() {
-            auto* app = uiController.getClientApp();
-
-            auto* nc = uiController.getNetworkClient();
-
-            if (!app || !nc) return;
-
-            const auto& info = app->getReconnectInfo();
-            if (!info.disconnected) return;
-
-
-            if (!nc->isConnected()) {
-                std::string lastAddress = uiController.getClientApp()->getUsedServerAddress();
-                int port = uiController.getClientApp()->getUsedServerPort();
-
-                bool successful = false;
-
-                try {
-                    successful = nc->connectServer(lastAddress, static_cast<uint16_t>(port));
-                } catch (const std::exception& e) {
-                    uiController.setNotificationColor(sf::Color::Red);
-                    uiController.displayNotification(std::string("Could not connect to server: ") + e.what());
-                    return;
-                } catch (...) {
-                    uiController.setNotificationColor(sf::Color::Red);
-                    uiController.displayNotification("Could not connect to server (unkown error)");
-                    return;
-                }
-
-                if (!successful) {
-                    uiController.setNotificationColor(sf::Color::Red);
-                    uiController.displayNotification("Server does not exist!");
-                    return;
-                }
-            }
-
-            if (nc->isConnected()) {
-                Message m;
-                m.type = rummikub::common::MessageType::REJOINLOBBYREQUEST;
-                m.payload = nlohmann::json::object();
-                m.payload["lobbyId"] = info.lobbyId;
-                m.payload["playerId"] = info.playerId;
-
-                nc->sendMessage(m);
-
-                uiController.switchToPanel(info.wasInGame ? "game" : "lobby");
-            }
-    }, uiController);
-
     logoClock.restart();
     //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
 }
@@ -107,20 +57,6 @@ void TitlePanel::tick(){
     creditsButton->tick();
     gameButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
-
-    if (showReconnectPrompt) {
-        reconnectButton->tick();
-
-        float timeElapsed = reconnectClock.getElapsedTime().asSeconds();
-
-        if (timeElapsed >= reconnectDuration) {
-            showReconnectPrompt = false;
-
-            if (auto* app = uiController.getClientApp()) {
-                app->clearReconnectInfo();
-            }
-        }
-    }
 
     //filip
     unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -149,13 +85,6 @@ void TitlePanel::on_enter() {
     }
 
     logoClock.restart();
-
-    auto* app = uiController.getClientApp();
-    showReconnectPrompt = app && app->hasReconnectInfo();
-
-    if (showReconnectPrompt) {
-        reconnectClock.restart();
-    }
 }
 
 void TitlePanel::on_exit() {
@@ -202,29 +131,6 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     creditsButton->draw(window);
     gameButton->draw(window);
 
-    if (showReconnectPrompt) {
-        reconnectButton->draw(window);
-
-        float remaining = std::max(0.f, reconnectDuration - reconnectClock.getElapsedTime().asSeconds());
-
-        sf::Font const* font = uiController.fontManager.getFont(uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-
-        if (font) {
-            sf::Text txt(*font);
-            txt.setCharacterSize(40);
-            txt.setFillColor(sf::Color::White);
-            txt.setOutlineColor(sf::Color::Black);
-            txt.setOutlineThickness(3.f);
-
-            txt.setString("Reconnect to previous game? (" + std::to_string(static_cast<int>(std::ceil(remaining))) + "s)");
-            sf::FloatRect bounds = txt.getLocalBounds();
-            txt.setOrigin({bounds.position.x + bounds.size.x / 2.f, bounds.position.y + bounds.size.y / 2.f});
-            txt.setPosition({300.f, 650.f});
-
-            window.draw(txt);
-        }
-    }
-
     //draw filip
     long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
@@ -250,8 +156,4 @@ void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     settingsButton->handle_event(event, window);
     creditsButton->handle_event(event, window);
     gameButton->handle_event(event, window);
-
-    if (showReconnectPrompt) {
-        reconnectButton->handle_event(event, window);
-    }
 }

@@ -2,6 +2,7 @@
 #include <ctime>
 #include "client/messageHandler.h"
 #include "clientApp.h"
+#include "networkClient.h"
 #include "client/panels/lobbylistPanel.h"
 #include "uiController.h"
 #include "common/message.h"
@@ -67,8 +68,6 @@ void MessageHandler::handleMessages() {
                     std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
                     clientApp->setLocalLobbyName(lobbyName);
                 }
-
-                clientApp->updateReconnectInfo(false);
             }
 
             if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
@@ -101,8 +100,6 @@ void MessageHandler::handleMessages() {
             clientApp->setLocalName(username);
             clientApp->setLocalId(playerId);
             clientApp->setLocalLobbyId(lobbyId);
-
-            clientApp->updateReconnectInfo(false);
         }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;
@@ -159,8 +156,6 @@ void MessageHandler::handleMessages() {
 
             clientApp->setLocalLobbyName(lobbyName);
             clientApp->setLocalLobbyId(lobbyId);
-
-            clientApp->updateReconnectInfo(false);
 
             if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
                 const auto& s = msg.payload["settings"];
@@ -336,6 +331,11 @@ void MessageHandler::handleMessages() {
                     std::cerr << "MessageHandler: lobby panel not found" << std::endl;
                 }
 
+                auto* ui = clientApp->getUiController();
+                if (!ui->inGame) {
+                    ui->switchToPanel("lobby");
+                }
+
                 Panel* panel2 = clientApp->getUiController()->getPanel("game");
                 if (panel2) {
                     auto* gamePanel = dynamic_cast<GamePanel*>(panel2);
@@ -366,8 +366,6 @@ void MessageHandler::handleMessages() {
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {
             std::cout << "MessageHandler: received BROADCASTGAMESTART from " << msg.sender << std::endl;
-
-            clientApp->updateReconnectInfo(true);
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -401,6 +399,8 @@ void MessageHandler::handleMessages() {
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTATE) {
             std::cout << "MessageHandler: received BROADCASTGAMESTATE from " << msg.sender << std::endl;
+
+            clientApp->getUiController()->switchToPanel("game");
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -459,6 +459,8 @@ void MessageHandler::handleMessages() {
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTPRIVATESTATE) {
             std::cout << "MessageHandler: received BROADCASTPRIVATESTATE from " << msg.sender << std::endl;
+
+            clientApp->getUiController()->switchToPanel("game");
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -582,7 +584,6 @@ void MessageHandler::handleMessages() {
             auto* ui = clientApp->getUiController();
 
             bool wasInGame = ui->inGame;
-            clientApp->updateReconnectInfo(wasInGame);
 
             ui->setNotificationColor(sf::Color::Red);
             ui->displayNotification("Connection to server lost");

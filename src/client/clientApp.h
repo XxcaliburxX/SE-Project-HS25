@@ -15,16 +15,6 @@ using rummikub::common::GameState;
 
 class ClientApp {
 public:
-    struct ReconnectInfo {
-        bool disconnected = false;
-        bool wasInGame = false;
-        std::string address;
-        int port;
-        int playerId = -1;
-        std::string lobbyId;
-        std::string playerName;
-        std::string avatar;
-    };
 
     explicit ClientApp(const std::filesystem::path &assetsPath);
     ~ClientApp();
@@ -59,10 +49,6 @@ public:
 
     UiController* getUiController() const {return uiController.get();}
 
-    void updateReconnectInfo(bool inGame);
-    void clearReconnectInfo();
-    bool hasReconnectInfo() const {return reconnectInfo.disconnected;}
-    const ReconnectInfo& getReconnectInfo() const {return reconnectInfo;}
 
 private:
     std::string localName;          // player username
@@ -74,12 +60,6 @@ private:
     int usedServerPort;
     std::unique_ptr<UiController> uiController;
     std::unique_ptr<NetworkClient> networkClient;
-
-    ReconnectInfo reconnectInfo;
-
-    void loadReconnectInfo();
-    void saveReconnectInfo() const;
-    std::filesystem::path reconnectInfoPath() const;
 
     std::filesystem::path assetsPath;
     bool started = false;

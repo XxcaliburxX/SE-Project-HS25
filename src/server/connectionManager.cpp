@@ -107,7 +107,8 @@ void ConnectionManager::check_new_connections(){
 * it returns false. Otherwise, it processes any complete messages received.
 */
 bool ConnectionManager::check_incoming_messages(int i) {
-    std::shared_lock lock(connectionsMutex);
+    //std::shared_lock lock(connectionsMutex);
+
     ConnectionInfo& conn = connections[i];
     char buf[1024];
     ssize_t nbytes;
@@ -144,8 +145,6 @@ bool ConnectionManager::check_incoming_messages(int i) {
                 messageHandler.addMessage(msg);
             }
         }
-
-        //TODO
     }
 
     return true;
@@ -266,7 +265,8 @@ bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
 * It handles partial writes and updates the poll events accordingly.
 */
 void ConnectionManager::flush_outgoing(size_t i) {
-    std::shared_lock shared_lock(connectionsMutex);
+    //std::shared_lock shared_lock(connectionsMutex);
+
     ConnectionInfo& conn = connections[i];
     pollfd& pfd = fds[i + 2];
 

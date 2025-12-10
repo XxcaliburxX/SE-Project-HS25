@@ -613,8 +613,6 @@ void GamePanel::togglePauseMenu() {
 }
 
 void GamePanel::handlePauseMenuLeave() {
-    uiController.getClientApp()->clearReconnectInfo();
-
     NetworkClient* nc = uiController.getNetworkClient();
 
     if (!nc) {

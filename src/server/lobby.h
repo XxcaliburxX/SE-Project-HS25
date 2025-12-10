@@ -228,6 +228,8 @@ public:
 
     int getReconnectWindowSeconds() const {std::lock_guard<std::mutex> lock(lobbyMutex); return reconnectWindowSeconds;}
 
+    int findDisconnectedPlayer(const std::string& username) const;
+
     void checkAIPlayers();
 
 private:

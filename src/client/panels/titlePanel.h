@@ -14,7 +14,6 @@ private:
     std::unique_ptr<Button> settingsButton;
     std::unique_ptr<Button> creditsButton;
     std::unique_ptr<Button> gameButton;
-    std::unique_ptr<Button> reconnectButton;
 
     sf::Clock logoClock;
     float logoBaseScale = 0.9f;     // scale
@@ -26,10 +25,6 @@ private:
 
     long filipTime;
     bool laughed = true;
-
-    bool showReconnectPrompt = false;
-    sf::Clock reconnectClock;
-    float reconnectDuration = 30.f;
 
 public:
     TitlePanel(UiController& uiController);

@@ -1123,6 +1123,18 @@ void Lobby::setReconnectWindowOpen(bool open, int seconds) {
     reconnectWindowSeconds = open ? seconds : 0;
 }
 
+int Lobby::findDisconnectedPlayer(const std::string& username) const {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+
+    for (const auto& [pid, info] : players) {
+        if (!info.isConnected && info.getPlayerName() == username) {
+            return pid;
+        }
+    }
+
+    return -1;
+}
+
 
 void Lobby::checkAIPlayers(){
     if (game) {

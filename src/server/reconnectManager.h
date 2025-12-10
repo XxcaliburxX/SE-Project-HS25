@@ -55,13 +55,13 @@ class ReconnectManager {
 
         void onPlayerDisconnected(int playerId);
 
-        bool onRejoinRequest(int connId, int rejoinPlayerId, const std::string& lobbyId);
-
         void tick();
 
         bool hasPendingLobby(const std::string& lobbyId);
 
         void clearPending(int playerId);
+
+        bool canRejoinPlayer(int playerId, const std::string& lobbyId);
 
         /// @brief Sets the broadcaster function for sending messages to players.
         /// @param fn The broadcaster function to set.

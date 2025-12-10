@@ -84,32 +84,6 @@ void ReconnectManager::onPlayerDisconnected(int playerId) {
     }
 }
 
-bool ReconnectManager::onRejoinRequest(int connId, int rejoinPlayerId, const std::string& lobbyId) {
-    std::lock_guard<std::mutex> lock(reconnectMutex);
-
-    auto it = pending.find(rejoinPlayerId);
-    if (it == pending.end()) return false;
-
-    auto timeNow = std::chrono::steady_clock::now();
-    if (timeNow > it->second.windowExpiresAt) {
-        return false;
-    }
-
-    PendingPlayer e = it->second;
-
-    if (!lobbyManager) return false;
-
-    Lobby* lobby = lobbyManager->getLobby(lobbyId);
-
-    if (!lobby || !lobby->hasPlayer(rejoinPlayerId)) return false;
-
-    lobby->markPlayerConnected(rejoinPlayerId, true);
-
-    pending.erase(it);
-
-    return true;
-}
-
 void ReconnectManager::tick() {
     std::vector<PendingPlayer> expired;
 
@@ -189,4 +163,18 @@ void ReconnectManager::clearPending(int playerId) {
     std::lock_guard<std::mutex> lock(reconnectMutex);
 
     pending.erase(playerId);
+}
+
+bool ReconnectManager::canRejoinPlayer(int playerId, const std::string& lobbyId) {
+    std::lock_guard<std::mutex> lock(reconnectMutex);
+
+    auto it = pending.find(playerId);
+    if (it == pending.end()) return false;
+
+    auto now = std::chrono::steady_clock::now();
+    if (now > it->second.windowExpiresAt) {
+        return false;
+    }
+
+    return it->second.lobbyId == lobbyId;
 }
