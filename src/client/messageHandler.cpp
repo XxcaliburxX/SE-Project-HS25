@@ -67,6 +67,8 @@ void MessageHandler::handleMessages() {
                     std::string lobbyName = msg.payload["lobbyName"].get<std::string>();
                     clientApp->setLocalLobbyName(lobbyName);
                 }
+
+                clientApp->updateReconnectInfo(false);
             }
 
             if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
@@ -99,6 +101,8 @@ void MessageHandler::handleMessages() {
             clientApp->setLocalName(username);
             clientApp->setLocalId(playerId);
             clientApp->setLocalLobbyId(lobbyId);
+
+            clientApp->updateReconnectInfo(false);
         }
         else if(msg.type == rummikub::common::MessageType::LOBBIESDETAILS) {
             std::cout << "MessageHandler: received LOBBIESDETAILS from " << msg.sender << std::endl;
@@ -155,6 +159,8 @@ void MessageHandler::handleMessages() {
 
             clientApp->setLocalLobbyName(lobbyName);
             clientApp->setLocalLobbyId(lobbyId);
+
+            clientApp->updateReconnectInfo(false);
 
             if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
                 const auto& s = msg.payload["settings"];
@@ -360,6 +366,8 @@ void MessageHandler::handleMessages() {
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTART) {
             std::cout << "MessageHandler: received BROADCASTGAMESTART from " << msg.sender << std::endl;
+
+            clientApp->updateReconnectInfo(true);
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -573,10 +581,54 @@ void MessageHandler::handleMessages() {
 
             auto* ui = clientApp->getUiController();
 
+            bool wasInGame = ui->inGame;
+            clientApp->updateReconnectInfo(wasInGame);
+
             ui->setNotificationColor(sf::Color::Red);
             ui->displayNotification("Connection to server lost");
 
             ui->switchToPanel("title");
+        }
+
+        else if (msg.type == rummikub::common::MessageType::BROADCASTPAUSEGAME) {
+            std::cout << "MessageHandler: received BROADCASTPAUSEGAME from " << msg.sender << std::endl;
+
+            int timeout = msg.payload.value("timeout", 30);
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (auto* gamePanel = dynamic_cast<GamePanel*>(panel)) {
+                gamePanel->setServerPausedGame(true);
+                gamePanel->setServerPauseCountdown(static_cast<float>(timeout));
+            }
+
+
+            //clientApp->getUiController()->setNotificationColor(sf::Color::Yellow);
+            //clientApp->getUiController()->displayNotification("Game paused: waiting for a player to reconnect...");
+        }
+
+        else if (msg.type == rummikub::common::MessageType::BROADCASTRESUMEGAME) {
+            std::cout << "MessageHandler: received BROADCASTRESUMEGAME from " << msg.sender << std::endl;
+
+            Panel* panel = clientApp->getUiController()->getPanel("game");
+
+            if (auto* gamePanel = dynamic_cast<GamePanel*>(panel)) {
+                gamePanel->setServerPausedGame(false);
+                gamePanel->setServerPauseCountdown(0.f);
+            }
+
+            clientApp->getUiController()->setNotificationColor(sf::Color::Green);
+            clientApp->getUiController()->displayNotification("Game resumed");
+        }
+
+        else if (msg.type == rummikub::common::MessageType::BROADCASTDISCONNECT) {
+            std::cout << "MessageHandler: received BROADCASTDISCONNECT from " << msg.sender << std::endl;
+
+            int pid = msg.payload.value("playerId", -1);
+            int timeout = msg.payload.value("timeout", 30);
+
+            //clientApp->getUiController()->setNotificationColor(sf::Color::Yellow);
+            //clientApp->getUiController()->displayNotification("Player " + std::to_string(pid) + " disconnected. Waiting " + std::to_string(timeout) + "s for reconnect.");
         }
 
         // Unknown message type

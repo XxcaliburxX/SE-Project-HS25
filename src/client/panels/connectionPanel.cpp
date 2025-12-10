@@ -510,6 +510,9 @@ void ConnectionPanel::handleConnect() {
     uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Successfully connected to server!");
 
+    uiController.getClientApp()->setUsedServerAddress(addressField);
+    uiController.getClientApp()->setUsedServerPort(port);
+
     if (mode == Mode::HOST) {
         Message msg;
         msg.type = rummikub::common::MessageType::HOSTLOBBYREQUEST;

@@ -64,6 +64,7 @@ class GamePanel : public Panel {
         void setTableState(const std::vector<rummikub::common::TableSet>& newTable);
 
         void setServerPausedGame(bool paused);
+        void setServerPauseCountdown(float seconds) {serverPauseCountdown = seconds;}
         bool isServerPausedGame() const {return serverPausedGame;}
 
         void triggerTableFlash(bool valid);
@@ -93,6 +94,7 @@ class GamePanel : public Panel {
         bool isPlayerTurn();
 
         bool serverPausedGame = false;
+        float serverPauseCountdown = 0.f;
 
         bool pauseMenuOpen = false;
         void togglePauseMenu();
