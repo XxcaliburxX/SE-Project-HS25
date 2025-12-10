@@ -61,6 +61,20 @@ int ConnectionManager::get_new_playerid(){
     return nextPlayerId++;
 }
 
+bool ConnectionManager::reassignPlayerId(int oldId, int newId) {
+    std::unique_lock<std::shared_mutex> lock(connectionsMutex);
+
+    for (auto& conn : connections) {
+        if (conn.playerId == oldId) {
+            std::cout << "ConnectionManager: reassigning connection " << oldId << " to player " << newId << std::endl;
+            conn.playerId = newId;
+            return true;
+        }
+    }
+    return false;
+}
+
+
 /**
 * @brief Checks for new connections and adds them to the list
 */

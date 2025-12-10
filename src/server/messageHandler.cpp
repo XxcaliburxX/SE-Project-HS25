@@ -124,7 +124,9 @@ void MessageHandler::handleMessages() {
         int pid = localDisconnect.front();
         localDisconnect.pop();
 
-        if (lobbyManager) {
+        if (reconnectManager) {
+            reconnectManager->onPlayerDisconnected(pid);
+        } else if (lobbyManager) {
             lobbyManager->handlePlayerDisconnect(pid);
         }
     }
@@ -633,7 +635,68 @@ void MessageHandler::handleMessages() {
             //TODO handle send reaction
         } else if(msg.type == rummikub::common::MessageType::REJOINLOBBYREQUEST) {
             std::cout << "MessageHandler: received REJOINLOBBYREQUEST from " << msg.sender << std::endl;
-            //TODO handle rejoin lobby request, only happens when player disconnects during active game
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int previousPlayerId = msg.payload.value("playerId", -1);
+
+            if (!lobbyManager) {
+                sendServerMsgTo(msg.sender, "Server error: LobbyManager not available");
+            } else if (!reconnectManager) {
+                sendServerMsgTo(msg.sender, "Server error: ReconnectManager not available");
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l || !l->hasPlayer(previousPlayerId)) {
+                    sendServerMsgTo(msg.sender, "Cannot reconnect: Lobby or player not found.");
+                } else {
+                    // verify window is still open for this player
+                    bool ok = reconnectManager->onRejoinRequest(msg.sender, previousPlayerId, lobbyId);
+                    if (!ok) {
+                        sendServerMsgTo(msg.sender, "Reconnect window expired or invalid.");
+                    } else {
+                        // Rebind this connection to original playerId
+                        if (connectionManager) {
+                            bool reassigned = connectionManager->reassignPlayerId(msg.sender, previousPlayerId);
+
+                            if (!reassigned) {
+                                sendServerMsgTo(msg.sender, "Internal error: could not rebind connection.");
+                                reconnectManager->clearPending(previousPlayerId);
+                            } else {
+
+                                if (l->getState() == Lobby::State::RUNNING) {
+                                    Game* g = l->getGame();
+                                    if (!g) {
+                                        sendServerMsgTo(previousPlayerId, "Server error: Game not found");
+                                    } else {
+                                        l->updateGameState(previousPlayerId);
+                                        l->sendPrivateState(previousPlayerId);
+
+                                        if (!reconnectManager->hasPendingLobby(lobbyId)) {
+                                            g->resumeGame();
+
+                                            Message msg;
+                                            msg.type = rummikub::common::MessageType::BROADCASTRESUMEGAME;
+                                            msg.payload["lobbyId"] = lobbyId;
+                                            sendToClients(msg, l->getPlayerIdsExcept(-1));
+                                        }
+                                    }
+                                } else {
+                                    l->setReconnectWindowOpen(false, 0);
+
+
+                                    l->broadcastPlayers();
+                                    l->broadcastSettings();
+
+                                    sendServerMsgTo(previousPlayerId, "Rejoined lobby successfully");
+                                }
+                            }
+                        } else {
+                            sendServerMsgTo(msg.sender, "Server error: ConnectionManager not available");
+                            reconnectManager->clearPending(previousPlayerId);
+                        }
+                    }
+                }
+            }
         }
         //TODO handle other message types        
         else {
@@ -641,5 +704,9 @@ void MessageHandler::handleMessages() {
         }
 
         localQ.pop();
+    }
+
+    if (reconnectManager) {
+        reconnectManager->tick();
     }
 }

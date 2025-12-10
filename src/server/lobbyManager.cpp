@@ -54,6 +54,28 @@ void LobbyManager::setBroadcaster(BroadcasterFn fn) {
 }
 
 /**
+* @brief Obtains the lobby pointer of where the player belongs
+* @param playerId ID of the player in question
+* @return Reference to the lobby object
+*/
+Lobby* LobbyManager::getLobbyOfPlayer(int playerId) {
+    Lobby* res;
+
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+
+        for (auto& l : lobbies) {
+            if (l.second->hasPlayer(playerId)) {
+                res = l.second.get();
+                break;
+            }
+        }
+    }
+
+    return res;
+}
+
+/**
 * @brief Creates a unique lobby ID.
 * @return A unique lobby ID as a string.
 * This method generates a unique lobby ID using a counter.

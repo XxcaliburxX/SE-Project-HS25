@@ -13,6 +13,8 @@
 * and handle missed reconnections.
 */
 
+ReconnectManager::~ReconnectManager() = default;
+
 void ReconnectManager::setBroadcaster(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 }
@@ -20,7 +22,7 @@ void ReconnectManager::setBroadcaster(BroadcasterFn fn) {
 void ReconnectManager::onPlayerDisconnected(int playerId) {
     if (!lobbyManager) return;
 
-    Lobby* lobby = lobbyManager->getLobbyForPlayer(playerId);
+    Lobby* lobby = lobbyManager->getLobbyOfPlayer(playerId);
 
     if (!lobby) {
         if (messageHandler && lobbyManager) {
@@ -63,7 +65,7 @@ void ReconnectManager::onPlayerDisconnected(int playerId) {
     if (inGame) {
         Game* g = lobby->getGame();
         if (g) {
-            g->pauseGameDisconnect(playerId, reconnectTimeoutMs / 1000);
+            g->pauseGame(playerId, reconnectTimeoutMs / 1000);
 
             if (broadcaster) {
                 Message msg;

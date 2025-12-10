@@ -221,6 +221,13 @@ public:
     /// @param valid true if table is valid, false if not.
     void broadcastValidation(int playerId, bool valid) const;
 
+    void markPlayerConnected(int playerId, bool connected);
+    void setReconnectWindowOpen(bool open, int seconds);
+
+    bool isReconnectWindowOpen() const {std::lock_guard<std::mutex> lock(lobbyMutex); return reconnectWindowOpen;}
+
+    int getReconnectWindowSeconds() const {std::lock_guard<std::mutex> lock(lobbyMutex); return reconnectWindowSeconds;}
+
     void checkAIPlayers();
 
 private:
@@ -274,4 +281,8 @@ private:
 
     /// @brief Rebuilds the leaderboard according to the current players and settings
     void rebuildLeaderboard();
+
+    bool reconnectWindowOpen = false;
+
+    int reconnectWindowSeconds = 0;
 };

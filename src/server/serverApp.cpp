@@ -59,11 +59,12 @@ int ServerApp::start() {
         connectionManager = std::make_unique<ConnectionManager>(addr, reconnectTimeoutMs, *messageHandler, *reconnectManager);
     } catch (const std::exception& e)
     {
-        std::cerr << "ServerApp: failed to create ConnectionManagaer" << e.what() << std::endl;
+        std::cerr << "ServerApp: failed to create ConnectionManager" << e.what() << std::endl;
         stop();
         return 1;
     }
 
+    messageHandler->setConnectionManager(connectionManager.get());
     messageHandler->setLobbyManager(lobbyManager.get());
     messageHandler->setReconnectManager(reconnectManager.get());
 

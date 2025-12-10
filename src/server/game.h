@@ -80,13 +80,6 @@ class Game{
         //void computeResults();
         //void finishRound();
 
-        // need to implement these once reconnect manager logic exists
-        /// @brief Pauses the game.
-        void pauseGame();
-
-        /// @brief Resumes the game.
-        void resumeGame();
-
         /// @brief Creates a message representing the current game state for all players.
         /// @return A Message object containing the game state.
         Message create_gamestate_message();
@@ -112,6 +105,17 @@ class Game{
 
         /// @brief Broadcasts the current game state to all players in the game
         void broadcastState_to_all_players();
+
+        /// @brief Pauses the game.
+        /// @param disconnectId ID of the disconnected player
+        /// @param timeoutSeconds duration of the pause window
+        void pauseGame(int disconnectId, int timeoutSeconds);
+
+        /// @brief Resumes the game after it has been paused
+        void resumeGame();
+
+        /// @brief getter of flag paused
+        bool isPaused() const {return paused;}
 
         void checkAIPlayers();
 
@@ -157,6 +161,12 @@ class Game{
 
         /// @brief Timestamp when the game ended
         long endedAt;
+
+        /// @brief flag set to true if the game is currently paused
+        bool paused = false;
+
+        /// @brief remaining seconds of timer of current turn when paused
+        int pausedRemainingSeconds = 0;
         
         /// @brief Resets the game to the previous snapshot.
         /// @param turnsnapshot The TurnSnapshot object representing the state to reset to.

@@ -69,6 +69,8 @@ public:
 
     int getActiveLobbies() const {return static_cast<int>(lobbies.size());}
 
+    Lobby* getLobbyOfPlayer(int playerId);
+
     void checkAIPlayers();
 
 private:
