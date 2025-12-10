@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <unordered_map>
 #include <vector>
 #include "common/tableSet.h"
 #include "common/tile.h"
@@ -36,6 +37,8 @@ struct TurnSnapshot {
 
     /// @brief Round number at the time of the snapshot.
     int roundNumber;
+
+    std::unordered_map<int, bool> first_meld_done;
     
     /// @brief Default constructor for TurnSnapshot.
     TurnSnapshot() = default;
@@ -53,10 +56,11 @@ struct TurnSnapshot {
     TurnSnapshot(const std::string& id, long time,
                  const std::vector<rummikub::common::TableSet>& table,
                  const std::map<int, std::vector<rummikub::common::Tile>>& racks,
-                 int currentId, int turnNum, int roundNum)
+                 int currentId, int turnNum, int roundNum,
+                 const std::unordered_map<int, bool>& firstMeldDone)
         : snapshotId(id), timestamp(time), tableCopy(table),
           playerRacksCopy(racks), currentPlayerId(currentId),
-          turnNumber(turnNum), roundNumber(roundNum) {}; 
+          turnNumber(turnNum), roundNumber(roundNum), first_meld_done(firstMeldDone) {}; 
 };
 
 /**
@@ -72,6 +76,7 @@ inline void to_json(nlohmann::json& j, const TurnSnapshot& ts) {
         {"playerRacksCopy", ts.playerRacksCopy},
         {"currentPlayerId", ts.currentPlayerId},
         {"turnNumber", ts.turnNumber},
-        {"roundNumber", ts.roundNumber}
+        {"roundNumber", ts.roundNumber},
+        {"first_meld_done", ts.first_meld_done}
     };
 }

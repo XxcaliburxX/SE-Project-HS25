@@ -175,7 +175,7 @@ TEST_F(SystemTest, InvalidMoveRecovery_WithUndoFunctionality) {
         createTile("R8", 8, TileColor::RED)
     };
     
-    TurnSnapshot initialSnapshot("SNAP_1", time(nullptr), validTable, playerRacks, 1, 1, 1);
+    TurnSnapshot initialSnapshot("SNAP_1", time(nullptr), validTable, playerRacks, 1, 1, 1, {});
     
     // Verify initial state is valid
     EXPECT_EQ(initialSnapshot.tableCopy.size(), 1);
@@ -317,7 +317,7 @@ TEST_F(SystemTest, MultiPlayerConcurrency_StateSynchronization) {
     }
     
     TurnSnapshot turnSnapshot("TURN_1", time(nullptr), sharedTable, 
-                             racksSnapshot, currentPlayerId, 1, 1);
+                             racksSnapshot, currentPlayerId, 1, 1, {});
     
     EXPECT_EQ(turnSnapshot.currentPlayerId, 2);
     EXPECT_EQ(turnSnapshot.tableCopy.size(), 1);

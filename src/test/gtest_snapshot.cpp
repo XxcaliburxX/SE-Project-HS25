@@ -57,7 +57,7 @@ TEST_F(SnapshotTest, ParameterizedConstructor) {
     racks[2] = {createTile("Y9", 9, TileColor::YELLOW)};
     
     // Create snapshot
-    TurnSnapshot snapshot("SNAP123", 1234567890L, table, racks, 1, 5, 1);
+    TurnSnapshot snapshot("SNAP123", 1234567890L, table, racks, 1, 5, 1, {});
     
     EXPECT_EQ(snapshot.snapshotId, "SNAP123");
     EXPECT_EQ(snapshot.timestamp, 1234567890L);
@@ -80,7 +80,7 @@ TEST_F(SnapshotTest, CaptureEmptyTable) {
     std::map<int, std::vector<Tile>> racks;
     racks[1] = {createTile("R1", 1, TileColor::RED)};
     
-    TurnSnapshot snapshot("EMPTY", time(nullptr), emptyTable, racks, 1, 0, 0);
+    TurnSnapshot snapshot("EMPTY", time(nullptr), emptyTable, racks, 1, 0, 0, {});
     
     EXPECT_TRUE(snapshot.tableCopy.empty());
     EXPECT_EQ(snapshot.playerRacksCopy.size(), 1);
@@ -108,7 +108,7 @@ TEST_F(SnapshotTest, CaptureMultipleSets) {
     std::map<int, std::vector<Tile>> racks;
     racks[1] = {createTile("K5", 5, TileColor::BLACK)};
     
-    TurnSnapshot snapshot("MULTI", time(nullptr), table, racks, 1, 2, 1);
+    TurnSnapshot snapshot("MULTI", time(nullptr), table, racks, 1, 2, 1, {});
     
     EXPECT_EQ(snapshot.tableCopy.size(), 2);
     EXPECT_EQ(snapshot.tableCopy[0].type, TableSetType::GROUP);
@@ -130,7 +130,7 @@ TEST_F(SnapshotTest, CaptureSetWithJoker) {
     std::map<int, std::vector<Tile>> racks;
     racks[1] = {};
     
-    TurnSnapshot snapshot("JOKER", time(nullptr), table, racks, 1, 1, 1);
+    TurnSnapshot snapshot("JOKER", time(nullptr), table, racks, 1, 1, 1, {});
     
     EXPECT_EQ(snapshot.tableCopy.size(), 1);
     EXPECT_EQ(snapshot.tableCopy[0].tiles.size(), 3);
@@ -164,7 +164,7 @@ TEST_F(SnapshotTest, CaptureMultiplePlayerRacks) {
         createTile("joker_red", 0, TileColor::RED, true)
     };
     
-    TurnSnapshot snapshot("RACKS", time(nullptr), table, racks, 1, 0, 1);
+    TurnSnapshot snapshot("RACKS", time(nullptr), table, racks, 1, 0, 1, {});
     
     EXPECT_EQ(snapshot.playerRacksCopy.size(), 3);
     EXPECT_EQ(snapshot.playerRacksCopy[1].size(), 3);
@@ -180,7 +180,7 @@ TEST_F(SnapshotTest, CaptureEmptyPlayerRack) {
     // Player with empty rack
     racks[1] = {};
     
-    TurnSnapshot snapshot("EMPTY_RACK", time(nullptr), table, racks, 1, 0, 1);
+    TurnSnapshot snapshot("EMPTY_RACK", time(nullptr), table, racks, 1, 0, 1, {});
     
     EXPECT_EQ(snapshot.playerRacksCopy.size(), 1);
     EXPECT_TRUE(snapshot.playerRacksCopy[1].empty());
@@ -206,7 +206,7 @@ TEST_F(SnapshotTest, RestoreTableState) {
     racks[1] = {createTile("R7", 7, TileColor::RED)};
     
     // Create snapshot of initial state
-    TurnSnapshot snapshot("RESTORE_TEST", time(nullptr), initialTable, racks, 1, 1, 1);
+    TurnSnapshot snapshot("RESTORE_TEST", time(nullptr), initialTable, racks, 1, 1, 1, {});
     
     // Simulate table modification
     std::vector<Tile> modifiedGroup = {
@@ -250,7 +250,7 @@ TEST_F(SnapshotTest, RestorePlayerRacks) {
     };
     
     // Create snapshot
-    TurnSnapshot snapshot("RACK_RESTORE", time(nullptr), table, initialRacks, 1, 1, 1);
+    TurnSnapshot snapshot("RACK_RESTORE", time(nullptr), table, initialRacks, 1, 1, 1, {});
     
     // Simulate rack modification
     std::map<int, std::vector<Tile>> modifiedRacks;
@@ -306,7 +306,7 @@ TEST_F(SnapshotTest, RestoreCompleteGameState) {
     };
     
     // Create snapshot
-    TurnSnapshot snapshot("COMPLETE", time(nullptr), initialTable, initialRacks, 1, 3, 1);
+    TurnSnapshot snapshot("COMPLETE", time(nullptr), initialTable, initialRacks, 1, 3, 1, {});
     
     // Simulate complex modifications
     std::vector<Tile> newRun = {
@@ -364,7 +364,7 @@ TEST_F(SnapshotTest, SnapshotWithSpecialEffects) {
     std::map<int, std::vector<Tile>> racks;
     racks[1] = {};
     
-    TurnSnapshot snapshot("EFFECTS", time(nullptr), table, racks, 1, 1, 1);
+    TurnSnapshot snapshot("EFFECTS", time(nullptr), table, racks, 1, 1, 1, {});
     
     EXPECT_EQ(snapshot.tableCopy.size(), 2);
     EXPECT_EQ(snapshot.tableCopy[0].effect, TableSetEffect::LOCKED);
@@ -379,15 +379,15 @@ TEST_F(SnapshotTest, SequentialSnapshots) {
     racks[1] = {createTile("R5", 5, TileColor::RED)};
     
     // Create multiple snapshots to simulate turn history
-    TurnSnapshot snap1("TURN1", 1000, table, racks, 1, 1, 1);
+    TurnSnapshot snap1("TURN1", 1000, table, racks, 1, 1, 1, {});
     
     // Modify state
     racks[1].push_back(createTile("B6", 6, TileColor::BLUE));
-    TurnSnapshot snap2("TURN2", 2000, table, racks, 1, 2, 1);
+    TurnSnapshot snap2("TURN2", 2000, table, racks, 1, 2, 1, {});
     
     // Modify again
     racks[1].push_back(createTile("Y7", 7, TileColor::YELLOW));
-    TurnSnapshot snap3("TURN3", 3000, table, racks, 1, 3, 1);
+    TurnSnapshot snap3("TURN3", 3000, table, racks, 1, 3, 1, {});
     
     // Verify each snapshot is independent
     EXPECT_EQ(snap1.playerRacksCopy[1].size(), 1);

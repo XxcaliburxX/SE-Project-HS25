@@ -223,7 +223,7 @@ TurnSnapshot Game::snapshot(){
     racks[psi.playerId] = psi.rack;
   }
 
-  return TurnSnapshot (std::to_string(rand()), time(nullptr), table, racks, currentPlayerId, turnNumber, lobby->getRoundNumber());
+  return TurnSnapshot (std::to_string(rand()), time(nullptr), table, racks, currentPlayerId, turnNumber, lobby->getRoundNumber(), first_meld_done);
 }
 
 /// @brief Creates a private gamestate message for a specific player.
@@ -334,6 +334,10 @@ void Game::reset_game_to(TurnSnapshot turnsnapshot){
         break;
       }
     }
+  }
+
+  for(const auto& [pid, meldDone] : turnsnapshot.first_meld_done) {
+    first_meld_done[pid] = meldDone;
   }
 }
 
