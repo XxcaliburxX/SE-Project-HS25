@@ -43,7 +43,7 @@ class AIPlayer {
         * @brief Computes and executes the AI's next move based on the current snapshot.
         * @param currentSnapshot Current state of the game turn.
         */
-        Move decideMove(TurnSnapshot& currentSnapshot);
+        Move decideMove(TurnSnapshot& currentSnapshot, int playid);
 
     private:
         /// @brief Unique identifier for the AI player.

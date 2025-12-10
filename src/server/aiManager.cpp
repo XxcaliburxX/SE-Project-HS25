@@ -43,7 +43,7 @@ void AIManager::makeMove(int playerId){
     auto it = aiPlayers.find(playerId);
     if (it != aiPlayers.end()) {
         TurnSnapshot snapshot = game->snapshot();
-        Move move = it->second->decideMove(snapshot);
+        Move move = it->second->decideMove(snapshot, playerId);
 
         // Apply the move to the game
         if(move.type == Move::END_TURN){
