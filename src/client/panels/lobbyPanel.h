@@ -93,6 +93,7 @@ private:
     std::unique_ptr<Button> backButton;
     std::unique_ptr<Button> startButton;
     std::unique_ptr<Button> readyUpButton; //for host
+    std::unique_ptr<Button> addBotButton; //for host
     std::unique_ptr<Button> readyButton; //for players
     std::unique_ptr<Button> chatButton; //for players
    // std::unique_ptr<Button> readyButton;
@@ -113,6 +114,8 @@ private:
     void handleBackButtonLogic();
 
     void handleStartButtonLogic();
+
+    void handleAddBotButtonLogic(); //for host
 
     void handleReadyUpButtonLogic(); // for host
 

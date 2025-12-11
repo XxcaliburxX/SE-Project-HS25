@@ -71,10 +71,10 @@ public:
 
     void checkAIPlayers();
 
-private:
     /// @brief Pointer to the ServerApp instance
     ServerApp* serverApp;
-
+    
+private:
     /// @brief Map of lobby IDs to Lobby instances
     std::map<std::string, std::unique_ptr<Lobby>> lobbies;
 

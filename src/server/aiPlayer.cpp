@@ -542,13 +542,13 @@ std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rum
 
     }
 
-    std::cout << "[AI " << playerId << "] " << possible_groups.size() << " possible groups found\n";
+    // std::cout << "[AI " << playerId << "] " << possible_groups.size() << " possible groups found\n";
 
     //backtracking
     std::vector<std::bitset<128>> solution;
     bool success = generate_used_groups(possible_groups, tiles_left, solution);
     
-    std::cout << "[AI " << playerId << "] Backtracking " << (success ? "succeeded" : "failed") << "\n";
+    // std::cout << "[AI " << playerId << "] Backtracking " << (success ? "succeeded" : "failed") << "\n";
 
     if(!success){
         return {};

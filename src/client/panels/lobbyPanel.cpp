@@ -70,6 +70,17 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController
     );
 
+    addBotButton = std::make_unique<Button>(
+        rightButtonX, verticalMiddle - verticalGap * 2.f,  // y = 270
+        0, 0,
+        sf::Vector2f(0.32f, 0.32f),
+        "title_button.png",
+        "ui-click.mp3",
+        "Add Bot",
+        [&]() { handleAddBotButtonLogic(); },
+        uiController
+    );
+
     readyUpButton = std::make_unique<Button>(
         rightButtonX, verticalMiddle + verticalGap,  // y = 675
         0, 0,
@@ -195,6 +206,9 @@ void LobbyPanel::tick() {
     if(startButton && isHost) {
         startButton->tick();
     }
+    if(addBotButton && isHost) {
+        addBotButton->tick();
+    }
     if(readyUpButton) {
         readyUpButton->tick();
     }
@@ -287,6 +301,10 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
 
     if(startButton && isHost) {
         startButton->draw(window);
+    }
+
+    if(addBotButton && isHost) {
+        addBotButton->draw(window);
     }
 
     if(readyUpButton && isHost) {
@@ -696,6 +714,9 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     if (startButton && isHost) {
         startButton->handle_event(event, window);
     }
+    if (addBotButton && isHost) {
+        addBotButton->handle_event(event, window);
+    }
 
     if (readyUpButton && isHost) {
         readyUpButton->handle_event(event, window);
@@ -882,6 +903,26 @@ void LobbyPanel::handleStartButtonLogic() {
         std::cout << "LobbyPanel: sent start game request" << std::endl;
     } catch (const std::exception& e) {
         std::cout << "LobbyPanel: failed to send start game request: " << e.what() << std::endl;
+    }
+}
+
+void LobbyPanel::handleAddBotButtonLogic() {
+    if (!isHost) return; // Only host can start the game
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+    if (!nc->isConnected()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::ADDBOTPLAYER;
+    msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+    msg.payload["difficulty"] = 0; // default difficulty
+
+    try {
+        nc->sendMessage(msg);
+        std::cout << "LobbyPanel: sent add bot request" << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "LobbyPanel: failed to send add bot request: " << e.what() << std::endl;
     }
 }
 

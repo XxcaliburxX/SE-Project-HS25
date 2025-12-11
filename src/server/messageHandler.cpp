@@ -7,6 +7,7 @@
 #include "server/lobbyManager.h"
 #include "server/lobby.h"
 #include "server/playerServerInfo.h"
+#include "server/serverApp.h"
 
 /**
 * @file messageHandler.cpp
@@ -620,6 +621,44 @@ void MessageHandler::handleMessages() {
         } else if(msg.type == rummikub::common::MessageType::REJOINLOBBYREQUEST) {
             std::cout << "MessageHandler: received REJOINLOBBYREQUEST from " << msg.sender << std::endl;
             //TODO handle rejoin lobby request, only happens when player disconnects during active game
+        }else if(msg.type == rummikub::common::MessageType::ADDBOTPLAYER) {
+            std::cout << "MessageHandler: received ADDBOTPLAYER from player " << msg.sender << std::endl;
+
+            std::string lobbyId = msg.payload.value("lobbyId", std::string(""));
+            int difficulty = msg.payload.value("difficulty", 1);
+
+            if (!lobbyManager) {
+                Message errorMsg;
+                errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                errorMsg.payload = nlohmann::json::object();
+                errorMsg.payload["text"] = "Server error: LobbyManager not available";
+                sendToClients(errorMsg, std::vector<int>{msg.sender});
+            } else {
+                Lobby* l = lobbyManager->getLobby(lobbyId);
+
+                if (!l) {
+                    Message errorMsg;
+                    errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                    errorMsg.payload = nlohmann::json::object();
+                    errorMsg.payload["text"] = "Server error: Lobby not found";
+                    sendToClients(errorMsg, std::vector<int>{msg.sender});
+                } else {
+                    std::string errorTxt;
+                    std::string botname = "Bot_" + std::to_string(difficulty);
+                    const PlayerServerInfo botInfo(lobbyManager->serverApp->getConnectionManager()->get_new_playerid(), botname , false, true, false, true);
+                    std::string s;    
+                    bool success = l->addPlayer(botInfo, l->getPassword(), s);
+
+                    if (!success) {
+                        Message errorMsg;
+                        errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                        errorMsg.payload = nlohmann::json::object();
+                        errorMsg.payload["text"] = errorTxt;
+                        sendToClients(errorMsg, std::vector<int>{msg.sender});
+                    }
+                }
+            }
+
         }
         //TODO handle other message types        
         else {
