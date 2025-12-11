@@ -5,6 +5,7 @@
 #include "server/turnSnapshot.h"
 #include "common/tile.h"
 #include "common/tableSet.h"
+#include <bitset>
 
 /**
  * @class AIPlayer
