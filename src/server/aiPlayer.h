@@ -80,4 +80,6 @@ class AIPlayer {
         
         /// @brief Simulates thinking time depending on difficulty. (Realism effect).
         void simulateThinking();
+
+        std::vector<std::vector<rummikub::common::Tile>> group(const std::vector<rummikub::common::Tile> tiles);
 };

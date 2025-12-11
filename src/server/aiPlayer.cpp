@@ -1,10 +1,12 @@
 #include "aiPlayer.h"
 #include "common/tableSet.h"
+#include "common/tile.h"
 #include <iostream>
 #include <thread>
 #include <chrono>
 #include <algorithm>
 #include <random>
+#include "server/ruleEngine.h"
 
 /**
 * @brief Creates an AI Player.
@@ -290,6 +292,43 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     //         }
     //     }
     // }
+    const std::vector<rummikub::common::Tile>& hand = snapshot.playerRacksCopy.at(playerId);
+    for(int i=0;i<10;i++){
+        std::vector<rummikub::common::Tile> tiles_to_rearrange;
+
+        std::vector<rummikub::common::Tile> tiles_from_rack;
+        int num_tiles_from_rack = random() % 2;
+        for(int j=0;j<num_tiles_from_rack;j++){
+            int tile_index = random() % hand.size();
+            if(std::find(tiles_from_rack.begin(), tiles_from_rack.end(), hand[tile_index]) != tiles_from_rack.end()){
+                continue;
+            }
+            tiles_from_rack.push_back(hand[tile_index]);
+            tiles_to_rearrange.push_back(hand[tile_index]);
+        }
+
+        int num_sets_from_table = random() % 2;
+        std::vector<std::string> set_ids_from_table;
+        for(int j=0;j<num_sets_from_table;j++){
+            int set_index = random() % snapshot.tableCopy.size();
+            if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), snapshot.tableCopy[set_index].id) != set_ids_from_table.end()){
+                continue;
+            }
+            set_ids_from_table.push_back(snapshot.tableCopy[set_index].id);
+            for(const auto& tile : snapshot.tableCopy[set_index].tiles){
+                tiles_to_rearrange.push_back(tile);
+            }
+        }
+            
+        std::vector<std::vector<rummikub::common::Tile>> groups = group(tiles_to_rearrange);
+        if(groups.empty()){
+            std::cout << "[AI " << playerId << "] No grouping found in tryLayAdditional\n";
+        }else{
+            std::cout << "[AI " << playerId << "] Grouping found in tryLayAdditional\n";
+        }
+    }
+    
+
     
     return move;
 }
@@ -321,4 +360,156 @@ void AIPlayer::simulateThinking() {//TODO this should be done in a nonblocking w
         case 3: delayMs = 800 + (rand() % 700); break;  // 800-1500ms
     }
     std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
+}
+
+
+void add_possible(std::vector<std::bitset<128>> &groups, std::bitset<128>  &tiles_left, std::vector<std::bitset<128>> &possible){
+    for(std::bitset<128> &group: groups){
+        if((group & tiles_left) == group){
+            possible.push_back(group);
+        }
+    }
+}
+bool generate_used_groups(std::vector<std::bitset<128>> &possible_groups, const std::bitset<128> tiles_left, std::vector<std::bitset<128>> &solution){
+
+    for(std::bitset<128> &group: possible_groups){
+        std::vector<std::bitset<128>> next_possible;
+        std::bitset<128> next_tiles_left = tiles_left & (~group);
+        add_possible(possible_groups, next_tiles_left, next_possible);
+        if(next_possible.empty()){
+            if(next_tiles_left.none()){
+                solution.push_back(group);
+                return true;
+            }else{
+                continue;
+            }
+        }
+        bool success = generate_used_groups(next_possible, next_tiles_left, solution);
+        if(success){
+            solution.push_back(group);
+            return true;
+        }
+    }
+    return false;
+}
+
+std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rummikub::common::Tile> tiles){
+    std::cout << "[AI " << playerId << "] Grouping " << tiles.size() << " tiles\n";
+    std::sort(tiles.begin(), tiles.end(), [](const rummikub::common::Tile &a, const rummikub::common::Tile &b){
+        if(a.isJoker != b.isJoker){
+            return !a.isJoker; //non-joker first
+        }
+        if(a.number != b.number){
+            return a.number < b.number;
+        }
+        return a.color < b.color;
+    });
+    std::bitset<128> tiles_left;//tiles that are not used yet
+    for(int i=0;i<tiles.size(); i++){
+        tiles_left.set(i,true);
+    }
+
+    //build all possible groups
+    std::vector<std::bitset<128>> possible_groups;//bits correspond to index into tiles
+    {
+        //100^5 combinations worst case
+        RuleEngine ruleEngine(30, false);
+
+        for(int p1 = 0; p1 < tiles.size(); p1++){
+            for(int p2 = p1+1; p2 < tiles.size(); p2++){
+                if(!tiles[p1].isJoker && !tiles[p2].isJoker){
+                    if(tiles[p1].color == tiles[p2].color){
+                        if(tiles[p1].number == tiles[p2].number){
+                            continue;
+                        }
+                    }else{
+                        if(tiles[p1].number != tiles[p2].number + 1){
+                            continue;
+                        }
+                    }
+                }
+                for(int p3 = p2+1; p3 < tiles.size(); p3++){
+                    rummikub::common::TableSet set;
+                    set.tiles.push_back(tiles[p1]);
+                    set.tiles.push_back(tiles[p2]);
+                    set.tiles.push_back(tiles[p3]);
+                    if(!(ruleEngine.isValidRun(set) || ruleEngine.isValidGroup(set))){
+                        continue;
+                    }
+                    {
+                        std::bitset<128> group_bits;
+                        group_bits.set(p1,true);
+                        group_bits.set(p2,true);
+                        group_bits.set(p3,true);
+                        possible_groups.push_back(group_bits);
+                    }
+                    for(int p4 = p3+1; p4 < tiles.size(); p4++){
+                        rummikub::common::TableSet set;
+                        set.tiles.push_back(tiles[p1]);
+                        set.tiles.push_back(tiles[p2]);
+                        set.tiles.push_back(tiles[p3]);
+                        set.tiles.push_back(tiles[p4]);
+                        if(!(ruleEngine.isValidRun(set) || ruleEngine.isValidGroup(set))){
+                            continue;
+                        }
+                        {
+                            std::bitset<128> group_bits;
+                            group_bits.set(p1,true);
+                            group_bits.set(p2,true);
+                            group_bits.set(p3,true);
+                            group_bits.set(p4,true);
+                            possible_groups.push_back(group_bits);
+                        }
+                        for(int p5 = p4+1; p5 < tiles.size(); p5++){
+                            rummikub::common::TableSet set;
+                            set.tiles.push_back(tiles[p1]);
+                            set.tiles.push_back(tiles[p2]);
+                            set.tiles.push_back(tiles[p3]);
+                            set.tiles.push_back(tiles[p4]);
+                            set.tiles.push_back(tiles[p5]);
+                            if(!(ruleEngine.isValidRun(set) || ruleEngine.isValidGroup(set))){
+                                continue;
+                            }
+                            {
+                                std::bitset<128> group_bits;
+                                group_bits.set(p1,true);
+                                group_bits.set(p2,true);
+                                group_bits.set(p3,true);
+                                group_bits.set(p4,true);
+                                group_bits.set(p5,true);
+                                possible_groups.push_back(group_bits);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+
+    std::cout << "[AI " << playerId << "] " << possible_groups.size() << " possible groups found\n";
+
+    //backtracking
+    std::vector<std::bitset<128>> solution;
+    bool success = generate_used_groups(possible_groups, tiles_left, solution);
+    
+    std::cout << "[AI " << playerId << "] Backtracking " << (success ? "succeeded" : "failed") << "\n";
+
+    if(!success){
+        return {};
+    }
+
+    //build sets
+    std::vector<std::vector<rummikub::common::Tile>> result;
+    for(std::bitset<128> group_bits : solution){
+        std::vector<rummikub::common::Tile> group;
+        for(size_t i = 0; i < tiles.size(); i++){
+            if(group_bits.test(i)){
+                group.push_back(tiles[i]);
+            }
+        }
+        result.push_back(group);
+    }
+
+    return result;
 }
