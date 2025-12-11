@@ -269,27 +269,25 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
 * @param snapshot The current snapshot.
 * @return The best move.
 */
+
 Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
+    Move move = tryLayAdditional_once(snapshot.playerRacksCopy.at(playerId), snapshot.tableCopy);
+    if(move.type != Move::LAY_TILES){
+        return move;
+    }
     
-    // TODO: Try to add tiles to existing table sets
-    // TODO: Find Tile that extends runs/groups on table
+    while(true){
+        Move new_move = tryLayAdditional_once(move.rackTiles, move.newSets);
+        if(new_move.type == Move::LAY_TILES){
+            move = new_move;
+        } else {
+            break;
+        }
+    }
 
-    // We need to discuss how to structure AI Player, it is not Priority #1 though
-
-    // std::vector<TableSet> tableSets = snapshot.getTableSets();
-    // std::vector<Tile> hand = snapshot.getPlayerHand(playerId);
-    
-    // Example: find a tile that extends a run or group
-    // for (auto& tile : hand) {
-    //     for (auto& set : tableSets) {
-    //         if (canAddToSet(tile, set)) {
-    //             move.type = Move::LAY_TILES;
-    //             move.tilesToLay.push_back(tile);
-    //             return move;
-    //         }
-    //     }
-    // }
-    const std::vector<rummikub::common::Tile>& hand = snapshot.playerRacksCopy.at(playerId);
+    return move;
+}
+Move AIPlayer::tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table) {
     for(int i=0;i<100;i++){
         std::vector<rummikub::common::Tile> tiles_to_rearrange;
 
@@ -309,28 +307,28 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
         // int num_sets_from_table = 1;
         std::vector<std::string> set_ids_from_table;
         for(int j=0;j<num_sets_from_table;j++){
-            if(snapshot.tableCopy.empty()){
+            if(table.empty()){
                 break;
             }
-            int set_index = random() % snapshot.tableCopy.size();
-            if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), snapshot.tableCopy[set_index].id) != set_ids_from_table.end()){
+            int set_index = random() % table.size();
+            if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), table[set_index].id) != set_ids_from_table.end()){
                 continue;
             }
-            set_ids_from_table.push_back(snapshot.tableCopy[set_index].id);
-            for(const auto& tile : snapshot.tableCopy[set_index].tiles){
+            set_ids_from_table.push_back(table[set_index].id);
+            for(const auto& tile : table[set_index].tiles){
                 tiles_to_rearrange.push_back(tile);
             }
         }
             
-        for(const auto& tile : tiles_to_rearrange){
-            std::cout << "[AI " << playerId << "] Considering tile " << tile.id << " in tryLayAdditional\n";
-        }
+        // for(const auto& tile : tiles_to_rearrange){
+        //     std::cout << "[AI " << playerId << "] Considering tile " << tile.id << " in tryLayAdditional\n";
+        // }
 
         std::vector<std::vector<rummikub::common::Tile>> groups = group(tiles_to_rearrange);
         if(groups.empty()){
             continue;
         }
-        std::cout << "[AI " << playerId << "] Grouping found in tryLayAdditional\n";
+        // std::cout << "[AI " << playerId << "] Grouping found in tryLayAdditional\n";
 
         
         std::vector<rummikub::common::Tile> new_rack;
@@ -341,7 +339,7 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
         }
         
         std::vector<rummikub::common::TableSet> newSets;
-        for(const auto& set : snapshot.tableCopy){
+        for(const auto& set : table){
             if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), set.id) == set_ids_from_table.end()){
                 newSets.push_back(set);
             }
@@ -380,7 +378,7 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
         move.newSets = newSets;
         return move;
     }
-    std::cout << "[AI " << playerId << "] No grouping found in tryLayAdditional\n";
+    // std::cout << "[AI " << playerId << "] No grouping found in tryLayAdditional\n";
     
 
     Move move;

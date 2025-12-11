@@ -82,4 +82,6 @@ class AIPlayer {
         void simulateThinking();
 
         std::vector<std::vector<rummikub::common::Tile>> group(const std::vector<rummikub::common::Tile> tiles);
+
+        Move tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table);
 };
