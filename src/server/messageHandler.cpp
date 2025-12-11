@@ -645,7 +645,8 @@ void MessageHandler::handleMessages() {
                 } else {
                     std::string errorTxt;
                     std::string botname = "Bot_" + std::to_string(difficulty);
-                    const PlayerServerInfo botInfo(lobbyManager->serverApp->getConnectionManager()->get_new_playerid(), botname , false, true, false, true);
+                    PlayerServerInfo botInfo(lobbyManager->serverApp->getConnectionManager()->get_new_playerid(), botname , false, true, false, true);
+                    botInfo.setAvatar("avatar_bot.jpg");
                     std::string s;    
                     bool success = l->addPlayer(botInfo, l->getPassword(), s);
 
