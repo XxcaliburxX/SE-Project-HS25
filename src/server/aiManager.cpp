@@ -1,4 +1,5 @@
 #include "aiManager.h"
+#include "common/tableSet.h"
 #include "server/turnSnapshot.h"
 
 
@@ -44,6 +45,9 @@ void AIManager::makeMove(int playerId){
     if (it != aiPlayers.end()) {
         TurnSnapshot snapshot = game->snapshot();
         Move move = it->second->decideMove(snapshot);
+        if(move.type == Move::LAY_TILES){
+            make_board_position_prettier(move);
+        }
 
         // Apply the move to the game
         if(move.type == Move::END_TURN){
@@ -61,6 +65,45 @@ void AIManager::makeMove(int playerId){
             game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
             std::cout << errorTxt << std::endl;
             game->endTurn(playerId);
+        }
+    }
+}
+
+bool collision(const std::vector<rummikub::common::TableSet>& sets, const rummikub::common::TableSet& test_set, int newpos){
+    int leftest_setpos = newpos;
+    int rightest_setpos = newpos + test_set.size() - 1;
+
+    // 1 gap
+    leftest_setpos--;
+    rightest_setpos++;
+
+    for(const auto& other_set : sets){
+        if(&test_set == &other_set) continue;
+        int leftest_other_setpos = other_set.position;
+        int rightest_other_setpos = other_set.position + other_set.size() - 1;
+        if(!(rightest_setpos < leftest_other_setpos || leftest_setpos > rightest_other_setpos)){
+            return true;
+        }
+    }
+    return false;
+}
+
+static constexpr int POS_MULT = 100000; // pos encoding
+void AIManager::make_board_position_prettier(Move& move){
+    for(rummikub::common::TableSet& set : move.newSets){
+        if(collision(move.newSets, set, set.position)){
+            bool resolved = false;
+            for(int x_pos = 0; x_pos < 15; x_pos++){
+                for(int y_pos = 0; y_pos < 6; y_pos++){
+                    int test_pos = y_pos * POS_MULT + x_pos;
+                    if(!collision(move.newSets, set, test_pos)){
+                        set.position = test_pos;
+                        resolved = true;
+                        break;
+                    }
+                }
+                if(resolved) break;
+            }
         }
     }
 }

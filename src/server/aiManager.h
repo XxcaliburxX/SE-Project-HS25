@@ -64,4 +64,6 @@ class AIManager {
         std::map<int, AIPlayer*> aiPlayers;
 
         Game* game;
+
+        void make_board_position_prettier(Move& move);
 };
