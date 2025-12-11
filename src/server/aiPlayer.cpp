@@ -271,6 +271,12 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     return move;
 }
 Move AIPlayer::tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table) {
+    if(hand.empty()){
+        Move move;
+        move.type = Move::DRAW_TILE;
+        return move;
+    }
+
     for(int i=0;i<1000;i++){
         std::vector<rummikub::common::Tile> tiles_to_rearrange;
 
@@ -430,6 +436,13 @@ bool generate_used_groups(std::vector<std::bitset<128>> &possible_groups, const 
 }
 
 std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rummikub::common::Tile> tiles){;
+
+    if (tiles.size() > 128) {
+        // Too many tiles to handle with the current implementation.
+        std::cerr << "[AI " << playerId << "] Too many tiles to group: " << tiles.size() << "\n";
+        return {};
+    }
+
     std::sort(tiles.begin(), tiles.end(), [](const rummikub::common::Tile &a, const rummikub::common::Tile &b){
         if(a.isJoker != b.isJoker){
             return !a.isJoker; //non-joker first
