@@ -7,7 +7,6 @@
 #include <algorithm>
 #include <random>
 #include "server/ruleEngine.h"
-
 /**
 * @brief Creates an AI Player.
 * @param id Unique AI Player ID
@@ -271,8 +270,6 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
 * @return The best move.
 */
 Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
-    Move move;
-    move.type = Move::DRAW_TILE;
     
     // TODO: Try to add tiles to existing table sets
     // TODO: Find Tile that extends runs/groups on table
@@ -293,11 +290,12 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     //     }
     // }
     const std::vector<rummikub::common::Tile>& hand = snapshot.playerRacksCopy.at(playerId);
-    for(int i=0;i<10;i++){
+    for(int i=0;i<100;i++){
         std::vector<rummikub::common::Tile> tiles_to_rearrange;
 
         std::vector<rummikub::common::Tile> tiles_from_rack;
-        int num_tiles_from_rack = random() % 2;
+        int num_tiles_from_rack = random() % 4 + 1;
+        //int num_tiles_from_rack = 1;
         for(int j=0;j<num_tiles_from_rack;j++){
             int tile_index = random() % hand.size();
             if(std::find(tiles_from_rack.begin(), tiles_from_rack.end(), hand[tile_index]) != tiles_from_rack.end()){
@@ -307,9 +305,13 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
             tiles_to_rearrange.push_back(hand[tile_index]);
         }
 
-        int num_sets_from_table = random() % 2;
+        int num_sets_from_table = random() % 5;
+        // int num_sets_from_table = 1;
         std::vector<std::string> set_ids_from_table;
         for(int j=0;j<num_sets_from_table;j++){
+            if(snapshot.tableCopy.empty()){
+                break;
+            }
             int set_index = random() % snapshot.tableCopy.size();
             if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), snapshot.tableCopy[set_index].id) != set_ids_from_table.end()){
                 continue;
@@ -320,16 +322,69 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
             }
         }
             
+        for(const auto& tile : tiles_to_rearrange){
+            std::cout << "[AI " << playerId << "] Considering tile " << tile.id << " in tryLayAdditional\n";
+        }
+
         std::vector<std::vector<rummikub::common::Tile>> groups = group(tiles_to_rearrange);
         if(groups.empty()){
-            std::cout << "[AI " << playerId << "] No grouping found in tryLayAdditional\n";
-        }else{
-            std::cout << "[AI " << playerId << "] Grouping found in tryLayAdditional\n";
+            continue;
         }
+        std::cout << "[AI " << playerId << "] Grouping found in tryLayAdditional\n";
+
+        
+        std::vector<rummikub::common::Tile> new_rack;
+        for(const auto& tile : hand){
+            if(std::find(tiles_from_rack.begin(), tiles_from_rack.end(), tile) == tiles_from_rack.end()){
+                new_rack.push_back(tile);
+            }
+        }
+        
+        std::vector<rummikub::common::TableSet> newSets;
+        for(const auto& set : snapshot.tableCopy){
+            if(std::find(set_ids_from_table.begin(), set_ids_from_table.end(), set.id) == set_ids_from_table.end()){
+                newSets.push_back(set);
+            }
+        }
+
+        for(const auto& group : groups){
+            rummikub::common::TableSet tableSet;
+            tableSet.id = "AI_Play" + std::to_string(rand());
+            tableSet.tiles = group;
+            //detect type... if two same => group else run
+            {
+                bool isGroup = true;
+                std::set<int> numbersSeen;
+                for(const auto& tile : group){
+                    if(tile.isJoker)continue;
+                    if(numbersSeen.contains(tile.number)){
+                        isGroup = true;
+                        break;
+                    }else{
+                        numbersSeen.insert(tile.number);
+                    }
+                }
+                if(isGroup){
+                    tableSet.type = rummikub::common::TableSetType::GROUP;
+                }else {
+                    tableSet.type = rummikub::common::TableSetType::RUN;
+                }
+            }
+            newSets.push_back(tableSet);
+        }
+
+
+        Move move;
+        move.type = Move::LAY_TILES;
+        move.rackTiles = new_rack;
+        move.newSets = newSets;
+        return move;
     }
+    std::cout << "[AI " << playerId << "] No grouping found in tryLayAdditional\n";
     
 
-    
+    Move move;
+    move.type = Move::DRAW_TILE;
     return move;
 }
 
@@ -393,8 +448,7 @@ bool generate_used_groups(std::vector<std::bitset<128>> &possible_groups, const 
     return false;
 }
 
-std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rummikub::common::Tile> tiles){
-    std::cout << "[AI " << playerId << "] Grouping " << tiles.size() << " tiles\n";
+std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rummikub::common::Tile> tiles){;
     std::sort(tiles.begin(), tiles.end(), [](const rummikub::common::Tile &a, const rummikub::common::Tile &b){
         if(a.isJoker != b.isJoker){
             return !a.isJoker; //non-joker first
@@ -419,16 +473,19 @@ std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rum
             for(int p2 = p1+1; p2 < tiles.size(); p2++){
                 if(!tiles[p1].isJoker && !tiles[p2].isJoker){
                     if(tiles[p1].color == tiles[p2].color){
-                        if(tiles[p1].number == tiles[p2].number){
+                        if(tiles[p1].number != tiles[p2].number - 1){
+                            // std::cout << "[AI " << playerId << "] Skipping because not consecutive: " << tiles[p1].id << " " << tiles[p2].id << "\n";
                             continue;
                         }
                     }else{
-                        if(tiles[p1].number != tiles[p2].number + 1){
+                        if(tiles[p1].number != tiles[p2].number){
+                            // std::cout << "[AI " << playerId << "] Skipping because numbers do not match: " << tiles[p1].id << " " << tiles[p2].id << "\n";
                             continue;
                         }
                     }
                 }
                 for(int p3 = p2+1; p3 < tiles.size(); p3++){
+                    // std::cout << "[AI " << playerId << "] Considering combination: " << tiles[p1].id << " " << tiles[p2].id << " " << tiles[p3].id << "\n";
                     rummikub::common::TableSet set;
                     set.tiles.push_back(tiles[p1]);
                     set.tiles.push_back(tiles[p2]);
