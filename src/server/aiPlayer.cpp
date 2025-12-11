@@ -207,23 +207,6 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
         }
     }while(set_found);
 
-
-    // //print groups for debugging
-    // std::cout << sets.size() << " groups found so far\n";
-    // for(const auto& g : sets){
-    //     std::cout << "[AI " << playerId << "] Found group meld: ";
-    //     for(const auto& t : g){
-    //         std::cout << t.id << " ";
-    //     }
-    //     std::cout << "\n";
-    // }
-
-    // std::cout << "left" << std::endl;
-    // std::sort(hand.begin(), hand.end());
-    // for(auto tile : hand){
-    //     std::cout << tile.id << " ";
-    // }
-
     if(sets.empty()){
         //no melds found
         Move move;
@@ -288,7 +271,7 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     return move;
 }
 Move AIPlayer::tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table) {
-    for(int i=0;i<100;i++){
+    for(int i=0;i<1000;i++){
         std::vector<rummikub::common::Tile> tiles_to_rearrange;
 
         std::vector<rummikub::common::Tile> tiles_from_rack;
