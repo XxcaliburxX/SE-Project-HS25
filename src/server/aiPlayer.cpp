@@ -270,6 +270,15 @@ Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
 
     return move;
 }
+
+
+/**
+* @brief Function is trying to make exactly one move of laying additional tiles.
+* @param hand The AI Player's current hand.
+* @param table The current table sets.
+* @return move
+*/
+
 Move AIPlayer::tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table) {
     if(hand.empty()){
         Move move;
@@ -387,6 +396,8 @@ Move AIPlayer::tryRearrange(const TurnSnapshot& snapshot) {
     
     // Advanced: try rearranging table to place more tiles
     // Only for hard difficulty
+
+    //TODO implement/delete
     
     return move;
 }
@@ -405,6 +416,12 @@ void AIPlayer::simulateThinking() {//TODO this should be done in a nonblocking w
 }
 
 
+/**
+* @brief Function to add possible groups that can be formed from the remaining tiles.
+* @param groups All possible groups that can be formed.
+* @param tiles_left Tiles that are not yet used in any group.
+* @param possible output: Groups that can be formed from the remaining tiles.
+*/
 void add_possible(std::vector<std::bitset<128>> &groups, std::bitset<128>  &tiles_left, std::vector<std::bitset<128>> &possible){
     for(std::bitset<128> &group: groups){
         if((group & tiles_left) == group){
@@ -412,6 +429,14 @@ void add_possible(std::vector<std::bitset<128>> &groups, std::bitset<128>  &tile
         }
     }
 }
+
+/**
+* @brief Simple time-delay function to simulate the thinking time of different difficulties of AI Players.
+* @param possible_groups All possible groups that can be formed.
+* @param tiles_left Tiles that are not yet used in any group.
+* @param solution output: The resulting groups that use all tiles.
+* @return true if a valid grouping is found, false otherwise.
+*/
 bool generate_used_groups(std::vector<std::bitset<128>> &possible_groups, const std::bitset<128> tiles_left, std::vector<std::bitset<128>> &solution){
 
     for(std::bitset<128> &group: possible_groups){
@@ -435,6 +460,9 @@ bool generate_used_groups(std::vector<std::bitset<128>> &possible_groups, const 
     return false;
 }
 
+/// @brief Groups tiles into valid sets (runs or groups) using backtracking.
+/// @param tiles The tiles to be grouped.
+/// @return A vector of grouped tiles, or an empty vector if no grouping is possible.
 std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rummikub::common::Tile> tiles){;
 
     if (tiles.size() > 128) {
