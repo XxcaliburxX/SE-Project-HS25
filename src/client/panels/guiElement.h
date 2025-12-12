@@ -1,6 +1,11 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
+/**
+* @file guiElement.h
+* @brief Header file for the GuiElement class
+*/
+
 
 /**
 * @class GuiElement
