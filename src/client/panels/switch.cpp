@@ -10,7 +10,32 @@
 #include <iostream>
 #include <cstdint> 
 
+/**
+* @file switch.cpp
+* @brief Implementation of the Switch UI component
+*/
 
+/**
+* @class Switch
+* @brief Represents a toggle switch UI component
+*/
+
+/**
+* @brief Constructs a Switch object
+* @param x The x position of the switch
+* @param y The y position of the switch
+* @param width The width of the switch
+* @param height The height of the switch
+* @param circleImageName The image name for the switch circle (placed on the switch)
+* @param onImageName The image name for the "on" state
+* @param offImageName The image name for the "off" state
+* @param onSoundName The sound name for the "on" state
+* @param offSoundName The sound name for the "off" state
+* @param onTurnOn Callback function when the switch is turned on
+* @param onTurnOff Callback function when the switch is turned off
+* @param uiController Reference to the UI controller
+* @param initialState The initial state of the switch (on/off)
+*/
 Switch::Switch(int x, int y, int width, int height, std::string circleImageName, std::string onImageName, std::string offImageName, std::string onSoundName, std::string offSoundName, std::function<void()> onTurnOn, std::function<void()> onTurnOff, UiController& uiController, bool initialState) :
     x(x), y(y), width(width), height(height), uiController(uiController),
     onTurnOn(std::move(onTurnOn)), onTurnOff(std::move(onTurnOff)), turned_on(initialState)
@@ -28,6 +53,7 @@ Switch::Switch(int x, int y, int width, int height, std::string circleImageName,
     }
 }
 
+/// @brief Ticks the switch state
 void Switch::tick() {
     float speed = 0.05f;
     // Update switch state
@@ -40,6 +66,10 @@ void Switch::tick() {
     }
 }
 
+/**
+* @brief Draws the switch on the given render window
+* @param window The SFML render window
+*/
 void Switch::draw(sf::RenderWindow& window) {
     //onImage
     const sf::Texture* onTexture = uiController.imageManager.getTexture(onImageId);
@@ -86,6 +116,11 @@ void Switch::draw(sf::RenderWindow& window) {
     window.draw(circleSprite);
 }
 
+/**
+* @brief Handles an SFML event for the switch
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void Switch::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     sf::View view = window.getView();
     if (event.is<sf::Event::MouseButtonPressed>()) {
