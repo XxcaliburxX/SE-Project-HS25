@@ -5,6 +5,16 @@
 #include "client/panels/switch.h"
 #include "client/panels/slider.h"
 
+/**
+* @file settingsPanel.cpp
+* @brief Implementation of the SettingsPanel class
+*/
+
+
+/**
+* @brief Constructs a SettingsPanel object
+* @param uiController Reference to the UiController managing the UI
+*/
 SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
     returnButton = std::make_unique<Button>(960, 982, 0, 0, sf::Vector2f(0.32, 0.32), "title_button.png",
         "ui-click.mp3", "Back", [&]() {
@@ -43,6 +53,7 @@ SettingsPanel::SettingsPanel(UiController& uiController) : Panel(uiController) {
         }, "tile_joker_r.png");
 }
 
+/// @brief Ticks the SettingsPanel state
 void SettingsPanel::tick(){
     colorValue++;
     returnButton->tick();
@@ -51,6 +62,10 @@ void SettingsPanel::tick(){
     soundSwitch->tick();
 }
 
+/**
+* @brief Draws the SettingsPanel
+* @param window The SFML render window
+*/
 void SettingsPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -156,6 +171,11 @@ void SettingsPanel::draw(sf::RenderWindow& window) {
     soundSwitch->draw(window);
 }
 
+/**
+* @brief Handles input events for the SettingsPanel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void SettingsPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     returnButton->handle_event(event, window);
     musicSwitch->handle_event(event, window);
@@ -163,12 +183,14 @@ void SettingsPanel::handle_event(const sf::Event& event, sf::RenderWindow& windo
     soundSwitch->handle_event(event, window);
 }
 
+/// @brief Called when entering the SettingsPanel
 void SettingsPanel::on_enter() {
     std::cout << "Entering Settings" << std::endl;
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
     uiController.inSettings = true;
 }
 
+/// @brief Called when exiting the SettingsPanel
 void SettingsPanel::on_exit() {
     std::cout << "Exiting Settings" << std::endl;
     //uiController.soundManager.stopAllMusic();

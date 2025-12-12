@@ -13,9 +13,18 @@
 #include "client/panels/lobbyPanel.h"
 #include "client/panels/button.h"
 
+/**
+* @file lobbyPanel.cpp
+* @brief Implementation of the LobbyPanel class for the game lobby UI
+*/
+
 using rummikub::common::Message;
 using rummikub::common::PlayerInfo;
 
+/**
+* @brief Constructs a LobbyPanel object
+* @param uiController Reference to the UiController managing the UI
+*/
 LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     // ===== PERFECTLY CENTERED LAYOUT (1920x1080) =====
@@ -143,7 +152,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     gameEnded = false;
 }
 
-
+/// @brief Called when entering the lobby panel
 void LobbyPanel::on_enter() {
     playerReadyStatus.clear();
     readyAnimations.clear();
@@ -189,11 +198,12 @@ void LobbyPanel::on_enter() {
 }
 
 
-
+/// @brief Called when exiting the lobby panel
 void LobbyPanel::on_exit() {
     readyButtonRects.clear();
 }
 
+/// @brief Updates the lobby panel state
 void LobbyPanel::tick() {
     timeCursor += 1.f / 60.f;
     if (timeCursor > 0.5f) {
@@ -240,6 +250,10 @@ void LobbyPanel::tick() {
 
 }
 
+/**
+* @brief Draws the lobby panel
+* @param window The SFML render window
+*/
 void LobbyPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -330,6 +344,10 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     uiController.getChatOverlay().draw(window, 382, 880);
 }
 
+/**
+* @brief Draws the settings panel within the lobby panel
+* @param window The SFML render window
+*/
 void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
@@ -440,6 +458,10 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+/**
+* @brief Draws the player list within the lobby panel
+* @param window The SFML render window
+*/
 void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
@@ -616,82 +638,11 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
     }
 }
 
-void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
-    sf::Font const* font = uiController.fontManager.getFont(
-        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-    if (!font) return;
-
-    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
-        sf::Vector2f position = rec.position;
-        sf::Vector2f size     = rec.size;
-        float x = position.x;
-        float y = position.y;
-        float w = size.x;
-        float h = size.y;
-        float radius = h / 2.f;
-        (void)focused;
-
-        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
-        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
-        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
-        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
-
-        sf::RectangleShape topRect   (sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
-        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
-        sf::RectangleShape leftRect  (sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
-        sf::RectangleShape rightRect (sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
-    };
-
-    sf::Vector2f position = roundIndicator.position;
-    sf::Vector2f size     = roundIndicator.size;
-    float x = position.x;
-    float y = position.y;
-    float w = size.x;
-    float h = size.y;
-
-    float padding = 6.f;
-
-    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
-    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
-    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
-
-    // Decide label
-    std::string label;
-    if (gameEnded) {
-        label = "Game End";
-    } else if (currentRound <= 0) {
-        label = "Pre-Game";
-    } else {
-        std::ostringstream os;
-        os << "Round " << currentRound;
-        label = os.str();
-    }
-
-    sf::Text txt(*font);
-    txt.setString(label);
-    txt.setCharacterSize(50);
-
-    sf::FloatRect textBounds = txt.getLocalBounds();
-    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
-                   textBounds.position.y + textBounds.size.y / 2.f});
-    txt.setPosition({x + w / 2.f, y + h / 2.f});
-
-    txt.setFillColor(sf::Color::Black);
-    txt.setOutlineColor(sf::Color::White);
-    txt.setOutlineThickness(5.f);
-
-    window.draw(txt);
-}
-
-void LobbyPanel::onRoundEnded(int roundNumber) {
-    gameEnded = false;
-    currentRound = roundNumber;
-}
-
-void LobbyPanel::onGameEnded() {
-    gameEnded = true;
-}
-
+/**
+* @brief Handles SFML events for the lobby panel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (showLeaderboard && event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
@@ -837,6 +788,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     }
 }
 
+/// @brief Logic for when the back button is pressed
 void LobbyPanel::handleBackButtonLogic() {
     NetworkClient* nc = uiController.getNetworkClient();
     if (nc) {
@@ -878,6 +830,7 @@ void LobbyPanel::handleBackButtonLogic() {
     }
 }
 
+/// @brief Logic for when the start button is pressed
 void LobbyPanel::handleStartButtonLogic() {
     if (!isHost) return; // Only host can start the game
 
@@ -906,26 +859,7 @@ void LobbyPanel::handleStartButtonLogic() {
     }
 }
 
-void LobbyPanel::handleAddBotButtonLogic() {
-    if (!isHost) return; // Only host can start the game
-    NetworkClient* nc = uiController.getNetworkClient();
-    if (!nc) return;
-    if (!nc->isConnected()) return;
-
-    Message msg;
-    msg.type = rummikub::common::MessageType::ADDBOTPLAYER;
-    msg.payload = nlohmann::json::object();
-    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
-    msg.payload["difficulty"] = 0; // default difficulty
-
-    try {
-        nc->sendMessage(msg);
-        std::cout << "LobbyPanel: sent add bot request" << std::endl;
-    } catch (const std::exception& e) {
-        std::cout << "LobbyPanel: failed to send add bot request: " << e.what() << std::endl;
-    }
-}
-
+/// @brief Logic for when the ready-up button is pressed
 void LobbyPanel::handleReadyUpButtonLogic() {
     if (!isHost) return;  // Only host can send ready-up signal
     
@@ -944,7 +878,7 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     }
 }
 
-
+/// @brief Logic for when the ready button is pressed
 void LobbyPanel::handleReadyButtonLogic() {
     if (isHost) return;  // Only non-host players can use this
     
@@ -956,6 +890,7 @@ void LobbyPanel::handleReadyButtonLogic() {
 }
 
 
+/// @brief Called when a "Ready Up!" broadcast is received from the host
 void LobbyPanel::onReadyUpBroadcast() {
     // Host sent a "Ready Up!" signal to all players
     std::cout << "LobbyPanel: Host says READY UP!" << std::endl;
@@ -968,6 +903,7 @@ void LobbyPanel::onReadyUpBroadcast() {
     // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("readyup.mp3"));
 }
 
+/// @brief Logic for when the leaderboard button is pressed
 void LobbyPanel::handleLeaderboardButtonLogic() {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
@@ -992,7 +928,10 @@ void LobbyPanel::handleLeaderboardButtonLogic() {
     }
 }
 
-
+/**
+* @brief Called when a leaderboard broadcast is received from the server
+* @param entries The leaderboard entries
+*/
 void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries) {
     leaderboardData = entries;
 
@@ -1007,6 +946,10 @@ void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& ent
     }
 }
 
+/**
+* @brief Creates/Draws the leaderboard overlay
+* @param window The SFML render window
+*/
 void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     // Fullscreen semi-transparent overlay
     sf::RectangleShape overlay(sf::Vector2f(1920.f, 1080.f));
@@ -1215,12 +1158,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     window.draw(closeText);
 }
 
-
-
-
-
-
-
+/// @brief Sends updated lobby settings to the server
 void LobbyPanel::sendSettingsUpdate() {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
@@ -1240,6 +1178,10 @@ void LobbyPanel::sendSettingsUpdate() {
     }
 }
 
+/**
+* @brief Sends updated ready status to the server
+* @param isReady The new ready status of the local player
+*/
 void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
@@ -1257,9 +1199,11 @@ void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     }
 }
 
-
-
-
+/**
+* @brief Called when the player list is updated from the server
+* @param players The updated list of players
+* @param newHostId The ID of the new host player
+*/
 void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int newHostId) {
     
     ClientApp* app = uiController.getClientApp();
@@ -1333,6 +1277,12 @@ void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int 
     previousPlayers = players;
 }
 
+/**
+* @brief Called when the lobby settings are updated from the server
+* @param rounds The number of rounds
+* @param timerLength The timer length per turn
+* @param extremeMode Whether extreme mode is enabled
+*/
 void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode) {
     settingsRounds = rounds;
     settingsTimerLength = timerLength;
@@ -1344,6 +1294,10 @@ void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode)
     showLeaderboard     = false;
 }
 
+/**
+* @brief Called when the ready status of players is updated from the server
+* @param readyStatus A map of player IDs to their ready status
+*/
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
     playerReadyStatus = readyStatus;
     

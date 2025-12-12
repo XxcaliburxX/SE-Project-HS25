@@ -13,7 +13,21 @@
 
 float twoPie = 6.28318530717958647692f;
 
+/**
+* @file titlePanel.cpp
+* @brief Implementation of the TitlePanel class
+*/
 
+/**
+* @class TitlePanel
+* @brief Represents the title panel in the UI
+*/
+
+/**
+* @brief Constructs a TitlePanel object
+* @param uiController Reference to the UI controller
+* Constructs the title panel with buttons for hosting, joining, settings, credits, and debug game.
+*/
 TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     hostButton = std::make_unique<Button>(960, 550, 0, 0, sf::Vector2f(0.4, 0.4), "title_button.png",
         "ui-click.mp3", "Host", [&]() {
@@ -50,6 +64,7 @@ TitlePanel::TitlePanel(UiController& uiController) : Panel(uiController) {
     //uiController.soundManager.play(uiController.soundManager.getIdFromFilename("titlescreen_groove.mp3"));
 }
 
+/// @brief Ticks the title panel state
 void TitlePanel::tick(){
     hostButton->tick();
     joinButton->tick();
@@ -73,6 +88,8 @@ void TitlePanel::tick(){
         laughed = true;
     }
 }
+
+/// @brief Called when entering the title panel
 void TitlePanel::on_enter() {
     std::cout << "Entering TitlePanel." << std::endl;
 
@@ -87,11 +104,16 @@ void TitlePanel::on_enter() {
     logoClock.restart();
 }
 
+/// @brief Called when exiting the title panel
 void TitlePanel::on_exit() {
     std::cout << "Exiting TitlePanel." << std::endl;
     //uiController.soundManager.stopAllMusic();
 }
 
+/**
+* @brief Draws the title panel on the given render window
+* @param window The SFML render window
+*/
 void TitlePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -150,6 +172,11 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Handles input events for the title panel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void TitlePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     hostButton->handle_event(event, window);
     joinButton->handle_event(event, window);

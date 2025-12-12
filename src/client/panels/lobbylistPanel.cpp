@@ -16,6 +16,15 @@
 
 using rummikub::common::Message;
 
+/**
+* @file lobbylistPanel.cpp
+* @brief Implementation file for the LobbylistPanel class
+*/
+
+/**
+* @class LobbylistPanel
+* @brief Represents the lobby list panel in the UI
+*/
 LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController) {
 
     refreshButton = std::make_unique<Button>(1750, 1015, 240, 100, sf::Vector2f(0, 0),"title_button.png",
@@ -70,6 +79,7 @@ LobbylistPanel::LobbylistPanel(UiController& uiController) : Panel(uiController)
 
 }
 
+/// @brief Updates the lobby list panel state
 void LobbylistPanel::tick() {
     returnButton->tick();
     refreshButton->tick();
@@ -91,14 +101,20 @@ void LobbylistPanel::tick() {
     }
 }
 
+/// @brief Called when entering the lobby list panel
 void LobbylistPanel::on_enter() {
     uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
     uiController.inLobby = true;
 }
 
+/// @brief Called when exiting the lobby list panel
 void LobbylistPanel::on_exit() {
 }
 
+/**
+* @brief Draws the lobby list panel
+* @param window The SFML render window
+*/
 void LobbylistPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -290,7 +306,11 @@ void LobbylistPanel::draw(sf::RenderWindow& window) {
     }
 }
 
-
+/**
+* @brief Handles input events for the lobby list panel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::MouseButtonPressed>()) {
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
@@ -375,6 +395,8 @@ void LobbylistPanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 
 //void LobbylistPanel::show() {}
 //void LobbylistPanel::hide() {}
+
+/// @brief Sends a request to refresh the list of lobbies from the server
 void LobbylistPanel::refresh() {
     std::cout << "Called: Refresh" << std::endl;
     isLoading = true;
@@ -407,6 +429,10 @@ void LobbylistPanel::refresh() {
     }
 }
 
+/**
+* @brief Handles the reception of lobby information from the server
+* @param newLobbies The vector of LobbyInfo objects received from the server
+*/
 void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     this->lobbies = newLobbies;  // stored 
     this->isLoading = false;
@@ -419,12 +445,14 @@ void LobbylistPanel::onLobbiesInfo(const std::vector<LobbyInfo>& newLobbies) {
     focusField = -1;
 }
 
+/// @brief Selects a lobby by its ID
+/// @param lobbyId The ID of the lobby to select
 void LobbylistPanel::selectLobby(std::string lobbyId) {
     selectedLobbyId = lobbyId;
     std::cout << selectedLobbyId << std::endl;
 }
 
-
+/// @brief Sends a request to join the selected lobby
 void LobbylistPanel::joinLobby() {
     
     std::cout << "Called: Joinlobby" << std::endl;
@@ -473,7 +501,7 @@ void LobbylistPanel::joinLobby() {
 
 }
 
-
+/// @brief Called when the client successfully joins a lobby
 void LobbylistPanel::onJoinLobbySuccess() {
     uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Joined lobby!");

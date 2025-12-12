@@ -3,10 +3,17 @@
 #include "client/panels/button.h"
 #include "client/panels/switch.h"
 
-/* Defines the main title screen of the game. Contains options to host or join a lobby
- * as well as adjusting in-game settings. It is the first panel to be displayed on startup.
- */
+/**
+* @file titlePanel.h
+* @brief Header file for the TitlePanel class
+* Defines the main title screen of the game. Contains options to host or join a lobby
+* as well as adjusting in-game settings. It is the first panel to be displayed on startup.
+*/
 
+/**
+* @class TitlePanel
+* @brief Represents the title panel in the UI
+*/
 class TitlePanel : public Panel {
 private:
     std::unique_ptr<Button> hostButton;
@@ -27,12 +34,32 @@ private:
     bool laughed = true;
 
 public:
+    /**
+    * @brief Constructs a TitlePanel object
+    * @param uiController Reference to the UI controller
+    * Constructs the title panel with buttons for hosting, joining, settings, credits, and debug
+    */
     TitlePanel(UiController& uiController);
     
+    /// @brief Ticks the title panel state
     void tick() override;
+
+    /**
+    * @brief Draws the title panel on the given render window
+    * @param window The SFML render window
+    */
     void draw(sf::RenderWindow& window) override;
+
+    /**
+    * @brief Handles input events for the title panel
+    * @param event The SFML event to handle
+    * @param window The SFML render window
+    */
     void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
 
+    /// @brief Called when entering the title panel
     void on_enter() override;
+
+    /// @brief Called when exiting the title panel
     void on_exit() override;
 };
