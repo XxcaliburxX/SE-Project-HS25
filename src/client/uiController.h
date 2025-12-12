@@ -66,7 +66,6 @@ class UiController{
         Panel* getCurrentPanel() const {return currentPanel;}
 
         void requestQuit();
-        bool quitRequested() const;
 
     private:
         // calls handleMessages() from message handler

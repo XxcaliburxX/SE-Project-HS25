@@ -102,10 +102,6 @@ void UiController::requestQuit() {
     shouldQuit = true;
 }
 
-bool UiController::quitRequested() const {
-    return shouldQuit;
-}
-
 void UiController::setNetworkClient(NetworkClient* client) {
     networkClient = client;
 }
@@ -185,7 +181,7 @@ void UiController::loop(){
             window.close();
             break;
         }
-        
+
         sf::View view = window.getView();
 
         if (!customCursorInitialized && managersLoaded.load()) {
