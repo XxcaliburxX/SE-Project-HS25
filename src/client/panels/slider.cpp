@@ -6,6 +6,28 @@
 #include <SFML/Window/Mouse.hpp>
 // #include <iostream> // not used
 
+/**
+* @file slider.cpp
+* @brief Implementation of the Slider class
+* Implements a simple volume slider (used in the Settings Panel)
+*/
+
+/**
+* @class Slider
+* @brief Represents a slider UI component
+*/
+
+/**
+* @brief Constructs a Slider object
+* @param x X position of the slider
+* @param y Y position of the slider
+* @param width Width of the slider
+* @param height Height of the slider
+* @param uiController Reference to the UiController managing the UI
+* @param initialValue Initial value of the slider (0.0 to 1.0)
+* @param onChange Callback function to call when the slider value changes
+* @param knobTexture Texture filename for the slider knob
+*/
 Slider::Slider(int x, int y, int width, int height, UiController& uiController,
     float initialValue, std::function<void(float)> onChange, const std::string& knobTexture)
     : x(x), y(y), width(width), height(height), value(initialValue), uiController(uiController),
@@ -15,10 +37,15 @@ Slider::Slider(int x, int y, int width, int height, UiController& uiController,
     if (value > 1.f) value = 1.f;
 }
 
+/// @brief Ticks the Slider state
 void Slider::tick() {
     // nothing to animate for now
 }
 
+/**
+* @brief Draws the Slider
+* @param window The SFML render window
+*/
 void Slider::draw(sf::RenderWindow& window) {
     // track
     sf::RectangleShape track(sf::Vector2f(static_cast<float>(width), static_cast<float>(height) * 0.25f));
@@ -67,6 +94,11 @@ void Slider::draw(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Handles input events for the Slider
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void Slider::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     sf::View view = window.getView();
 
@@ -99,8 +131,13 @@ void Slider::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     }
 }
 
+/// @brief Gets the current value of the Slider
 float Slider::getValue() const { return value; }
 
+/**
+* @brief Sets the value of the Slider
+* @param v The new value to set (0.0 to 1.0)
+*/
 void Slider::setValue(float v) {
     if (v < 0.f) v = 0.f;
     if (v > 1.f) v = 1.f;
