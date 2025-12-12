@@ -4,16 +4,32 @@
 #include <cctype>
 #include <iostream>
 
+/**
+* @file soundmanager.cpp
+* @brief Implementation of the SoundManager class responsible for managing audio playback.
+*/
+
 using namespace std::literals;
 
+/**
+* @brief Converts a string to lowercase.
+* @param s The string to convert.
+* @return The lowercase version of the string.
+*/
 static std::string to_lower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c){ return std::tolower(c); });
     return s;
 }
 
+/// @brief Constructor for SoundManager.
 SoundManager::SoundManager() {
 }
 
+/**
+* @brief Reads in audio files from the specified assets directory.
+* @param assetsDir The path to the assets directory.
+* @return True if audio files were successfully read in, false otherwise.
+*/
 bool SoundManager::init_read_in_audio_files(const std::filesystem::path& assetsDir){
     // Project layout: assets/audio/{music,sounds,...}
     std::filesystem::path audioDir = assetsDir / "audio";
@@ -85,6 +101,11 @@ bool SoundManager::init_read_in_audio_files(const std::filesystem::path& assetsD
     return true;
 }
 
+/**
+* @brief Initializes the SoundManager with audio files from the specified assets directory.
+* @param assetsDir The path to the assets directory.
+* @return True if initialization was successful, false otherwise.
+*/
 bool SoundManager::init(const std::filesystem::path& assetsDir) {
     
     soundPool.reserve(MAX_CONCURRENT_SOUNDS);
@@ -97,6 +118,11 @@ bool SoundManager::init(const std::filesystem::path& assetsDir) {
     return !entries.empty();
 }
 
+/**
+* @brief Retrieves the sound ID associated with the given filename.
+* @param filename The filename of the sound.
+* @return The sound ID, or -1 if not found.
+*/
 int SoundManager::getIdFromFilename(const std::string& filename) const {
     auto it = nameToId.find(filename);
     if (it != nameToId.end()) return it->second;
@@ -105,6 +131,11 @@ int SoundManager::getIdFromFilename(const std::string& filename) const {
 }
 
 //stop music (return false if ID is invalid or not music)
+/**
+* @brief Stops the music associated with the given sound ID.
+* @param id The sound ID.
+* @return True if the music was successfully stopped, false otherwise.
+*/
 bool SoundManager::stopMusic(int id){
     //sanity check id
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
@@ -119,6 +150,11 @@ bool SoundManager::stopMusic(int id){
     return false;
 }
 //play sounds or music (repeat true)
+/**
+* @brief Plays the sound or music associated with the given sound ID.
+* @param id The sound ID.
+* @return True if the sound or music was successfully played, false otherwise.
+*/
 bool SoundManager::play(int id) {
     //sanity check id
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
@@ -151,15 +187,23 @@ bool SoundManager::play(int id) {
 }
 
 //stop all playing sounds and music
+/// @brief Stops all currently playing sounds and music.
 void SoundManager::stopAll() {
     for (auto &m : musics) if (m) m->stop();
     for (auto &s : soundPool) if (s && s->getStatus() != sf::Sound::Status::Stopped) s->stop();
 }
 
+/// @brief Stops all currently playing music.
 void SoundManager::stopAllMusic(){
     for (auto &m : musics) if (m) m->stop();
 }
 
+/**
+* @brief Sets the volume for the music associated with the given sound ID.
+* @param id The sound ID.
+* @param volume The volume level (0.0 to 100.0).
+* @return True if the volume was successfully set, false otherwise.
+*/
 bool SoundManager::setMusicVolume(int id, float volume) {
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
 
@@ -176,6 +220,10 @@ bool SoundManager::setMusicVolume(int id, float volume) {
 }
 
 // should only be called by settings panel
+/**
+* @brief Sets the global volume for all music.
+* @param volume The volume level (0.0 to 100.0).
+*/
 void SoundManager::setAllMusicVolume(float volume) {
     globalVolume = std::clamp(volume, 0.f, 100.f);
 
@@ -189,21 +237,40 @@ void SoundManager::setAllMusicVolume(float volume) {
 
 }
 
+/**
+* @brief Enables or disables global music playback.
+* @param on True to enable music, false to disable.
+*/
 void SoundManager::setGlobalMusicON(bool on){
     stopAllMusic();
     globalMusicON = on;
 }
 
+/**
+* @brief Enables or disables global sound effects playback.
+* @param on True to enable sound effects, false to disable.
+*/
 void SoundManager::setGlobalSoundEffects(bool on){
     globalSoundEffectsON = on;
 }
 
 // playlist methods
+/**
+* @brief Checks if the given sound ID corresponds to music.
+* @param id The sound ID.
+* @return True if the sound ID corresponds to music, false otherwise.
+*/
 bool SoundManager::isMusic(int id) const {
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
     return entries[id].type == Type::Music;
 }
 
+/**
+* @brief Plays the music associated with the given sound ID.
+* @param id The sound ID.
+* @param loop True to loop the music, false otherwise.
+* @return True if the music was successfully played, false otherwise.
+*/
 bool SoundManager::playMusic(int id, bool loop) {
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return false;
 
@@ -222,6 +289,11 @@ bool SoundManager::playMusic(int id, bool loop) {
     return true;
 }
 
+/**
+* @brief Gets the current status of the music associated with the given sound ID.
+* @param id The sound ID.
+* @return The current status of the music (Playing, Paused, Stopped).
+*/
 sf::Music::Status SoundManager::getMusicStatus(int id) const {
     if (id < 0 || static_cast<size_t>(id) >= entries.size()) return sf::Music::Status::Stopped;
 
