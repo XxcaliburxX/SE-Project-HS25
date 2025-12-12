@@ -6,9 +6,21 @@
 
 using rummikub::common::Message;
 
+/// @file chatOverlay.cpp
+/// @brief Implementation of the ChatOverlay class
+
+/**
+* @class ChatOverlay
+* @brief Represents the chat overlay in the UI
+*/
 ChatOverlay::ChatOverlay(UiController& ui)
     : uiController(ui) {}
 
+/**
+* @brief Ticks the chat overlay state
+* @param dt Delta time since last tick
+* Handles cursor blinking
+*/
 void ChatOverlay::tick(float dt) {
     chatTimeCursor += dt;
     if (chatTimeCursor > 0.5f) {
@@ -17,6 +29,7 @@ void ChatOverlay::tick(float dt) {
     }
 }
 
+/// @brief Toggles the chat overlay open or closed
 void ChatOverlay::toggleOpen() {
     chatOpen = !chatOpen;
     chatInputActive = chatOpen;
@@ -26,12 +39,21 @@ void ChatOverlay::toggleOpen() {
     }
 }
 
+/**
+* @brief Sets the chat overlay open or closed
+* @param open True to open the chat overlay, false to close it
+*/
 void ChatOverlay::setOpen(bool open) {
     chatOpen = open;
     chatInputActive = open;
     if (open) chatHasUnread = false;
 }
 
+/**
+* @brief Sends a chat message to the server
+* @param text The text of the message to send
+* Sends a chat message to the server and handles notifications
+*/
 void ChatOverlay::sendChatMessage(const std::string& text) {
     if (text.empty()) return;
 
@@ -70,6 +92,13 @@ void ChatOverlay::sendChatMessage(const std::string& text) {
     }
 }
 
+/**
+* @brief Appends a chat message to the chat history
+* @param sender The sender of the message
+* @param text The text of the message
+* @param self Whether the message was sent by the local user
+* Sends messages to the chat history and handles notifications
+*/
 void ChatOverlay::appendMessage(const std::string& sender, const std::string& text, bool self) {
     if (text.empty()) return;
 
@@ -97,6 +126,10 @@ void ChatOverlay::appendMessage(const std::string& sender, const std::string& te
     }
 }
 
+/**
+* @brief Draws the chat overlay when open
+* @param window The SFML render window
+*/
 void ChatOverlay::drawChat(sf::RenderWindow& window) {
     if (!chatOpen) return;
 
@@ -374,6 +407,13 @@ void ChatOverlay::drawChat(sf::RenderWindow& window) {
     drawChatField(inputFieldSquare, chatInputText, chatInputActive);
 }
 
+/**
+* @brief Draws the chat notification icon
+* @param window The SFML render window
+* @param notiX The x position to draw the notification
+* @param notiY The y position to draw the notification
+* Adds a marker for unread messages
+*/
 void ChatOverlay::drawNotification(sf::RenderWindow& window, float notiX, float notiY) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("notiCircle.png"))) {
         sf::Sprite sprite(*texture);
@@ -401,6 +441,11 @@ void ChatOverlay::draw(sf::RenderWindow& window, float notiX, float notiY) {
     drawChat(window);
 }
 
+/**
+* @brief Handles an SFML event for the chat overlay
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void ChatOverlay::handle_event(const sf::Event& event, sf::RenderWindow& window) {
    if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
