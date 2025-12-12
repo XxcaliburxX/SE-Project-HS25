@@ -61,6 +61,20 @@ int ConnectionManager::get_new_playerid(){
     return nextPlayerId++;
 }
 
+bool ConnectionManager::reassignPlayerId(int oldId, int newId) {
+    std::unique_lock<std::shared_mutex> lock(connectionsMutex);
+
+    for (auto& conn : connections) {
+        if (conn.playerId == oldId) {
+            std::cout << "ConnectionManager: reassigning connection " << oldId << " to player " << newId << std::endl;
+            conn.playerId = newId;
+            return true;
+        }
+    }
+    return false;
+}
+
+
 /**
 * @brief Checks for new connections and adds them to the list
 */
@@ -82,7 +96,6 @@ void ConnectionManager::check_new_connections(){
     }
 }
 
-//TODO : and prints them to the console for now.
 
 /**
 * @brief Checks for incoming messages from a client.
@@ -93,7 +106,8 @@ void ConnectionManager::check_new_connections(){
 * it returns false. Otherwise, it processes any complete messages received.
 */
 bool ConnectionManager::check_incoming_messages(int i) {
-    std::shared_lock lock(connectionsMutex);
+    //std::shared_lock lock(connectionsMutex);
+
     ConnectionInfo& conn = connections[i];
     char buf[1024];
     ssize_t nbytes;
@@ -130,8 +144,6 @@ bool ConnectionManager::check_incoming_messages(int i) {
                 messageHandler.addMessage(msg);
             }
         }
-
-        //TODO
     }
 
     return true;
@@ -252,7 +264,8 @@ bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
 * It handles partial writes and updates the poll events accordingly.
 */
 void ConnectionManager::flush_outgoing(size_t i) {
-    std::shared_lock shared_lock(connectionsMutex);
+    //std::shared_lock shared_lock(connectionsMutex);
+
     ConnectionInfo& conn = connections[i];
     pollfd& pfd = fds[i + 2];
 

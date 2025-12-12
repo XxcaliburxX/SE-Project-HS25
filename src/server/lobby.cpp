@@ -524,6 +524,16 @@ void Lobby::onLeaderBoard(int playerId) {
 /// @brief Starts the game in the lobby.
 /// @param senderId The ID of the player requesting to start the game.
 void Lobby::startGame(int senderId) {
+    if (reconnectWindowOpen) {
+        if (broadcaster) {
+            Message msg;
+            msg.type = rummikub::common::MessageType::SERVERMESSAGE;
+            msg.payload["text"] = "Cannot start while waiting for a player to reconnect";
+            broadcaster(msg, std::vector<int>{senderId});
+        }
+        return;
+    }
+
     if (senderId != hostId) {
         std::cerr << "Lobby: cannot start game, sender " << senderId << " is not host: " << hostId << std::endl;
         return;
@@ -1094,6 +1104,35 @@ void Lobby::broadcastValidation(int playerId, bool valid) const {
     msg.payload["isValid"] = valid;
 
     broadcaster(msg, ids);
+}
+
+void Lobby::markPlayerConnected(int playerId, bool connected) {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+
+    auto it = players.find(playerId);
+
+    if (it != players.end()) {
+        it->second.setConnected(connected);
+    }
+}
+
+void Lobby::setReconnectWindowOpen(bool open, int seconds) {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+
+    reconnectWindowOpen   = open;
+    reconnectWindowSeconds = open ? seconds : 0;
+}
+
+int Lobby::findDisconnectedPlayer(const std::string& username) const {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+
+    for (const auto& [pid, info] : players) {
+        if (!info.isConnected && info.getPlayerName() == username) {
+            return pid;
+        }
+    }
+
+    return -1;
 }
 
 

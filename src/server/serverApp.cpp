@@ -50,8 +50,8 @@ int ServerApp::start() {
     std::signal(SIGTERM, handle_signal);
 
     messageHandler = std::make_unique<MessageHandler>();
-    reconnectManager = std::make_unique<ReconnectManager>(std::map<int, std::pair<long, std::string>>(), 10000);
     lobbyManager = std::make_unique<LobbyManager>(1, this);
+    reconnectManager = std::make_unique<ReconnectManager>(30000, lobbyManager.get(), messageHandler.get());
 
     try {
         sockpp::inet_address addr(serverAddress.c_str(), serverPort);
@@ -59,12 +59,14 @@ int ServerApp::start() {
         connectionManager = std::make_unique<ConnectionManager>(addr, reconnectTimeoutMs, *messageHandler, *reconnectManager);
     } catch (const std::exception& e)
     {
-        std::cerr << "ServerApp: failed to create ConnectionManagaer" << e.what() << std::endl;
+        std::cerr << "ServerApp: failed to create ConnectionManager" << e.what() << std::endl;
         stop();
         return 1;
     }
 
+    messageHandler->setConnectionManager(connectionManager.get());
     messageHandler->setLobbyManager(lobbyManager.get());
+    messageHandler->setReconnectManager(reconnectManager.get());
 
     // define broadcast function to be used for calling connection manager to send messages
     messageHandler->setBroadcastFunction([this](const rummikub::common::Message& msg, const std::vector<int>& broadcastList) {

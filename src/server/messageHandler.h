@@ -9,7 +9,9 @@
 
 #include "common/message.h"
 
+class ConnectionManager;
 class LobbyManager;
+class ReconnectManager;
 
 using rummikub::common::Message;
 
@@ -62,12 +64,27 @@ class MessageHandler {
         void setBroadcastFunction(BroadcasterFn fn);
 
         /**
+       * @brief Sets the ConnectionManager for the MessageHandler.
+       * @param cm Pointer to the ConnectionManager instance.
+       * This function stores the ConnectionManager
+       */
+        void setConnectionManager(ConnectionManager* cm) {connectionManager = cm;}
+
+        /**
         * @brief Sets the LobbyManager for the MessageHandler.
         * @param lm Pointer to the LobbyManager instance.
         * This function stores the LobbyManager and also sets the broadcaster function
         * in the LobbyManager if both exist.
         */
         void setLobbyManager(LobbyManager* lm);
+
+        /**
+       * @brief Sets the ReconnectManager for the MessageHandler.
+       * @param rm Pointer to the ReconnectManager instance.
+       * This function stores the ReconnectManager and also sets the broadcaster function
+       * in the ReconnectManager if both exist.
+       */
+        void setReconnectManager(ReconnectManager* rm);
 
         /**
         * @brief Notifies the MessageHandler of a player disconnection.
@@ -92,8 +109,14 @@ class MessageHandler {
         /// @brief Broadcaster function for sending messages
         BroadcasterFn broadcaster;
 
+        /// @brief Pointer to the ConnectionManager instance
+        ConnectionManager* connectionManager = nullptr;
+
         /// @brief Pointer to the LobbyManager instance 
         LobbyManager* lobbyManager = nullptr;
+
+        /// @brief Pointer to the ReconnectManager instance
+        ReconnectManager* reconnectManager = nullptr;
 
         /**
         * @brief Sends a message to specified clients.

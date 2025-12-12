@@ -1,7 +1,11 @@
 #include <iostream>
+#include <fstream>
+#include <nlohmann/json.hpp>
 #include "clientApp.h"
 #include "uiController.h"
 #include "networkClient.h"
+
+static constexpr int RECONNECT_WINDOW_SECONDS = 30;
 
 ClientApp::ClientApp(const std::filesystem::path& assetsPath) : assetsPath(assetsPath) {}
 
@@ -87,4 +91,20 @@ void ClientApp::setLocalAvatar(const std::string& avatar) {
 
 const std::string& ClientApp::getLocalAvatar() const {
     return localAvatar;
+}
+
+void ClientApp::setUsedServerAddress(const std::string& address) {
+    usedServerAddress = address;
+}
+
+const std::string& ClientApp::getUsedServerAddress() const {
+    return usedServerAddress;
+}
+
+void ClientApp::setUsedServerPort(const int& port) {
+    usedServerPort = port;
+}
+
+const int& ClientApp::getUsedServerPort() const {
+    return usedServerPort;
 }

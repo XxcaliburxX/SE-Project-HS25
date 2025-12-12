@@ -8,6 +8,8 @@
 #include <cmath>
 
 #include "connectionPanel.h"
+#include "client/clientApp.h"
+#include "client/networkClient.h"
 
 float twoPie = 6.28318530717958647692f;
 
@@ -55,8 +57,6 @@ void TitlePanel::tick(){
     creditsButton->tick();
     gameButton->tick();
     //std::cout << "Ticking TitlePanel." << std::endl;
-
-
 
     //filip
     unsigned long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(

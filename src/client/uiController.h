@@ -63,6 +63,8 @@ class UiController{
 
         ChatOverlay& getChatOverlay() {return chatOverlay;}
 
+        Panel* getCurrentPanel() const {return currentPanel;}
+
     private:
         // calls handleMessages() from message handler
         void processMessages() const;

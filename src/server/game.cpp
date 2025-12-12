@@ -148,6 +148,8 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionM
   this->playerOrders = playerOrders;
   this->connectionManager = connectionManager;
   this->currentPlayerId = -1;
+  this->paused = false;
+  this->pausedRemainingSeconds = 0;
   this->tilePool = buildTilePool(this->playerOrders.size());
   turnNumber = 0;
 
@@ -265,10 +267,28 @@ Message Game::create_gamestate_message() {
     });
   }
 
+  nlohmann::json players = nlohmann::json::array();
+  for (const auto& p : playerOrders) {
+
+    players.push_back({
+    {"playerId", p.getPlayerId()},
+    {"playerName", p.getPlayerName()},
+    {"isConnected", p.isConnected},
+    {"isAI", p.isAI},
+    {"avatar", p.getAvatar()}
+    });
+  }
+
   auto [rounds, timer, extreme] = lobby->getSettings();
 
-  std::time_t now = time(nullptr);
-  int timerRemaining = static_cast<int>(std::max<std::time_t>(0, timerEnds - now));
+  int timerRemaining;
+
+  if (paused) {
+    timerRemaining = pausedRemainingSeconds;
+  } else {
+    std::time_t now = time(nullptr);
+    timerRemaining = static_cast<int>(std::max<std::time_t>(0, timerEnds - now));
+  }
 
   nlohmann::json payload = {
   {"gameState", {
@@ -277,7 +297,8 @@ Message Game::create_gamestate_message() {
       {"timerEnds", timerRemaining},
       {"turnNumber", turnNumber},
       {"roundNumber", rounds},
-      {"rackCounts", rackCounts}
+      {"rackCounts", rackCounts},
+      {"players", players}
     }}
   };
 
@@ -309,6 +330,9 @@ void Game::drawTile(int playerId){
 
 /// @brief Advances the game to the next player's turn.
 void Game::advance_to_next_player(){
+  paused = false;
+  pausedRemainingSeconds = 0;
+
   turnNumber++;
   currentPlayerId = playerOrders[turnNumber % playerOrders.size()].getPlayerId();
 
@@ -407,6 +431,11 @@ static std::set<rummikub::common::Tile> tilesPlayedFromRack(const std::vector<ru
 /// @param playerId The ID of the player requesting to end their turn.
 void Game::endTurn(int playerId){
   std::cout << "Player " << playerId << " wants to end turn" << std::endl;
+
+  if (paused) {
+    std::cout << "Game is paused, ignoring ENDTURN" << std::endl;
+    return;
+  }
 
   if (playerId != currentPlayerId) {
     std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
@@ -568,6 +597,11 @@ void Game::endTurn(int playerId){
 /// @brief Resets the game state to a previous turn snapshot.
 /// @param playerId The ID of the player requesting the reset.
 void Game::resetTable(int playerId){
+  if (paused) {
+    std::cout << "Game is paused, ignoring TABLERESET" << std::endl;
+    return;
+  }
+
   if(playerId != currentPlayerId){
     std::cout << "Not this player's turn!.. ignoring for now" << std::endl;
     return;
@@ -584,6 +618,11 @@ void Game::resetTable(int playerId){
 /// @return True if the state changes were applied successfully, false otherwise.
 bool Game::applyClientState(int senderId, const std::vector<rummikub::common::TableSet>& newTable,
                             const std::vector<rummikub::common::Tile>& newRack, std::string& errorTxt) {
+  if (paused) {
+    errorTxt = "Game is paused due to a disconnect";
+    return false;
+  }
+
   if (senderId != currentPlayerId) {
     errorTxt = "Only the current player can modify the table.";
     return false;
@@ -646,6 +685,32 @@ bool Game::removePlayer(int playerId) {
   }
 
   return false;
+}
+
+void Game::pauseGame(int disconnectId, int timeoutSeconds) {
+  if (paused) return;
+
+  std::time_t now = time(nullptr);
+
+  int remainingTime = static_cast<int>(std::max<std::time_t>(0, timerEnds - now));
+  pausedRemainingSeconds = remainingTime;
+  paused = true;
+
+  std::cout << "Game paused due to disconnect of player " << disconnectId << " with " << remainingTime << " seconds remaining" << std::endl;
+
+  broadcastState_to_all_players();
+}
+
+void Game::resumeGame() {
+  if (!paused) return;
+
+  std::time_t now = time(nullptr);
+  timerEnds = now + pausedRemainingSeconds;
+  paused = false;
+
+  std::cout << "Game: resumed, timer set to " << pausedRemainingSeconds << " seconds" << std::endl;
+
+  broadcastState_to_all_players();
 }
 
 

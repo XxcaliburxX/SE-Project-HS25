@@ -511,20 +511,18 @@ void GamePanel::tick() {
     }
 
     // update timer
-    float timeSeconds;
+    float dt = timerClock.restart().asSeconds();
 
-    if (serverPausedGame) {
-        timerClock.restart();
-        timeSeconds = 0.f;
-    } else {
-        timeSeconds = timerClock.restart().asSeconds();
+    float turnDt = serverPausedGame ? 0.f : dt;
+
+    if (serverPausedGame && serverPauseCountdown > 0.f) {
+        serverPauseCountdown = std::max(0.f, serverPauseCountdown - dt);
     }
 
     if (timerRunning && timerRemaining > 0.f) {
-        timerRemaining = std::max(0.f, timerRemaining - timeSeconds);
+        timerRemaining = std::max(0.f, timerRemaining - turnDt);
         if (timerRemaining <= 0.f) {
             timerRunning = false;
-
             if (!sentTimerEnded && isPlayerTurn()) {
                 onTimerEnded();
                 sentTimerEnded = true;
@@ -543,7 +541,7 @@ void GamePanel::tick() {
 
     // update blink behaviour and end low timer
     if (lowTimerActive && isPlayerTurn()) {
-        blinkTimer += timeSeconds;
+        blinkTimer += turnDt;
 
         if (blinkTimer >= 0.5f) {
             blinkOn = !blinkOn;
@@ -567,7 +565,7 @@ void GamePanel::tick() {
 
     if (rackAnimationActive) {
         if (!serverPausedGame) {
-            rackAnimationElapsed += timeSeconds;
+            rackAnimationElapsed += dt;
         }
 
         for (const auto& rs : rackAnimationSlots) {
@@ -587,9 +585,9 @@ void GamePanel::tick() {
         }
     }
 
-    uiController.getChatOverlay().tick(1.f / 60.f);
+    uiController.getChatOverlay().tick(dt);
 
-    updateTileShines(1.f / 60.f);
+    updateTileShines(dt);
 }
 
 bool GamePanel::isPlayerTurn() {
@@ -1831,6 +1829,18 @@ void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(8.f);
     window.draw(txt);
+
+    sf::Text countdown(*font);
+    int remaining = static_cast<int>(std::ceil(serverPauseCountdown));
+    countdown.setString("Waiting for player to reconnect... " + std::to_string(remaining) + "s");
+    countdown.setCharacterSize(50);
+    sf::FloatRect cb = countdown.getLocalBounds();
+    countdown.setOrigin({cb.position.x + cb.size.x / 2.f, cb.position.y + cb.size.y / 2.f});
+    countdown.setPosition({960.f, 640.f});
+    countdown.setFillColor(sf::Color::Yellow);
+    countdown.setOutlineColor(sf::Color::Black);
+    countdown.setOutlineThickness(4.f);
+    window.draw(countdown);
 }
 
 void GamePanel::drawPauseMenu(sf::RenderWindow& window) {

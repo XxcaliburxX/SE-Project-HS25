@@ -28,6 +28,8 @@ void MessageHandler::setBroadcastFunction(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 
     if (lobbyManager && broadcaster) lobbyManager->setBroadcaster(broadcaster);
+
+    if (reconnectManager && broadcaster) reconnectManager->setBroadcaster(broadcaster);
 }
 
 /**
@@ -40,6 +42,18 @@ void MessageHandler::setLobbyManager(LobbyManager* lm) {
     lobbyManager = lm;
 
     if (broadcaster && lobbyManager) lobbyManager->setBroadcaster(broadcaster);
+}
+
+/**
+       * @brief Sets the ReconnectManager for the MessageHandler.
+       * @param rm Pointer to the ReconnectManager instance.
+       * This function stores the ReconnectManager and also sets the broadcaster function
+       * in the ReconnectManager if both exist.
+       */
+void MessageHandler::setReconnectManager(ReconnectManager* rm) {
+    reconnectManager = rm;
+
+    if (broadcaster && reconnectManager) reconnectManager->setBroadcaster(broadcaster);
 }
 
 /**
@@ -111,7 +125,9 @@ void MessageHandler::handleMessages() {
         int pid = localDisconnect.front();
         localDisconnect.pop();
 
-        if (lobbyManager) {
+        if (reconnectManager) {
+            reconnectManager->onPlayerDisconnected(pid);
+        } else if (lobbyManager) {
             lobbyManager->handlePlayerDisconnect(pid);
         }
     }
@@ -163,29 +179,93 @@ void MessageHandler::handleMessages() {
                     errorMsg.payload["text"] = "Server error: Lobby not found";
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
-                    PlayerServerInfo newPlayer(msg.sender, playerName, false, false, true, false);
-                    newPlayer.setAvatar(avatar);
-                    std::string errorTxt;
+                    bool handledReconnect = false;
 
-                    bool success = l->addPlayer(newPlayer, lobbyPassword, errorTxt);
-                    if (!success) {
-                        Message errorMsg;
-                        errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
-                        errorMsg.payload = nlohmann::json::object();
-                        errorMsg.payload["text"] = errorTxt;
-                        sendToClients(errorMsg, std::vector<int>{msg.sender});
-                    } else {
-                        std::cout << "MessageHandler: player " << msg.sender << " joined lobby " << lobbyId << std::endl;
+                    if (reconnectManager) {
+                        int previousPlayerId = l->findDisconnectedPlayer(playerName);
 
-                        Message infoMsg;
-                        infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
-                        infoMsg.payload = nlohmann::json::object();
-                        infoMsg.payload["playerId"] = msg.sender;
-                        infoMsg.payload["playerName"] = playerName;
-                        infoMsg.payload["lobbyId"] = lobbyId;
+                        if (previousPlayerId >= 0 && reconnectManager->canRejoinPlayer(previousPlayerId, lobbyId)) {
+                            if (!connectionManager) {
+                                sendServerMsgTo(msg.sender, "Server error: ConnectionManager not available");
+                            } else {
+                                bool reassigned = connectionManager->reassignPlayerId(msg.sender, previousPlayerId);
 
+                                if (!reassigned) {
+                                    sendServerMsgTo(msg.sender, "Internal error: could not rebind connection.");
+                                } else {
+                                    std::cout << "MessageHandler: player " << msg.sender << " reconnected as existing player " << previousPlayerId << " in lobby " << lobbyId << std::endl;
 
-                        sendToClients(infoMsg, std::vector<int>{msg.sender});
+                                    l->markPlayerConnected(previousPlayerId, true);
+                                    reconnectManager->clearPending(previousPlayerId);
+
+                                    {
+                                        Message infoMsg;
+                                        infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
+                                        infoMsg.payload = nlohmann::json::object();
+                                        infoMsg.payload["playerId"]   = previousPlayerId;
+                                        infoMsg.payload["playerName"] = playerName;
+                                        infoMsg.payload["lobbyId"]    = lobbyId;
+
+                                        sendToClients(infoMsg, std::vector<int>{previousPlayerId});
+                                    }
+
+                                    if (l->getState() == Lobby::State::RUNNING) {
+                                        Game* g = l->getGame();
+                                        if (!g) {
+                                            sendServerMsgTo(previousPlayerId, "Server error: Game not found");
+                                        } else {
+                                            l->updateGameState(previousPlayerId);
+                                            l->sendPrivateState(previousPlayerId);
+
+                                            if (!reconnectManager->hasPendingLobby(lobbyId)) {
+                                                g->resumeGame();
+
+                                                Message resumeMsg;
+                                                resumeMsg.type = rummikub::common::MessageType::BROADCASTRESUMEGAME;
+                                                resumeMsg.payload["lobbyId"] = lobbyId;
+                                                sendToClients(resumeMsg, l->getPlayerIdsExcept(-1));
+                                            }
+                                        }
+                                    } else {
+                                        if (!reconnectManager->hasPendingLobby(lobbyId)) {
+                                            l->setReconnectWindowOpen(false, 0);
+                                            l->broadcastPlayers();
+                                            l->broadcastSettings();
+
+                                            sendServerMsgTo(previousPlayerId, "Rejoined lobby successfully");
+                                        }
+                                    }
+                                }
+                            }
+
+                            handledReconnect = true;
+                        }
+                    }
+
+                    if (!handledReconnect) {
+                        PlayerServerInfo newPlayer(msg.sender, playerName, false, false, true, false);
+                        newPlayer.setAvatar(avatar);
+                        std::string errorTxt;
+
+                        bool success = l->addPlayer(newPlayer, lobbyPassword, errorTxt);
+                        if (!success) {
+                            Message errorMsg;
+                            errorMsg.type = rummikub::common::MessageType::SERVERMESSAGE;
+                            errorMsg.payload = nlohmann::json::object();
+                            errorMsg.payload["text"] = errorTxt;
+                            sendToClients(errorMsg, std::vector<int>{msg.sender});
+                        } else {
+                            std::cout << "MessageHandler: player " << msg.sender << " joined lobby " << lobbyId << std::endl;
+
+                            Message infoMsg;
+                            infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
+                            infoMsg.payload = nlohmann::json::object();
+                            infoMsg.payload["playerId"]   = msg.sender;
+                            infoMsg.payload["playerName"] = playerName;
+                            infoMsg.payload["lobbyId"]    = lobbyId;
+
+                            sendToClients(infoMsg, std::vector<int>{msg.sender});
+                        }
                     }
                 }
             }
@@ -647,7 +727,7 @@ void MessageHandler::handleMessages() {
                     std::string botname = "Bot_" + std::to_string(difficulty);
                     PlayerServerInfo botInfo(lobbyManager->serverApp->getConnectionManager()->get_new_playerid(), botname , false, true, false, true);
                     botInfo.setAvatar("avatar_bot.jpg");
-                    std::string s;    
+                    std::string s;
                     bool success = l->addPlayer(botInfo, l->getPassword(), s);
 
                     if (!success) {
@@ -667,5 +747,9 @@ void MessageHandler::handleMessages() {
         }
 
         localQ.pop();
+    }
+
+    if (reconnectManager) {
+        reconnectManager->tick();
     }
 }

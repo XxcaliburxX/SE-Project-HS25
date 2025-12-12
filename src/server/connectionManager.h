@@ -49,6 +49,8 @@ public:
     */
     int get_new_playerid();
 
+    bool reassignPlayerId(int oldId, int newId);
+
 private:
     ///@brief Next player ID to assign
     int nextPlayerId = 1;

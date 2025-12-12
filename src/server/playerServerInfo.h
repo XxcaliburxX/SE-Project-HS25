@@ -72,6 +72,8 @@ class PlayerServerInfo {
         /// @return The player's total score.
         int getTotalScore() const {return totalScore;}
 
+        void setConnected(bool connected) {isConnected = connected;}
+
         /// @brief Defines whether player is a host.
         bool isHost;
 
