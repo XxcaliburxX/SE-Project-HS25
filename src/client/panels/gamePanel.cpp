@@ -18,12 +18,31 @@
 #include "common/tile.h"
 #include <nlohmann/json.hpp>
 
+/**
+* @file gamePanel.cpp
+* @brief Implements the GamePanel class for the game UI
+* This source file contains the implementation of the GamePanel class,
+* which manages the main game interface, including tile rendering,
+* player interactions, and game state updates.
+*/
+
+
 static constexpr int POS_MULT = 100000; // pos encoding
 static constexpr float ROW_DIST = 8.f;  // vertical padding multiplier
 static constexpr int BASE_COLS = 16;    // base table columns
 static constexpr int BASE_ROWS = 6;     // base table rows
 static constexpr std::size_t MAX_AVATARS = 5;
 
+/**
+* @class GamePanel
+* @brief Manages the main game panel UI
+* This class handles rendering the game state, player interactions,
+* and updating the UI elements during gameplay.
+*/
+
+/// @brief Constructs a GamePanel object
+/// @param ui Reference to the UiController
+/// Includes initialization of buttons and layout parameters
 GamePanel::GamePanel(UiController& ui): Panel(ui) {
     returnButton = std::make_unique<Button>(150, 1000, 240, 100, sf::Vector2f(0, 0),
         "title_button.png", "ui-click.mp3", "Return", [&]() {
@@ -104,9 +123,11 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     avatars.clear();
 }
 
+/// @brief Destructor for GamePanel
 GamePanel::~GamePanel() = default;
 
-
+/// @brief Called when entering the GamePanel
+/// Initializes game state and UI elements, adds music playlist
 void GamePanel::on_enter() {
     std::cout << "Entering Game" << std::endl;
     uiController.soundManager.stopAllMusic();
@@ -164,9 +185,9 @@ void GamePanel::on_enter() {
     timerRunning = true;
     sentTimerEnded = false;
 
-    {//send message to server to get gamestate
+    {
         NetworkClient* nc = uiController.getNetworkClient();
-        if(nc){
+        if (nc && nc->isConnected()) {
             Message msg;
             msg.type = rummikub::common::MessageType::GETGAMESTATE;;
             msg.payload = nlohmann::json::object();
@@ -176,18 +197,23 @@ void GamePanel::on_enter() {
     }
 }
 
+/// @brief Called when exiting the GamePanel
 void GamePanel::on_exit() {
     std::cout << "Exiting GamePanel" << std::endl;
 }
 
+/// @brief Generates a unique key for a tile's rack position
 static int rackKey(int row, int col) {
     return (row << 16) ^ col;
 }
 
+/// @brief Linear interpolation between two float values
 static float lerp(float a, float b, float t) {return a + (b - a) * t;}
 
+/// @brief Clamps a float value between 0 and 1
 static float clamp01(float t) {return std::max(0.f, std::min(1.f, t));}
 
+/// @brief Plays the current game music track from the playlist
 void GamePanel::playCurrentGameMusic() {
     if (gameMusicPlaylist.empty()) return;
 
@@ -195,15 +221,13 @@ void GamePanel::playCurrentGameMusic() {
 
     uiController.soundManager.playMusic(gameMusicId, false);
 
-    if (uiController.soundManager.getGlobalMusicOn()) {
-        if (lowTimerActive) {
-            uiController.soundManager.setMusicVolume(gameMusicId, std::min(10.f, uiController.soundManager.settingsVolume));
-        } else {
-            uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
-        }
-    }
+    changeMusicVolumeTimer();
 }
 
+/**
+* @brief Sets the remaining time on the game timer
+* @param seconds The number of seconds remaining
+*/
 void GamePanel::setTimerRemaining(float seconds) {
     timerRemaining = std::max(0.f, seconds);
     timerClock.restart();
@@ -213,8 +237,32 @@ void GamePanel::setTimerRemaining(float seconds) {
     blinkOn = false;
     blinkTimer = 0.f;
     sentTimerEnded = false;
+
+    changeMusicVolumeTimer();
 }
 
+/**
+* @brief Changes the music volume based on timer state
+* Adjusts volume when low timer is active and it's the player's turn
+*/
+void GamePanel::changeMusicVolumeTimer() {
+    if (!uiController.soundManager.getGlobalMusicOn()) return;
+    if (gameMusicId < 0) return;
+
+    if (lowTimerActive && isPlayerTurn() && uiController.soundManager.settingsVolume >= 20.f) {
+        uiController.soundManager.setMusicVolume(gameMusicId, 20.f);
+    } else {
+        uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
+    }
+}
+
+/**
+* @brief Sets the list of avatars excluding the local player
+* @param newAvatars Vector of AvatarInfo for all players
+* @param localPlayerId The ID of the local player to exclude
+* This function updates the avatars displayed in the game panel,
+* excluding the local player's avatar.
+*/
 void GamePanel::setAvatars(const std::vector<AvatarInfo>& newAvatars, int localPlayerId) {
     avatars.clear();
     avatars.reserve(newAvatars.size());
@@ -226,6 +274,11 @@ void GamePanel::setAvatars(const std::vector<AvatarInfo>& newAvatars, int localP
     }
 }
 
+/**
+* @brief Updates the rack counts for each avatar
+* @param rackCounts Vector of pairs containing player ID and their rack count
+* This function updates the number of tiles in each player's rack displayed in the game panel.
+*/
 void GamePanel::updateAvatarRackCounts(const std::vector<std::pair<int, int>>& rackCounts) {
     for (const auto& rc : rackCounts) {
         int pid = rc.first;
@@ -240,6 +293,10 @@ void GamePanel::updateAvatarRackCounts(const std::vector<std::pair<int, int>>& r
     }
 }
 
+/**
+* @brief Updates the tile shine effects
+* @param dt Delta time since last update
+*/
 void GamePanel::updateTileShines(float dt) {
     shineFrameCounter++;
 
@@ -266,6 +323,10 @@ void GamePanel::updateTileShines(float dt) {
     }
 }
 
+/**
+* @brief Sets the player's rack tiles
+* @param tiles Vector of Tiles to set in the rack
+*/
 void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tiles) {
     const int n = static_cast<int>(tiles.size());
 
@@ -370,6 +431,10 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
     }
 }
 
+/**
+* @brief Computes the positions of tiles on the table
+* @return A map of tile IDs to their positions on the table
+*/
 std::unordered_map<std::string, TilePos> GamePanel::computeTilePos() {
     std::unordered_map<std::string, TilePos> result;
 
@@ -389,6 +454,12 @@ std::unordered_map<std::string, TilePos> GamePanel::computeTilePos() {
     return result;
 }
 
+/**
+* @brief Sets the table state with new sets of tiles
+* @param newTable Vector of TableSet representing the new table state
+* This function updates the table sets and computes tile positions,
+* triggering shockwave effects for newly added or moved tiles.
+*/
 void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& newTable) {
     const std::vector<rummikub::common::TableSet> oldTable = tableSets;
     const bool hadTiles = !oldTable.empty();
@@ -438,6 +509,10 @@ void GamePanel::setTableState(const std::vector<rummikub::common::TableSet>& new
     movingSprite.reset();
 }
 
+/**
+* @brief Triggers a flash effect on the table
+* @param valid True for a valid move (green flash), false for invalid (red flash
+*/
 void GamePanel::triggerTableFlash(bool valid) {
     TableFlash f;
 
@@ -461,7 +536,7 @@ void GamePanel::triggerTableFlash(bool valid) {
 }
 
 
-
+/// @brief Updates the game panel state each frame
 void GamePanel::tick() {
     if (pauseMenuOpen) {
         resumeButton->tick();
@@ -531,9 +606,7 @@ void GamePanel::tick() {
         blinkTimer = 0.f;
         blinkOn = true;
 
-        if (uiController.soundManager.settingsVolume >= 20.f && uiController.soundManager.getGlobalMusicOn()) {
-            uiController.soundManager.setMusicVolume(gameMusicId, 20.f);
-        }
+        changeMusicVolumeTimer();
     }
 
     // update blink behaviour and end low timer
@@ -554,9 +627,7 @@ void GamePanel::tick() {
             blinkOn = false;
             blinkTimer = 0.f;
 
-            if (uiController.soundManager.getGlobalMusicOn()) {
-                uiController.soundManager.setMusicVolume(gameMusicId, uiController.soundManager.settingsVolume);
-            }
+            changeMusicVolumeTimer();
         }
     }
 
@@ -589,10 +660,14 @@ void GamePanel::tick() {
     updateTileShines(1.f / 60.f);
 }
 
+/// @brief Checks if it's the local player's turn
+/// @return True if it's the local player's turn, false otherwise
 bool GamePanel::isPlayerTurn() {
     return uiController.getClientApp()->getLocalId() == currentPlayerIdTurn;
 }
 
+/// @brief Sets the server paused state
+/// @param paused True to pause the game, false to resume
 void GamePanel::setServerPausedGame(bool paused) {
     if (paused == serverPausedGame) return;
 
@@ -601,10 +676,12 @@ void GamePanel::setServerPausedGame(bool paused) {
     timerClock.restart();
 }
 
+/// @brief Switches pause menu visibility
 void GamePanel::togglePauseMenu() {
     pauseMenuOpen = !pauseMenuOpen;
 }
 
+/// @brief Handles the leave action from the pause menu
 void GamePanel::handlePauseMenuLeave() {
     NetworkClient* nc = uiController.getNetworkClient();
 
@@ -646,10 +723,17 @@ void GamePanel::handlePauseMenuLeave() {
     pauseMenuOpen = false;
 }
 
+/**
+* @brief Checks if a rack animation is active for a specific slot
+* @param row The row index of the rack slot
+* @param col The column index of the rack slot
+* @return True if the slot has an active animation, false otherwise
+*/
 bool GamePanel::rackAnimationHasSlot(int row, int col) const {
     return rackAnimationStartTime.find(rackKey(row, col)) != rackAnimationStartTime.end();
 }
 
+/// @brief Starts the rack animation for all occupied slots
 void GamePanel::startRackAnimation() {
     rackAnimationSlots.clear();
     rackAnimationStartTime.clear();
@@ -705,6 +789,12 @@ void GamePanel::startRackAnimation() {
     rackAnimationEndTime = (rackAnimationSlots.empty() ? 0.f : (t + rackAnimationDuration));
 }
 
+/**
+* @brief Starts the rack animation for specific slots
+* @param slots Vector of pairs representing the (row, col) of slots to animate
+* This function initializes the rack animation for the specified slots,
+* setting up the necessary timing and state for the animation effect.
+*/
 void GamePanel::startRackAnimationForSlots(const std::vector<std::pair<int, int>>& slots) {
     rackAnimationSlots.clear();
     rackAnimationStartTime.clear();
@@ -727,6 +817,13 @@ void GamePanel::startRackAnimationForSlots(const std::vector<std::pair<int, int>
     rackAnimationEndTime = rackAnimationSlots.empty() ? 0.f : rackAnimationDuration;
 }
 
+/**
+* @brief Computes the scale for a rack tile during animation
+* @param row The row index of the rack tile
+* @param col The column index of the rack tile
+* @param out Reference to a float to store the opacity scale
+* @return The scale multiplier for the tile during animation
+*/
 float GamePanel::rackAnimationScale(int row, int col, float& out) const {
     out = 1.f;
 
@@ -756,6 +853,7 @@ float GamePanel::rackAnimationScale(int row, int col, float& out) const {
 
 ////////////////////////////////////////////////////////////////////////////////
 
+/// @brief Handles the end turn action
 void GamePanel::onEndTurn() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
@@ -799,6 +897,7 @@ void GamePanel::onEndTurn() {
     }
 }
 
+/// @brief Handles the reset table action
 void GamePanel::onResetTable() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
@@ -841,6 +940,7 @@ void GamePanel::onResetTable() {
     }
 }
 
+/// @brief Handles the timer ended action
 void GamePanel::onTimerEnded() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
@@ -881,6 +981,7 @@ void GamePanel::onTimerEnded() {
     }
 }
 
+/// @brief Sends the current table state to the server
 void GamePanel::sendTableState() {
     if (!isPlayerTurn()) {
         return;
@@ -941,71 +1042,12 @@ void GamePanel::sendTableState() {
     }
 }
 
-/* build tile pool locally for now, might need to be shifted to
- * server and only keep mapping (id -> tile/texture) client side
- //from ian: copied this code to server/game.cpp.
- */
-std::vector<rummikub::common::Tile> GamePanel::buildTilePool() {
-    std::vector<rummikub::common::Tile> tilePool;
-    tilePool.reserve(106);
-
-    using TC = rummikub::common::TileColor;
-
-    auto addTwo = [&](TC color, int number) {
-        for (int i = 0; i < 2; i++) {
-            rummikub::common::Tile t;
-            std::ostringstream os;
-
-            char prefix = 'b';
-
-            switch (color) {
-            case TC::BLACK: prefix = 'b'; break;
-            case TC::BLUE: prefix = 'u'; break; // u for blue
-            case TC::RED: prefix = 'r'; break;
-            case TC::YELLOW: prefix = 'y'; break;
-            default: prefix = 'x'; break;
-            }
-
-            os << prefix << "_" << number << "_" << i;
-            t.id = os.str();
-            t.number = number;
-            t.color = color;
-            t.isRack = false;
-            t.isJoker = false;
-            t.value = number;
-            tilePool.push_back(std::move(t));
-        }
-    };
-
-    // fill pool with normal tiles
-    for (int i = 1; i <= 13; i++) {
-        addTwo(TC::BLACK, i);
-        addTwo(TC::BLUE, i);
-        addTwo(TC::RED, i);
-        addTwo(TC::YELLOW, i);
-    }
-
-    rummikub::common::Tile jokerBlack;
-    jokerBlack.id = "joker_black";
-    jokerBlack.number = 0;
-    jokerBlack.color = TC::BLACK;
-    jokerBlack.isRack = false;
-    jokerBlack.isJoker = true;
-    jokerBlack.value = 30;
-    tilePool.push_back(std::move(jokerBlack));
-
-    rummikub::common::Tile jokerRed;
-    jokerRed.id = "joker_red";
-    jokerRed.number = 0;
-    jokerRed.color = TC::RED;
-    jokerRed.isRack = false;
-    jokerRed.isJoker = true;
-    jokerRed.value = 30;
-    tilePool.push_back(std::move(jokerRed));
-
-    return tilePool;
-}
-
+/**
+* @brief Retrieves the texture for a given tile
+* @param ui Reference to the UiController
+* @param t The tile for which to get the texture
+* @return Pointer to the texture of the tile
+*/
 const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub::common::Tile& t) {
     if (t.isJoker) {
         if (t.id.find("joker_r") != std::string::npos) {
@@ -1037,35 +1079,7 @@ const sf::Texture* GamePanel::tileTexture(const UiController& ui, const rummikub
     return ui.imageManager.getTexture(ui.imageManager.getIdFromFilename(fileName));
 }
 
-void GamePanel::dealInitialTiles(std::vector<rummikub::common::Tile>& tilePool, int n) {
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::shuffle(tilePool.begin(), tilePool.end(), gen);
-
-    for (int r = 0; r < rackRows; r++) {
-        if (static_cast<int>(rackTiles[r].size()) < rackMinCols) {
-            rackTiles[r].resize(rackMinCols, std::nullopt);
-        }
-    }
-
-    int perRow = (n + rackRows - 1) / rackRows;
-    int tilesPlaced = 0;
-
-    for (int r = 0; r < rackRows && tilesPlaced < n; r++) {
-        for (int c = 0; c < perRow && tilesPlaced < n; c++) {
-            if (tilePool.empty()) break;
-
-            rummikub::common::Tile t = tilePool.back();
-            tilePool.pop_back();
-
-            t.isRack = true;
-
-            placeRackTile(r, c, t);
-            tilesPlaced++;
-        }
-    }
-}
-
+/// @brief Computes the dimensions of the game grid and tiles
 void GamePanel::computeDimensions() {
     slotWidth = gridSize.x / static_cast<float>(cols);
     slotHeight = gridSize.y / static_cast<float>(rows);
@@ -1106,6 +1120,7 @@ void GamePanel::computeDimensions() {
     computeRackPos();
 }
 
+/// @brief Computes the dimensions of the player's rack
 void GamePanel::computeRackDimensions() {
     int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
     int currCols = std::clamp(rackCols, 1, maxCols);
@@ -1164,7 +1179,7 @@ void GamePanel::computeRackDimensions() {
     rackSlotHeight = std::max(rackSlotHeight, minSlotSize);
 }
 
-
+/// @brief Computes the position of the player's rack
 void GamePanel::computeRackPos() {
     int maxCols = std::max(1, static_cast<int>(std::floor(gridSize.x / minSlotSize)));
 
@@ -1203,6 +1218,12 @@ void GamePanel::computeRackPos() {
 }
 
 // draw helpers
+/**
+* @brief Gets the grid slot indices for a given position
+* @param p The position to check
+* @return A Vector2i containing the (row, col) indices of the slot
+* This helper function calculates which slot in the game grid corresponds to the given position.
+*/
 sf::Vector2i GamePanel::getSlot(const sf::Vector2f& p) const {
     sf::Vector2f localPos = p - gridPos;
 
@@ -1212,10 +1233,23 @@ sf::Vector2i GamePanel::getSlot(const sf::Vector2f& p) const {
     return {row, col};
 }
 
+/**
+* @brief Gets the bounds of a specific grid slot
+* @param row The row index of the slot
+* @param col The column index of the slot
+* @return A FloatRect representing the bounds of the slot
+* This helper function calculates the bounding rectangle of a specific slot in the game grid.
+*/
 sf::FloatRect GamePanel::slotBounds(int row, int col) const {
     return {{gridPos.x + static_cast<float>(col) * slotWidth, gridPos.y + static_cast<float>(row) * slotHeight}, {slotWidth, slotHeight}};
 }
 
+/**
+* @brief Gets the rack slot indices for a given position
+* @param p The position to check
+* @return A Vector2i containing the (row, col) indices of the rack slot
+* This helper function calculates which slot in the player's rack corresponds to the given position.
+*/
 sf::Vector2i GamePanel::getRackSlot(const sf::Vector2f& p) const {
     sf::Vector2f localPos = p - rackPos;
 
@@ -1225,10 +1259,24 @@ sf::Vector2i GamePanel::getRackSlot(const sf::Vector2f& p) const {
     return {row, col};
 }
 
+/**
+* @brief Gets the bounds of a specific rack slot
+* @param row The row index of the rack slot
+* @param col The column index of the rack slot
+* @return A FloatRect representing the bounds of the rack slot
+* This helper function calculates the bounding rectangle of a specific slot in the player's rack.
+*/
 sf::FloatRect GamePanel::rackSlotBounds(int row, int col) const {
     return {{rackPos.x + static_cast<float>(col) * rackSlotWidth, rackPos.y + static_cast<float>(row) * rackSlotHeight}, {rackSlotWidth, rackSlotHeight}};
 }
 
+/**
+* @brief Adjusts the tile scale for a given texture
+* @param texture Pointer to the texture of the tile
+* @return The adjusted scale multiplier for the tile
+* This function computes the appropriate scale for a tile texture to fit within the grid slot,
+* taking into account padding and slot dimensions.
+*/
 float GamePanel::adjustTileScale(const sf::Texture* texture) const {
     if (!texture) return tileScale;
 
@@ -1249,6 +1297,13 @@ float GamePanel::adjustTileScale(const sf::Texture* texture) const {
     return std::min(newX, newY);
 }
 
+/**
+* @brief Adjusts the tile scale for a given texture in the rack
+* @param texture Pointer to the texture of the tile
+* @return The adjusted scale multiplier for the tile in the rack
+* This function computes the appropriate scale for a tile texture to fit within the rack slot,
+* taking into account padding and slot dimensions.
+*/
 float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
     if (!texture) return rackTileScale;
 
@@ -1274,6 +1329,12 @@ float GamePanel::adjustRackTileScale(const sf::Texture* texture) const {
 
 ////////////////////////////////////////////////////////////////////////////////////////////
 
+/**
+* @brief Draws the background of the game panel
+* @param window Reference to the RenderWindow where the background will be drawn
+* This function renders the background elements of the game panel, including the gradient
+* tiles and the wooden table mat and rack mat.
+*/
 void GamePanel::drawBackground(sf::RenderWindow& window) {
     if (const sf::Texture* texture = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename("gradientTiles.png"))) {
         sf::Sprite sprite(*texture);
@@ -1328,6 +1389,12 @@ void GamePanel::drawBackground(sf::RenderWindow& window) {
 }
 
 // draw table background and slots
+/**
+* @brief Draws the game grid and its slots
+* @param window Reference to the RenderWindow where the grid will be drawn
+* This function renders the grid slots of the game panel, providing a visual structure
+* for placing tiles during gameplay.
+*/
 void GamePanel::drawGrid(sf::RenderWindow& window) {
     sf::Vector2f renderGridSize(static_cast<float>(cols) * slotWidth, static_cast<float>(rows) * slotHeight);
 
@@ -1359,6 +1426,12 @@ void GamePanel::drawGrid(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Draws shockwave effects on the game grid
+* @param window Reference to the RenderWindow where the shockwaves will be drawn
+* This function renders shockwave effects that emanate from specific grid slots,
+* creating a dynamic visual effect during gameplay.
+*/
 void GamePanel::drawShockwave(sf::RenderWindow& window) {
     if (shockwaves.empty()) return;
 
@@ -1422,6 +1495,12 @@ void GamePanel::drawShockwave(sf::RenderWindow& window) {
 
 
 // draw table tiles
+/**
+* @brief Draws the tiles on the game table
+* @param window Reference to the RenderWindow where the tiles will be drawn
+* This function renders the tiles that are currently placed on the game table, 
+* positioning them according to their assigned slots.
+*/
 void GamePanel::drawTable(sf::RenderWindow& window) {
     for (const auto &ts : tableSets) {
         // encode position
@@ -1452,6 +1531,11 @@ void GamePanel::drawTable(sf::RenderWindow& window) {
 }
 
 // draw rack background, slots and tiles
+/**
+* @brief Draws the player's rack and its tiles
+* @param window Reference to the RenderWindow where the rack will be drawn
+* This function renders the player's rack, including the slots and any tiles currently held by the player
+*/
 void GamePanel::drawRack(sf::RenderWindow& window) {
     int currCols = std::max(1, rackCols);
 
@@ -1522,7 +1606,12 @@ void GamePanel::drawRack(sf::RenderWindow& window) {
     }
 }
 
-
+/**
+* @brief Draws highlight effects for the moving tile
+* @param window Reference to the RenderWindow where the highlights will be drawn
+* This function renders highlight effects on the game grid and player's rack
+* to indicate potential placement slots for a tile that is currently being moved.
+*/
 void GamePanel::drawHighlight(sf::RenderWindow& window) {
     if (moving && movingSprite.has_value()) {
         sf::FloatRect spriteGb = movingSprite->getGlobalBounds();
@@ -1600,6 +1689,12 @@ void GamePanel::drawHighlight(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Draws the turn indicator
+* @param window Reference to the RenderWindow where the turn indicator will be drawn
+* This function renders the turn indicator on the game panel, displaying the current turn number
+* and highlighting whether it is the player's turn.
+*/
 void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
     auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
         sf::Vector2f position = rec.position;
@@ -1669,6 +1764,12 @@ void GamePanel::drawTurnIndicator(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+/**
+* @brief Draws the timer indicator
+* @param window Reference to the RenderWindow where the timer indicator will be drawn
+* This function renders the timer indicator on the game panel, displaying the remaining time
+* for the player's turn and highlighting when the timer is low.
+*/
 void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
     auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
         sf::Vector2f position = rec.position;
@@ -1746,6 +1847,12 @@ void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+/**
+* @brief Draws the player avatars
+* @param window Reference to the RenderWindow where the avatars will be drawn
+* This function renders the player avatars on the game panel, displaying their usernames
+* and highlighting the avatar of the player whose turn it currently is.
+*/
 void GamePanel::drawAvatars(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
@@ -1901,6 +2008,12 @@ void GamePanel::drawAvatars(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Draws the server paused game overlay
+* @param window Reference to the RenderWindow where the overlay will be drawn
+* This function renders an overlay indicating that the game has been paused by the server,
+* dimming the screen and displaying a message.
+*/
 void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
     sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
     darken.setFillColor(sf::Color(0, 0, 0, 150));
@@ -1923,6 +2036,12 @@ void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+/**
+* @brief Draws the pause menu overlay
+* @param window Reference to the RenderWindow where the pause menu will be drawn
+* This function renders an overlay indicating that the game is paused,
+* dimming the screen and displaying pause menu options.
+*/
 void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
     sf::RectangleShape darken(sf::Vector2f(1920.f, 1080.f));
     darken.setFillColor(sf::Color(0, 0, 0, 150));
@@ -1948,6 +2067,10 @@ void GamePanel::drawPauseMenu(sf::RenderWindow& window) {
     leaveButton->draw(window);
 }
 
+/**
+* @brief Draws the table flash effect
+* @param window Reference to the RenderWindow where the table flash will be drawn
+*/
 void GamePanel::drawTableFlash(sf::RenderWindow& window) {
     if (!validationTableFlash.has_value()) return;
 
@@ -1983,6 +2106,12 @@ void GamePanel::drawTableFlash(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Draws the shine effect on a tile
+* @param window Reference to the RenderWindow where the tile shine will be drawn
+* @param tileSprite The sprite of the tile to apply the shine effect to
+* @param tileId The unique identifier of the tile
+*/
 void GamePanel::drawTileShine(sf::RenderWindow& window, const sf::Sprite& tileSprite, const std::string& tileId) {
     if (tileId.empty()) return;
 
@@ -2048,6 +2177,13 @@ void GamePanel::drawTileShine(sf::RenderWindow& window, const sf::Sprite& tileSp
 
 
 // MAIN DRAW FUNCTION
+/**
+* @brief Draws the entire game panel
+* @param window Reference to the RenderWindow where the game panel will be drawn
+* This function orchestrates the drawing of all components of the game panel,
+* including the background, buttons, grid, table, rack, indicators, avatars,
+* chat overlay, moving tile, and any active overlays such as pause menus or server pause notifications
+*/
 void GamePanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -2078,7 +2214,7 @@ void GamePanel::draw(sf::RenderWindow& window) {
 
     drawAvatars(window);
 
-    uiController.getChatOverlay().draw(window);
+    uiController.getChatOverlay().draw(window, 250, 895);
 
     // draw moving tile
     if (moving && movingSprite.has_value()) {
@@ -2095,6 +2231,11 @@ void GamePanel::draw(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Builds the row tile sets for a specific row
+* @param row The row index for which to build the tile sets
+* @return A vector of RowTs structures representing the tile sets in the specified row
+*/
 std::vector<GamePanel::RowTs> GamePanel::buildRowTs(int row) const {
     std::vector<RowTs> rowSets;
     rowSets.reserve(tableSets.size());
@@ -2119,6 +2260,11 @@ std::vector<GamePanel::RowTs> GamePanel::buildRowTs(int row) const {
     return rowSets;
 }
 
+/**
+* @brief Rebuilds the table sets for a specific row
+* @param row The row index for which to rebuild the table sets
+* @param rowSets A vector of RowTs structures representing the new tile sets for the specified row
+*/
 void GamePanel::rebuildTable(int row, const std::vector<RowTs>& rowSets) {
     std::vector<rummikub::common::TableSet> restTable;
     restTable.reserve(tableSets.size());
@@ -2141,12 +2287,22 @@ void GamePanel::rebuildTable(int row, const std::vector<RowTs>& rowSets) {
     tableSets.swap(restTable);
 }
 
+/**
+* @brief Sorts the table sets based on their position
+* @param sets A vector of TableSet structures to be sorted
+*/
 static void sortTableSets(std::vector<rummikub::common::TableSet> &sets) {
     std::sort(sets.begin(), sets.end(), [](const rummikub::common::TableSet &a, const rummikub::common::TableSet &b) {
         return a.position < b.position;
     });
 }
 
+/**
+* @brief Finds the tile set that contains a specific column
+* @param rowSets A vector of RowTs structures representing the tile sets in a row
+* @param col The column index to search for
+* @return The index of the tile set containing the column, or -1 if not found
+*/
 int GamePanel::findTileSet(const std::vector<RowTs>& rowSets, int col) const {
     for (size_t i = 0; i < rowSets.size(); i++) {
         int s = rowSets[i].startCol;
@@ -2158,6 +2314,12 @@ int GamePanel::findTileSet(const std::vector<RowTs>& rowSets, int col) const {
     return -1;
 }
 
+/**
+* @brief Finds the left neighboring tile set for a specific column
+* @param rowSets A vector of RowTs structures representing the tile sets in a row
+* @param col The column index to search for the left neighbor
+* @return The index of the left neighboring tile set, or -1 if not found
+*/
 int GamePanel::findLeftSet(const std::vector<RowTs>& rowSets, int col) const {
     for (int i = static_cast<int>(rowSets.size()) - 1; i >= 0; i--) {
         int s = rowSets[i].startCol;
@@ -2170,6 +2332,12 @@ int GamePanel::findLeftSet(const std::vector<RowTs>& rowSets, int col) const {
     return -1;
 }
 
+/**
+* @brief Finds the right neighboring tile set for a specific column
+* @param rowSets A vector of RowTs structures representing the tile sets in a row
+* @param col The column index to search for the right neighbor
+* @return The index of the right neighboring tile set, or -1 if not found
+*/
 int GamePanel::findRightSet(const std::vector<RowTs>& rowSets, int col) const {
     for (int i = 0; i < rowSets.size(); i++) {
         int s = rowSets[i].startCol;
@@ -2181,6 +2349,10 @@ int GamePanel::findRightSet(const std::vector<RowTs>& rowSets, int col) const {
     return -1;
 }
 
+/**
+* @brief Adjusts the starting columns of tile sets to ensure proper spacing
+* @param rowSets A vector of RowTs structures representing the tile sets in a row
+*/
 void GamePanel::adjustRowTs(std::vector<RowTs>& rowSets) const {
     std::sort(rowSets.begin(), rowSets.end(), [](const RowTs &a, const RowTs &b){
         return a.startCol < b.startCol;
@@ -2200,6 +2372,11 @@ void GamePanel::adjustRowTs(std::vector<RowTs>& rowSets) const {
     }
 }
 
+/**
+* @brief Gets the maximum column index occupied by tile sets in a row
+* @param rowSets A vector of RowTs structures representing the tile sets in a row
+* @return The maximum column index occupied by the tile sets, or -1 if none
+*/
 int GamePanel::getRowMaxCol(const std::vector<RowTs>& rowSets) const {
     int maxCol = -1;
 
@@ -2212,7 +2389,11 @@ int GamePanel::getRowMaxCol(const std::vector<RowTs>& rowSets) const {
     return maxCol;
 }
 
-
+/**
+* @brief Removes a tile from a table set and adjusts the table sets accordingly
+* @param setIdx The index of the table set from which to remove the tile
+* @param indexInTs The index of the tile within the table set to be removed
+*/
 void GamePanel::removeTile(int setIdx, int indexInTs) {
     if (setIdx < 0 || setIdx >= static_cast<int>(tableSets.size())) return;
     if (indexInTs < 0 || indexInTs >= static_cast<int>(tableSets[setIdx].tiles.size())) return;
@@ -2252,6 +2433,13 @@ void GamePanel::removeTile(int setIdx, int indexInTs) {
     sortTableSets(tableSets);
 }
 
+/**
+* @brief Places a tile on the game panel at a specified row and column
+* @param row The row index where the tile should be placed
+* @param col The column index where the tile should be placed
+* @param tile The tile to be placed
+* @return True if the tile was successfully placed, false otherwise
+*/
 bool GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) {
     if (row < 0 || row >= rows) return false;
     if (col < 0) col = 0;
@@ -2450,6 +2638,11 @@ bool GamePanel::placeTile(int row, int col, const rummikub::common::Tile& tile) 
     return true;
 }
 
+/**
+* @brief Removes a tile from the player's rack at a specified row and column
+* @param row The row index from which to remove the tile
+* @param col The column index from which to remove the tile
+*/
 void GamePanel::removeRackTile(int row, int col) {
     if (row < 0 || row >= rackRows) return;
     if (col < 0 || col >= static_cast<int>(rackTiles[row].size())) return;
@@ -2460,6 +2653,12 @@ void GamePanel::removeRackTile(int row, int col) {
     computeRackPos();
 }
 
+/**
+* @brief Places a tile on the player's rack at a specified row and column
+* @param row The row index where the tile should be placed
+* @param col The column index where the tile should be placed
+* @param tile The tile to be placed
+*/
 void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& tile) {
     if (row < 0 || row >= rackRows) return;
     if (col < 0) col = 0;
@@ -2561,7 +2760,11 @@ void GamePanel::placeRackTile(int row, int col, const rummikub::common::Tile& ti
     sendTableState();
 }
 
-
+/**
+* @brief Adjusts the number of rows based on the current number of columns
+* @param currCols The current number of columns
+* @return The adjusted number of rows
+*/
 static int adjustRowsBasedOnCols(int currCols) {
     int res = BASE_ROWS;
 
@@ -2572,7 +2775,10 @@ static int adjustRowsBasedOnCols(int currCols) {
     return res;
 }
 
-
+/**
+* @brief Ensures there is enough space in the grid for a specific column
+* @param col The column index that needs to be accommodated
+*/
 void GamePanel::ensureSpace(int col) {
     if (col < 0) return;
 
@@ -2612,6 +2818,7 @@ void GamePanel::ensureSpace(int col) {
     }
 }
 
+/// @brief Shrinks the grid space if there is excess unused space
 void GamePanel::shrinkSpace() {
     int maxUsedCol = -1;
     int maxUsedRow = -1;
@@ -2649,7 +2856,11 @@ void GamePanel::shrinkSpace() {
     }
 }
 
-
+/**
+* @brief Determines the ordering of tile colors for sorting
+* @param c The tile color to evaluate
+* @return An integer representing the order of the color
+*/
 static int colorOrdering(rummikub::common::TileColor c) {
     using TC = rummikub::common::TileColor;
 
@@ -2662,6 +2873,7 @@ static int colorOrdering(rummikub::common::TileColor c) {
     }
 }
 
+/// @brief Sorts the player's rack tiles by number
 void GamePanel::sortRackByNumber() {
     std::vector<rummikub::common::Tile> tiles;
 
@@ -2735,7 +2947,7 @@ void GamePanel::sortRackByNumber() {
     computeRackPos();
 }
 
-
+/// @brief Sorts the player's rack tiles by color
 void GamePanel::sortRackByColor() {
     std::vector<rummikub::common::Tile> tiles;
 
@@ -2809,6 +3021,11 @@ void GamePanel::sortRackByColor() {
     computeRackPos();
 }
 
+/**
+* @brief Converts a tile color to a corresponding shockwave color
+* @param c The tile color to convert
+* @return The corresponding shockwave color as an sf::Color
+*/
 static sf::Color tileToShockwaveColor(rummikub::common::TileColor &c) {
     using TC = rummikub::common::TileColor;
 
@@ -2821,6 +3038,12 @@ static sf::Color tileToShockwaveColor(rummikub::common::TileColor &c) {
     }
 }
 
+/**
+* @brief Creates a shockwave effect at a specified row and column with a given tile color
+* @param row The row index where the shockwave originates
+* @param col The column index where the shockwave originates
+* @param tileColor The color of the tile that triggered the shockwave
+*/
 void GamePanel::createShockwave(int row, int col, rummikub::common::TileColor tileColor) {
     Shockwave sw;
     sw.originRow = row;
@@ -2839,7 +3062,11 @@ void GamePanel::createShockwave(int row, int col, rummikub::common::TileColor ti
     shockwaves.push_back(sw);
 }
 
-
+/**
+* @brief Handles input events for the game panel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void GamePanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::KeyPressed>()) {
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
