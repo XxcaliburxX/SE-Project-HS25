@@ -5,8 +5,27 @@
 
 // for meme testing purposes, this file was partially ai generated XD
 
+/**
+* @file videoPanel.cpp
+* @brief Implementation of the VideoPanel class
+*/
+
+
 namespace fs = std::filesystem;
 
+/**
+* @class VideoPanel
+* @brief Represents the video playback panel in the UI
+*/
+
+/**
+* @brief Constructs a VideoPanel object
+* @param ui Reference to the UI controller
+* @param framesFolder Path to the folder containing video frames
+* @param audioPath Path to the audio file to play alongside the video
+* @param fps Frames per second for video playback
+* @param preloadFrames Boolean indicating whether to preload all frames into memory
+*/
 VideoPanel::VideoPanel(UiController& ui, const std::string& framesFolder, const std::string& audioPath,
                         float fps, bool preloadFrames)
                         : Panel(ui), ui(ui), framesFolder(framesFolder), audioPath(audioPath),
@@ -14,8 +33,10 @@ VideoPanel::VideoPanel(UiController& ui, const std::string& framesFolder, const 
     frameDuration = (fps > 0.f) ? (1.f / fps) : (1.f / 30.f);
 }
 
+/// @brief Destructs the VideoPanel object
 VideoPanel::~VideoPanel() = default;
 
+/// @brief Called when entering the video panel
 void VideoPanel::on_enter() {
     std::cout << "Entering VideoPanel." << std::endl;
 
@@ -73,11 +94,13 @@ void VideoPanel::on_enter() {
     playing = true;
 }
 
+/// @brief Called when exiting the video panel
 void VideoPanel::on_exit() {
     std::cout << "Exiting VideoPanel." << std::endl;
     music.stop();
 }
 
+/// @brief Updates the video panel state
 void VideoPanel::tick() {
     if (!playing || !sprite) return;
     if (frameFiles.empty()) return;
@@ -111,6 +134,10 @@ void VideoPanel::tick() {
     }
 }
 
+/**
+* @brief Draws the video panel on the given render window
+* @param window The SFML render window
+*/
 void VideoPanel::draw(sf::RenderWindow& window) {
     window.clear(sf::Color::Black);
 
@@ -119,6 +146,11 @@ void VideoPanel::draw(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Handles input events for the video panel
+* @param event The SFML event to handle
+* @param window The SFML render window
+*/
 void VideoPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) {
     if (event.is<sf::Event::KeyPressed>() || event.is<sf::Event::MouseButtonPressed>()) {
         if (ui.areAssetsLoaded()) {
@@ -128,6 +160,10 @@ void VideoPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     }
 }
 
+/**
+* @brief Loads the list of frame files from the frames folder
+* @return True if the frame list was loaded successfully, false otherwise
+*/
 bool VideoPanel::loadFrameList() {
     frameFiles.clear();
 
@@ -159,6 +195,10 @@ bool VideoPanel::loadFrameList() {
     return true;
 }
 
+/**
+* @brief Preloads all frame textures into memory
+* @return True if all textures were preloaded successfully, false otherwise
+*/
 bool VideoPanel::preloadTextures() {
     textures.clear();
     textures.reserve(frameFiles.size());
@@ -182,6 +222,11 @@ bool VideoPanel::preloadTextures() {
     return true;
 }
 
+/**
+* @brief Loads a single frame into the streaming texture
+* @param idx The index of the frame to load
+* @return True if the frame was loaded successfully, false otherwise
+*/
 bool VideoPanel::loadFrameIntoTexture(std::size_t idx) {
     if (idx >= frameFiles.size()) return false;
 
