@@ -114,33 +114,21 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
     if (!lobby) return;
 
     if (p.inGame) {
-        Game* g = lobby->getGame();
-        bool shouldEndGame = false;
+        lobby->playerExit(p.playerId, "disconnected and did not reconnect");
 
-        if (g) {
-            shouldEndGame = g->removePlayer(p.playerId);
-        }
-
-        lobby->markPlayerConnected(p.playerId, false);
-
-        if (shouldEndGame) {
-            lobby->broadcastServerMessage("Game ended: not enough players after disconnect timeout", -1);
-            lobby->setState(Lobby::State::FINISHED);
-        } else {
-            lobby->broadcastServerMessage("Player " + std::to_string(p.playerId) + " did not reconnect", -1);
-
-
-            if (g && !g->isPaused()) {
-                g->broadcastState_to_all_players();
-            }
+        if (Game* g = lobby->getGame()) {
+            g->resumeGame();
         }
 
         if (broadcaster) {
             Message msg;
             msg.type = rummikub::common::MessageType::BROADCASTRESUMEGAME;
+            msg.payload = nlohmann::json::object();
             msg.payload["lobbyId"] = lobby->getId();
             broadcaster(msg, lobby->getPlayerIdsExcept(-1));
         }
+
+        lobby->broadcastPlayers();
     } else {
         lobby->playerExit(p.playerId, "disconnected and did not reconnect");
 

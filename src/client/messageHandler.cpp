@@ -157,6 +157,45 @@ void MessageHandler::handleMessages() {
             clientApp->setLocalLobbyName(lobbyName);
             clientApp->setLocalLobbyId(lobbyId);
 
+            if (msg.payload.contains("players") && msg.payload["players"].is_array()) {
+                std::vector<rummikub::common::PlayerInfo> players;
+                int hostId = -1;
+
+                for (const auto& playerJson : msg.payload["players"]) {
+                    rummikub::common::PlayerInfo p;
+                    p.id          = playerJson.value("playerId", -1);
+                    p.name        = playerJson.value("playerName", "Unknown");
+                    p.isHost      = playerJson.value("isHost", false);
+                    p.isReady     = playerJson.value("isReady", false);
+                    p.isConnected = playerJson.value("isConnected", true);
+                    p.isAI        = playerJson.value("isAI", false);
+                    p.avatar      = playerJson.value("avatar", std::string(""));
+
+                    if (p.isHost) hostId = p.id;
+                    players.push_back(p);
+                }
+
+                if (auto* lobbyPanel = dynamic_cast<LobbyPanel*>(clientApp->getUiController()->getPanel("lobby"))) {
+                    lobbyPanel->onPlayerListUpdate(players, hostId);
+                }
+
+                if (auto* gamePanel = dynamic_cast<GamePanel*>(clientApp->getUiController()->getPanel("game"))) {
+                    std::vector<GamePanel::AvatarInfo> avatars;
+                    int localId = clientApp->getLocalId();
+
+                    for (const auto& p : players) {
+                        GamePanel::AvatarInfo a;
+                        a.id = p.id;
+                        a.username = p.name;
+                        a.rackCount = 0;
+                        a.avatarTexture = p.avatar;
+                        avatars.push_back(a);
+                    }
+
+                    gamePanel->setAvatars(avatars, localId);
+                }
+            }
+
             if (msg.payload.contains("settings") && msg.payload["settings"].is_object()) {
                 const auto& s = msg.payload["settings"];
                 int rounds      = s.value("settingsRound", 3);
@@ -332,7 +371,7 @@ void MessageHandler::handleMessages() {
                 }
 
                 auto* ui = clientApp->getUiController();
-                if (!ui->inGame) {
+                if (!ui->inGame && !ui->inLobby) {
                     ui->switchToPanel("lobby");
                 }
 
@@ -394,13 +433,21 @@ void MessageHandler::handleMessages() {
                 std::cerr << "MessageHandler: game panel not found" << std::endl;
             }
 
-            clientApp->getUiController()->switchToPanel("game");
+            auto* ui = clientApp->getUiController();
+
+            if (!ui->inGame) {
+                clientApp->getUiController()->switchToPanel("game");
+            }
         }
 
         else if(msg.type == rummikub::common::MessageType::BROADCASTGAMESTATE) {
             std::cout << "MessageHandler: received BROADCASTGAMESTATE from " << msg.sender << std::endl;
 
-            clientApp->getUiController()->switchToPanel("game");
+            auto* ui = clientApp->getUiController();
+
+            if (!ui->inGame) {
+                clientApp->getUiController()->switchToPanel("game");
+            }
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -425,6 +472,22 @@ void MessageHandler::handleMessages() {
                         if (gs.contains("timerEnds")) {
                             float remaining = static_cast<float>(gs["timerEnds"].get<int>());
                             gamePanel->setTimerRemaining(remaining);
+                        }
+
+                        if (gs.contains("players") && gs["players"].is_array()) {
+                            std::vector<GamePanel::AvatarInfo> avatars;
+                            int localId = clientApp->getLocalId();
+
+                            for (const auto& pj : gs["players"]) {
+                                GamePanel::AvatarInfo a;
+                                a.id = pj.value("playerId", -1);
+                                a.username = pj.value("playerName", std::string("Player"));
+                                a.avatarTexture = pj.value("avatar", std::string(""));
+                                a.rackCount = 0;
+                                avatars.push_back(a);
+                            }
+
+                            gamePanel->setAvatars(avatars, localId);
                         }
 
                         if (gs.contains("rackCounts") && gs["rackCounts"].is_array()) {
@@ -460,7 +523,11 @@ void MessageHandler::handleMessages() {
         else if(msg.type == rummikub::common::MessageType::BROADCASTPRIVATESTATE) {
             std::cout << "MessageHandler: received BROADCASTPRIVATESTATE from " << msg.sender << std::endl;
 
-            clientApp->getUiController()->switchToPanel("game");
+            auto* ui = clientApp->getUiController();
+
+            if (!ui->inGame) {
+                clientApp->getUiController()->switchToPanel("game");
+            }
 
             Panel* panel = clientApp->getUiController()->getPanel("game");
 
@@ -582,8 +649,6 @@ void MessageHandler::handleMessages() {
             std::cout << "MessageHandler: received SERVERDISCONNECTED from " << msg.sender << std::endl;
 
             auto* ui = clientApp->getUiController();
-
-            bool wasInGame = ui->inGame;
 
             ui->setNotificationColor(sf::Color::Red);
             ui->displayNotification("Connection to server lost");

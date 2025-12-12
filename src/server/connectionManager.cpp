@@ -96,7 +96,6 @@ void ConnectionManager::check_new_connections(){
     }
 }
 
-//TODO : and prints them to the console for now.
 
 /**
 * @brief Checks for incoming messages from a client.

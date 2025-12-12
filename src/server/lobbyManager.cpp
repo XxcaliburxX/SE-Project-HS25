@@ -59,19 +59,15 @@ void LobbyManager::setBroadcaster(BroadcasterFn fn) {
 * @return Reference to the lobby object
 */
 Lobby* LobbyManager::getLobbyOfPlayer(int playerId) {
-    Lobby* res;
+    Lobby* res = nullptr;
 
-    {
-        std::lock_guard<std::mutex> lock(mutex);
-
-        for (auto& l : lobbies) {
-            if (l.second->hasPlayer(playerId)) {
-                res = l.second.get();
-                break;
-            }
+    std::lock_guard<std::mutex> lock(mutex);
+    for (auto& [id, l] : lobbies) {
+        if (l && l->hasPlayer(playerId)) {
+            res = l.get();
+            break;
         }
     }
-
     return res;
 }
 
@@ -144,20 +140,25 @@ std::string LobbyManager::createLobby(int hostPlayerId, const std::string& hostP
 * This method closes the specified lobby and kicks all players from it.
 */
 void LobbyManager::closeLobby(const std::string& lobbyId) {
-    std::lock_guard<std::mutex> lock(mutex);
+    std::unique_ptr<Lobby> lobby;
 
-    auto it = lobbies.find(lobbyId);
+    {
+        std::lock_guard<std::mutex> lock(mutex);
+        auto it = lobbies.find(lobbyId);
+        if (it == lobbies.end()) return;
 
-    if (it == lobbies.end()) return;
-
-    auto players = it->second->getPlayers();
-
-    for (auto& player : players) {
-        std::string errorTxt;
-        it->second->kickPlayer(it->second->getHostId(), player.first, std::string("Lobby closed by server"), errorTxt);
+        lobby = std::move(it->second);
+        lobbies.erase(it);
     }
 
-    lobbies.erase(lobbyId);
+    if (!lobby) return;
+
+    auto players = lobby->getPlayers();
+
+    for (auto& [pid, info] : players) {
+        std::string err;
+        lobby->kickPlayer(lobby->getHostId(), pid, "Lobby closed by server", err);
+    }
 }
 
 /**
@@ -237,7 +238,7 @@ void LobbyManager::handlePlayerDisconnect(int playerId) {
 
     if (!lobby) return;
 
-    bool emptyNow = lobby->playerExit(playerId, "disconnected"); // unified exit
+    bool emptyNow = lobby->playerExit(playerId, "disconnected");
     if (emptyNow) {
         closeLobby(lobbyId);
     }

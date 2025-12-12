@@ -267,6 +267,18 @@ Message Game::create_gamestate_message() {
     });
   }
 
+  nlohmann::json players = nlohmann::json::array();
+  for (const auto& p : playerOrders) {
+
+    players.push_back({
+    {"playerId", p.getPlayerId()},
+    {"playerName", p.getPlayerName()},
+    {"isConnected", p.isConnected},
+    {"isAI", p.isAI},
+    {"avatar", p.getAvatar()}
+    });
+  }
+
   auto [rounds, timer, extreme] = lobby->getSettings();
 
   int timerRemaining;
@@ -285,7 +297,8 @@ Message Game::create_gamestate_message() {
       {"timerEnds", timerRemaining},
       {"turnNumber", turnNumber},
       {"roundNumber", rounds},
-      {"rackCounts", rackCounts}
+      {"rackCounts", rackCounts},
+      {"players", players}
     }}
   };
 
