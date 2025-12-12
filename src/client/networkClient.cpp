@@ -7,17 +7,33 @@
 #include "client/networkClient.h"
 #include "clientApp.h"
 
+/**
+* @file networkClient.cpp
+* @brief Implementation of the NetworkClient class responsible for managing network communication with the server.
+*/
+
 using rummikub::common::Message;
 
+/**
+* @brief Constructor for NetworkClient.
+* @param app Pointer to the ClientApp instance.
+*/
 NetworkClient::NetworkClient(ClientApp* app) : messageHandler(app) {
     heartbeatIntervalMs = 2000;
 }
 
+/// @brief Destructor for NetworkClient.
 NetworkClient::~NetworkClient() {
     disconnectServer();
 }
 
 // connect to server and if successful start listener thread
+/**
+* @brief Connects to the server at the specified address and port.
+* @param address The server address.
+* @param port The server port.
+* @return True if the connection was successful, false otherwise.
+*/
 bool NetworkClient::connectServer(const std::string& address, uint16_t port)
 {
     std::lock_guard<std::mutex> lock(connectionMutex);
@@ -53,6 +69,7 @@ bool NetworkClient::connectServer(const std::string& address, uint16_t port)
 }
 
 // disconnect from server and stop thread
+/// @brief Disconnects from the server and stops the listener thread.
 void NetworkClient::disconnectServer() {
     active = false;
 
@@ -67,6 +84,11 @@ void NetworkClient::disconnectServer() {
 }
 
 // serialize message and send to server
+/**
+* @brief Sends a message to the server.
+* @param msg The message to be sent.
+* @return True if the message was sent successfully, false otherwise.
+*/
 bool NetworkClient::sendMessage(const Message& msg) {
     nlohmann::json j = msg;
     std::string jsonString = j.dump();
@@ -86,17 +108,22 @@ bool NetworkClient::sendMessage(const Message& msg) {
     return true;
 }
 
+/// @brief Sends a heartbeat message to the server to maintain the connection.
+/// @return True if the heartbeat message was sent successfully, false otherwise.
 bool NetworkClient::sendHeartbeat() {
     Message msg("heartbeat", {});
     return sendMessage(msg);
 }
 
+/// @brief Checks if the client is currently connected to the server.
+/// @return True if connected, false otherwise.
 bool NetworkClient::isConnected() const {
     std::lock_guard<std::mutex> lock(connectionMutex);
     return connector.is_open();
 }
 
 // listener thread for incoming messages, if messagreceived, forward to message handler
+/// @brief Listener thread for incoming messages. Runs until disconnectServer is called.
 void NetworkClient::messageListener() {
     char buffer[2048];
 
@@ -151,6 +178,8 @@ void NetworkClient::messageListener() {
     active = false;
 }
 
+/// @brief Gets the MessageHandler instance.
+/// @return Reference to the MessageHandler.
 MessageHandler& NetworkClient::getMessageHandler() {
     return messageHandler;
 }
