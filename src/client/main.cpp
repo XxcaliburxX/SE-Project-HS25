@@ -6,12 +6,22 @@
 #include "uiController.h"
 #include <sockpp/tcp_connector.h>
 #include <sockpp/inet_address.h>
-
+/**
+* @file main.cpp
+* @brief Entry point for the Rummikub client application
+*/
 
 /*
 This function attempts to locate the asset directory relative to the executable path.
 I (Ian) don't know what the clean way is to find out where the assets are.
 Apparently some games have a launcher that sets this up but I don't know how we wanna do that.
+*/
+
+/**
+* @brief Locates the asset directory based on the executable path.
+* @param argc Argument count from main
+* @param argv Argument vector from main
+* @return The path to the asset directory
 */
 std::filesystem::path foo(int argc, char** argv){
     std::filesystem::path exePath;
@@ -37,6 +47,12 @@ std::filesystem::path foo(int argc, char** argv){
     return assetPath;
 }
 
+/**
+* @brief Main entry point for the Rummikub client application.
+* @param argc Argument count
+* @param argv Argument vector
+* @return Exit code
+*/
 int main(int argc, char** argv){
     std::cout << "Hello, from Client!" << std::endl;
     std::filesystem::path assetPath = foo(argc, argv);
