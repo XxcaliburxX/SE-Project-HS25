@@ -8,13 +8,29 @@
 #include <SFML/Graphics.hpp>
 #include <chrono>
 
+/**
+* @file imagemanager.cpp
+* @brief Implementation of the ImageManager class responsible for loading and managing images.
+*/
+
+/**
+* @brief Converts a string to lowercase
+* @param s The input string
+* @return The lowercase version of the string
+*/
 static std::string to_lower(std::string s) {
     std::transform(s.begin(), s.end(), s.begin(), [](unsigned char c){ return std::tolower(c); });
     return s;
 }
 
+/// @brief Constructs an ImageManager object
 ImageManager::ImageManager() {}
 
+/**
+* @brief Initializes the ImageManager by loading images from the specified assets directory
+* @param assetsDir The path to the assets directory
+* @return True if initialization was successful, false otherwise
+*/
 bool ImageManager::init(const std::filesystem::path& assetsDir) {
     auto start_init = std::chrono::high_resolution_clock::now();
 
@@ -126,6 +142,11 @@ bool ImageManager::init(const std::filesystem::path& assetsDir) {
 //     return !textures.empty();
 // }
 
+/**
+* @brief Gets the ID of an image from its filename
+* @param filename The filename of the image
+* @return The ID of the image, or -1 if not found
+*/
 int ImageManager::getIdFromFilename(const std::string& filename) const {
     auto key = to_lower(filename);
     auto it = nameToId.find(key);
@@ -134,6 +155,11 @@ int ImageManager::getIdFromFilename(const std::string& filename) const {
     return -1;
 }
 
+/**
+* @brief Gets the texture for a given image ID
+* @param id The ID of the image
+* @return A pointer to the texture, or nullptr if not found
+*/
 const sf::Texture* ImageManager::getTexture(int id) const {
     if (id < 0 || static_cast<size_t>(id) >= textures.size()){
         std::cerr << "ImageManager: invalid texture id=" << id << std::endl;
