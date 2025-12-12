@@ -142,3 +142,52 @@ TEST_F(TileTest, JsonRoundTrip) {
     EXPECT_EQ(original.specialType, restored.specialType);
     EXPECT_EQ(original.value, restored.value);
 }
+
+TEST_F(TileTest, NumberSort){
+    Tile tile1("R3", 3, TileColor::RED);
+    Tile tile2("B5", 5, TileColor::BLUE);
+    Tile tile3("Y1", 1, TileColor::YELLOW);
+    
+    std::vector<Tile> tiles = {tile1, tile2, tile3};
+    auto compareTiles = [](const Tile &a, const Tile &b) {
+        if (a.number != b.number) return a.number < b.number;
+        return a.id < b.id;
+    };
+    
+    std::sort(tiles.begin(), tiles.end(), compareTiles);
+    
+    EXPECT_EQ(tiles[0].number, 1);
+    EXPECT_EQ(tiles[1].number, 3);
+    EXPECT_EQ(tiles[2].number, 5);
+}
+
+TEST_F(TileTest, ColorSort){
+    Tile tile1("R3", 3, TileColor::RED);
+    Tile tile2("B5", 5, TileColor::BLUE);
+    Tile tile3("Y1", 1, TileColor::YELLOW);
+    Tile tile4("K2", 2, TileColor::BLACK);
+    
+    std::vector<Tile> tiles = {tile1, tile2, tile3, tile4};
+    auto colorOrder = [](TileColor color) {
+        switch (color) {
+            case TileColor::RED: return 0;
+            case TileColor::BLUE: return 1;
+            case TileColor::YELLOW: return 2;
+            case TileColor::BLACK: return 3;
+            default: return 4;
+        }
+    };
+    
+    auto compareTilesByColor = [&](const Tile &a, const Tile &b) {
+        if (colorOrder(a.color) != colorOrder(b.color))
+            return colorOrder(a.color) < colorOrder(b.color);
+        return a.id < b.id;
+    };
+    
+    std::sort(tiles.begin(), tiles.end(), compareTilesByColor);
+    
+    EXPECT_EQ(tiles[0].color, TileColor::RED);
+    EXPECT_EQ(tiles[1].color, TileColor::BLUE);
+    EXPECT_EQ(tiles[2].color, TileColor::YELLOW);
+    EXPECT_EQ(tiles[3].color, TileColor::BLACK);
+}
