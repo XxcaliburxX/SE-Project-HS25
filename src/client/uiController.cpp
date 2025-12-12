@@ -98,6 +98,14 @@ UiController::~UiController() {
     }
 }
 
+void UiController::requestQuit() {
+    shouldQuit = true;
+}
+
+bool UiController::quitRequested() const {
+    return shouldQuit;
+}
+
 void UiController::setNetworkClient(NetworkClient* client) {
     networkClient = client;
 }
@@ -173,6 +181,11 @@ The main thread should handle event polling and window updates. => Call this met
 void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
     while(window.isOpen()){
+        if (shouldQuit) {
+            window.close();
+            break;
+        }
+        
         sf::View view = window.getView();
 
         if (!customCursorInitialized && managersLoaded.load()) {

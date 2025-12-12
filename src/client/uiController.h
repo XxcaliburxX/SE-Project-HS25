@@ -65,6 +65,9 @@ class UiController{
 
         Panel* getCurrentPanel() const {return currentPanel;}
 
+        void requestQuit();
+        bool quitRequested() const;
+
     private:
         // calls handleMessages() from message handler
         void processMessages() const;
@@ -96,4 +99,6 @@ class UiController{
         void initCustomCursor();
 
         ChatOverlay chatOverlay;
+
+        bool shouldQuit = false;
 };
