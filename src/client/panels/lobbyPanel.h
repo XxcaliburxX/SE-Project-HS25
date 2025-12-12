@@ -8,27 +8,80 @@
 #include "client/panels/button.h"
 #include "common/playerInfo.h"
 
+/**
+* @file lobbyPanel.h
+* @brief Header file for the LobbyPanel class
+*/
+
+
 class UiController;
 
+/**
+* @class LobbyPanel
+* @brief Represents the lobby panel in the UI
+*/
 class LobbyPanel : public Panel {
 public:
+    /// @brief Constructs a LobbyPanel object
+    /// @param uiController Reference to the UiController managing the UI
     explicit LobbyPanel(UiController& uiController);
+
+    /// @brief Destructs the LobbyPanel object
     ~LobbyPanel() override = default;
 
+    /// @brief Panel lifecycle methods
     void on_enter() override;
+
+    /// @brief Called when exiting the lobby panel
     void on_exit() override;
+
+    /// @brief Updates the lobby panel state
     void tick() override;
+
+    /**
+    * @brief Draws the lobby panel
+    * @param window The SFML render window
+    */
     void draw(sf::RenderWindow& window) override;
+
+    /**
+    * @brief Handles input events for the lobby panel
+    * @param event The SFML event to handle
+    * @param window The SFML render window
+    */
     void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
 
     // Called by MessageHandler
+    /**
+    * @brief Called when the player list is updated from the server
+    * @param players The updated list of players
+    * @param hostId The ID of the host player
+    */
     void onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players,
                             int hostId);
+
+    /**
+    * @brief Called when the lobby settings are updated from the server
+    * @param rounds The number of rounds
+    * @param timerLength The timer length per turn
+    * @param extremeMode Whether extreme mode is enabled
+    */
     void onSettingsUpdate(int rounds, int timerLength, bool extremeMode);
+
+    /**
+    * @brief Called when the ready status of players is updated from the server
+    * @param playerReadyStatus A map of player IDs to their ready status
+    */
     void onReadyStatusUpdate(const std::map<int, bool>& playerReadyStatus);
+
+    /// @brief Handles the ready up broadcast
     void onReadyUpBroadcast(); // for players
 
     // Leaderboard data structure
+    /**
+    * @struct LeaderboardEntry
+    * @brief Represents a single entry in the leaderboard
+    */
     struct LeaderboardEntry {
         int playerId;
         std::string playerName;
@@ -40,8 +93,19 @@ public:
     int numRounds = 3;  // Will be set from settings
 
     // Helper functions
+    /// @brief Logic for when the leaderboard button is pressed
     void handleLeaderboardButtonLogic();
+
+    /**
+    * @brief Called when a leaderboard broadcast is received from the server
+    * @param entries The leaderboard entries
+    */
     void onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries);
+    
+    /**
+    * @brief Creates/Draws the leaderboard overlay
+    * @param window The SFML render window
+    */
     void drawLeaderboardOverlay(sf::RenderWindow& window);
 
 
@@ -101,27 +165,68 @@ private:
 
 
     // Helper functions (existing)
+    /**
+    * @brief Draws the settings panel
+    * @param window The SFML render window
+    */
     void drawSettingsPanel(sf::RenderWindow& window);
+
+    /**
+    * @brief Draws the player list
+    * @param window The SFML render window
+    */
     void drawPlayerList(sf::RenderWindow& window);
+
+    /**
+    * @brief Handles input for the settings fields
+    * @param event The SFML event to handle
+    * @param window The SFML render window
+    */
     void handleSettingsInput(const sf::Event& event, sf::RenderWindow& window);
+
+    /**
+    * @brief Handles interaction with the player list
+    * @param event The SFML event to handle
+    * @param window The SFML render window
+    */
     void handlePlayerListInteraction(const sf::Event& event, sf::RenderWindow& window);
+
+    /**
+    * @brief Updates mouse hover states for interactive elements
+    * @param window The SFML render window
+    */
     void updateMouseHover(sf::RenderWindow& window);
 
+    /// @brief Sends updated settings to the server
     void sendSettingsUpdate();
+
+    /**
+    * @brief Sends updated ready status to the server
+    * @param isReady The new ready status of the local player
+    */
     void sendReadyStatusUpdate(bool isReady);
 
     // Button logics 
+
+    /// @brief Handles back button logic
     void handleBackButtonLogic();
 
+    /// @brief Handles start button logic
     void handleStartButtonLogic();
 
+    /// @brief Handles ready up button logic
     void handleReadyUpButtonLogic(); // for host
 
+    /// @brief Handles ready button logic
     void handleReadyButtonLogic(); // for players
     
 
     // trying to add animations
     // Ready status animation state
+    /**
+    * @struct ReadyAnimState
+    * @brief Represents the state of a ready status animation
+    */
     struct ReadyAnimState {
         float timer = 0.f;      // seconds since animation started
         bool active = false;    // whether animation is running
