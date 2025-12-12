@@ -13,14 +13,29 @@
 #include "common/tile.h"
 #include "common/tableSet.h"
 
+/**
+* @file messageHandler.cpp
+* @brief Implementation of the MessageHandler class responsible for processing incoming messages.
+*/
+
+/**
+* @brief Constructor for MessageHandler.
+* @param app Pointer to the ClientApp instance.
+*/
 MessageHandler::MessageHandler(ClientApp* app) : clientApp(app) {}
 
+/**
+* @brief Adds a message to the processing queue.
+* @param msg The message to be added.
+*/
 void MessageHandler::addMessage(const Message& msg) {
     std::lock_guard<std::mutex> lock(queueMutex);
     queue.push(msg);
 }
 
 // called in the main loop of ui controller
+/// @brief Processes all messages in the queue.
+/// Handles all messages received from the server and updates the client state accordingly.
 void MessageHandler::handleMessages() {
     std::queue<Message> localQ;
 
