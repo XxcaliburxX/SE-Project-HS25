@@ -24,6 +24,16 @@
 #include "client/panels/lobbyPanel.h"
 #include "client/panels/debugGamePanel.h"
 
+/**
+* @file uiController.cpp
+* @brief Implementation of the UiController class responsible for managing the user interface.
+*/
+
+/**
+* @brief Constructor for UiController.
+* @param assetPath The path to the assets directory.
+* @param app Pointer to the ClientApp instance.
+*/
 UiController::UiController(const std::filesystem::path& assetPath, ClientApp* app)
     : clientApp(app), assetsPath(assetPath), chatOverlay(*this) {
     std::cout << "Starting uiController..." << std::endl;
@@ -89,6 +99,7 @@ UiController::UiController(const std::filesystem::path& assetPath, ClientApp* ap
     loader.detach();
 }
 
+/// @brief Destructor for UiController.
 UiController::~UiController() {
     for (auto& panel : panels) {
         if (panel.second) {
@@ -98,14 +109,22 @@ UiController::~UiController() {
     }
 }
 
+/// @brief Requests the UI controller to quit.
 void UiController::requestQuit() {
     shouldQuit = true;
 }
 
+/// @brief Sets the network client for the UI controller.
+/// @param client Pointer to the NetworkClient instance.
 void UiController::setNetworkClient(NetworkClient* client) {
     networkClient = client;
 }
 
+/**
+* @brief Resizes the view to maintain a fixed aspect ratio.
+* @param window The SFML render window.
+* @param view The SFML view to resize.
+*/
 void resizeView_fixed_ratio(sf::RenderWindow& window, sf::View& view) {
     float windowRatio = float(window.getSize().x) / window.getSize().y;
     float viewRatio = view.getSize().x / view.getSize().y;
@@ -127,10 +146,18 @@ void resizeView_fixed_ratio(sf::RenderWindow& window, sf::View& view) {
     view.setViewport(sf::FloatRect(sf::Vector2f(posX, posY), sf::Vector2f(sizeX, sizeY)));
 }
 
+/**
+* @brief Resizes the view to fixed dimensions.
+* @param window The SFML render window.
+* @param view The SFML view to resize.
+* @param targetWidth The target width.
+* @param targetHeight The target height.
+*/
 void resize_fixed(sf::RenderWindow& window, sf::View& view, unsigned int targetWidth, unsigned int targetHeight) {
     view.setSize(sf::Vector2f(static_cast<float>(targetWidth), static_cast<float>(targetHeight)));
 }
 
+/// @brief Initializes the custom mouse cursor.
 void UiController::initCustomCursor() {
     if (customCursorInitialized) return;
 
@@ -170,10 +197,10 @@ void UiController::initCustomCursor() {
 }
 
 
-/*
-This method runs the main loop of the UI controller.
-The main thread should handle event polling and window updates. => Call this method only with the main thread.
-*/
+
+/// @brief Main loop of the UI controller.
+/// This method runs the main loop of the UI controller.
+/// The main thread should handle event polling and window updates. => Call this method only with the main thread.
 void UiController::loop(){
     std::cout << "Starting UiController loop..." << std::endl;
     while(window.isOpen()){
@@ -247,6 +274,7 @@ void UiController::loop(){
 }
 
 // tick to handle all messages in the message handler queue
+/// @brief Processes incoming messages from the network client.
 void UiController::processMessages() const
 {
     if (!networkClient) return;
@@ -256,22 +284,34 @@ void UiController::processMessages() const
 
 // TODO: update panels based on game state samuel: seems to not be necessary
 // TODO: we'll update the game panel directly
+/// @brief Updates the UI controller based on the game state.
+/// @param gs The current game state.
 void UiController::updateFromGameState(const GameState& gs) {
 
 }
 
 // TODO: update player data and panels based on private state
 // TODO: samuel: same as above
+/// @brief Updates the UI controller based on the private state.
+/// @param ps The private state in JSON format.
 void UiController::updateFromPrivateState(const nlohmann::json& ps) {
 
 }
 
+/**
+* @brief Displays a notification on the screen.
+* @param text The notification text to display.
+*/
 void UiController::displayNotification(const std::string& text) {
     notificationText = text;
     clock.restart();
     notificationShown = true;
 }
 
+/**
+* @brief Draws the notification on the screen.
+* @param window The SFML render window.
+*/
 void UiController::drawNotification(sf::RenderWindow& window) {
     if (!notificationShown) return;
 
@@ -310,13 +350,20 @@ void UiController::drawNotification(sf::RenderWindow& window) {
     }
 }
 
+/**
+* @brief Sets the color of the notification text.
+* @param color The color to set for the notification text.
+*/
 void UiController::setNotificationColor(sf::Color color) {
     notificationColor = color;
 }
 
 
-
 //set next panel to switch to (will switch at start of next loop)
+/**
+* @brief Switches to the specified panel.
+* @param panelName The name of the panel to switch to.
+*/
 void UiController::switchToPanel(const std::string& panelName){
     auto it = panels.find(panelName);
     if(it != panels.end()){
@@ -327,6 +374,11 @@ void UiController::switchToPanel(const std::string& panelName){
     }
 }
 
+/**
+* @brief Retrieves a panel by its name.
+* @param panelName The name of the panel to retrieve.
+* @return Pointer to the requested panel, or nullptr if not found.
+*/
 Panel* UiController::getPanel(const std::string& panelName) {
     auto it = panels.find(panelName);
 
