@@ -348,7 +348,21 @@ int RuleEngine::calculateSetPoints(const rummikub::common::TableSet& set) const 
         }
     }
 */
-    if(set.type == rummikub::common::TableSetType::GROUP){
+    //recompute type based on tiles since it's not consistent
+    bool is_group = true;
+    int number = -1;
+    for(const rummikub::common::Tile& tile : set.tiles){
+        if(!tile.isJoker){
+            if(number == -1){
+                number = tile.number;
+            }else if(tile.number != number){
+                is_group = false;
+                break;
+            }
+        }
+    }
+
+    if(is_group){
         //all tiles have same number
         return set.tiles[0].value * set.tiles.size();
     }else{//is run
