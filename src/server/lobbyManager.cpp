@@ -248,3 +248,13 @@ void LobbyManager::checkAIPlayers(){
         }
     }
 }
+
+void LobbyManager::tick(){
+    std::lock_guard<std::mutex> lock(mutex);
+
+    for (auto& [id, l] : lobbies) {
+        if (l) {
+            l->tick();
+        }
+    }
+}

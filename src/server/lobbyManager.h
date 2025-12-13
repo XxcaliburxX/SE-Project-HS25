@@ -75,6 +75,9 @@ public:
 
     /// @brief Pointer to the ServerApp instance
     ServerApp* serverApp;
+
+    /// @brief Periodic tick function for lobby management tasks
+    void tick();
     
 private:
     /// @brief Map of lobby IDs to Lobby instances

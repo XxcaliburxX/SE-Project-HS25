@@ -1141,3 +1141,10 @@ void Lobby::checkAIPlayers(){
         game->checkAIPlayers();
     }
 }
+
+void Lobby::tick(){
+    if(lobbyState != Lobby::State::RUNNING)return;
+    if (game) {
+        game->tick();
+    }
+}

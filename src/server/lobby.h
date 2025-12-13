@@ -232,6 +232,8 @@ public:
 
     void checkAIPlayers();
 
+    void tick();
+
 private:
     /// @brief Unique identifier for the lobby
     std::string lobbyId;

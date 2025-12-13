@@ -726,3 +726,15 @@ void Game::checkAIPlayers(){
     }
   }
 }
+
+void Game::tick(){
+  if (paused) {
+    return;
+  }
+
+  std::time_t now = time(nullptr);
+  if (now >= timerEnds) {
+    std::cout << "Game: timer ended for player " << currentPlayerId << ", forcing end turn" << std::endl;
+    endTurn(currentPlayerId);
+  }
+}

@@ -93,6 +93,7 @@ int ServerApp::start() {
         //check for ai players to make moves
         if (lobbyManager) {
             lobbyManager->checkAIPlayers();
+            lobbyManager->tick();
         }
 
         std::this_thread::sleep_for(std::chrono::milliseconds(25));

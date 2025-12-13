@@ -123,6 +123,8 @@ class Game{
         void setTable(const std::vector<rummikub::common::TableSet>& newTable);
         const std::vector<rummikub::common::TableSet>& getTable() const;
 
+        /// @brief periodic tick function for game management tasks
+        void tick();
 
     private:
         /// @brief Pointer to the Lobby managing this game
