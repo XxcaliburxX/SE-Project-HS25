@@ -1,11 +1,13 @@
 #pragma once
 
 #include "panel.h"
+
+#include <SFML/Graphics.hpp>
 #include <memory>
-#include <map>
 #include <vector>
 
 #include "client/panels/button.h"
+
 #include "common/playerInfo.h"
 
 /**
@@ -13,13 +15,13 @@
 * @brief Header file for the LobbyPanel class
 */
 
-
 class UiController;
 
 /**
 * @class LobbyPanel
 * @brief Represents the lobby panel in the UI
 */
+
 class LobbyPanel : public Panel {
 public:
     /// @brief Constructs a LobbyPanel object
@@ -52,13 +54,14 @@ public:
     void handle_event(const sf::Event& event, sf::RenderWindow& window) override;
 
     // Called by MessageHandler
+
     /**
     * @brief Called when the player list is updated from the server
     * @param players The updated list of players
     * @param hostId The ID of the host player
     */
     void onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players,
-                            int hostId);
+                           int hostId);
 
     /**
     * @brief Called when the lobby settings are updated from the server
@@ -78,6 +81,7 @@ public:
     void onReadyUpBroadcast(); // for players
 
     // Leaderboard data structure
+
     /**
     * @struct LeaderboardEntry
     * @brief Represents a single entry in the leaderboard
@@ -85,14 +89,15 @@ public:
     struct LeaderboardEntry {
         int playerId;
         std::string playerName;
-        std::vector<int> roundScores;  // Score for each round
+        std::vector<int> roundScores; // Score for each round
         int totalScore;
     };
 
     std::vector<LeaderboardEntry> leaderboardData;
-    int numRounds = 3;  // Will be set from settings
+    int numRounds = 3; // Will be set from settings
 
     // Helper functions
+
     /// @brief Logic for when the leaderboard button is pressed
     void handleLeaderboardButtonLogic();
 
@@ -101,7 +106,7 @@ public:
     * @param entries The leaderboard entries
     */
     void onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries);
-    
+
     /**
     * @brief Creates/Draws the leaderboard overlay
     * @param window The SFML render window
@@ -109,6 +114,7 @@ public:
     void drawLeaderboardOverlay(sf::RenderWindow& window);
 
     void onRoundEnded(int roundNumber);
+
     void onGameEnded();
 
 private:
@@ -132,6 +138,9 @@ private:
     sf::FloatRect timerFieldSquare;
     sf::FloatRect extremeToggleSquare;
 
+    // Settings container rectangle (replaces circle)
+    sf::FloatRect settingsBackgroundRect;
+
     // Player list (existing)
     std::vector<rummikub::common::PlayerInfo> currentPlayers;
     std::map<int, bool> playerReadyStatus;
@@ -147,10 +156,6 @@ private:
     std::unique_ptr<Button> leaderboardButton;
     bool showLeaderboard = false;
     bool leaderboardRequested = false;
-
-    
-
-    
     /////////////////////////////////////////////////
 
     // Buttons
@@ -160,14 +165,13 @@ private:
     std::unique_ptr<Button> addBotButton; //for host
     std::unique_ptr<Button> readyButton; //for players
     std::unique_ptr<Button> chatButton; //for players
-   // std::unique_ptr<Button> readyButton;
+
+    // std::unique_ptr<Button> readyButton;
     bool isLocalPlayerReady = false;
-    
-    std::string lobbyName;  // Store lobby display name
-
-
+    std::string lobbyName; // Store lobby display name
 
     // Helper functions (existing)
+
     /**
     * @brief Draws the settings panel
     * @param window The SFML render window
@@ -209,7 +213,7 @@ private:
     */
     void sendReadyStatusUpdate(bool isReady);
 
-    // Button logics 
+    // Button logics
 
     /// @brief Handles back button logic
     void handleBackButtonLogic();
@@ -222,17 +226,18 @@ private:
 
     /// @brief Handles ready button logic
     void handleReadyButtonLogic(); // for players
-    
 
     // trying to add animations
+
     // Ready status animation state
+
     /**
     * @struct ReadyAnimState
     * @brief Represents the state of a ready status animation
     */
     struct ReadyAnimState {
-        float timer = 0.f;      // seconds since animation started
-        bool active = false;    // whether animation is running
+        float timer = 0.f; // seconds since animation started
+        bool active = false; // whether animation is running
         ReadyAnimState() : timer(0.f), active(false) {}
     };
 
@@ -247,7 +252,7 @@ private:
     };
 
     RoundIndicatorBox roundIndicator;
-    int  currentRound = 0;
+    int currentRound = 0;
     bool gameEnded = false;
 
     void drawRoundIndicator(sf::RenderWindow& window);

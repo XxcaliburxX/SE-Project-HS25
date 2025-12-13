@@ -1,7 +1,8 @@
+#include <SFML/Graphics.hpp>
 #include <iostream>
+#include <string>
+#include <map>
 #include <algorithm>
-#include <sstream>
-#include <iomanip>
 
 #include "client/panels/connectionPanel.h"
 #include "client/panels/lobbylistPanel.h"
@@ -24,28 +25,33 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     // Center width: 700px, centered at x=960
     float playerListWidth = 700.f;
     float playerListHeight = 600.f;
-    float playerListX = 960.f - (playerListWidth / 2.f);  // Center horizontally = 610
-    float playerListY = 540.f - (playerListHeight / 2.f);  // Center vertically = 240
-
+    float playerListX = 960.f - (playerListWidth / 2.f); // Center horizontally = 610
+    float playerListY = 540.f - (playerListHeight / 2.f); // Center vertically = 240
     playerListContainerRect = sf::FloatRect({playerListX, playerListY}, {playerListWidth, playerListHeight});
 
-    // Settings circle - LEFT side, SMALLER, aligned with PlayerList vertically
-    // Circle center at x=300, y=540 (middle of screen), radius=250
-    float settingsCircleCenterX = 300.f;
-    float settingsCircleCenterY = 540.f;
-    float settingsCircleRadius = 250.f;
+    // Settings rounded rectangle - LEFT side, SAME SIZE/POSITION as circle
+    // Rectangle center at x=300, y=540, width=500 (diameter of circle), height=500
+    float settingsBoxWidth = 500.f;
+    float settingsBoxHeight = 500.f;
+    float settingsBoxCenterX = 300.f;
+    float settingsBoxCenterY = 540.f;
 
-    // Settings container - CENTERED inside the circle
+    // Position with center alignment (origin at center)
+    settingsBackgroundRect = sf::FloatRect({settingsBoxCenterX - (settingsBoxWidth / 2.f), 
+                                            settingsBoxCenterY - (settingsBoxHeight / 2.f)},
+                                           {settingsBoxWidth, settingsBoxHeight});
+
+    // Settings container - CENTERED inside the rectangle
     float fieldWidth = 180.f;
     float fieldHeight = 70.f;
     float padding = 42.f;
 
-    // Center settings box inside circle
-    float settingsBoxX = settingsCircleCenterX - (fieldWidth / 2.f);
-    float settingsBoxY = settingsCircleCenterY - 140.f;  // Adjust for 3 fields
+    // Center settings box inside rectangle
+    float settingsBoxX = settingsBoxCenterX - (fieldWidth / 2.f);
+    float settingsBoxY = settingsBoxCenterY - 140.f; // Adjust for 3 fields
 
-    settingsContainerRect = sf::FloatRect({settingsBoxX - 90.f, settingsBoxY - 50.f}, 
-                                        {fieldWidth + 180.f, fieldHeight * 3.f + padding * 2.5f});
+    settingsContainerRect = sf::FloatRect({settingsBoxX - 90.f, settingsBoxY - 50.f},
+                                          {fieldWidth + 180.f, fieldHeight * 3.f + padding * 2.5f});
 
     roundsFieldSquare = sf::FloatRect({settingsBoxX, settingsBoxY}, {fieldWidth, fieldHeight});
     timerFieldSquare = sf::FloatRect({settingsBoxX, settingsBoxY + fieldHeight + padding}, {fieldWidth, fieldHeight});
@@ -60,7 +66,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     float verticalGap = 135.f;
 
     startButton = std::make_unique<Button>(
-        rightButtonX, verticalMiddle - verticalGap,  // y = 405
+        rightButtonX, verticalMiddle - verticalGap, // y = 405
         0, 0,
         sf::Vector2f(0.32f, 0.32f),
         "title_button.png",
@@ -71,9 +77,9 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     );
 
     readyUpButton = std::make_unique<Button>(
-        rightButtonX, verticalMiddle + verticalGap,  // y = 675
+        rightButtonX, verticalMiddle + verticalGap, // y = 675
         0, 0,
-        sf::Vector2f(0.32f, 0.32f),  // SAME scale as Start
+        sf::Vector2f(0.32f, 0.32f), // SAME scale as Start
         "title_button.png",
         "ui-click.mp3",
         "Ready Up",
@@ -108,7 +114,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     leaderboardButton = std::make_unique<Button>(
         rightButtonX, 960.f,
         0, 0,
-        sf::Vector2f(0.44f, 0.36f),  // BIGGER scale
+        sf::Vector2f(0.44f, 0.36f), // BIGGER scale
         "title_button.png",
         "ui-click.mp3",
         "Leaderboard",
@@ -118,12 +124,10 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     chatButton = std::make_unique<Button>(300, 950, 0, 0, sf::Vector2f(0.28,0.28),
         "chatLogo.png", "ui-click.mp3", "", [&]() {
-            uiController.getChatOverlay().toggleOpen();
+        uiController.getChatOverlay().toggleOpen();
         }, uiController);
 
-
     roundIndicator.size = {280.f, 80.f};
-
     sf::Vector2f roundCenter(300.f, 170.f);
     roundIndicator.position.x = roundCenter.x - roundIndicator.size.x * 0.5f;
     roundIndicator.position.y = roundCenter.y - roundIndicator.size.y * 0.5f;
@@ -131,7 +135,6 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
     currentRound = 0;
     gameEnded = false;
 }
-
 
 void LobbyPanel::on_enter() {
     playerReadyStatus.clear();
@@ -152,14 +155,14 @@ void LobbyPanel::on_enter() {
         uiController.soundManager.play(uiController.soundManager.getIdFromFilename("woosh.mp3"));
         uiController.inLobby = true;
     }
-    
+
     lobbyId = uiController.getClientApp()->getLocalLobbyId();
     lobbyName = uiController.getClientApp()->getLocalLobbyName();
-    
+
     // Initialize lobby name - will be empty until server sends data
     // You can also use lobbyId as display name if lobbyName is empty
     if (lobbyName.empty()) {
-        lobbyName = "Lobby " + lobbyId.substr(0, 8);  // Use first 8 chars of ID
+        lobbyName = "Lobby " + lobbyId.substr(0, 8); // Use first 8 chars of ID
     }
 
     // Request current player list
@@ -169,6 +172,7 @@ void LobbyPanel::on_enter() {
         msg.type = rummikub::common::MessageType::GETPLAYERSREQUEST;
         msg.payload = nlohmann::json::object();
         msg.payload["lobbyId"] = lobbyId;
+
         try {
             nc->sendMessage(msg);
         } catch (const std::exception& e) {
@@ -176,8 +180,6 @@ void LobbyPanel::on_enter() {
         }
     }
 }
-
-
 
 void LobbyPanel::on_exit() {
     readyButtonRects.clear();
@@ -189,18 +191,23 @@ void LobbyPanel::tick() {
         showCursor = !showCursor;
         timeCursor = 0.f;
     }
+
     if(backButton) {
         backButton->tick();
     }
+
     if(startButton && isHost) {
         startButton->tick();
     }
+
     if(readyUpButton) {
         readyUpButton->tick();
     }
+
     if(readyButton) {
         readyButton->tick();
     }
+
     if(leaderboardButton) {
         leaderboardButton->tick();
     }
@@ -216,14 +223,13 @@ void LobbyPanel::tick() {
     for (auto& kv : readyAnimations) {
         ReadyAnimState& anim = kv.second;
         if (!anim.active) continue;
+
         anim.timer += dt;
         if (anim.timer > 0.4f) { // animation lasts 0.4 seconds
             anim.active = false;
             anim.timer = 0.f;
         }
     }
-
-
 }
 
 void LobbyPanel::draw(sf::RenderWindow& window) {
@@ -242,35 +248,92 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     // Draw title with LOBBY NAME (not just "Lobby")
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
-    
+
     sf::Text title(*font);
-    
+
     // Use actual lobby name, fallback to "Lobby"
     std::string lobbyDisplayName = !lobbyName.empty() ? lobbyName : "Lobby";
     title.setString(lobbyDisplayName);
-    
     title.setCharacterSize(90);
     sf::FloatRect titleBounds = title.getLocalBounds();
     title.setOrigin({titleBounds.position.x + titleBounds.size.x / 2.f,
-                    titleBounds.position.y + titleBounds.size.y / 2.f});
+                     titleBounds.position.y + titleBounds.size.y / 2.f});
     title.setPosition({960, 90});
     title.setFillColor(sf::Color(74, 36, 22));
     title.setOutlineColor(sf::Color(255, 255, 255));
     title.setOutlineThickness(5.f);
     window.draw(title);
 
-    // Draw settings circle (SMALLER)
-    float settingsCircleCenterX = 300.f;
-    float settingsCircleCenterY = 540.f;
-    float settingsCircleRadius = 250.f;
-    
-    sf::CircleShape circle(settingsCircleRadius);
-    circle.setFillColor(sf::Color(180, 160, 120));
-    circle.setOutlineColor(sf::Color(100, 80, 60));
-    circle.setOutlineThickness(3.f);
-    circle.setPosition({settingsCircleCenterX - settingsCircleRadius, 
-                       settingsCircleCenterY - settingsCircleRadius});
-    window.draw(circle);
+    // Draw settings rounded rectangle (replaces circle)
+    // Rounded rectangle helper function
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+
+        // Draw corner circles
+        sf::CircleShape tl(radius);
+        tl.setFillColor(fillColor);
+        tl.setPosition(sf::Vector2f(x, y));
+        window.draw(tl);
+
+        sf::CircleShape tr(radius);
+        tr.setFillColor(fillColor);
+        tr.setPosition(sf::Vector2f(x + w - 2 * radius, y));
+        window.draw(tr);
+
+        sf::CircleShape bl(radius);
+        bl.setFillColor(fillColor);
+        bl.setPosition(sf::Vector2f(x, y + h - 2 * radius));
+        window.draw(bl);
+
+        sf::CircleShape br(radius);
+        br.setFillColor(fillColor);
+        br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius));
+        window.draw(br);
+
+        // Draw rectangles for straight sections
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius));
+        topRect.setFillColor(fillColor);
+        topRect.setPosition(sf::Vector2f(x + radius, y));
+        window.draw(topRect);
+
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius));
+        bottomRect.setFillColor(fillColor);
+        bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius));
+        window.draw(bottomRect);
+
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius));
+        leftRect.setFillColor(fillColor);
+        leftRect.setPosition(sf::Vector2f(x, y + radius));
+        window.draw(leftRect);
+
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius));
+        rightRect.setFillColor(fillColor);
+        rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius));
+        window.draw(rightRect);
+    };
+
+    // Draw the three-layer rounded rectangle background
+    roundedRectangle(settingsBackgroundRect, sf::Color(74, 36, 22), false);
+
+    float padding = 15.f;
+    sf::FloatRect middleRect({settingsBackgroundRect.position.x + padding,
+                              settingsBackgroundRect.position.y + padding},
+                             {settingsBackgroundRect.size.x - 2 * padding,
+                              settingsBackgroundRect.size.y - 2 * padding});
+    roundedRectangle(middleRect, sf::Color(254, 189, 59), false);
+
+    float padding2 = 30.f;
+    sf::FloatRect innerRect({settingsBackgroundRect.position.x + padding2,
+                             settingsBackgroundRect.position.y + padding2},
+                            {settingsBackgroundRect.size.x - 2 * padding2,
+                             settingsBackgroundRect.size.y - 2 * padding2});
+    roundedRectangle(innerRect, sf::Color(254, 233, 198), false);
 
     // Draw settings panel
     drawSettingsPanel(window);
@@ -362,6 +425,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
 
         std::string display = value;
         if (focused && showCursor) display.push_back('|');
+
         sf::Text txt(*font);
         txt.setString(display);
         txt.setCharacterSize(28);
@@ -370,13 +434,13 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
         window.draw(txt);
     };
 
-    // Draw container background (removed - no container, just fields in circle)
+    // Draw container background (removed - no container, just fields in rectangle)
 
-    // Draw "Settings" label at TOP of circle
+    // Draw "Settings" label at TOP of rectangle
     sf::Text settingsLabel(*font);
     settingsLabel.setString("Settings");
     settingsLabel.setCharacterSize(44);
-    settingsLabel.setPosition(sf::Vector2f(230.f, 265.f));  // Top of circle
+    settingsLabel.setPosition(sf::Vector2f(230.f, 265.f)); // Top of rectangle
     settingsLabel.setFillColor(sf::Color::Black);
     settingsLabel.setOutlineColor(sf::Color::White);
     settingsLabel.setOutlineThickness(3.f);
@@ -398,10 +462,10 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
 
     roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), focused);
     roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}),
-                    focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
+                     focused ? sf::Color(255, 209, 63) : sf::Color(254, 189, 59), focused);
     roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding},
-                                  {w - 4 * padding, h - 4 * padding}),
-                    focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
+                                   {w - 4 * padding, h - 4 * padding}),
+                     focused ? sf::Color(255, 255, 219) : sf::Color(254, 233, 198), focused);
 
     sf::Text lab(*font);
     lab.setString("Extreme Mode");
@@ -414,6 +478,7 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
 
     std::string toggleText = settingsExtremeMode ? "ON" : "OFF";
     sf::Color toggleColor = settingsExtremeMode ? sf::Color::Green : sf::Color::Red;
+
     sf::Text txt(*font);
     txt.setString(toggleText);
     txt.setCharacterSize(28);
@@ -462,15 +527,17 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         // Player item background
         sf::FloatRect itemRect({playerListContainerRect.position.x + 15, currentY},
                                {playerListContainerRect.size.x - 30, itemHeight});
+
         sf::RectangleShape itemBg(itemRect.size);
         itemBg.setPosition(itemRect.position);
-        //itemBg.setFillColor(sf::Color(240, 220, 180));
+
         // Host gets violet tint, regular players get cream
         if (player.id == hostId) {
-            itemBg.setFillColor(sf::Color(230, 200, 240));  // Subtle violet tint
+            itemBg.setFillColor(sf::Color(230, 200, 240)); // Subtle violet tint
         } else {
-            itemBg.setFillColor(sf::Color(240, 220, 180));  // Regular cream
+            itemBg.setFillColor(sf::Color(240, 220, 180)); // Regular cream
         }
+
         itemBg.setOutlineColor(sf::Color::Black);
         itemBg.setOutlineThickness(2.f);
         window.draw(itemBg);
@@ -482,17 +549,13 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
 
         if (!player.avatar.empty()) {
             const sf::Texture* tex = uiController.imageManager.getTexture(uiController.imageManager.getIdFromFilename(player.avatar));
-
             if (tex) {
                 sf::Sprite avatarSprite(*tex);
-
                 float scaleX = avatarSize / static_cast<float>(tex->getSize().x);
                 float scaleY = avatarSize / static_cast<float>(tex->getSize().y);
                 avatarSprite.setScale({scaleX, scaleY});
-
                 avatarSprite.setOrigin({static_cast<float>(tex->getSize().x) * 0.5f, static_cast<float>(tex->getSize().y) * 0.5f});
                 avatarSprite.setPosition({avatarCenterX, avatarCenterY});
-
                 window.draw(avatarSprite);
 
                 sf::RectangleShape avatarBorder({avatarSize, avatarSize});
@@ -501,7 +564,6 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
                 avatarBorder.setFillColor(sf::Color::Transparent);
                 avatarBorder.setOutlineColor(sf::Color::Black);
                 avatarBorder.setOutlineThickness(2.f);
-
                 window.draw(avatarBorder);
             }
         }
@@ -531,7 +593,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             hostBadge.setOutlineColor(sf::Color::Black);
             hostBadge.setOutlineThickness(1.f);
             hostBadge.setPosition(sf::Vector2f(itemRect.position.x + 590,
-                                              itemRect.position.y + 24));
+                                               itemRect.position.y + 24));
             window.draw(hostBadge);
 
             sf::Text hostLabel(*font);
@@ -540,13 +602,12 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
             hostLabel.setFillColor(sf::Color::White);
             sf::FloatRect hostLabelBounds = hostLabel.getLocalBounds();
             hostLabel.setOrigin({hostLabelBounds.position.x + hostLabelBounds.size.x / 2.f,
-                                hostLabelBounds.position.y + hostLabelBounds.size.y / 2.f});
+                                 hostLabelBounds.position.y + hostLabelBounds.size.y / 2.f});
             hostLabel.setPosition(sf::Vector2f(itemRect.position.x + 602,
-                                             itemRect.position.y + 36));
+                                               itemRect.position.y + 36));
             window.draw(hostLabel);
         }
 
-        // Ready status indicator (single green/grey circle on the right)
         // Ready status indicator (single green/grey circle on the right)
         float baseRadius = 10.f;
         float readyIndicatorX = itemRect.position.x + itemRect.size.x - 80;
@@ -554,7 +615,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
 
         // HOST is always ready
         bool isReady = (player.id == hostId) ? true :
-                    (playerReadyStatus.count(player.id) > 0 && playerReadyStatus.at(player.id));
+                       (playerReadyStatus.count(player.id) > 0 && playerReadyStatus.at(player.id));
 
         // Animation: small pulse when ready state changes
         float scale = 1.f;
@@ -563,18 +624,21 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         auto animIt = readyAnimations.find(player.id);
         if (animIt != readyAnimations.end() && animIt->second.active) {
             const ReadyAnimState& anim = animIt->second;
+
             // t in [0,1]
             float t = std::min(anim.timer / 0.4f, 1.f);
+
             // Ease-out pulse: starts big then shrinks
-            scale = 1.0f + 0.4f * (1.f - t);       // from 1.4 -> 1.0
+            scale = 1.0f + 0.4f * (1.f - t); // from 1.4 -> 1.0
             alpha = static_cast<unsigned char>(255 - 80 * t); // slight fade
         }
 
         sf::CircleShape readyIndicator(baseRadius * scale);
         readyIndicator.setFillColor(isReady ? sf::Color(0, 200, 0, alpha)
-                                            : sf::Color(150, 150, 150, alpha));
+                                             : sf::Color(150, 150, 150, alpha));
         readyIndicator.setOutlineColor(sf::Color::Black);
         readyIndicator.setOutlineThickness(1.f);
+
         // Position so that the circle stays centered while scaling
         readyIndicator.setPosition(sf::Vector2f(
             readyIndicatorX - baseRadius * (scale - 1.f) + 40.f,
@@ -592,7 +656,7 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
         noPlayers.setString("Waiting for players...");
         noPlayers.setCharacterSize(20);
         noPlayers.setPosition(sf::Vector2f(playerListContainerRect.position.x + 50,
-                                          playerListContainerRect.position.y + 150));
+                                           playerListContainerRect.position.y + 150));
         noPlayers.setFillColor(sf::Color::Blue);
         window.draw(noPlayers);
     }
@@ -601,16 +665,18 @@ void LobbyPanel::drawPlayerList(sf::RenderWindow& window) {
 void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+
     if (!font) return;
 
     auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
         sf::Vector2f position = rec.position;
-        sf::Vector2f size     = rec.size;
+        sf::Vector2f size = rec.size;
         float x = position.x;
         float y = position.y;
         float w = size.x;
         float h = size.y;
         float radius = h / 2.f;
+
         (void)focused;
 
         sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
@@ -618,19 +684,18 @@ void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
         sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
         sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
 
-        sf::RectangleShape topRect   (sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape topRect (sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
         sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
-        sf::RectangleShape leftRect  (sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape leftRect (sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
         sf::RectangleShape rightRect (sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
     };
 
     sf::Vector2f position = roundIndicator.position;
-    sf::Vector2f size     = roundIndicator.size;
+    sf::Vector2f size = roundIndicator.size;
     float x = position.x;
     float y = position.y;
     float w = size.x;
     float h = size.y;
-
     float padding = 6.f;
 
     roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
@@ -652,16 +717,13 @@ void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
     sf::Text txt(*font);
     txt.setString(label);
     txt.setCharacterSize(50);
-
     sf::FloatRect textBounds = txt.getLocalBounds();
     txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
                    textBounds.position.y + textBounds.size.y / 2.f});
     txt.setPosition({x + w / 2.f, y + h / 2.f});
-
     txt.setFillColor(sf::Color::Black);
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(5.f);
-
     window.draw(txt);
 }
 
@@ -688,7 +750,7 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
     uiController.getChatOverlay().handle_event(event, window);
 
     if (showLeaderboard || uiController.getChatOverlay().isOpen()) return;
-    
+
     if (backButton) {
         backButton->handle_event(event, window);
     }
@@ -713,11 +775,9 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         chatButton->handle_event(event, window);
     }
 
-      //COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
+    //COPY-PASTED EVENT HANDLING FROM CONNECTIONPANEL - THIS IS THE EXACT PATTERN THAT WORKS
     if (event.is<sf::Event::MouseButtonPressed>()) {
         sf::View view = window.getView();
-        // sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
-        // sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos, view);
         sf::Vector2i pixelPos = sf::Mouse::getPosition(window);
         sf::Vector2f worldPos = window.mapPixelToCoords(pixelPos);
 
@@ -734,18 +794,6 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
             }
         }
     }
-    //     // Handle ready button clicks for non-host players
-    //     if (!isHost) {
-    //         for (size_t i = 0; i < readyButtonRects.size(); ++i) {
-    //             if (readyButtonRects[i].contains(worldPos)) {
-    //                 bool currentReady = playerReadyStatus.count(localPlayerId) > 0 && 
-    //                                    playerReadyStatus[localPlayerId];
-    //                 sendReadyStatusUpdate(!currentReady);
-    //                 break;
-    //             }
-    //         }
-    //     }
-    // }
 
     // Handle text input - EXACT PATTERN FROM CONNECTIONPANEL
     if (event.is<sf::Event::TextEntered>() && focusedSettingField != -1 && isHost) {
@@ -756,27 +804,29 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
                 std::string* currInput = nullptr;
 
                 switch (focusedSettingField) {
-                    case 0: 
-                        if (unicode >= 48 && unicode <= 57) {  // Only digits
-                            if (std::to_string(settingsRounds).length() < 2) {
-                                settingsRounds = settingsRounds * 10 + (unicode - 48);
-                                if (settingsRounds > 99) settingsRounds = 99;
-                                sendSettingsUpdate();
-                            }
+                case 0:
+                    if (unicode >= 48 && unicode <= 57) { // Only digits
+                        if (std::to_string(settingsRounds).length() < 2) {
+                            settingsRounds = settingsRounds * 10 + (unicode - 48);
+                            if (settingsRounds > 99) settingsRounds = 99;
+                            sendSettingsUpdate();
                         }
-                        break;
-                    case 1:
-                        if (unicode >= 48 && unicode <= 57) {  // Only digits
-                            if (std::to_string(settingsTimerLength).length() < 3) {
-                                settingsTimerLength = settingsTimerLength * 10 + (unicode - 48);
-                                if (settingsTimerLength > 999) settingsTimerLength = 999;
-                                sendSettingsUpdate();
-                            }
+                    }
+                    break;
+
+                case 1:
+                    if (unicode >= 48 && unicode <= 57) { // Only digits
+                        if (std::to_string(settingsTimerLength).length() < 3) {
+                            settingsTimerLength = settingsTimerLength * 10 + (unicode - 48);
+                            if (settingsTimerLength > 999) settingsTimerLength = 999;
+                            sendSettingsUpdate();
                         }
-                        break;
-                    case 2:
-                        // Ignore text input for toggle
-                        break;
+                    }
+                    break;
+
+                case 2:
+                    // Ignore text input for toggle
+                    break;
                 }
             }
         }
@@ -787,22 +837,25 @@ void LobbyPanel::handle_event(const sf::Event& event, sf::RenderWindow& window) 
         if (const auto* key = event.getIf<sf::Event::KeyPressed>()) {
             if (key->code == sf::Keyboard::Key::Backspace && focusedSettingField != -1 && isHost) {
                 switch (focusedSettingField) {
-                    case 0: 
-                        if (settingsRounds > 0) {
-                            settingsRounds = settingsRounds / 10;
-                            sendSettingsUpdate();
-                        }
-                        break;
-                    case 1:
-                        if (settingsTimerLength > 0) {
-                            settingsTimerLength = settingsTimerLength / 10;
-                            sendSettingsUpdate();
-                        }
-                        break;
-                    case 2:
-                        break;
+                case 0:
+                    if (settingsRounds > 0) {
+                        settingsRounds = settingsRounds / 10;
+                        sendSettingsUpdate();
+                    }
+                    break;
+
+                case 1:
+                    if (settingsTimerLength > 0) {
+                        settingsTimerLength = settingsTimerLength / 10;
+                        sendSettingsUpdate();
+                    }
+                    break;
+
+                case 2:
+                    break;
                 }
             }
+
             // Toggle extreme mode with Enter
             else if (key->code == sf::Keyboard::Key::Enter && isHost) {
                 if (focusedSettingField == 2) {
@@ -823,14 +876,15 @@ void LobbyPanel::handleBackButtonLogic() {
             // send leave lobby before leaving, like ConnectionPanel
             Message msg;
             msg.type = rummikub::common::MessageType::SENDLEAVELOBBY;
-
             nlohmann::json payload;
+
             // use the same lobby id that LobbyPanel tracks (or from ClientApp)
             if (!lobbyId.empty()) {
                 payload["lobbyId"] = lobbyId;
             } else if (auto* app = uiController.getClientApp()) {
                 payload["lobbyId"] = app->getLocalLobbyId();
             }
+
             msg.payload = payload;
 
             try {
@@ -886,15 +940,15 @@ void LobbyPanel::handleStartButtonLogic() {
 }
 
 void LobbyPanel::handleReadyUpButtonLogic() {
-    if (!isHost) return;  // Only host can send ready-up signal
-    
+    if (!isHost) return; // Only host can send ready-up signal
+
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
-    
+
     Message msg;
     msg.type = rummikub::common::MessageType::NOTIFYREADYUP;
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
-    
+
     try {
         nc->sendMessage(msg);
         std::cout << "LobbyPanel: sent NOTIFYREADYUP signal to all players" << std::endl;
@@ -903,26 +957,24 @@ void LobbyPanel::handleReadyUpButtonLogic() {
     }
 }
 
-
 void LobbyPanel::handleReadyButtonLogic() {
-    if (isHost) return;  // Only non-host players can use this
-    
+    if (isHost) return; // Only non-host players can use this
+
     // Toggle ready status
     isLocalPlayerReady = !isLocalPlayerReady;
-    
+
     // Send ready status to server
     sendReadyStatusUpdate(isLocalPlayerReady);
 }
 
-
 void LobbyPanel::onReadyUpBroadcast() {
     // Host sent a "Ready Up!" signal to all players
     std::cout << "LobbyPanel: Host says READY UP!" << std::endl;
-    
+
     // Show notification to player
     uiController.setNotificationColor(sf::Color::Green);
     uiController.displayNotification("Host says: Ready Up!");
-    
+
     // Optional: Play a sound effect
     // uiController.soundManager.play(uiController.soundManager.getIdFromFilename("readyup.mp3"));
 }
@@ -951,7 +1003,6 @@ void LobbyPanel::handleLeaderboardButtonLogic() {
     }
 }
 
-
 void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& entries) {
     leaderboardData = entries;
 
@@ -959,28 +1010,28 @@ void LobbyPanel::onLeaderboardBroadcast(const std::vector<LeaderboardEntry>& ent
         showLeaderboard = true;
         leaderboardRequested = false;
     }
-    
+
     std::cout << "LobbyPanel: received leaderboard with " << entries.size() << " players" << std::endl;
     for (const auto& entry : entries) {
-        std::cout << "  - " << entry.playerName << ": " << entry.totalScore << " points" << std::endl;
+        std::cout << " - " << entry.playerName << ": " << entry.totalScore << " points" << std::endl;
     }
 }
 
 void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     // Fullscreen semi-transparent overlay
     sf::RectangleShape overlay(sf::Vector2f(1920.f, 1080.f));
-    overlay.setFillColor(sf::Color(0, 0, 0, 200));  // Dark, 80% opaque
+    overlay.setFillColor(sf::Color(0, 0, 0, 200)); // Dark, 80% opaque
     window.draw(overlay);
 
     // Table geometry
-    float tableX      = 200.f;
-    float tableY      = 120.f;
-    float tableWidth  = 1520.f;
+    float tableX = 200.f;
+    float tableY = 120.f;
+    float tableWidth = 1520.f;
     float tableHeight = 840.f;
 
     sf::RectangleShape tableBackground(sf::Vector2f(tableWidth, tableHeight));
     tableBackground.setPosition(sf::Vector2f(tableX, tableY));
-    tableBackground.setFillColor(sf::Color(40, 40, 40, 230));  // Slightly darker
+    tableBackground.setFillColor(sf::Color(40, 40, 40, 230)); // Slightly darker
     tableBackground.setOutlineColor(sf::Color(255, 255, 255, 180));
     tableBackground.setOutlineThickness(2.f);
     window.draw(tableBackground);
@@ -988,6 +1039,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     // Font
     sf::Font const* font = uiController.fontManager.getFont(
         uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+
     if (!font) {
         std::cout << "LobbyPanel: drawLeaderboardOverlay - font not found" << std::endl;
         return;
@@ -1014,20 +1066,20 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     window.draw(subtitle);
 
     // Layout metrics
-    float headerTopY   = tableY + 130.f;
+    float headerTopY = tableY + 130.f;
     float headerHeight = 40.f;
-    float rowHeight    = 48.f;
-    float leftPadding  = 30.f;
+    float rowHeight = 48.f;
+    float leftPadding = 30.f;
 
     // Columns: [PlayerName] [R1..Rn] [Total]
-    float nameColWidth     = 260.f;
+    float nameColWidth = 260.f;
     float numericAreaWidth = tableWidth - leftPadding * 2.f - nameColWidth;
-    float numericColWidth  = (numRounds + 1 > 0)
-        ? numericAreaWidth / static_cast<float>(numRounds + 1)
-        : 100.f;
+    float numericColWidth = (numRounds + 1 > 0)
+                           ? numericAreaWidth / static_cast<float>(numRounds + 1)
+                           : 100.f;
 
-    float nameColX   = tableX + leftPadding;
-    float firstNumX  = nameColX + nameColWidth;
+    float nameColX = tableX + leftPadding;
+    float firstNumX = nameColX + nameColWidth;
 
     // Header background bar
     sf::RectangleShape headerBg(sf::Vector2f(tableWidth - leftPadding * 2.f, headerHeight + 10.f));
@@ -1097,9 +1149,9 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     // Sort a copy of the leaderboard by totalScore descending
     std::vector<LeaderboardEntry> sorted = leaderboardData;
     std::sort(sorted.begin(), sorted.end(),
-              [](const LeaderboardEntry& a, const LeaderboardEntry& b) {
-                  return a.totalScore > b.totalScore;
-              });
+        [](const LeaderboardEntry& a, const LeaderboardEntry& b) {
+            return a.totalScore > b.totalScore;
+        });
 
     // Rows
     for (size_t i = 0; i < sorted.size(); ++i) {
@@ -1109,6 +1161,7 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
         // Stripe background
         sf::RectangleShape rowBg(sf::Vector2f(tableWidth - leftPadding * 2.f, rowHeight));
         rowBg.setPosition(sf::Vector2f(tableX + leftPadding, rowTopY));
+
         if (i % 2 == 0) {
             rowBg.setFillColor(sf::Color(55, 55, 55, 230));
         } else {
@@ -1136,9 +1189,9 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
 
             // Color coding by value
             if (score >= 30) {
-                valueText.setFillColor(sf::Color(0, 220, 0));       // high
+                valueText.setFillColor(sf::Color(0, 220, 0)); // high
             } else if (score <= 10) {
-                valueText.setFillColor(sf::Color(220, 80, 80));     // low
+                valueText.setFillColor(sf::Color(220, 80, 80)); // low
             } else {
                 valueText.setFillColor(sf::Color::White);
             }
@@ -1159,7 +1212,6 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
         float totalXRow = totalCenterXRow - (tb2.size.x / 2.f);
         valueText.setPosition(sf::Vector2f(totalXRow, rowTopY + 10.f));
         window.draw(valueText);
-
         valueText.setFillColor(sf::Color::White);
     }
 
@@ -1174,12 +1226,6 @@ void LobbyPanel::drawLeaderboardOverlay(sf::RenderWindow& window) {
     window.draw(closeText);
 }
 
-
-
-
-
-
-
 void LobbyPanel::sendSettingsUpdate() {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
@@ -1189,145 +1235,76 @@ void LobbyPanel::sendSettingsUpdate() {
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     msg.payload["settingsRound"] = settingsRounds;
     msg.payload["settingsTimer"] = settingsTimerLength;
-    msg.payload["settingsExtreme"] = settingsExtremeMode;
+    msg.payload["settingsExtremeMode"] = settingsExtremeMode;
 
     try {
         nc->sendMessage(msg);
-        std::cout << "LobbyPanel: sent settings update" << std::endl;
     } catch (const std::exception& e) {
-        std::cout << "LobbyPanel: failed to send settings: " << e.what() << std::endl;
+        std::cout << "LobbyPanel: failed to send settings update: " << e.what() << std::endl;
     }
 }
 
 void LobbyPanel::sendReadyStatusUpdate(bool isReady) {
     NetworkClient* nc = uiController.getNetworkClient();
     if (!nc || !nc->isConnected()) return;
-    
+
     Message msg;
     msg.type = rummikub::common::MessageType::READYSTATUS;
     msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
     msg.payload["isReady"] = isReady;
-    
+
     try {
         nc->sendMessage(msg);
-        std::cout << "LobbyPanel: sent ready status: " << (isReady ? "READY" : "NOT_READY") << " for lobby " << lobbyId << std::endl;
+        std::cout << "LobbyPanel: sent ready status " << (isReady ? "true" : "false") << std::endl;
     } catch (const std::exception& e) {
         std::cout << "LobbyPanel: failed to send ready status: " << e.what() << std::endl;
     }
 }
 
-
-
-
-void LobbyPanel::onPlayerListUpdate(const std::vector<PlayerInfo>& players, int newHostId) {
-    
-    ClientApp* app = uiController.getClientApp();
-    if (app) {
-        localPlayerName = app->getLocalName();
-        localPlayerId = app->getLocalId();
-        lobbyId = app->getLocalLobbyId();
-        lobbyName = app->getLocalLobbyName();
-        
-        std::cout << "LobbyPanel::on_enter() - localPlayerId=" << localPlayerId 
-                  << ", localPlayerName=" << localPlayerName << std::endl;
-    }
-    
-    // --- Detect joins and leaves (compare previousPlayers vs players) ---
-    std::set<int> prevIds;
-    std::set<int> newIds;
-
-    for (const auto& p : previousPlayers) {
-        prevIds.insert(p.id);
-    }
-    for (const auto& p : players) {
-        newIds.insert(p.id);
-    }
-
-    // Player joined: in newIds but not in prevIds
-    for (int id : newIds) {
-        if (!prevIds.count(id)) {
-            std::cout << "LobbyPanel: player " << id << " joined lobby\n";
-            int snd = uiController.soundManager.getIdFromFilename("clink.mp3");
-            if (snd >= 0) {
-                uiController.soundManager.play(snd);
-            }
-        }
-    }
-
-    // Player left: in prevIds but not in newIds
-    for (int id : prevIds) {
-        if (!newIds.count(id)) {
-            std::cout << "LobbyPanel: player " << id << " left lobby\n";
-            int snd = uiController.soundManager.getIdFromFilename("impactsound.mp3");
-            if (snd >= 0) {
-                uiController.soundManager.play(snd);
-            }
-        }
-    }
-
-    // --- Normal host / player update logic ---
-    hostId = newHostId;
-    isHost = (localPlayerId == hostId);
+// Message handler callbacks
+void LobbyPanel::onPlayerListUpdate(const std::vector<rummikub::common::PlayerInfo>& players,
+                                    int hostId) {
     currentPlayers = players;
 
-    playerReadyStatus.clear();
-
-    for (const auto& p : players) {
-        playerReadyStatus[p.id] = p.isReady;
+    // Update local player info
+    for (const auto& player : players) {
+        if (player.id == uiController.getClientApp()->getLocalId()) {
+            localPlayerId = player.id;
+            localPlayerName = player.name;
+        }
     }
 
-    isLocalPlayerReady = playerReadyStatus.count(localPlayerId) > 0 && playerReadyStatus[localPlayerId];
+    this->hostId = hostId;
+    isHost = (localPlayerId == hostId);
 
-    std::sort(currentPlayers.begin(), currentPlayers.end(),
-        [this](const PlayerInfo& a, const PlayerInfo& b) {
-            if (a.id == hostId) return true;
-            if (b.id == hostId) return false;
-            return a.id < b.id;
-        });
-
-    std::cout << "LobbyPanel::onPlayerListUpdate() - hostId=" << hostId
-            << ", I am " << (isHost ? "HOST" : "PLAYER") << std::endl;
-
-    // Save snapshot for next comparison
-    previousPlayers = players;
+    std::cout << "LobbyPanel: updated player list (" << players.size() << " players), host=" << hostId << std::endl;
 }
 
 void LobbyPanel::onSettingsUpdate(int rounds, int timerLength, bool extremeMode) {
     settingsRounds = rounds;
     settingsTimerLength = timerLength;
     settingsExtremeMode = extremeMode;
-    numRounds = rounds; // Update for leaderboard display
 
-    leaderboardData.clear();
-    leaderboardRequested = false;
-    showLeaderboard     = false;
+    std::cout << "LobbyPanel: updated settings - rounds=" << rounds
+              << ", timer=" << timerLength
+              << ", extreme=" << (extremeMode ? "on" : "off") << std::endl;
 }
 
 void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
-    playerReadyStatus = readyStatus;
-    
-    std::cout << "LobbyPanel::onReadyStatusUpdate() - updating " << readyStatus.size() << " players" << std::endl;
-    
-    // Update the current players' ready states
-    for (auto& player : currentPlayers) {
-        auto it = readyStatus.find(player.id);
-        if (it != readyStatus.end()) {
-            bool oldReady = player.isReady;
-            bool newReady = it->second;
-            player.isReady = newReady;
+    // Update ready status
+    for (const auto& [playerId, status] : readyStatus) {
+        bool wasReady = playerReadyStatus.count(playerId) > 0 && playerReadyStatus[playerId];
+        bool isNowReady = status;
 
-            std::cout << "LobbyPanel: updated player " << player.id << " ("
-                    << player.name << ") ready=" << newReady << std::endl;
-
-            // Start pulse animation if state changed
-            if (newReady != oldReady) {
-                ReadyAnimState& anim = readyAnimations[player.id];
-                anim.timer = 0.f;
-                anim.active = true;
-            }
+        // Trigger animation if status changed
+        if (wasReady != isNowReady) {
+            ReadyAnimState& anim = readyAnimations[playerId];
+            anim.timer = 0.f;
+            anim.active = true;
         }
+
+        playerReadyStatus[playerId] = status;
     }
 
+    std::cout << "LobbyPanel: updated ready status for " << readyStatus.size() << " players" << std::endl;
 }
-
-
