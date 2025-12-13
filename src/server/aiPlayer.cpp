@@ -814,7 +814,7 @@ void AIPlayer::make_board_position_prettier(const TurnSnapshot& currentSnapshot,
 
         if(collision(move.newSets, set, set.position) || collision(tableCopy, set, set.position)){
             bool resolved = false;
-            for(int x_pos = 0; x_pos < 20; x_pos++){
+            for(int x_pos = 0; x_pos < 30; x_pos++){
                 for(int y_pos = 0; y_pos < 6; y_pos++){
                     int test_pos = y_pos * POS_MULT + x_pos;
                     if(!collision(move.newSets, set, test_pos) && !collision(tableCopy, set, test_pos)){
