@@ -155,6 +155,8 @@ class Game{
         /// @brief Pointer to the Lobby managing this game
         Lobby* lobby;
 
+        std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers, Lobby* lobby);
+
         /// @brief Pointer to the ConnectionManager for managing player connections
         ConnectionManager* connectionManager;
     public:

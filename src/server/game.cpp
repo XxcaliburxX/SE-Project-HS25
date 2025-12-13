@@ -28,7 +28,8 @@
 * This function creates a standard Rummikub tile pool consisting of 106 tiles (extended to 160),
 * including two (extended to four) jokers. The tiles are then shuffled randomly before being returned.
 */
-std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers) {
+std::vector<rummikub::common::Tile> Game::buildTilePool(std::size_t numPlayers, Lobby* lobby) {
+  this->lobby = lobby;
   using TC = rummikub::common::TileColor;
 
   const bool extendedPool       = numPlayers >= 5;
@@ -126,8 +127,119 @@ std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers) {
     }
   }
 
+  auto [rounds, timer, extreme] = lobby->getSettings();
+
   std::random_device rd;
   std::mt19937 gen(rd());
+  // Only add extreme tiles if extreme mode is enabled
+  if (extreme) {
+    const std::vector<int> subjokerNumbers = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+
+    for (int subNum : subjokerNumbers) {
+        rummikub::common::Tile subjoker;
+        std::ostringstream sjOs;
+        sjOs << "sj" << subNum;
+        
+        subjoker.id = sjOs.str();
+        subjoker.number = subNum;
+        subjoker.color = rummikub::common::TileColor::NONE;
+        subjoker.isRack = false;
+        subjoker.isJoker = false;
+        subjoker.specialType = rummikub::common::SpecialType::SUBJOKER;
+        subjoker.value = 15;  // Same as regular joker
+        
+        tilePool.push_back(std::move(subjoker));
+    }
+
+    // Locks prevent any modifications to groups they're in
+    for (int i = 0; i < 4; i++) {
+        rummikub::common::Tile lock;
+        std::ostringstream lockOs;
+        lockOs << "lock_" << i;
+        
+        lock.id = lockOs.str();
+        lock.number = 0;
+        lock.color = rummikub::common::TileColor::NONE;
+        lock.isRack = false;
+        lock.isJoker = false;
+        lock.specialType = rummikub::common::SpecialType::LOCK;
+        lock.value = 0;
+        
+        tilePool.push_back(std::move(lock));
+    }
+
+    // Bombs remove groups they target from the table
+    for (int i = 0; i < 4; i++) {
+        rummikub::common::Tile bomb;
+        std::ostringstream bombOs;
+        bombOs << "bomb_" << i;
+        
+        bomb.id = bombOs.str();
+        bomb.number = 0;
+        bomb.color = rummikub::common::TileColor::NONE;
+        bomb.isRack = false;
+        bomb.isJoker = false;
+        bomb.specialType = rummikub::common::SpecialType::BOMB;
+        bomb.value = 0;
+        
+        tilePool.push_back(std::move(bomb));
+    }
+
+    
+    
+    // Gold tiles add their number value to extreme points
+    std::vector<int> normalTileIndices;
+    
+    // Collect indices of normal (non-special, non-joker) tiles
+    for (size_t i = 0; i < tilePool.size(); i++) {
+        if (!tilePool[i].isJoker && 
+            tilePool[i].specialType == rummikub::common::SpecialType::NONE &&
+            tilePool[i].color != rummikub::common::TileColor::NONE) {
+            normalTileIndices.push_back(i);
+        }
+    }
+    
+    // Calculate 10% and randomly select those tiles
+    int goldCount = static_cast<int>(std::ceil(normalTileIndices.size() * 0.10));
+    std::shuffle(normalTileIndices.begin(), normalTileIndices.end(), gen);
+    
+    // Transform selected tiles to gold
+    for (int i = 0; i < goldCount && i < static_cast<int>(normalTileIndices.size()); i++) {
+        int idx = normalTileIndices[i];
+        
+        tilePool[idx].id = tilePool[idx].id + "_gold";
+        tilePool[idx].specialType = rummikub::common::SpecialType::GOLD;
+        // Value and color remain unchanged
+    }
+    
+    // Poison tiles subtract their number value from extreme points
+
+    std::vector<int> remainingNormalIndices;
+    
+    // Collect indices of STILL-NORMAL tiles (not gold, not special, not joker)
+    for (size_t i = 0; i < tilePool.size(); i++) {
+        if (!tilePool[i].isJoker && 
+            tilePool[i].specialType == rummikub::common::SpecialType::NONE &&
+            tilePool[i].color != rummikub::common::TileColor::NONE) {
+            remainingNormalIndices.push_back(i);
+        }
+    }
+    
+    // Calculate 5% and randomly select from remaining
+    int poisonCount = static_cast<int>(std::ceil(remainingNormalIndices.size() * 0.05));
+    std::shuffle(remainingNormalIndices.begin(), remainingNormalIndices.end(), gen);
+    
+    // Transform selected tiles to poison
+    for (int i = 0; i < poisonCount && i < static_cast<int>(remainingNormalIndices.size()); i++) {
+        int idx = remainingNormalIndices[i];
+        
+        tilePool[idx].id = tilePool[idx].id + "_poison";
+        tilePool[idx].specialType = rummikub::common::SpecialType::POISON;
+        // Value and color remain unchanged
+    }
+  }
+
+  
   std::shuffle(tilePool.begin(), tilePool.end(), gen);
 
   return tilePool;
@@ -150,7 +262,7 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionM
   this->currentPlayerId = -1;
   this->paused = false;
   this->pausedRemainingSeconds = 0;
-  this->tilePool = buildTilePool(this->playerOrders.size());
+  this->tilePool = buildTilePool(this->playerOrders.size(), lobby);
   turnNumber = 0;
 
   for (const PlayerServerInfo& player : playerOrders) {
