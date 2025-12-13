@@ -79,7 +79,7 @@ int ServerApp::start() {
             bool success = connectionManager->send_to_client(playerId, msg);
 
             if (!success) {
-                std::cerr << "ServerApp: broadcaster failed to send message to player " << playerId << playerId << std::endl;
+                std::cerr << "ServerApp: broadcaster failed to send message to player " << playerId << std::endl;
             }
         }
     });

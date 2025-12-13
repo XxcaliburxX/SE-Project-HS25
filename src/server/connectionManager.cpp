@@ -250,7 +250,8 @@ bool ConnectionManager::send_to_client(int playerId, const Message& msg) {
         return false;
     }else{
         nlohmann::json j = msg;
-        std::cout << "ConnectionManager: playerId " << playerId << " found, message (" << j.dump() << ") queued." << std::endl;
+        //std::cout << "ConnectionManager: playerId " << playerId << " found, message (" << j.dump() << ") queued." << std::endl;
+        std::cout << "ConnectionManager: playerId " << playerId << " found, message with message type \"" << msg.type << "\"" << std::endl;
         return true;
     }
 }
@@ -285,12 +286,12 @@ void ConnectionManager::flush_outgoing(size_t i) {
                 break;
             }
         } else if ((size_t)n < msg.size()) {
-            std::cout << "ConnectionManager: message sent to player " << conn.playerId << ": " << msg.substr(0, n) << std::endl;
+            //std::cout << "ConnectionManager: message sent to player " << conn.playerId << ": " << msg.substr(0, n) << std::endl;
             msg.erase(0, n);
             pfd.events |= POLLOUT;
             break;
         } else {
-            std::cout << "ConnectionManager: message sent to player " << conn.playerId << ": " << msg << std::endl;
+            //std::cout << "ConnectionManager: message sent to player " << conn.playerId << ": " << msg << std::endl;
             conn.outgoingQueue.pop_front();
         }
     }

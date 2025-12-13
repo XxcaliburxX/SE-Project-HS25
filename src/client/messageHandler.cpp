@@ -471,7 +471,7 @@ void MessageHandler::handleMessages() {
                 if (gamePanel) {
                     if (msg.payload.contains("gameState") && msg.payload["gameState"].is_object()) {
                         const auto& gs = msg.payload["gameState"];
-                        std::cout << "Current GameState: " << gs.dump() << std::endl;
+                        //std::cout << "Current GameState: " << gs.dump() << std::endl;
 
                         if (gs.contains("currentPlayerId")) {
                             int currpid = gs["currentPlayerId"].get<int>();
