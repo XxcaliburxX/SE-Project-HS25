@@ -112,6 +112,11 @@ class Game{
 
         void checkAIPlayers();
 
+        // needed for testing purposes
+        void setTable(const std::vector<rummikub::common::TableSet>& newTable);
+        const std::vector<rummikub::common::TableSet>& getTable() const;
+
+
     private:
         /// @brief Pointer to the Lobby managing this game
         Lobby* lobby;
