@@ -57,7 +57,7 @@ class AIPlayer {
         Move goal;
 
         /// @brief current state of the AI
-        enum State { MOVING, IDLE } state;
+        enum State { MOVING, IDLE } state = IDLE;
 
         ///last move time
         long long last_move_time = 0;

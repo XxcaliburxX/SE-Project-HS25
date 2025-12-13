@@ -79,12 +79,19 @@ void AIManager::makeMove(int playerId){
 
         // Apply the move to the game
         if(move.type == Move::END_TURN){
+            for(const auto& tile : move.rackTiles){
+                std::cout << "[AI " << playerId << "] Tile in rack: " << tile.id << "\n";
+            }
             std::cout << "[AI " << playerId << "] Ending turn.\n";
+            std::string errorTxt;
+            game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
+            std::cout << errorTxt << std::endl;
+            game->broadcastState_to_all_players();
             game->endTurn(playerId);
         }
         else if(move.type == Move::DRAW_TILE){
             std::cout << "[AI " << playerId << "] Drawing a tile.\n";
-            game->resetTable(playerId);
+            //game->resetTable(playerId);
             game->endTurn(playerId);
         }
         else if(move.type == Move::LAY_TILES) {
@@ -92,7 +99,7 @@ void AIManager::makeMove(int playerId){
             std::string errorTxt;
             game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
             std::cout << errorTxt << std::endl;
-            game->endTurn(playerId);
+            game->broadcastState_to_all_players();
         }
     }
 }
