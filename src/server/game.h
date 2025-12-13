@@ -135,7 +135,7 @@ class Game{
     public:
         /// @brief Vector of PlayerServerInfo representing the order of players in the game
         std::vector<PlayerServerInfo> playerOrders; 
-    private:
+    public:
         /// @brief Map tracking whether each player has completed their first meld
         std::unordered_map<int, bool> first_meld_done;
 
@@ -153,10 +153,10 @@ class Game{
 
         /// @brief Timestamp when the current turn's timer ends
         long timerEnds;
-
+    public:
         /// @brief History of turns
         std::vector<TurnSnapshot> history;
-
+    private:
         /// @brief Pointer to the rule engine
         RuleEngine* ruleEngine;
 
