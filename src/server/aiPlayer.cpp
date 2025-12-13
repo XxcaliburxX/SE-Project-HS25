@@ -43,16 +43,23 @@ Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
             return Move{Move::INVALID, {}, {}};
         }
         goal = evaluateBestMove(currentSnapshot);
-        if(goal.type != Move::LAY_TILES){
-            return goal;
+
+        if(goal.type != Move::DRAW_TILE){
+            make_board_position_prettier(currentSnapshot, goal);
         }
-        make_board_position_prettier(currentSnapshot, goal);
         state = MOVING;
+
+        return Move{Move::INVALID, {}, {}};
     }
     std::cout << "[AI " << playerId << "] Executing move...\n";
 
+    if(goal.type == Move::DRAW_TILE){
+        state = IDLE;
+        return goal;
+    }
 
     Move move = move_one_stone(currentSnapshot);
+    
     if(move.type == Move::END_TURN){
         state = IDLE;
     }
@@ -81,7 +88,6 @@ Move AIPlayer::move_one_stone(TurnSnapshot& snapshot){
     }
     if(!target_set_found){
         //no more sets to place --> end turn
-        goal.type = Move::END_TURN;
         return goal;
     }
 
@@ -324,7 +330,7 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
 
     Move move;
     move.rackTiles = hand;
-    move.type = Move::LAY_TILES;
+    move.type = Move::END_TURN;
     move.newSets = snapshot.tableCopy;
     for(const auto& set : sets){
         rummikub::common::TableSet tableSet;
@@ -363,13 +369,13 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
 
 Move AIPlayer::tryLayAdditional(const TurnSnapshot& snapshot) {
     Move move = tryLayAdditional_once(snapshot.playerRacksCopy.at(playerId), snapshot.tableCopy);
-    if(move.type != Move::LAY_TILES){
+    if(move.type != Move::END_TURN){
         return move;
     }
     
     while(true){
         Move new_move = tryLayAdditional_once(move.rackTiles, move.newSets);
-        if(new_move.type == Move::LAY_TILES){
+        if(new_move.type == Move::END_TURN){
             move = new_move;
         } else {
             break;
@@ -479,7 +485,7 @@ Move AIPlayer::tryLayAdditional_once(const std::vector<rummikub::common::Tile> h
 
 
         Move move;
-        move.type = Move::LAY_TILES;
+        move.type = Move::END_TURN;
         move.rackTiles = new_rack;
         move.newSets = newSets;
         return move;
