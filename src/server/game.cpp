@@ -722,6 +722,7 @@ void Game::checkAIPlayers(){
       }
       int aiId = player.getPlayerId();
       this->aiManager->makeMove(aiId);
+      break;
     }
   }
 }

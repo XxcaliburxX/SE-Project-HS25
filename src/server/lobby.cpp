@@ -600,7 +600,6 @@ void Lobby::startGame(int senderId) {
         if (!matchActive) matchActive = true;
 
         roundNumber++;
-        lobbyState = State::RUNNING;
 
         // release lock
         end_locked:
