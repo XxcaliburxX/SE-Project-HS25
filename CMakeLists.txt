@@ -112,17 +112,21 @@ file(GLOB_RECURSE GTEST_SOURCES "${CMAKE_SOURCE_DIR}/src/test/gtest_*.cpp")
 
 # Add server implementation files needed for tests (exclude main.cpp)
 file(GLOB_RECURSE SERVER_TEST_SOURCES "${CMAKE_SOURCE_DIR}/src/server/*.cpp")
-list(FILTER SERVER_TEST_SOURCES EXCLUDE REGEX ".*main\\.cpp$")
 
-add_executable(rummikub_tests_exec ${GTEST_SOURCES} ${SERVER_TEST_SOURCES})
+# Create a library for the server logic (excluding main.cpp)
+list(FILTER SERVER_TEST_SOURCES EXCLUDE REGEX ".*main\\.cpp$")
+add_library(ServerLib ${SERVER_TEST_SOURCES})
+target_link_libraries(ServerLib PRIVATE nlohmann_json::nlohmann_json sockpp CommonLib pthread)
+
+add_executable(rummikub_tests_exec ${GTEST_SOURCES})
 target_link_libraries(rummikub_tests_exec PRIVATE
+    ServerLib # Link against the server library
     nlohmann_json::nlohmann_json
     sockpp
     CommonLib
     GTest::gtest_main
     pthread
 )
-
 
 add_test(NAME rummikub_tests COMMAND rummikub_tests_exec)
 

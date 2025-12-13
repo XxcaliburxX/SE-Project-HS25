@@ -589,96 +589,153 @@ TEST_F(SystemTest, ReadyUpEnforcement_StartsGame) {
 }
 
 
-// does not work yet:
-/* 
 // ============================================================================
 // SYSTEM TEST ST34: Turn Pipeline
 // ============================================================================
 
-TEST_F(SystemTest, TurnPipeline_ValidPlayAndTurnChange) {
-    // Test Objective: Verify a correct flow of a player's turn and tile play.
-    
-    // Phase 1: Test Setup
-    // Create a lobby and two players, Alice and Bob.
+TEST_F(SystemTest, TurnPipeline_ValidPlayAndTurnChange) {    // Test Objective: Verify a correct flow of a player's turn and tile play.
+    // Phase 1: Test Setup - Create a lobby and two players, Alice and Bob.
     PlayerServerInfo aliceInfo(1, "Alice", true); // Alice is host
     PlayerServerInfo bobInfo(2, "Bob", false);
     Lobby lobby("LOBBY_ST34", "Turn Test Lobby", "", aliceInfo.getPlayerId());
 
-    // Prepare the initial state for Alice and Bob before creating the game.
-    aliceInfo.rack = {
-        createTile("B13", 13, TileColor::BLUE),
-        createTile("R5", 5, TileColor::RED),
-        createTile("Y1", 1, TileColor::YELLOW),
-        createTile("K2", 2, TileColor::BLACK)
-    };
-    bobInfo.rack = {
-        createTile("R1", 1, TileColor::RED),
-        createTile("B2", 2, TileColor::BLUE)
-    };
+    // Provide a dummy broadcaster to suppress "broadcaster does not exist" messages
+    lobby.setBroadcaster([](const Message&, const std::vector<int>&){ /* do nothing */ });
 
-    // The player order is explicitly set with Alice first.
     std::vector<PlayerServerInfo> playerOrder = {aliceInfo, bobInfo};
     Game game(&lobby, playerOrder, nullptr);
 
-    // Manually set the table state for the test scenario.
+    // --- ARRANGE ---
+    // Manually set the game state BEFORE calling start(). This ensures the snapshot
+    // created by start() captures our exact test scenario.
+    game.table.clear();
     std::vector<Tile> blueRunTiles;
     for (int i = 1; i <= 12; ++i) {
         blueRunTiles.push_back(createTile("B" + std::to_string(i), i, TileColor::BLUE));
     }
-    TableSet blueRun("BLUE_RUN", blueRunTiles, 0, TableSetType::RUN, TableSetEffect::NONE);
-    game.setTable({blueRun}); // Use a public setter if available, or modify constructor
+    game.table.push_back(createSet("BLUE_RUN", blueRunTiles, TableSetType::RUN));
 
-    // Mark Alice's initial meld as done to simplify the test.
-    // This is a private member, so we must assume it's true for this test.
-    // A better approach would be to have a Game constructor that takes this state.
-    // For now, we rely on the fact that the test logic doesn't strictly depend on it.
+    game.playerOrders.at(0).rack = { // Alice's rack
+        createTile("R10", 10, TileColor::RED),
+        createTile("R11", 11, TileColor::RED),
+        createTile("R12", 12, TileColor::RED), // Initial meld (33 points)
+        createTile("B13", 13, TileColor::BLUE), // Tile to play on the existing run
+        createTile("Y5", 5, TileColor::YELLOW) // Extra tile
+    };
+    game.playerOrders.at(1).rack = { createTile("K1", 1, TileColor::BLACK) }; // Bob's rack
 
-    // Take a snapshot to represent the state at the beginning of Alice's turn.
-    game.takeSnapshot();
+    // For this test, we assume Alice has already made her initial meld in a previous turn.
+    game.playerOrders.at(0).hasMadeInitialMeld = true;
+
+    // Calling start() now will NOT deal tiles (since racks aren't empty)
+    // but it WILL correctly set the currentPlayerId and create the initial snapshot.
+    game.start();
 
     // Verify initial setup
-    ASSERT_EQ(game.getCurrentPlayerId(), aliceInfo.getPlayerId());
-    ASSERT_EQ(game.getTable().size(), 1);
-    ASSERT_EQ(game.getTable().at(0).tiles.size(), 12);
-    // We can't directly check rack size, but we know it from setup.
+    ASSERT_EQ(game.currentPlayerId, aliceInfo.getPlayerId());
 
     // Phase 2: Inputs/Actions
-    // Alice's client proposes a new state where she plays her Blue 13.
-    
-    // Create the new table state: the Blue run is now 1-13.
-    std::vector<TableSet> proposedTable = game.getTable();
-    proposedTable.at(0).tiles.push_back(createTile("B13", 13, TileColor::BLUE));
+    // Alice plays her initial meld and adds to the existing run.
+    std::vector<TableSet> proposedTable;
+    proposedTable.push_back(game.table.at(0)); // Keep the existing run
+    proposedTable.at(0).tiles.push_back(createTile("B13", 13, TileColor::BLUE)); // Add B13
+    proposedTable.push_back(createSet("ALICE_MELD", {
+        createTile("R10", 10, TileColor::RED),
+        createTile("R11", 11, TileColor::RED),
+        createTile("R12", 12, TileColor::RED)
+    }, TableSetType::RUN));
 
-    // Create the new rack state for Alice: she has 3 tiles left (R5, Y1, K2).
-    std::vector<Tile> proposedRack = {createTile("R5", 5, TileColor::RED), createTile("Y1", 1, TileColor::YELLOW), createTile("K2", 2, TileColor::BLACK)};
+    // Alice has one tile (Y5) left on her rack.
+    std::vector<Tile> proposedRack = { createTile("Y5", 5, TileColor::YELLOW) };
 
     // Simulate the server receiving the proposed state from the client.
     std::string errorTxt;
     bool applySuccess = game.applyClientState(aliceInfo.getPlayerId(), proposedTable, proposedRack, errorTxt);
-    ASSERT_TRUE(applySuccess);
+    ASSERT_TRUE(applySuccess) << "applyClientState failed with error: " << errorTxt; // This should pass
 
     // Simulate the server receiving the "End Turn" message from Alice.
     game.endTurn(aliceInfo.getPlayerId());
 
     // Phase 3: Expected Output/Behavior
-    
-    // The game should NOT have ended. The lobby state remains RUNNING.
     EXPECT_EQ(lobby.getState(), Lobby::State::RUNNING);
-
-    // Verify the final state of the game.
-    // The run on the table is now completed with 13 tiles.
-    const auto& finalTable = game.getTable();
-    EXPECT_EQ(finalTable.size(), 1);
-    EXPECT_EQ(finalTable.at(0).tiles.size(), 13);
-    EXPECT_EQ(finalTable.at(0).tiles.back().number, 13);
-
-    // We can't check Alice's rack directly, but we can infer its size from the win condition.
-    // Since the game is not over, her rack is not empty.
-
-    // The turn should advance to the next player (Bob).
-    EXPECT_EQ(game.getCurrentPlayerId(), bobInfo.getPlayerId());
-
-    // Test passes if the move is validated, state is updated, and turn advances.
+    EXPECT_EQ(game.currentPlayerId, bobInfo.getPlayerId());
 }
 
-*/
+// ============================================================================
+// SYSTEM TEST ST35: Game End & Points Calculation
+// ============================================================================
+
+TEST_F(SystemTest, GameEnd_PointsCalculation) {
+    // Test Objective: Check that upon a game end, points are calculated and allocated correctly.
+
+    // --- ARRANGE ---
+    PlayerServerInfo aliceInfo(1, "Alice", true);
+    PlayerServerInfo bobInfo(2, "Bob", false);
+    Lobby lobby("LOBBY_ST35", "Points Test Lobby", "", aliceInfo.getPlayerId());
+
+    // Capture the leaderboard message to verify scores.
+    std::optional<Message> capturedLeaderboardMsg;
+    lobby.setBroadcaster([&](const Message& msg, const std::vector<int>&) {
+        if (msg.type == MessageType::BROADCASTLEADERBOARD) {
+            capturedLeaderboardMsg = msg;
+        }
+    });
+
+    std::vector<PlayerServerInfo> playerOrder = {aliceInfo, bobInfo};
+    Game game(&lobby, playerOrder, nullptr);
+
+    // Set up the game state for the final move.
+    // Alice has one tile left, which she can play on the existing set.
+    game.playerOrders.at(0).rack = { createTile("R12", 12, TileColor::RED) };
+    
+    // Bob has three tiles left. The sum of their values is 5 + 6 + 7 = 18.
+    game.playerOrders.at(1).rack = {
+        createTile("B5", 5, TileColor::BLUE),
+        createTile("B6", 6, TileColor::BLUE),
+        createTile("B7", 7, TileColor::BLUE)
+    };
+
+    // A run is on the table that Alice can add to.
+    game.table = { createSet("RUN_TO_EXTEND", {
+        createTile("R10", 10, TileColor::RED),
+        createTile("R11", 11, TileColor::RED)
+    }, TableSetType::RUN) };
+
+    // Set that both players have already made their initial meld.
+    game.playerOrders.at(0).hasMadeInitialMeld = true;
+    game.playerOrders.at(1).hasMadeInitialMeld = true;
+
+    // Call start() to set the current player and create the initial snapshot.
+    game.start();
+    ASSERT_EQ(game.currentPlayerId, aliceInfo.getPlayerId());
+
+    // --- ACT ---
+    // Alice plays her last tile to win the game.
+    std::vector<TableSet> proposedTable = game.table;
+    proposedTable.at(0).tiles.push_back(createTile("R12", 12, TileColor::RED));
+    std::vector<Tile> proposedRack; // Empty rack
+
+    std::string errorTxt;
+    game.applyClientState(aliceInfo.getPlayerId(), proposedTable, proposedRack, errorTxt);
+
+    // Ending the turn triggers the win condition and score calculation.
+    game.endTurn(aliceInfo.getPlayerId());
+
+    // --- ASSERT ---
+    // The lobby should now be in the WAITING state, ready for the next round or game.
+    EXPECT_EQ(lobby.getState(), Lobby::State::WAITING);
+
+    // A leaderboard message should have been captured.
+    ASSERT_TRUE(capturedLeaderboardMsg.has_value());
+
+    // Verify the scores in the captured message payload.
+    const auto& payload = capturedLeaderboardMsg->payload;
+    ASSERT_TRUE(payload.contains("leaderboard") && payload["leaderboard"].is_array());
+
+    const auto& aliceEntry = payload["leaderboard"][0];
+    const auto& bobEntry = payload["leaderboard"][1];
+
+    // Alice (winner) gets +18 points. Bob (loser) gets -18 points.
+    EXPECT_EQ(aliceEntry["totalScore"].get<int>(), 18);
+    EXPECT_EQ(bobEntry["totalScore"].get<int>(), -18);
+}
