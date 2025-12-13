@@ -684,9 +684,6 @@ void GamePanel::togglePauseMenu() {
     pauseMenuOpen = !pauseMenuOpen;
 }
 
-void GamePanel::setServerPauseCountdown(float seconds) {
-    serverPauseCountdown = seconds;
-}
 
 
 /// @brief Handles the leave action from the pause menu
