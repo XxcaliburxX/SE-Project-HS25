@@ -90,4 +90,6 @@ class AIPlayer {
         * @return The move if successful, otherwise a move indicating no action.
         */
         Move tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table);
+
+        void make_board_position_prettier(Move& move);
 };

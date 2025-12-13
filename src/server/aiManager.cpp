@@ -76,9 +76,6 @@ void AIManager::makeMove(int playerId){
     if (it != aiPlayers.end()) {
         TurnSnapshot snapshot = game->snapshot();
         Move move = it->second->decideMove(snapshot);
-        if(move.type == Move::LAY_TILES){
-            make_board_position_prettier(move);
-        }
 
         // Apply the move to the game
         if(move.type == Move::END_TURN){
@@ -98,6 +95,7 @@ void AIManager::makeMove(int playerId){
             game->endTurn(playerId);
         }
     }
+<<<<<<< HEAD
 }
 
 /**
@@ -144,4 +142,6 @@ void AIManager::make_board_position_prettier(Move& move){
             }
         }
     }
+=======
+>>>>>>> 4244f023 (move make_board_position_prettier into AiPlayer)
 }
