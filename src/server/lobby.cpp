@@ -1137,6 +1137,7 @@ int Lobby::findDisconnectedPlayer(const std::string& username) const {
 
 
 void Lobby::checkAIPlayers(){
+    if(lobbyState != Lobby::State::RUNNING)return;
     if (game) {
         game->checkAIPlayers();
     }
