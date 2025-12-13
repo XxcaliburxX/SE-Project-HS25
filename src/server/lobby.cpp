@@ -619,7 +619,9 @@ void Lobby::startGame(int senderId) {
     std::mt19937 gen(rd());
     std::shuffle(playerOrders.begin(), playerOrders.end(), gen);
 
-    game = std::make_unique<Game>(this, playerOrders, nullptr);
+    bool extremeMode = getExtreme();
+
+    game = std::make_unique<Game>(this, playerOrders, nullptr, extremeMode);
     game->start();
 
     // send game start, then game state and then private state

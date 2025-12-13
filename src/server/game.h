@@ -66,7 +66,7 @@ class Game{
         * This constructor initializes the game state, including the tile pool, player orders,
         * and game settings based on the lobby configuration.
         */
-        Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager);//constructor
+        Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager,bool extremeMode);//constructor
         
         /**
         * @brief Destructor for the Game class
@@ -150,6 +150,8 @@ class Game{
         void setTable(const std::vector<rummikub::common::TableSet>& newTable);
         const std::vector<rummikub::common::TableSet>& getTable() const;
 
+        
+        int calculateExtremePointsForCurrentTable();
 
     private:
         /// @brief Pointer to the Lobby managing this game
@@ -157,6 +159,8 @@ class Game{
 
         std::vector<rummikub::common::Tile> buildTilePool(std::size_t numPlayers, Lobby* lobby);
 
+        bool isExtremeMode = false;
+        
         /// @brief Pointer to the ConnectionManager for managing player connections
         ConnectionManager* connectionManager;
     public:

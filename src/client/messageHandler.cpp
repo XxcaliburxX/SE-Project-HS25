@@ -526,6 +526,13 @@ void MessageHandler::handleMessages() {
 
                             gamePanel->setTableState(newTable);
                         }
+                        if (msg.payload.contains("extremePoints")) {
+                            int extremePoints = msg.payload["extremePoints"].get<int>();
+                            if (auto gamePanel = dynamic_cast<GamePanel*>(
+                                clientApp->getUiController()->getPanel("game"))) {
+                                gamePanel->setExtremePoints(extremePoints);
+                            }
+                        }
                     }
                 } else {
                     std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;

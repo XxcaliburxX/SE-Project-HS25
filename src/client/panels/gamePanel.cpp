@@ -17,6 +17,7 @@
 #include "common/message.h"
 #include "common/tile.h"
 #include <nlohmann/json.hpp>
+#include "client/panels/lobbyPanel.h"
 
 /**
 * @file gamePanel.cpp
@@ -121,6 +122,22 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
 
     avatars.clear();
+
+    // After timerIndicator setup:
+    extremePointsBox.setSize(sf::Vector2f(250.f, 200.f));
+    extremePointsBox.setPosition(extremePointsPos);
+    extremePointsBox.setFillColor(sf::Color(255, 215, 0, 20));    // Gold tint
+    extremePointsBox.setOutlineColor(sf::Color(255, 215, 0, 150)); // Gold outline
+    extremePointsBox.setOutlineThickness(3.f);
+
+    Panel* panel = uiController.getPanel("lobby");
+        if (panel) {
+            auto* lobbyPanel = dynamic_cast<LobbyPanel*>(panel);
+            isExtremeMode = lobbyPanel->getExtreme();
+        }
+
+     // Get from lobby
+
 }
 
 /// @brief Destructor for GamePanel
@@ -578,6 +595,19 @@ void GamePanel::tick() {
         }
     }
 
+    // Update extreme points display if in extreme mode
+    if (isExtremeMode) {
+        if (isPlayerTurn) {
+        
+            int runningPoints = calculateExtremePointsForCurrentTable();
+            currentPlayerExtremePoints = runningPoints;
+            
+            // Get accumulated points from game state (will be sent from server)
+            // currentPlayerAccumulatedPoints = gameState.extremePoints;
+        }
+    }
+
+
     // update timer
     float dt = timerClock.restart().asSeconds();
 
@@ -683,6 +713,61 @@ void GamePanel::setServerPauseCountdown(float seconds) {
 void GamePanel::togglePauseMenu() {
     pauseMenuOpen = !pauseMenuOpen;
 }
+
+void GamePanel::drawExtremePointsIndicator(sf::RenderWindow& window) {
+    if (!isExtremeMode) return;
+    
+    // Draw background box
+    window.draw(extremePointsBox);
+    
+    // Get font
+    const sf::Font* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+    
+    // Draw title "EXTREME MODE"
+    sf::Text titleText(*font);
+    titleText.setString("EXTREME");
+    titleText.setCharacterSize(32);
+    titleText.setPosition(extremePointsPos + sf::Vector2f(10.f, 10.f));
+    titleText.setFillColor(sf::Color::Yellow);
+    window.draw(titleText);
+    
+    // Draw accumulated points
+    sf::Text accText(*font);
+    accText.setString("Acc: " + std::to_string(currentPlayerAccumulatedPoints));
+    accText.setCharacterSize(24);
+    accText.setPosition(extremePointsPos + sf::Vector2f(10.f, 50.f));
+    accText.setFillColor(sf::Color::White);
+    window.draw(accText);
+    
+    // Draw running points (blinking if active turn)
+    sf::Text runText(*font);
+    runText.setString("Run: " + std::to_string(currentPlayerExtremePoints));
+    runText.setCharacterSize(24);
+    runText.setPosition(extremePointsPos + sf::Vector2f(10.f, 90.f));
+    
+    if (isPlayerTurn && currentPlayerExtremePoints > 0) {
+        // Blink effect for active points
+        runText.setFillColor(sf::Color::Green);
+    } else if (isPlayerTurn && currentPlayerExtremePoints < 0) {
+        runText.setFillColor(sf::Color::Red);
+    } else {
+        runText.setFillColor(sf::Color::White);
+    }
+    window.draw(runText);
+    
+    // Draw total (accumulated + running)
+    int total = currentPlayerAccumulatedPoints + currentPlayerExtremePoints;
+    sf::Text totalText(*font);
+    totalText.setString("Total: " + std::to_string(total));
+    totalText.setCharacterSize(26);
+    totalText.setPosition(extremePointsPos + sf::Vector2f(10.f, 130.f));
+    totalText.setFillColor(sf::Color::Cyan);
+    totalText.setStyle(sf::Text::Bold);
+    window.draw(totalText);
+}
+
 
 
 
@@ -2216,6 +2301,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawTurnIndicator(window);
 
     drawTimerIndicator(window);
+
+    drawExtremePointsIndicator(window);
 
     drawAvatars(window);
 

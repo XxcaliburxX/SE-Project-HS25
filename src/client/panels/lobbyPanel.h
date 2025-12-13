@@ -111,6 +111,10 @@ public:
     void onRoundEnded(int roundNumber);
     void onGameEnded();
 
+    bool getExtreme() const {
+        return  settingsExtremeMode;
+    }
+
 private:
     // Lobby state
     std::string lobbyId;
@@ -123,6 +127,7 @@ private:
     int settingsRounds = 3;
     int settingsTimerLength = 60;
     bool settingsExtremeMode = false;
+
 
     // Settings UI state (existing)
     int focusedSettingField = -1; // 0=rounds, 1=timer, 2=extreme (-1=none)

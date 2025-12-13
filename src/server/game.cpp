@@ -255,7 +255,7 @@ std::vector<rummikub::common::Tile> Game::buildTilePool(std::size_t numPlayers, 
 * This constructor initializes the game state, including the tile pool, player orders,
 * and game settings based on the lobby configuration.
 */
-Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager) {
+Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionManager* connectionManager, bool extremeMode) {
   this->lobby = lobby;
   this->playerOrders = playerOrders;
   this->connectionManager = connectionManager;
@@ -269,6 +269,14 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionM
     first_meld_done[player.getPlayerId()] = false;
   }
 
+  if (isExtremeMode) {
+    for (const auto& player : playerOrders) {
+        extremePlayerStates[player.getPlayerId()] = 
+            ExtremePlayerState(player.getPlayerId());
+    }
+}
+
+
   auto [rounds, timer, extreme] = lobby->getSettings();
 
   this->startedAt = time(nullptr);
@@ -276,6 +284,7 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionM
   this->ruleEngine = new RuleEngine(30,false);
 
   first_meld_done.clear();
+
 
   for (const PlayerServerInfo& player : this->playerOrders) {
     first_meld_done[player.getPlayerId()] = false;
@@ -334,6 +343,36 @@ void Game::start(){
 
   history.push_back(snapshot());
 }
+
+/**
+ * Calculate extreme mode points from tiles on the current table
+ * Gold tiles: +number value
+ * Poison tiles: -number value
+ * Subjokers: +15 points
+ * Locks: block the group (prevent modification)
+ * Bombs: can destroy groups (special mechanic)
+ */
+int Game::calculateExtremePointsForCurrentTable() {
+    if (!isExtremeMode) return 0;
+    
+    int totalPoints = 0;
+    for (const auto& tableSet : table) {
+        for (const auto& tile : tableSet.tiles) {
+            if (tile.specialType == rummikub::common::SpecialType::GOLD) {
+                totalPoints += tile.value;
+            }
+            else if (tile.specialType == rummikub::common::SpecialType::POISON) {
+                totalPoints -= tile.value;
+            }
+            else if (tile.specialType == rummikub::common::SpecialType::SUBJOKER) {
+                totalPoints += 15;
+            }
+        }
+    }
+    return totalPoints;
+}
+
+
 
 /// @brief Creates a snapshot of the current game state
 /// @return A TurnSnapshot object representing the current game state
@@ -420,6 +459,17 @@ Message Game::create_gamestate_message() {
       {"players", players}
     }}
   };
+
+  if (isExtremeMode) {
+    nlohmann::json extremeArray = nlohmann::json::array();
+    for (const auto& psi : playerOrders) {
+        int pid = psi.getPlayerId();
+        int accum = extremePlayerStates[pid].accumulatedExtremePoints;
+        extremeArray.push_back({"playerId", pid}, {"accumulated", accum});
+    }
+    payload["extremeData"] = extremeArray;
+}
+
 
   return Message(rummikub::common::MessageType::BROADCASTGAMESTATE, payload);
 }
@@ -688,6 +738,12 @@ void Game::endTurn(int playerId){
     advance_to_next_player();
     return;
   }
+
+  if (valid && isExtremeMode) {
+    int runningPoints = calculateExtremePointsForCurrentTable();
+    extremePlayerStates[playerId].confirmTurnPoints(runningPoints);
+  }
+
 
   // handle valid
   int rackSize = 0;

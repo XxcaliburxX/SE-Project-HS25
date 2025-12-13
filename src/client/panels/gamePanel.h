@@ -71,6 +71,16 @@ class GamePanel : public Panel {
             std::string avatarTexture = "avatar_0_100.png";
         };
 
+        public:
+            void setExtremePoints(int accumulated) {
+                currentPlayerAccumulatedPoints = accumulated;
+            }
+            
+            void setExtremeMode(bool extreme) {
+                isExtremeMode = extreme;
+            }
+
+
         /// @brief Updates the game panel state
         void tick() override;
 
@@ -172,6 +182,22 @@ class GamePanel : public Panel {
 
         /// @brief Table sets on the game board
         std::vector<rummikub::common::TableSet> tableSets;
+
+    private:
+        // Extreme mode counters
+        int currentPlayerExtremePoints = 0;      // Running points for current turn
+        int currentPlayerAccumulatedPoints = 0;  // Confirmed points from previous turns
+        bool isExtremeMode = false;              // Is extreme mode enabled?
+
+        // UI indicators for extreme points
+        sf::RectangleShape extremePointsBox;     // Background box for counter
+        sf::Vector2f extremePointsPos{1650.f, 300.f};  // Position next to timer
+
+        // Text objects for display
+        sf::Text extremePointsText;    // "Extreme: XX"
+        sf::Text accumulatedText;      // "Accumulated: XXX"
+        sf::Text runningText;          // "Running: XX"
+
     
     public:
         /// @brief Player's rack tiles
