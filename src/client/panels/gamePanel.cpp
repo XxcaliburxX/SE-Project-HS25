@@ -673,6 +673,10 @@ void GamePanel::setServerPausedGame(bool paused) {
 
     timerClock.restart();
 }
+void GamePanel::setServerPauseCountdown(float seconds) {
+    serverPauseCountdown = seconds;
+}
+
 
 /// @brief Switches pause menu visibility
 void GamePanel::togglePauseMenu() {
