@@ -13,12 +13,21 @@
 * and handle missed reconnections.
 */
 
+/// @brief Destructor
 ReconnectManager::~ReconnectManager() = default;
 
+/**
+* @brief Sets the Broadcaster function
+* @param fn The broadcaster function to set
+*/
 void ReconnectManager::setBroadcaster(BroadcasterFn fn) {
     broadcaster = std::move(fn);
 }
 
+/**
+* @brief Called when a player disconnects
+* @param playerId The ID of the disconnected player
+*/
 void ReconnectManager::onPlayerDisconnected(int playerId) {
     if (!lobbyManager) return;
 
@@ -84,6 +93,7 @@ void ReconnectManager::onPlayerDisconnected(int playerId) {
     }
 }
 
+/// @brief Tick function to check for expired reconnect windows
 void ReconnectManager::tick() {
     std::vector<PendingPlayer> expired;
 
@@ -107,6 +117,10 @@ void ReconnectManager::tick() {
     }
 }
 
+/**
+* @brief Handles expired reconnection windows for a player
+* @param p The PendingPlayer whose reconnection window has expired
+*/
 void ReconnectManager::handleExpired(const PendingPlayer& p) {
     if (!lobbyManager) return;
 
@@ -138,6 +152,11 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
     }
 }
 
+/**
+* @brief Checks if there is a pending reconnect for a given lobby
+* @param lobbyId The ID of the lobby to check
+* @return True if there is a pending reconnect for the lobby, false otherwise
+*/
 bool ReconnectManager::hasPendingLobby(const std::string& lobbyId) {
     std::lock_guard<std::mutex> lock(reconnectMutex);
 
@@ -147,12 +166,22 @@ bool ReconnectManager::hasPendingLobby(const std::string& lobbyId) {
     return false;
 }
 
+/**
+* @brief Clears the pending reconnect for a player
+* @param playerId The ID of the player whose pending reconnect should be cleared
+*/
 void ReconnectManager::clearPending(int playerId) {
     std::lock_guard<std::mutex> lock(reconnectMutex);
 
     pending.erase(playerId);
 }
 
+/**
+* @brief Checks if a player can rejoin a lobby
+* @param playerId The ID of the player
+* @param lobbyId The ID of the lobby
+* @return True if the player can rejoin the lobby, false otherwise
+*/
 bool ReconnectManager::canRejoinPlayer(int playerId, const std::string& lobbyId) {
     std::lock_guard<std::mutex> lock(reconnectMutex);
 
