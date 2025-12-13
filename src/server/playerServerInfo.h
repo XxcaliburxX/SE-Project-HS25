@@ -86,6 +86,9 @@ class PlayerServerInfo {
         /// @brief Defines whether player is an AI.
         bool isAI;
 
+        /// @brief Defines whether player has made their initial meld (>=30 points).
+        bool hasMadeInitialMeld = false;
+
         /// @brief The player's unique ID.
         int playerId;
 
