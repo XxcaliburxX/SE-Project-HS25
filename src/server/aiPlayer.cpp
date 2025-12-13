@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <random>
 #include "server/ruleEngine.h"
+#include "server/turnSnapshot.h"
 
 /**
 * @file aiPlayer.cpp
@@ -29,13 +30,32 @@ AIPlayer::~AIPlayer() {}
 */
 Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
     std::cout << "[AI " << playerId << "] Thinking (difficulty " << difficulty << ")...\n";
-    
-    //simulateThinking();
-    Move move = evaluateBestMove(currentSnapshot);
-    if(move.type == Move::LAY_TILES){
-        make_board_position_prettier(move);
+
+    if(state == IDLE){
+        if(currentSnapshot.currentPlayerId != playerId){
+            return Move{Move::INVALID, {}, {}};
+        }
+        goal = evaluateBestMove(currentSnapshot);
+        if(goal.type != Move::LAY_TILES){
+            return goal;
+        }
+        make_board_position_prettier(goal);
+        state = MOVING;
     }
+
+
+    Move move = move_one_stone(currentSnapshot);
+    if(move.type == Move::END_TURN){
+        state = IDLE;
+    }
+    
     return move; 
+}
+
+Move AIPlayer::move_one_stone(TurnSnapshot& snapshot){
+    //TODO
+    goal.type = Move::END_TURN;
+    return goal;
 }
 
 /**

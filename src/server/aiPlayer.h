@@ -18,7 +18,7 @@
 
 struct Move {
     /// @brief Types of moves an AI can perform.
-    enum Type { LAY_TILES, DRAW_TILE, END_TURN } type;
+    enum Type { LAY_TILES, DRAW_TILE, END_TURN, INVALID } type;
     std::vector<rummikub::common::Tile> rackTiles;
     std::vector<rummikub::common::TableSet> newSets;
 };
@@ -52,6 +52,12 @@ class AIPlayer {
 
         /// @brief Difficulty level (affects decision-making speed and strategy).
         int difficulty;
+
+        /// @brief The move the AI intends to make.
+        Move goal;
+
+        /// @brief current state of the AI
+        enum State { MOVING, IDLE } state;
 
         // Decision helpers
         // TODO: Discuss helpers
@@ -92,4 +98,6 @@ class AIPlayer {
         Move tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table);
 
         void make_board_position_prettier(Move& move);
+
+        Move move_one_stone(TurnSnapshot& snapshot);
 };
