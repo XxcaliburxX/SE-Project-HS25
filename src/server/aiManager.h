@@ -4,6 +4,11 @@
 #include <map>
 #include "aiPlayer.h"
 #include "game.h"
+/**
+* @file aiManager.h
+* @brief Declaration of the AIManager class for managing AI players.
+*/
+
 
 /**
  * @class AIManager
@@ -65,5 +70,9 @@ class AIManager {
 
         Game* game;
 
+        /**
+        * @brief Makes a move for the specified AI player prettier by adjusting table set positions.
+        * @param move The move to adjust.
+        */
         void make_board_position_prettier(Move& move);
 };

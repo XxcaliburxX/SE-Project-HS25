@@ -1,20 +1,35 @@
 #include "aiManager.h"
 #include "common/tableSet.h"
 #include "server/turnSnapshot.h"
+/**
+* @file aiManager.cpp
+* @brief Implementation of the AIManager class for managing AI players.
+*/
 
-
+/**
+* @brief Constructs an AIManager.
+* @param active Whether AI management is active
+* @param aiPlayers A map of player IDs to their corresponding AIPlayer instances
+* @param game Pointer to the current game instance
+*/
 AIManager::AIManager(bool active, std::map<int, AIPlayer*> aiPlayers, Game* game){
     this->active = active;
     this->aiPlayers = std::move(aiPlayers);
     this->game = game;
 }
 
+/// @brief Destructor for AIManager, cleans up AIPlayer instances
 AIManager::~AIManager(){
     for (auto& [id, ai] : aiPlayers) {
         delete ai;
     }
 }
 
+/**
+* @brief Registers a new AI player
+* @param playerId The ID of the player to register as AI
+* @param difficulty The difficulty level of the AI player
+*/
 void AIManager::registerAIPlayer(int playerId, int difficulty){
     if (aiPlayers.find(playerId) != aiPlayers.end()) {
         return; // already registered
@@ -24,6 +39,10 @@ void AIManager::registerAIPlayer(int playerId, int difficulty){
     aiPlayers[playerId] = newAI;
 }
 
+/**
+* @brief Unregisters an AI player
+* @param playerId The ID of the player to unregister
+*/
 void AIManager::unregisterAIPlayer(int playerId) {
     auto it = aiPlayers.find(playerId);
     if (it != aiPlayers.end()) {
@@ -32,14 +51,26 @@ void AIManager::unregisterAIPlayer(int playerId) {
     }
 }
 
+/**
+* @brief Takes over a player as an AI
+* @param playerId The ID of the player to take over
+*/
 void AIManager::takeOver(int playerId){
     registerAIPlayer(playerId, 1);
 }
 
+/**
+* @brief Releases control of a player from AI
+* @param playerId The ID of the player to release
+*/
 void AIManager::release(int playerId){
     unregisterAIPlayer(playerId);
 }
 
+/**
+* @brief Makes a move for the specified AI player
+* @param playerId The ID of the AI player to make a move for
+*/
 void AIManager::makeMove(int playerId){
     auto it = aiPlayers.find(playerId);
     if (it != aiPlayers.end()) {
@@ -69,6 +100,13 @@ void AIManager::makeMove(int playerId){
     }
 }
 
+/**
+* @brief Checks for collisions of table sets at a given position
+* @param sets The current table sets
+* @param test_set The table set to test for collisions
+* @param newpos The new position to test
+* @return True if there is a collision, false otherwise
+*/
 bool collision(const std::vector<rummikub::common::TableSet>& sets, const rummikub::common::TableSet& test_set, int newpos){
     int leftest_setpos = newpos;
     int rightest_setpos = newpos + test_set.size() - 1;
