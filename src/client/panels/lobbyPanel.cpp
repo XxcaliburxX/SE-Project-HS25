@@ -89,7 +89,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController
     );
 
-    /*
+    
     addBotButton = std::make_unique<Button>(
         rightButtonX, verticalMiddle - verticalGap * 2.f,  // y = 270
         0, 0,
@@ -100,7 +100,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleAddBotButtonLogic(); },
         uiController
     );
-    */
+    
 
     readyUpButton = std::make_unique<Button>(
         rightButtonX, verticalMiddle + verticalGap,  // y = 675
@@ -928,6 +928,28 @@ void LobbyPanel::handleStartButtonLogic() {
         std::cout << "LobbyPanel: failed to send start game request: " << e.what() << std::endl;
     }
 }
+
+/// @brief Logic for when the add bot button is pressed
+void LobbyPanel::handleAddBotButtonLogic() {
+    if (!isHost) return; // Only host can start the game
+    NetworkClient* nc = uiController.getNetworkClient();
+    if (!nc) return;
+    if (!nc->isConnected()) return;
+
+    Message msg;
+    msg.type = rummikub::common::MessageType::ADDBOTPLAYER;
+    msg.payload = nlohmann::json::object();
+    msg.payload["lobbyId"] = uiController.getClientApp()->getLocalLobbyId();
+    msg.payload["difficulty"] = 0; // default difficulty
+
+    try {
+        nc->sendMessage(msg);
+        std::cout << "LobbyPanel: sent add bot request" << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << "LobbyPanel: failed to send add bot request: " << e.what() << std::endl;
+    }
+}
+
 
 /// @brief Logic for when the ready-up button is pressed
 void LobbyPanel::handleReadyUpButtonLogic() {

@@ -220,6 +220,9 @@ private:
     /// @brief Handles start button logic
     void handleStartButtonLogic();
 
+    /// @brief Handles add bot button logic
+    void handleAddBotButtonLogic();
+
     /// @brief Handles ready up button logic
     void handleReadyUpButtonLogic(); // for host
 
