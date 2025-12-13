@@ -8,6 +8,7 @@
 #include <random>
 #include "server/ruleEngine.h"
 #include "server/turnSnapshot.h"
+#include "common/tableSet.h"
 
 /**
 * @file aiPlayer.cpp
@@ -29,9 +30,15 @@ AIPlayer::~AIPlayer() {}
 * @param currentSnapshot The most recent snapshot.
 */
 Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
-    std::cout << "[AI " << playerId << "] Thinking (difficulty " << difficulty << ")...\n";
-
+    long long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+    if(current_time - last_move_time < 1000){
+        //prevent too fast moves
+        return Move{Move::INVALID, {}, {}};
+    }
+    last_move_time = current_time;
+    
     if(state == IDLE){
+        std::cout << "[AI " << playerId << "] Thinking (difficulty " << difficulty << ")...\n";
         if(currentSnapshot.currentPlayerId != playerId){
             return Move{Move::INVALID, {}, {}};
         }
@@ -39,9 +46,10 @@ Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
         if(goal.type != Move::LAY_TILES){
             return goal;
         }
-        make_board_position_prettier(goal);
+        make_board_position_prettier(currentSnapshot, goal);
         state = MOVING;
     }
+    std::cout << "[AI " << playerId << "] Executing move...\n";
 
 
     Move move = move_one_stone(currentSnapshot);
@@ -53,9 +61,74 @@ Move AIPlayer::decideMove(TurnSnapshot& currentSnapshot) {
 }
 
 Move AIPlayer::move_one_stone(TurnSnapshot& snapshot){
-    //TODO
-    goal.type = Move::END_TURN;
-    return goal;
+    
+    //set that we wanna place
+    rummikub::common::TableSet new_set;
+    bool target_set_found = false;
+    for(const rummikub::common::TableSet& set : goal.newSets){
+        bool found = false;
+        for(const rummikub::common::TableSet& existing_set : snapshot.tableCopy){
+            if(rummikub::common::has_same_tiles(set, existing_set)){
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            new_set = set;
+            target_set_found = true;
+            break;
+        }
+    }
+    if(!target_set_found){
+        //no more sets to place --> end turn
+        goal.type = Move::END_TURN;
+        return goal;
+    }
+
+    std::vector<rummikub::common::TableSet> newtable = snapshot.tableCopy;
+
+    //delete tileids in set from table
+    for(const auto& tile : new_set.tiles){
+        for(auto& set : newtable){
+            bool tile_found = false;
+            int tile_index = -1;
+            for(int i=0;i<set.tiles.size();i++){
+                if(set.tiles[i].id == tile.id){
+                    tile_found = true;
+                    tile_index = i;
+                    break;
+                }
+            }
+            if(!tile_found)continue;
+
+            if(tile_index == 0){
+                //remove from front
+                set.tiles.erase(set.tiles.begin());
+                set.position +=1;
+            }else if(tile_index == set.tiles.size()-1){
+                //remove from back
+                set.tiles.pop_back();
+            }else{
+                //split set
+                rummikub::common::TableSet new_split_set;
+                new_split_set.id = set.id + "_split";
+                new_split_set.position = set.position + tile_index + 1;
+                for(int j=tile_index+1;j<set.tiles.size();j++){
+                    new_split_set.tiles.push_back(set.tiles[j]);
+                }
+                set.tiles.erase(set.tiles.begin() + tile_index, set.tiles.end());
+                newtable.push_back(new_split_set);
+            }
+        }
+    }
+
+    newtable.push_back(new_set);
+
+    Move move;
+    move.type = Move::LAY_TILES;
+    move.rackTiles = snapshot.playerRacksCopy.at(playerId);
+    move.newSets = newtable;
+    return move;
 }
 
 /**
@@ -75,23 +148,10 @@ Move AIPlayer::evaluateBestMove(const TurnSnapshot& snapshot) {
     
     // Check if player has done initial meld
     if (!snapshot.first_meld_done.at(playerId)) {
-        move = tryLayInitialMeld(snapshot);
-        if (move.type != Move::DRAW_TILE) return move;
+        return tryLayInitialMeld(snapshot);
+    }else{
+        return tryLayAdditional(snapshot);
     }
-    
-    // Try laying additional tiles
-    move = tryLayAdditional(snapshot);
-    if (move.type != Move::DRAW_TILE) return move;
-    
-    // Hard AI tries rearranging
-    if (difficulty >= 3) {
-        move = tryRearrange(snapshot);
-        if (move.type != Move::DRAW_TILE) return move;
-    }
-    
-    // Default: draw a tile
-    move.type = Move::DRAW_TILE;
-    return move;
 }
 
 /**
@@ -243,13 +303,32 @@ Move AIPlayer::tryLayInitialMeld(const TurnSnapshot& snapshot) {
         return move;
     }
 
+    RuleEngine ruleEngine(30, false);
+    int score = 0;
+    for(const auto& set : sets){
+        rummikub::common::TableSet tableSet;
+        tableSet.tiles = set;
+        if(ruleEngine.isValidGroup(tableSet)){
+            tableSet.type = rummikub::common::TableSetType::GROUP;
+        } else {
+            tableSet.type = rummikub::common::TableSetType::RUN;
+        }
+        score += ruleEngine.calculateSetPoints(tableSet);
+    }
+    if(score < ruleEngine.getMinMeldPoints()){
+        //not enough points
+        Move move;
+        move.type = Move::DRAW_TILE;
+        return move;
+    }
+
     Move move;
     move.rackTiles = hand;
     move.type = Move::LAY_TILES;
     move.newSets = snapshot.tableCopy;
     for(const auto& set : sets){
         rummikub::common::TableSet tableSet;
-        tableSet.id = "AI_MELD" + std::to_string(rand());
+        tableSet.id = "AI_MELD" + std::to_string(rand()) + std::to_string(rand());
         tableSet.tiles = set;
         //detect type... if two same => group else run
         {
@@ -623,7 +702,7 @@ std::vector<std::vector<rummikub::common::Tile>> AIPlayer::group(std::vector<rum
 }
 
 
-bool collision(const std::vector<rummikub::common::TableSet>& sets, const rummikub::common::TableSet& test_set, int newpos){
+bool AIPlayer::collision(const std::vector<rummikub::common::TableSet>& sets, const rummikub::common::TableSet& test_set, int newpos){
     int leftest_setpos = newpos;
     int rightest_setpos = newpos + test_set.size() - 1;
 
@@ -643,14 +722,96 @@ bool collision(const std::vector<rummikub::common::TableSet>& sets, const rummik
 }
 
 static constexpr int POS_MULT = 100000; // pos encoding
-void AIPlayer::make_board_position_prettier(Move& move){
+void AIPlayer::make_board_position_prettier(const TurnSnapshot& currentSnapshot, Move& move){
+    // {
+    //     std::set<std::string> new_set_ids;
+    //     for(const rummikub::common::TableSet& set : move.newSets){
+    //         bool found = false;
+    //         for(const rummikub::common::TableSet& existing_set : currentSnapshot.tableCopy){
+    //             if(existing_set.id == set.id){
+    //                 found = true;
+    //                 break;
+    //             }
+    //         }
+    //         if(!found){
+    //             new_set_ids.insert(set.id);
+    //         }
+    //     }
+    //     std::set<std::string> deleted_set_ids;
+    //     for(const rummikub::common::TableSet& existing_set : currentSnapshot.tableCopy){
+    //         bool found = false;
+    //         for(const rummikub::common::TableSet& set : move.newSets){
+    //             if(existing_set.id == set.id){
+    //                 found = true;
+    //                 break;
+    //             }
+    //         }
+    //         if(!found){
+    //             deleted_set_ids.insert(existing_set.id);
+    //         }
+    //     }
+
+    //     //if new sets are same as a deleted set, reuse position and name
+    //     for(rummikub::common::TableSet& set : move.newSets){
+    //         if(new_set_ids.contains(set.id)){
+    //             for(const rummikub::common::TableSet& existing_set : currentSnapshot.tableCopy){
+    //                 if(deleted_set_ids.contains(existing_set.id)){
+    //                     if(rummikub::common::has_same_tiles(set, existing_set)){
+    //                         set.position = existing_set.position;
+    //                         set.id = existing_set.id;
+    //                         break;
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+
+    //rename and position same tiled sets in move
     for(rummikub::common::TableSet& set : move.newSets){
-        if(collision(move.newSets, set, set.position)){
+        //if(set.id in currentSnapshot.tableCopy)
+        bool found = false;
+        for(const rummikub::common::TableSet& existing_set : currentSnapshot.tableCopy){
+            if(existing_set.id == set.id){
+                found = true;
+                break;
+            }
+        }
+        if(found) continue;
+
+        //set is not an old set => find same tiled set in currentSnapshot
+
+        for(const rummikub::common::TableSet& existing_set : currentSnapshot.tableCopy){
+            if(rummikub::common::has_same_tiles(set, existing_set)){
+                set.position = existing_set.position;
+                set.id = existing_set.id;
+                break;
+            }
+        }
+
+    }
+
+
+
+    const std::vector<rummikub::common::TableSet> &tableCopy = currentSnapshot.tableCopy;
+    for(rummikub::common::TableSet& set : move.newSets){
+        //only if it's a new set (by id)
+        bool found = false;
+        for(const rummikub::common::TableSet& existing_set : tableCopy){
+            if(existing_set.id == set.id){
+                found = true;
+                break;
+            }
+        }
+        if(found) continue;
+
+
+        if(collision(move.newSets, set, set.position) || collision(tableCopy, set, set.position)){
             bool resolved = false;
-            for(int x_pos = 0; x_pos < 15; x_pos++){
+            for(int x_pos = 0; x_pos < 20; x_pos++){
                 for(int y_pos = 0; y_pos < 6; y_pos++){
                     int test_pos = y_pos * POS_MULT + x_pos;
-                    if(!collision(move.newSets, set, test_pos)){
+                    if(!collision(move.newSets, set, test_pos) && !collision(tableCopy, set, test_pos)){
                         set.position = test_pos;
                         resolved = true;
                         break;

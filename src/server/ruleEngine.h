@@ -91,14 +91,6 @@ class RuleEngine{
         */
         int getSetPoints(const rummikub::common::TableSet& set) const {return calculateSetPoints(set);}
 
-    private:
-        /// @brief Minimum points required for a valid meld.
-        int minMeldPoints = 30;
-
-        /// @brief Boolean flag indicating if extreme mode rules are applied.
-        bool extremeMode;
-
-
         // TODO: Helpers suited?
         /**
         * @brief Calculates the points for a given TableSet.
@@ -106,6 +98,12 @@ class RuleEngine{
         * @return Points of the given set.
         */
         int calculateSetPoints(const rummikub::common::TableSet& set) const;
+    private:
+        /// @brief Minimum points required for a valid meld.
+        int minMeldPoints = 30;
+
+        /// @brief Boolean flag indicating if extreme mode rules are applied.
+        bool extremeMode;
 
         /**
         * @brief Checks for duplicate tiles on the game table.

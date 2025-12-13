@@ -59,6 +59,9 @@ class AIPlayer {
         /// @brief current state of the AI
         enum State { MOVING, IDLE } state;
 
+        ///last move time
+        long long last_move_time = 0;
+
         // Decision helpers
         // TODO: Discuss helpers
 
@@ -97,7 +100,9 @@ class AIPlayer {
         */
         Move tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table);
 
-        void make_board_position_prettier(Move& move);
+        bool collision(const std::vector<rummikub::common::TableSet>& sets, const rummikub::common::TableSet& test_set, int newpos);
+
+        void make_board_position_prettier(const TurnSnapshot& currentSnapshot, Move& move);
 
         Move move_one_stone(TurnSnapshot& snapshot);
 };

@@ -81,6 +81,7 @@ void AIManager::makeMove(int playerId){
         if(move.type == Move::END_TURN){
             std::cout << "[AI " << playerId << "] Ending turn.\n";
             std::string errorTxt;
+
             game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
             std::cout << errorTxt << std::endl;
             game->endTurn(playerId);
@@ -95,6 +96,7 @@ void AIManager::makeMove(int playerId){
             std::string errorTxt;
             game->applyClientState(playerId, move.newSets, move.rackTiles, errorTxt);
             std::cout << errorTxt << std::endl;
+            game->broadcastState_to_all_players();
         }
     }
 <<<<<<< HEAD
