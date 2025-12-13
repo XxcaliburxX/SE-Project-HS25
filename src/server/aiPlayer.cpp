@@ -7,6 +7,12 @@
 #include <algorithm>
 #include <random>
 #include "server/ruleEngine.h"
+
+/**
+* @file aiPlayer.cpp
+* @brief Implementation of the AIPlayer class for AI-controlled players.
+*/
+
 /**
 * @brief Creates an AI Player.
 * @param id Unique AI Player ID

@@ -56,12 +56,6 @@ class AIPlayer {
         // Decision helpers
         // TODO: Discuss helpers
 
-        /**
-        * @brief Represents a move the AI can perform.
-        *
-        * A move may consist of laying tiles, creating new table sets,
-        * drawing a tile, or ending the turn.
-        */
 
         /**
         * @brief Evaluates the best possible move for the current snapshot.
@@ -82,7 +76,18 @@ class AIPlayer {
         /// @brief Simulates thinking time depending on difficulty. (Realism effect).
         void simulateThinking();
 
+        /**
+        * @brief Groups tiles by color and number for easier meld detection.
+        * @param tiles The tiles to group.
+        * @return A vector of grouped tiles.
+        */
         std::vector<std::vector<rummikub::common::Tile>> group(const std::vector<rummikub::common::Tile> tiles);
 
+        /**
+        * @brief Attempts to lay additional tiles once, returning the move if successful.
+        * @param hand The AI player's current hand of tiles.
+        * @param table The current sets on the table.
+        * @return The move if successful, otherwise a move indicating no action.
+        */
         Move tryLayAdditional_once(const std::vector<rummikub::common::Tile> hand, const std::vector<rummikub::common::TableSet> table);
 };
