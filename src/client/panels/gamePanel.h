@@ -140,7 +140,6 @@ class GamePanel : public Panel {
         */
         void setServerPausedGame(bool paused);
 
-
         /**
          * @brief Sets the server pause countdown timer
          * @param seconds The remaining seconds for the pause countdown
