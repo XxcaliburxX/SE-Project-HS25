@@ -140,6 +140,13 @@ class GamePanel : public Panel {
         */
         void setServerPausedGame(bool paused);
 
+
+        /**
+         * @brief Sets the server pause countdown timer
+         * @param seconds The remaining seconds for the pause countdown
+         */
+        void setServerPauseCountdown(float seconds);
+
         /// @brief Checks if the server has paused the game
         /// @return True if the server has paused the game, false otherwise
         bool isServerPausedGame() const {return serverPausedGame;}
