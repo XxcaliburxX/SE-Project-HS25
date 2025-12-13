@@ -131,6 +131,9 @@ private:
     sf::FloatRect roundsFieldSquare;
     sf::FloatRect timerFieldSquare;
     sf::FloatRect extremeToggleSquare;
+        // Settings container rectangle (replaces circle)
+    sf::FloatRect settingsBackgroundRect;
+
 
     // Player list (existing)
     std::vector<rummikub::common::PlayerInfo> currentPlayers;

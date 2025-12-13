@@ -2,6 +2,8 @@
 #include <algorithm>
 #include <sstream>
 #include <iomanip>
+#include <sstream>
+#include <cmath>
 
 #include "client/panels/connectionPanel.h"
 #include "client/panels/lobbylistPanel.h"
@@ -38,20 +40,28 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     playerListContainerRect = sf::FloatRect({playerListX, playerListY}, {playerListWidth, playerListHeight});
 
-    // Settings circle - LEFT side, SMALLER, aligned with PlayerList vertically
-    // Circle center at x=300, y=540 (middle of screen), radius=250
-    float settingsCircleCenterX = 300.f;
-    float settingsCircleCenterY = 540.f;
-    float settingsCircleRadius = 250.f;
+        // Settings rounded rectangle - LEFT side, SAME SIZE/POSITION as circle
+    // Rectangle center at x=300, y=540, width=500 (diameter of circle), height=500
+    float settingsBoxWidth = 500.f;
+    float settingsBoxHeight = 500.f;
+    float settingsBoxCenterX = 300.f;
+    float settingsBoxCenterY = 540.f;
+
+    // Position with center alignment (origin at center)
+    settingsBackgroundRect = sf::FloatRect({settingsBoxCenterX - (settingsBoxWidth / 2.f), 
+                                            settingsBoxCenterY - (settingsBoxHeight / 2.f)},
+                                           {settingsBoxWidth, settingsBoxHeight});
+
 
     // Settings container - CENTERED inside the circle
     float fieldWidth = 180.f;
     float fieldHeight = 70.f;
     float padding = 42.f;
 
-    // Center settings box inside circle
-    float settingsBoxX = settingsCircleCenterX - (fieldWidth / 2.f);
-    float settingsBoxY = settingsCircleCenterY - 140.f;  // Adjust for 3 fields
+    
+    // Center settings box inside rectangle
+    float settingsBoxX = settingsBoxCenterX - (fieldWidth / 2.f);
+    float settingsBoxY = settingsBoxCenterY - 140.f;  // Adjust for 3 fields
 
     settingsContainerRect = sf::FloatRect({settingsBoxX - 90.f, settingsBoxY - 50.f}, 
                                         {fieldWidth + 180.f, fieldHeight * 3.f + padding * 2.5f});
@@ -79,6 +89,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         uiController
     );
 
+    /*
     addBotButton = std::make_unique<Button>(
         rightButtonX, verticalMiddle - verticalGap * 2.f,  // y = 270
         0, 0,
@@ -89,6 +100,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
         [&]() { handleAddBotButtonLogic(); },
         uiController
     );
+    */
 
     readyUpButton = std::make_unique<Button>(
         rightButtonX, verticalMiddle + verticalGap,  // y = 675
@@ -287,18 +299,76 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
     title.setOutlineThickness(5.f);
     window.draw(title);
 
-    // Draw settings circle (SMALLER)
-    float settingsCircleCenterX = 300.f;
-    float settingsCircleCenterY = 540.f;
-    float settingsCircleRadius = 250.f;
-    
-    sf::CircleShape circle(settingsCircleRadius);
-    circle.setFillColor(sf::Color(180, 160, 120));
-    circle.setOutlineColor(sf::Color(100, 80, 60));
-    circle.setOutlineThickness(3.f);
-    circle.setPosition({settingsCircleCenterX - settingsCircleRadius, 
-                       settingsCircleCenterY - settingsCircleRadius});
-    window.draw(circle);
+        // Draw settings rounded rectangle (replaces circle)
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+
+        // Draw corner circles
+        sf::CircleShape tl(radius);
+        tl.setFillColor(fillColor);
+        tl.setPosition(sf::Vector2f(x, y));
+        window.draw(tl);
+
+        sf::CircleShape tr(radius);
+        tr.setFillColor(fillColor);
+        tr.setPosition(sf::Vector2f(x + w - 2 * radius, y));
+        window.draw(tr);
+
+        sf::CircleShape bl(radius);
+        bl.setFillColor(fillColor);
+        bl.setPosition(sf::Vector2f(x, y + h - 2 * radius));
+        window.draw(bl);
+
+        sf::CircleShape br(radius);
+        br.setFillColor(fillColor);
+        br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius));
+        window.draw(br);
+
+        // Draw rectangles for straight sections
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius));
+        topRect.setFillColor(fillColor);
+        topRect.setPosition(sf::Vector2f(x + radius, y));
+        window.draw(topRect);
+
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius));
+        bottomRect.setFillColor(fillColor);
+        bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius));
+        window.draw(bottomRect);
+
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius));
+        leftRect.setFillColor(fillColor);
+        leftRect.setPosition(sf::Vector2f(x, y + radius));
+        window.draw(leftRect);
+
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius));
+        rightRect.setFillColor(fillColor);
+        rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius));
+        window.draw(rightRect);
+    };
+
+    // Draw the three-layer rounded rectangle background
+    roundedRectangle(settingsBackgroundRect, sf::Color(74, 36, 22), false);
+
+    float padding = 15.f;
+    sf::FloatRect middleRect({settingsBackgroundRect.position.x + padding,
+                              settingsBackgroundRect.position.y + padding},
+                             {settingsBackgroundRect.size.x - 2 * padding,
+                              settingsBackgroundRect.size.y - 2 * padding});
+    roundedRectangle(middleRect, sf::Color(254, 189, 59), false);
+
+    float padding2 = 30.f;
+    sf::FloatRect innerRect({settingsBackgroundRect.position.x + padding2,
+                             settingsBackgroundRect.position.y + padding2},
+                            {settingsBackgroundRect.size.x - 2 * padding2,
+                             settingsBackgroundRect.size.y - 2 * padding2});
+    roundedRectangle(innerRect, sf::Color(254, 233, 198), false);
+
 
     // Draw settings panel
     drawSettingsPanel(window);
@@ -1324,5 +1394,80 @@ void LobbyPanel::onReadyStatusUpdate(const std::map<int, bool>& readyStatus) {
     }
 
 }
+
+void LobbyPanel::onRoundEnded(int roundNumber) {
+    gameEnded = false;
+    currentRound = roundNumber;
+}
+
+void LobbyPanel::onGameEnded() {
+    gameEnded = true;
+}
+
+void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
+    sf::Font const* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+
+    if (!font) return;
+
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+
+        (void)focused;
+
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition(sf::Vector2f(x, y)); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition(sf::Vector2f(x + w - 2 * radius, y)); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition(sf::Vector2f(x, y + h - 2 * radius)); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition(sf::Vector2f(x + w - 2 * radius, y + h - 2 * radius)); window.draw(br);
+
+        sf::RectangleShape topRect(sf::Vector2f(w - 2 * radius, 2 * radius)); topRect.setFillColor(fillColor); topRect.setPosition(sf::Vector2f(x + radius, y)); window.draw(topRect);
+        sf::RectangleShape bottomRect(sf::Vector2f(w - 2 * radius, 2 * radius)); bottomRect.setFillColor(fillColor); bottomRect.setPosition(sf::Vector2f(x + radius, y + h - 2 * radius)); window.draw(bottomRect);
+        sf::RectangleShape leftRect(sf::Vector2f(2 * radius, h - 2 * radius)); leftRect.setFillColor(fillColor); leftRect.setPosition(sf::Vector2f(x, y + radius)); window.draw(leftRect);
+        sf::RectangleShape rightRect(sf::Vector2f(2 * radius, h - 2 * radius)); rightRect.setFillColor(fillColor); rightRect.setPosition(sf::Vector2f(x + w - 2 * radius, y + radius)); window.draw(rightRect);
+    };
+
+    sf::Vector2f position = roundIndicator.position;
+    sf::Vector2f size = roundIndicator.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+    float padding = 6.f;
+
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
+
+    // Decide label
+    std::string label;
+    if (gameEnded) {
+        label = "Game End";
+    } else if (currentRound <= 0) {
+        label = "Pre-Game";
+    } else {
+        std::ostringstream os;
+        os << "Round " << currentRound;
+        label = os.str();
+    }
+
+    sf::Text txt(*font);
+    txt.setString(label);
+    txt.setCharacterSize(50);
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+                   textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({x + w / 2.f, y + h / 2.f});
+    txt.setFillColor(sf::Color::Black);
+    txt.setOutlineColor(sf::Color::White);
+    txt.setOutlineThickness(5.f);
+    window.draw(txt);
+}
+
 
 
