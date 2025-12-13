@@ -29,6 +29,33 @@ class Lobby;
 
 class AIManager;
 
+/**
+ * @brief Tracks extreme mode scoring state for each player
+ * @details Maintains accumulated points and running points during the game
+ */
+struct ExtremePlayerState {
+    int playerId;
+    int accumulatedExtremePoints = 0;  // Points earned from previous valid turns
+    int runningExtremePoints = 0;       // Points from current turn (not yet confirmed)
+    
+    ExtremePlayerState() : playerId(-1) {}
+    
+    ExtremePlayerState(int id) 
+        : playerId(id), accumulatedExtremePoints(0), runningExtremePoints(0) {}
+    
+    // Reset running points after turn is completed
+    void resetRunning() {
+        runningExtremePoints = 0;
+    }
+    
+    // Add points earned this turn to accumulated
+    void confirmTurnPoints(int pointsEarned) {
+        accumulatedExtremePoints += pointsEarned;
+        runningExtremePoints = 0;
+    }
+};
+
+
 class Game{
     public:
         /**
@@ -179,5 +206,8 @@ class Game{
 
         /// @brief Advances the game to the next player's turn.
         void advance_to_next_player();
+
+        // Extreme mode state tracking
+        std::map<int, ExtremePlayerState> extremePlayerStates;  // Maps playerId → state
 };
 

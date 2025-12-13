@@ -177,6 +177,13 @@ Game::Game(Lobby* lobby, std::vector<PlayerServerInfo> playerOrders, ConnectionM
     }
   }
   this->aiManager = new AIManager(true, map, this);
+
+
+  // Initialize extreme player states
+  for (const auto& player : playerOrders) {
+      extremePlayerStates[player.getPlayerId()] = 
+          ExtremePlayerState(player.getPlayerId());
+  }
 }
 
 /**
