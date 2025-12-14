@@ -127,10 +127,21 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
     Lobby* lobby = lobbyManager->getLobby(p.lobbyId);
     if (!lobby) return;
 
-    if (p.inGame) {
-        lobby->playerExit(p.playerId, "disconnected and did not reconnect");
+    lobby->playerExit(p.playerId, "disconnected and did not reconnect");
 
-        if (!pending.empty()) {
+    if (lobby->getPlayers().empty() || lobby->hasOnlyAI()) {
+        lobbyManager->closeLobby(p.lobbyId);
+        return;
+    }
+
+    if (p.inGame) {
+        bool anyPending = false;
+        {
+            std::lock_guard<std::mutex> lock(reconnectMutex);
+            anyPending = !pending.empty();
+        }
+
+        if (anyPending) {
             return;
         }
 
@@ -148,10 +159,7 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
 
         lobby->broadcastPlayers();
     } else {
-        lobby->playerExit(p.playerId, "disconnected and did not reconnect");
-
         lobby->setReconnectWindowOpen(false, 0);
-
         lobby->broadcastServerMessage("Player " + std::to_string(p.playerId) + " failed to reconnect", -1);
     }
 }

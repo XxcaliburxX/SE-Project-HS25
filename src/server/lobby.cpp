@@ -1148,3 +1148,14 @@ void Lobby::tick(){
         game->tick();
     }
 }
+
+bool Lobby::hasOnlyAI() const {
+    std::lock_guard<std::mutex> lock(lobbyMutex);
+
+    if (players.empty()) return true;
+
+    for (const auto& [pid, info] : players) {
+        if (!info.isAI) return false;
+    }
+    return true;
+}

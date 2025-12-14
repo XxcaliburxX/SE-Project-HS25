@@ -91,7 +91,7 @@ LobbyPanel::LobbyPanel(UiController& uiController) : Panel(uiController) {
 
     
     addBotButton = std::make_unique<Button>(
-        rightButtonX, verticalMiddle - verticalGap * 2.f,  // y = 270
+        rightButtonX, verticalMiddle,  // y = 270
         0, 0,
         sf::Vector2f(0.32f, 0.32f),
         "title_button.png",
@@ -481,8 +481,8 @@ void LobbyPanel::drawSettingsPanel(sf::RenderWindow& window) {
     // Draw "Settings" label at TOP of circle
     sf::Text settingsLabel(*font);
     settingsLabel.setString("Settings");
-    settingsLabel.setCharacterSize(44);
-    settingsLabel.setPosition(sf::Vector2f(230.f, 265.f));  // Top of circle
+    settingsLabel.setCharacterSize(50);
+    settingsLabel.setPosition(sf::Vector2f(225.f, 275.f));  // Top of circle
     settingsLabel.setFillColor(sf::Color::Black);
     settingsLabel.setOutlineColor(sf::Color::White);
     settingsLabel.setOutlineThickness(3.f);

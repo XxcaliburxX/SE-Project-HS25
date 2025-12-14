@@ -424,7 +424,7 @@ void MessageHandler::handleMessages() {
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
                     bool isEmptyNow = l->playerExit(msg.sender, "left the lobby");
-                    if (isEmptyNow) {
+                    if (isEmptyNow || l->hasOnlyAI()) {
                         lobbyManager->closeLobby(lobbyId);
                         std::cout << "MessageHandler: lobby " << lobbyId << " deleted, no more players" << std::endl;
                     }
