@@ -513,6 +513,20 @@ void MessageHandler::handleMessages() {
 
                             gamePanel->setTableState(newTable);
                         }
+
+                        if (gs.contains("firstMeldDone") && gs["firstMeldDone"].is_array()) {
+                            int localId = clientApp->getLocalId();
+                            bool done = false;
+
+                            for (const auto& e : gs["firstMeldDone"]) {
+                                if (e.value("playerId", -1) == localId) {
+                                    done = e.value("done", false);
+                                    break;
+                                }
+                            }
+
+                            gamePanel->setInitialMeldDone(done);
+                        }
                     }
                 } else {
                     std::cerr << "MessageHandler: game panel exists but has wrong type" << std::endl;
@@ -778,6 +792,20 @@ void MessageHandler::handleMessages() {
                                 newTable.push_back(setJson.get<rummikub::common::TableSet>());
                             }
                             gamePanel->setTableState(newTable);
+                        }
+
+                        if (gs.contains("firstMeldDone") && gs["firstMeldDone"].is_array()) {
+                            int localId = clientApp->getLocalId();
+                            bool done = false;
+
+                            for (const auto& e : gs["firstMeldDone"]) {
+                                if (e.value("playerId", -1) == localId) {
+                                    done = e.value("done", false);
+                                    break;
+                                }
+                            }
+
+                            gamePanel->setInitialMeldDone(done);
                         }
                     }
 
