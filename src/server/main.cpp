@@ -35,6 +35,9 @@
  *             - argv[3] (optional): reconnect timeout in milliseconds (default: 10000)
  * @return Exit code of the application. Returns the result of ServerApp::start().
  */
+#include <string>
+#include <stdexcept>
+
 int main(int argc, char** argv) {
     std::cout << "Hello, from Server!" << std::endl;
 
@@ -42,29 +45,35 @@ int main(int argc, char** argv) {
     uint16_t serverPort = 12345;
     int reconnectTimeoutMs = 10000;
 
-    if (argc >= 2) serverAddress = argv[1];
-    if (argc >= 3) serverPort = static_cast<uint16_t>(std::stoi(argv[2]));
-    if (argc >= 4) reconnectTimeoutMs = std::stoi(argv[3]);
+    // New: support --bind/--port/--reconnect, while keeping positional args compatible.
+    for (int i = 1; i < argc; ++i) {
+        std::string a = argv[i];
 
-    //simple loop to send messages to clients by id for testing.
-    /*while (true) {
-        int id;
-        std::string message;
-        std::string line;
-        std::cout << "sending to which client: ";
-        if (!std::getline(std::cin, line)) break; // EOF or error
-        std::istringstream iss(line);
-        if (!(iss >> id)) continue; // parse client id
-
-        std::cout << "sending what message: ";
-        if (!std::getline(std::cin, message)) break; // full message line including spaces
-
-        bool resul = cm.send_to_client(id, Message(rummikub::common::MessageType::SERVERMESSAGE, {{"text", message}}));
-        if(!resul){
-            std::cout << "Failed to send message to client... maybe client doesn't exist" << id << std::endl;
+        if ((a == "--bind" || a == "--address") && i + 1 < argc) {
+            serverAddress = argv[++i];
+        } else if ((a == "--port" || a == "-p") && i + 1 < argc) {
+            serverPort = static_cast<uint16_t>(std::stoi(argv[++i]));
+        } else if ((a == "--reconnect" || a == "--reconnect-timeout-ms") && i + 1 < argc) {
+            reconnectTimeoutMs = std::stoi(argv[++i]);
+        } else if (a == "--help" || a == "-h") {
+            std::cout
+                << "Usage:\n"
+                << "  ./server [address] [port] [reconnect_timeout_ms]\n"
+                << "  ./server --bind <address> --port <port> [--reconnect <ms>]\n";
+            return 0;
+        } else if (!a.empty() && a[0] != '-') {
+            // Positional fallback: address, port, reconnect
+            // Consume remaining positional args in order
+            serverAddress = a;
+            if (i + 1 < argc) serverPort = static_cast<uint16_t>(std::stoi(argv[++i]));
+            if (i + 1 < argc) reconnectTimeoutMs = std::stoi(argv[++i]));
+            break;
+        } else {
+            throw std::runtime_error("Unknown option: " + a);
         }
-    }*/
+    }
 
+    // IMPORTANT for OCI: use 0.0.0.0 to listen publicly via the VM's NIC.
     ServerApp app(serverAddress, serverPort, reconnectTimeoutMs);
     return app.start();
 }
