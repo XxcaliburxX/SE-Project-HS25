@@ -1,0 +1,95 @@
+\hypertarget{aiPlayer_8cpp}{}\doxysection{src/server/ai\+Player.cpp File Reference}
+\label{aiPlayer_8cpp}\index{src/server/aiPlayer.cpp@{src/server/aiPlayer.cpp}}
+
+
+Implementation of the \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} class for A\+I-\/controlled players.  
+
+
+{\ttfamily \#include \char`\"{}ai\+Player.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include \char`\"{}server/rule\+Engine.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/turn\+Snapshot.\+h\char`\"{}}\newline
+Include dependency graph for ai\+Player.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{aiPlayer_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{aiPlayer_8cpp_a0bf3ae9000b4f85643ea154d93ff8396}{add\+\_\+possible}} (std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&groups, std\+::bitset$<$ 128 $>$ \&tiles\+\_\+left, std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&possible)
+\begin{DoxyCompactList}\small\item\em Function to add possible groups that can be formed from the remaining tiles. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{aiPlayer_8cpp_a76fce06520bda31a92c134c7e83426ab}{generate\+\_\+used\+\_\+groups}} (std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&possible\+\_\+groups, const std\+::bitset$<$ 128 $>$ tiles\+\_\+left, std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&solution)
+\begin{DoxyCompactList}\small\item\em Simple time-\/delay function to simulate the thinking time of different difficulties of AI Players. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr int \mbox{\hyperlink{aiPlayer_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}{P\+O\+S\+\_\+\+M\+U\+LT}} = 100000
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} class for A\+I-\/controlled players. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{aiPlayer_8cpp_a0bf3ae9000b4f85643ea154d93ff8396}\label{aiPlayer_8cpp_a0bf3ae9000b4f85643ea154d93ff8396}} 
+\index{aiPlayer.cpp@{aiPlayer.cpp}!add\_possible@{add\_possible}}
+\index{add\_possible@{add\_possible}!aiPlayer.cpp@{aiPlayer.cpp}}
+\doxysubsubsection{\texorpdfstring{add\_possible()}{add\_possible()}}
+{\footnotesize\ttfamily void add\+\_\+possible (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&}]{groups,  }\item[{std\+::bitset$<$ 128 $>$ \&}]{tiles\+\_\+left,  }\item[{std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&}]{possible }\end{DoxyParamCaption})}
+
+
+
+Function to add possible groups that can be formed from the remaining tiles. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em groups} & All possible groups that can be formed. \\
+\hline
+{\em tiles\+\_\+left} & Tiles that are not yet used in any group. \\
+\hline
+{\em possible} & output\+: Groups that can be formed from the remaining tiles. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{aiPlayer_8cpp_a76fce06520bda31a92c134c7e83426ab}\label{aiPlayer_8cpp_a76fce06520bda31a92c134c7e83426ab}} 
+\index{aiPlayer.cpp@{aiPlayer.cpp}!generate\_used\_groups@{generate\_used\_groups}}
+\index{generate\_used\_groups@{generate\_used\_groups}!aiPlayer.cpp@{aiPlayer.cpp}}
+\doxysubsubsection{\texorpdfstring{generate\_used\_groups()}{generate\_used\_groups()}}
+{\footnotesize\ttfamily bool generate\+\_\+used\+\_\+groups (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&}]{possible\+\_\+groups,  }\item[{const std\+::bitset$<$ 128 $>$}]{tiles\+\_\+left,  }\item[{std\+::vector$<$ std\+::bitset$<$ 128 $>$$>$ \&}]{solution }\end{DoxyParamCaption})}
+
+
+
+Simple time-\/delay function to simulate the thinking time of different difficulties of AI Players. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em possible\+\_\+groups} & All possible groups that can be formed. \\
+\hline
+{\em tiles\+\_\+left} & Tiles that are not yet used in any group. \\
+\hline
+{\em solution} & output\+: The resulting groups that use all tiles. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if a valid grouping is found, false otherwise. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{aiPlayer_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}\label{aiPlayer_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}} 
+\index{aiPlayer.cpp@{aiPlayer.cpp}!POS\_MULT@{POS\_MULT}}
+\index{POS\_MULT@{POS\_MULT}!aiPlayer.cpp@{aiPlayer.cpp}}
+\doxysubsubsection{\texorpdfstring{POS\_MULT}{POS\_MULT}}
+{\footnotesize\ttfamily constexpr int P\+O\+S\+\_\+\+M\+U\+LT = 100000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+

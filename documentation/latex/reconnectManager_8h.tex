@@ -1,0 +1,32 @@
+\hypertarget{reconnectManager_8h}{}\doxysection{src/server/reconnect\+Manager.h File Reference}
+\label{reconnectManager_8h}\index{src/server/reconnectManager.h@{src/server/reconnectManager.h}}
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/player\+Server\+Info.\+h\char`\"{}}\newline
+Include dependency graph for reconnect\+Manager.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{reconnectManager_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{reconnectManager_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}
+\begin{DoxyCompactList}\small\item\em Declaration of the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} class for handling player reconnections. This class manages player reconnections by tracking pending reconnects with deadlines and lobby associations. It provides methods to register disconnections, apply reconnections, and handle missed reconnections. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Reconnect\+Manager\+::\+Pending\+Player}}
+\begin{DoxyCompactList}\small\item\em Struct representing a pending player reconnection. \end{DoxyCompactList}\end{DoxyCompactItemize}

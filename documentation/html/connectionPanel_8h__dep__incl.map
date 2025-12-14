@@ -1,0 +1,7 @@
+<map id="src/client/panels/connectionPanel.h" name="src/client/panels/connectionPanel.h">
+<area shape="rect" id="node1" title=" " alt="" coords="371,5,573,47"/>
+<area shape="rect" id="node2" href="$connectionPanel_8cpp.html" title="Implements the ConnectionPanel class for hosting or joining lobbies." alt="" coords="5,95,208,136"/>
+<area shape="rect" id="node3" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="233,102,463,129"/>
+<area shape="rect" id="node4" href="$titlePanel_8cpp.html" title="Implementation of the TitlePanel class." alt="" coords="487,102,707,129"/>
+<area shape="rect" id="node5" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="732,102,919,129"/>
+</map>

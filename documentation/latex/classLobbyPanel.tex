@@ -1,0 +1,832 @@
+\hypertarget{classLobbyPanel}{}\doxysection{Lobby\+Panel Class Reference}
+\label{classLobbyPanel}\index{LobbyPanel@{LobbyPanel}}
+
+
+Represents the lobby panel in the UI.  
+
+
+
+
+{\ttfamily \#include $<$lobby\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Lobby\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=152pt]{classLobbyPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Lobby\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classLobbyPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLobbyPanel_1_1LeaderboardEntry}{Leaderboard\+Entry}}
+\begin{DoxyCompactList}\small\item\em Represents a single entry in the leaderboard. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structLobbyPanel_1_1ReadyAnimState}{Ready\+Anim\+State}}
+\begin{DoxyCompactList}\small\item\em Represents the state of a ready status animation. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structLobbyPanel_1_1RoundIndicatorBox}{Round\+Indicator\+Box}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLobbyPanel_a793309c57c3d1c7d31c8b6c10d905648}{Lobby\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classLobbyPanel}{Lobby\+Panel}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLobbyPanel_ae0b78d09b47bfc3af1af373d9c4aa0b4}{$\sim$\+Lobby\+Panel}} () override=default
+\begin{DoxyCompactList}\small\item\em Destructs the \mbox{\hyperlink{classLobbyPanel}{Lobby\+Panel}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_ac600079c9b06f322772597c30b30f7c3}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classPanel}{Panel}} lifecycle methods. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a35e88ee4d0b9ba5c388a8aeaf24df688}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the lobby panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a45e8fcbe3fdb5e7e0f81ab0eea7f2ee8}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the lobby panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_aff20697658acc277cda58088c8d0e05b}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the lobby panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a0ac76402bf36c083f5b896bf144e9185}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the lobby panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a789b212b55703acebd43cf06c85cc580}{on\+Player\+List\+Update}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}} $>$ \&players, int \mbox{\hyperlink{classLobbyPanel_a497562b89232bbf450c4150646947c53}{host\+Id}})
+\begin{DoxyCompactList}\small\item\em Called when the player list is updated from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a92aab65a64314ec39ac33f330a3ecb61}{on\+Settings\+Update}} (int rounds, int timer\+Length, bool extreme\+Mode)
+\begin{DoxyCompactList}\small\item\em Called when the lobby settings are updated from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a261c7c56a12dae27f1d8847653c3874e}{on\+Ready\+Status\+Update}} (const std\+::map$<$ int, bool $>$ \&\mbox{\hyperlink{classLobbyPanel_a81234859486cdde8c415163c28d5a1f5}{player\+Ready\+Status}})
+\begin{DoxyCompactList}\small\item\em Called when the ready status of players is updated from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_ad8bf7cfbb3a27bc3af3b4a3a424b8e0f}{on\+Ready\+Up\+Broadcast}} ()
+\begin{DoxyCompactList}\small\item\em Handles the ready up broadcast. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a508290466082dba618a6935b9b8d7ef2}{handle\+Leaderboard\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Logic for when the leaderboard button is pressed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a21cbe065021052cd1bbf96aa1d5003dc}{on\+Leaderboard\+Broadcast}} (const std\+::vector$<$ \mbox{\hyperlink{structLobbyPanel_1_1LeaderboardEntry}{Leaderboard\+Entry}} $>$ \&entries)
+\begin{DoxyCompactList}\small\item\em Called when a leaderboard broadcast is received from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a6e3b0a5d47c2cde473c6d04e7bf4191e}{draw\+Leaderboard\+Overlay}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Creates/\+Draws the leaderboard overlay. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a59c5501ac48201c7a8a8d0834db5a81e}{on\+Round\+Ended}} (int round\+Number)
+\item 
+void \mbox{\hyperlink{classLobbyPanel_a2af9b9275df98633bfe10243c9d6d045}{on\+Game\+Ended}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLobbyPanel_1_1LeaderboardEntry}{Leaderboard\+Entry}} $>$ \mbox{\hyperlink{classLobbyPanel_af8e24251787f671d68f5f30b98941586}{leaderboard\+Data}}
+\item 
+int \mbox{\hyperlink{classLobbyPanel_a3514aa950a43ce52c86c5ff48076eb2e}{num\+Rounds}} = 3
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classLobbyPanel_aa369adf5e5183fb8cb41507593600e0c}{draw\+Settings\+Panel}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draws the settings panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_af342913bc5d67e9661b873f3d0508845}{draw\+Player\+List}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draws the player list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a460da980bf02409dbe40541da0012770}{handle\+Settings\+Input}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Handles input for the settings fields. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a57b0e10ebe8f43fa5029f4e6ae7b7fcd}{handle\+Player\+List\+Interaction}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Handles interaction with the player list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_aaa3b7639274ee647d11c21269883b50a}{update\+Mouse\+Hover}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Updates mouse hover states for interactive elements. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a0fb5c6d64f10e4ee1982978d0ee121fc}{send\+Settings\+Update}} ()
+\begin{DoxyCompactList}\small\item\em Sends updated settings to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a7b37faa8f75293ec493c62361ef9d17b}{send\+Ready\+Status\+Update}} (bool is\+Ready)
+\begin{DoxyCompactList}\small\item\em Sends updated ready status to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a8fcbde9ce4b3678976502e44062fb104}{handle\+Back\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Handles back button logic. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a0b2bbb9d5451d7464f8559bdd5d25619}{handle\+Start\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Handles start button logic. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_ace78940edfd0b560c9d786f6589cb30f}{handle\+Add\+Bot\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Handles add bot button logic. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a93b72b4cf196bf85db531a1f6564ef3a}{handle\+Ready\+Up\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Handles ready up button logic. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_a74c0d253256e75077af1c5faaf4d5806}{handle\+Ready\+Button\+Logic}} ()
+\begin{DoxyCompactList}\small\item\em Handles ready button logic. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbyPanel_ad6e30ddd8b272c25a70f16f3edcf9b07}{draw\+Round\+Indicator}} (sf\+::\+Render\+Window \&window)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classLobbyPanel_ad98786bac541cdd7450a26cc10a3b278}{lobby\+Id}}
+\item 
+std\+::string \mbox{\hyperlink{classLobbyPanel_aee35ab6e52d2bc38e1f712066964693a}{local\+Player\+Name}}
+\item 
+int \mbox{\hyperlink{classLobbyPanel_aff5668cc93bf7485be2357e7d9cbd894}{local\+Player\+Id}} = -\/1
+\item 
+int \mbox{\hyperlink{classLobbyPanel_a497562b89232bbf450c4150646947c53}{host\+Id}} = -\/1
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_a4e1333cba815ca35892f8a80cb1cd052}{is\+Host}} = false
+\item 
+int \mbox{\hyperlink{classLobbyPanel_a411ae7d02791cadc0c4f17befc74a317}{settings\+Rounds}} = 3
+\item 
+int \mbox{\hyperlink{classLobbyPanel_a39fbe9d57e8ec8f728d01d5b328b8643}{settings\+Timer\+Length}} = 60
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_a61af93b0ba11baf6093b48b0999222ac}{settings\+Extreme\+Mode}} = false
+\item 
+int \mbox{\hyperlink{classLobbyPanel_adb74648c7deb074029869e899f016728}{focused\+Setting\+Field}} = -\/1
+\item 
+int \mbox{\hyperlink{classLobbyPanel_a298d999c703ffbea05f95a2c2a85c58f}{hovered\+Setting\+Field}} = -\/1
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_ab5b9072189a31b69205f0217baa985da}{settings\+Container\+Rect}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_ac9882b116cff5b7de4c82cd7543cdf60}{rounds\+Field\+Square}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_a445584eaf8f05822a177a6f3dbdc85d2}{timer\+Field\+Square}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_a0d66885928187276ed4286650836fa36}{extreme\+Toggle\+Square}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_afdb51a26ace8163fefbe6c5dfb45b283}{settings\+Background\+Rect}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}} $>$ \mbox{\hyperlink{classLobbyPanel_a446707a8f0d2ecb3048553ea11d13ad6}{current\+Players}}
+\item 
+std\+::map$<$ int, bool $>$ \mbox{\hyperlink{classLobbyPanel_a81234859486cdde8c415163c28d5a1f5}{player\+Ready\+Status}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbyPanel_a9c7b6fdbb1ccb05115fbf157f6c15aea}{player\+List\+Container\+Rect}}
+\item 
+std\+::vector$<$ sf\+::\+Float\+Rect $>$ \mbox{\hyperlink{classLobbyPanel_a4384a24da71610bcbe87c8812f1c1ef0}{ready\+Button\+Rects}}
+\item 
+float \mbox{\hyperlink{classLobbyPanel_a6eedd1b7c484a1ddff4e0371a3c9d315}{time\+Cursor}} = 0.f
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_a03f92a775fd391548fbf294770744786}{show\+Cursor}} = true
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_a563cc7296f9e932f9143df3083737007}{leaderboard\+Button}}
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_af354bd167c585959a82888edfc1287ae}{show\+Leaderboard}} = false
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_aed538333000d289068791cee5b19b2ea}{leaderboard\+Requested}} = false
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_af8683d66f4ef71fbbc399a76c0ffc9b2}{back\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_a54e10eded8ac88902f1fdaf7c0034c1f}{start\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_a9b24358d0e3ccb0795c81eba8035b159}{ready\+Up\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_aaf1fde40c8bdb238670af68a630bde73}{add\+Bot\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_af02fe77064a7848bf645bb19a23dc364}{ready\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbyPanel_a6bb17a28d43f863775e9e74725909f5c}{chat\+Button}}
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_a632df853717d0bec6a0256e331a85d75}{is\+Local\+Player\+Ready}} = false
+\item 
+std\+::string \mbox{\hyperlink{classLobbyPanel_a694b76cf563d3417e706eb432ca3daad}{lobby\+Name}}
+\item 
+std\+::map$<$ int, \mbox{\hyperlink{structLobbyPanel_1_1ReadyAnimState}{Ready\+Anim\+State}} $>$ \mbox{\hyperlink{classLobbyPanel_a62e094f2c0b2a69f7b5646edb25ae7ec}{ready\+Animations}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}} $>$ \mbox{\hyperlink{classLobbyPanel_a0b6eed29c00c2c571fe8902b7c43ff9d}{previous\+Players}}
+\item 
+\mbox{\hyperlink{structLobbyPanel_1_1RoundIndicatorBox}{Round\+Indicator\+Box}} \mbox{\hyperlink{classLobbyPanel_a6ce948bc9d701a356ea877211bb6eedb}{round\+Indicator}}
+\item 
+int \mbox{\hyperlink{classLobbyPanel_afc2f979b1b6926791b92256eecbd7166}{current\+Round}} = 0
+\item 
+bool \mbox{\hyperlink{classLobbyPanel_a61a534fa65e5f2bbb95505b16ee010f8}{game\+Ended}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the lobby panel in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classLobbyPanel_a793309c57c3d1c7d31c8b6c10d905648}\label{classLobbyPanel_a793309c57c3d1c7d31c8b6c10d905648}} 
+\index{LobbyPanel@{LobbyPanel}!LobbyPanel@{LobbyPanel}}
+\index{LobbyPanel@{LobbyPanel}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{LobbyPanel()}{LobbyPanel()}}
+{\footnotesize\ttfamily Lobby\+Panel\+::\+Lobby\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \mbox{\hyperlink{classLobbyPanel}{Lobby\+Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the \mbox{\hyperlink{classUiController}{Ui\+Controller}} managing the UI \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_ae0b78d09b47bfc3af1af373d9c4aa0b4}\label{classLobbyPanel_ae0b78d09b47bfc3af1af373d9c4aa0b4}} 
+\index{LobbyPanel@{LobbyPanel}!````~LobbyPanel@{$\sim$LobbyPanel}}
+\index{````~LobbyPanel@{$\sim$LobbyPanel}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{$\sim$LobbyPanel()}{~LobbyPanel()}}
+{\footnotesize\ttfamily Lobby\+Panel\+::$\sim$\+Lobby\+Panel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+
+
+Destructs the \mbox{\hyperlink{classLobbyPanel}{Lobby\+Panel}} object. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classLobbyPanel_aff20697658acc277cda58088c8d0e05b}\label{classLobbyPanel_aff20697658acc277cda58088c8d0e05b}} 
+\index{LobbyPanel@{LobbyPanel}!draw@{draw}}
+\index{draw@{draw}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the lobby panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classLobbyPanel_a6e3b0a5d47c2cde473c6d04e7bf4191e}\label{classLobbyPanel_a6e3b0a5d47c2cde473c6d04e7bf4191e}} 
+\index{LobbyPanel@{LobbyPanel}!drawLeaderboardOverlay@{drawLeaderboardOverlay}}
+\index{drawLeaderboardOverlay@{drawLeaderboardOverlay}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{drawLeaderboardOverlay()}{drawLeaderboardOverlay()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::draw\+Leaderboard\+Overlay (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})}
+
+
+
+Creates/\+Draws the leaderboard overlay. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_af342913bc5d67e9661b873f3d0508845}\label{classLobbyPanel_af342913bc5d67e9661b873f3d0508845}} 
+\index{LobbyPanel@{LobbyPanel}!drawPlayerList@{drawPlayerList}}
+\index{drawPlayerList@{drawPlayerList}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{drawPlayerList()}{drawPlayerList()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::draw\+Player\+List (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draws the player list. 
+
+Draws the player list within the lobby panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_ad6e30ddd8b272c25a70f16f3edcf9b07}\label{classLobbyPanel_ad6e30ddd8b272c25a70f16f3edcf9b07}} 
+\index{LobbyPanel@{LobbyPanel}!drawRoundIndicator@{drawRoundIndicator}}
+\index{drawRoundIndicator@{drawRoundIndicator}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{drawRoundIndicator()}{drawRoundIndicator()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::draw\+Round\+Indicator (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_aa369adf5e5183fb8cb41507593600e0c}\label{classLobbyPanel_aa369adf5e5183fb8cb41507593600e0c}} 
+\index{LobbyPanel@{LobbyPanel}!drawSettingsPanel@{drawSettingsPanel}}
+\index{drawSettingsPanel@{drawSettingsPanel}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{drawSettingsPanel()}{drawSettingsPanel()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::draw\+Settings\+Panel (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draws the settings panel. 
+
+Draws the settings panel within the lobby panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a0ac76402bf36c083f5b896bf144e9185}\label{classLobbyPanel_a0ac76402bf36c083f5b896bf144e9185}} 
+\index{LobbyPanel@{LobbyPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the lobby panel. 
+
+Handles S\+F\+ML events for the lobby panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classLobbyPanel_ace78940edfd0b560c9d786f6589cb30f}\label{classLobbyPanel_ace78940edfd0b560c9d786f6589cb30f}} 
+\index{LobbyPanel@{LobbyPanel}!handleAddBotButtonLogic@{handleAddBotButtonLogic}}
+\index{handleAddBotButtonLogic@{handleAddBotButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleAddBotButtonLogic()}{handleAddBotButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Add\+Bot\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles add bot button logic. 
+
+Logic for when the add bot button is pressed. \mbox{\Hypertarget{classLobbyPanel_a8fcbde9ce4b3678976502e44062fb104}\label{classLobbyPanel_a8fcbde9ce4b3678976502e44062fb104}} 
+\index{LobbyPanel@{LobbyPanel}!handleBackButtonLogic@{handleBackButtonLogic}}
+\index{handleBackButtonLogic@{handleBackButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleBackButtonLogic()}{handleBackButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Back\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles back button logic. 
+
+Logic for when the back button is pressed. \mbox{\Hypertarget{classLobbyPanel_a508290466082dba618a6935b9b8d7ef2}\label{classLobbyPanel_a508290466082dba618a6935b9b8d7ef2}} 
+\index{LobbyPanel@{LobbyPanel}!handleLeaderboardButtonLogic@{handleLeaderboardButtonLogic}}
+\index{handleLeaderboardButtonLogic@{handleLeaderboardButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleLeaderboardButtonLogic()}{handleLeaderboardButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Leaderboard\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Logic for when the leaderboard button is pressed. 
+
+\mbox{\Hypertarget{classLobbyPanel_a57b0e10ebe8f43fa5029f4e6ae7b7fcd}\label{classLobbyPanel_a57b0e10ebe8f43fa5029f4e6ae7b7fcd}} 
+\index{LobbyPanel@{LobbyPanel}!handlePlayerListInteraction@{handlePlayerListInteraction}}
+\index{handlePlayerListInteraction@{handlePlayerListInteraction}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handlePlayerListInteraction()}{handlePlayerListInteraction()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Player\+List\+Interaction (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles interaction with the player list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a74c0d253256e75077af1c5faaf4d5806}\label{classLobbyPanel_a74c0d253256e75077af1c5faaf4d5806}} 
+\index{LobbyPanel@{LobbyPanel}!handleReadyButtonLogic@{handleReadyButtonLogic}}
+\index{handleReadyButtonLogic@{handleReadyButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleReadyButtonLogic()}{handleReadyButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Ready\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles ready button logic. 
+
+Logic for when the ready button is pressed. \mbox{\Hypertarget{classLobbyPanel_a93b72b4cf196bf85db531a1f6564ef3a}\label{classLobbyPanel_a93b72b4cf196bf85db531a1f6564ef3a}} 
+\index{LobbyPanel@{LobbyPanel}!handleReadyUpButtonLogic@{handleReadyUpButtonLogic}}
+\index{handleReadyUpButtonLogic@{handleReadyUpButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleReadyUpButtonLogic()}{handleReadyUpButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Ready\+Up\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles ready up button logic. 
+
+Logic for when the ready-\/up button is pressed. \mbox{\Hypertarget{classLobbyPanel_a460da980bf02409dbe40541da0012770}\label{classLobbyPanel_a460da980bf02409dbe40541da0012770}} 
+\index{LobbyPanel@{LobbyPanel}!handleSettingsInput@{handleSettingsInput}}
+\index{handleSettingsInput@{handleSettingsInput}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleSettingsInput()}{handleSettingsInput()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Settings\+Input (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles input for the settings fields. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a0b2bbb9d5451d7464f8559bdd5d25619}\label{classLobbyPanel_a0b2bbb9d5451d7464f8559bdd5d25619}} 
+\index{LobbyPanel@{LobbyPanel}!handleStartButtonLogic@{handleStartButtonLogic}}
+\index{handleStartButtonLogic@{handleStartButtonLogic}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{handleStartButtonLogic()}{handleStartButtonLogic()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::handle\+Start\+Button\+Logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles start button logic. 
+
+Logic for when the start button is pressed. \mbox{\Hypertarget{classLobbyPanel_ac600079c9b06f322772597c30b30f7c3}\label{classLobbyPanel_ac600079c9b06f322772597c30b30f7c3}} 
+\index{LobbyPanel@{LobbyPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{classPanel}{Panel}} lifecycle methods. 
+
+Called when entering the lobby panel. 
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classLobbyPanel_a35e88ee4d0b9ba5c388a8aeaf24df688}\label{classLobbyPanel_a35e88ee4d0b9ba5c388a8aeaf24df688}} 
+\index{LobbyPanel@{LobbyPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the lobby panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classLobbyPanel_a2af9b9275df98633bfe10243c9d6d045}\label{classLobbyPanel_a2af9b9275df98633bfe10243c9d6d045}} 
+\index{LobbyPanel@{LobbyPanel}!onGameEnded@{onGameEnded}}
+\index{onGameEnded@{onGameEnded}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onGameEnded()}{onGameEnded()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Game\+Ended (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobbyPanel_a21cbe065021052cd1bbf96aa1d5003dc}\label{classLobbyPanel_a21cbe065021052cd1bbf96aa1d5003dc}} 
+\index{LobbyPanel@{LobbyPanel}!onLeaderboardBroadcast@{onLeaderboardBroadcast}}
+\index{onLeaderboardBroadcast@{onLeaderboardBroadcast}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onLeaderboardBroadcast()}{onLeaderboardBroadcast()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Leaderboard\+Broadcast (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structLobbyPanel_1_1LeaderboardEntry}{Leaderboard\+Entry}} $>$ \&}]{entries }\end{DoxyParamCaption})}
+
+
+
+Called when a leaderboard broadcast is received from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entries} & The leaderboard entries \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a789b212b55703acebd43cf06c85cc580}\label{classLobbyPanel_a789b212b55703acebd43cf06c85cc580}} 
+\index{LobbyPanel@{LobbyPanel}!onPlayerListUpdate@{onPlayerListUpdate}}
+\index{onPlayerListUpdate@{onPlayerListUpdate}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onPlayerListUpdate()}{onPlayerListUpdate()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Player\+List\+Update (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}} $>$ \&}]{players,  }\item[{int}]{new\+Host\+Id }\end{DoxyParamCaption})}
+
+
+
+Called when the player list is updated from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em players} & The updated list of players \\
+\hline
+{\em host\+Id} & The ID of the host player\\
+\hline
+{\em players} & The updated list of players \\
+\hline
+{\em new\+Host\+Id} & The ID of the new host player \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a261c7c56a12dae27f1d8847653c3874e}\label{classLobbyPanel_a261c7c56a12dae27f1d8847653c3874e}} 
+\index{LobbyPanel@{LobbyPanel}!onReadyStatusUpdate@{onReadyStatusUpdate}}
+\index{onReadyStatusUpdate@{onReadyStatusUpdate}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onReadyStatusUpdate()}{onReadyStatusUpdate()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Ready\+Status\+Update (\begin{DoxyParamCaption}\item[{const std\+::map$<$ int, bool $>$ \&}]{ready\+Status }\end{DoxyParamCaption})}
+
+
+
+Called when the ready status of players is updated from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Ready\+Status} & A map of player I\+Ds to their ready status\\
+\hline
+{\em ready\+Status} & A map of player I\+Ds to their ready status \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_ad8bf7cfbb3a27bc3af3b4a3a424b8e0f}\label{classLobbyPanel_ad8bf7cfbb3a27bc3af3b4a3a424b8e0f}} 
+\index{LobbyPanel@{LobbyPanel}!onReadyUpBroadcast@{onReadyUpBroadcast}}
+\index{onReadyUpBroadcast@{onReadyUpBroadcast}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onReadyUpBroadcast()}{onReadyUpBroadcast()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Ready\+Up\+Broadcast (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Handles the ready up broadcast. 
+
+Called when a \char`\"{}\+Ready Up!\char`\"{} broadcast is received from the host. \mbox{\Hypertarget{classLobbyPanel_a59c5501ac48201c7a8a8d0834db5a81e}\label{classLobbyPanel_a59c5501ac48201c7a8a8d0834db5a81e}} 
+\index{LobbyPanel@{LobbyPanel}!onRoundEnded@{onRoundEnded}}
+\index{onRoundEnded@{onRoundEnded}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onRoundEnded()}{onRoundEnded()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Round\+Ended (\begin{DoxyParamCaption}\item[{int}]{round\+Number }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobbyPanel_a92aab65a64314ec39ac33f330a3ecb61}\label{classLobbyPanel_a92aab65a64314ec39ac33f330a3ecb61}} 
+\index{LobbyPanel@{LobbyPanel}!onSettingsUpdate@{onSettingsUpdate}}
+\index{onSettingsUpdate@{onSettingsUpdate}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{onSettingsUpdate()}{onSettingsUpdate()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::on\+Settings\+Update (\begin{DoxyParamCaption}\item[{int}]{rounds,  }\item[{int}]{timer\+Length,  }\item[{bool}]{extreme\+Mode }\end{DoxyParamCaption})}
+
+
+
+Called when the lobby settings are updated from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rounds} & The number of rounds \\
+\hline
+{\em timer\+Length} & The timer length per turn \\
+\hline
+{\em extreme\+Mode} & Whether extreme mode is enabled \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a7b37faa8f75293ec493c62361ef9d17b}\label{classLobbyPanel_a7b37faa8f75293ec493c62361ef9d17b}} 
+\index{LobbyPanel@{LobbyPanel}!sendReadyStatusUpdate@{sendReadyStatusUpdate}}
+\index{sendReadyStatusUpdate@{sendReadyStatusUpdate}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{sendReadyStatusUpdate()}{sendReadyStatusUpdate()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::send\+Ready\+Status\+Update (\begin{DoxyParamCaption}\item[{bool}]{is\+Ready }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sends updated ready status to the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em is\+Ready} & The new ready status of the local player \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbyPanel_a0fb5c6d64f10e4ee1982978d0ee121fc}\label{classLobbyPanel_a0fb5c6d64f10e4ee1982978d0ee121fc}} 
+\index{LobbyPanel@{LobbyPanel}!sendSettingsUpdate@{sendSettingsUpdate}}
+\index{sendSettingsUpdate@{sendSettingsUpdate}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{sendSettingsUpdate()}{sendSettingsUpdate()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::send\+Settings\+Update (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sends updated settings to the server. 
+
+Sends updated lobby settings to the server. \mbox{\Hypertarget{classLobbyPanel_a45e8fcbe3fdb5e7e0f81ab0eea7f2ee8}\label{classLobbyPanel_a45e8fcbe3fdb5e7e0f81ab0eea7f2ee8}} 
+\index{LobbyPanel@{LobbyPanel}!tick@{tick}}
+\index{tick@{tick}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the lobby panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+\mbox{\Hypertarget{classLobbyPanel_aaa3b7639274ee647d11c21269883b50a}\label{classLobbyPanel_aaa3b7639274ee647d11c21269883b50a}} 
+\index{LobbyPanel@{LobbyPanel}!updateMouseHover@{updateMouseHover}}
+\index{updateMouseHover@{updateMouseHover}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{updateMouseHover()}{updateMouseHover()}}
+{\footnotesize\ttfamily void Lobby\+Panel\+::update\+Mouse\+Hover (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Updates mouse hover states for interactive elements. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classLobbyPanel_aaf1fde40c8bdb238670af68a630bde73}\label{classLobbyPanel_aaf1fde40c8bdb238670af68a630bde73}} 
+\index{LobbyPanel@{LobbyPanel}!addBotButton@{addBotButton}}
+\index{addBotButton@{addBotButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{addBotButton}{addBotButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::add\+Bot\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_af8683d66f4ef71fbbc399a76c0ffc9b2}\label{classLobbyPanel_af8683d66f4ef71fbbc399a76c0ffc9b2}} 
+\index{LobbyPanel@{LobbyPanel}!backButton@{backButton}}
+\index{backButton@{backButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{backButton}{backButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::back\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a6bb17a28d43f863775e9e74725909f5c}\label{classLobbyPanel_a6bb17a28d43f863775e9e74725909f5c}} 
+\index{LobbyPanel@{LobbyPanel}!chatButton@{chatButton}}
+\index{chatButton@{chatButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{chatButton}{chatButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::chat\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a446707a8f0d2ecb3048553ea11d13ad6}\label{classLobbyPanel_a446707a8f0d2ecb3048553ea11d13ad6}} 
+\index{LobbyPanel@{LobbyPanel}!currentPlayers@{currentPlayers}}
+\index{currentPlayers@{currentPlayers}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{currentPlayers}{currentPlayers}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}}$>$ Lobby\+Panel\+::current\+Players\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_afc2f979b1b6926791b92256eecbd7166}\label{classLobbyPanel_afc2f979b1b6926791b92256eecbd7166}} 
+\index{LobbyPanel@{LobbyPanel}!currentRound@{currentRound}}
+\index{currentRound@{currentRound}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{currentRound}{currentRound}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::current\+Round = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a0d66885928187276ed4286650836fa36}\label{classLobbyPanel_a0d66885928187276ed4286650836fa36}} 
+\index{LobbyPanel@{LobbyPanel}!extremeToggleSquare@{extremeToggleSquare}}
+\index{extremeToggleSquare@{extremeToggleSquare}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{extremeToggleSquare}{extremeToggleSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::extreme\+Toggle\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_adb74648c7deb074029869e899f016728}\label{classLobbyPanel_adb74648c7deb074029869e899f016728}} 
+\index{LobbyPanel@{LobbyPanel}!focusedSettingField@{focusedSettingField}}
+\index{focusedSettingField@{focusedSettingField}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{focusedSettingField}{focusedSettingField}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::focused\+Setting\+Field = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a61a534fa65e5f2bbb95505b16ee010f8}\label{classLobbyPanel_a61a534fa65e5f2bbb95505b16ee010f8}} 
+\index{LobbyPanel@{LobbyPanel}!gameEnded@{gameEnded}}
+\index{gameEnded@{gameEnded}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{gameEnded}{gameEnded}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::game\+Ended = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a497562b89232bbf450c4150646947c53}\label{classLobbyPanel_a497562b89232bbf450c4150646947c53}} 
+\index{LobbyPanel@{LobbyPanel}!hostId@{hostId}}
+\index{hostId@{hostId}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{hostId}{hostId}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::host\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a298d999c703ffbea05f95a2c2a85c58f}\label{classLobbyPanel_a298d999c703ffbea05f95a2c2a85c58f}} 
+\index{LobbyPanel@{LobbyPanel}!hoveredSettingField@{hoveredSettingField}}
+\index{hoveredSettingField@{hoveredSettingField}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{hoveredSettingField}{hoveredSettingField}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::hovered\+Setting\+Field = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a4e1333cba815ca35892f8a80cb1cd052}\label{classLobbyPanel_a4e1333cba815ca35892f8a80cb1cd052}} 
+\index{LobbyPanel@{LobbyPanel}!isHost@{isHost}}
+\index{isHost@{isHost}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{isHost}{isHost}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::is\+Host = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a632df853717d0bec6a0256e331a85d75}\label{classLobbyPanel_a632df853717d0bec6a0256e331a85d75}} 
+\index{LobbyPanel@{LobbyPanel}!isLocalPlayerReady@{isLocalPlayerReady}}
+\index{isLocalPlayerReady@{isLocalPlayerReady}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{isLocalPlayerReady}{isLocalPlayerReady}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::is\+Local\+Player\+Ready = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a563cc7296f9e932f9143df3083737007}\label{classLobbyPanel_a563cc7296f9e932f9143df3083737007}} 
+\index{LobbyPanel@{LobbyPanel}!leaderboardButton@{leaderboardButton}}
+\index{leaderboardButton@{leaderboardButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{leaderboardButton}{leaderboardButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::leaderboard\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_af8e24251787f671d68f5f30b98941586}\label{classLobbyPanel_af8e24251787f671d68f5f30b98941586}} 
+\index{LobbyPanel@{LobbyPanel}!leaderboardData@{leaderboardData}}
+\index{leaderboardData@{leaderboardData}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{leaderboardData}{leaderboardData}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structLobbyPanel_1_1LeaderboardEntry}{Leaderboard\+Entry}}$>$ Lobby\+Panel\+::leaderboard\+Data}
+
+\mbox{\Hypertarget{classLobbyPanel_aed538333000d289068791cee5b19b2ea}\label{classLobbyPanel_aed538333000d289068791cee5b19b2ea}} 
+\index{LobbyPanel@{LobbyPanel}!leaderboardRequested@{leaderboardRequested}}
+\index{leaderboardRequested@{leaderboardRequested}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{leaderboardRequested}{leaderboardRequested}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::leaderboard\+Requested = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_ad98786bac541cdd7450a26cc10a3b278}\label{classLobbyPanel_ad98786bac541cdd7450a26cc10a3b278}} 
+\index{LobbyPanel@{LobbyPanel}!lobbyId@{lobbyId}}
+\index{lobbyId@{lobbyId}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyId}{lobbyId}}
+{\footnotesize\ttfamily std\+::string Lobby\+Panel\+::lobby\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a694b76cf563d3417e706eb432ca3daad}\label{classLobbyPanel_a694b76cf563d3417e706eb432ca3daad}} 
+\index{LobbyPanel@{LobbyPanel}!lobbyName@{lobbyName}}
+\index{lobbyName@{lobbyName}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyName}{lobbyName}}
+{\footnotesize\ttfamily std\+::string Lobby\+Panel\+::lobby\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_aff5668cc93bf7485be2357e7d9cbd894}\label{classLobbyPanel_aff5668cc93bf7485be2357e7d9cbd894}} 
+\index{LobbyPanel@{LobbyPanel}!localPlayerId@{localPlayerId}}
+\index{localPlayerId@{localPlayerId}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{localPlayerId}{localPlayerId}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::local\+Player\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_aee35ab6e52d2bc38e1f712066964693a}\label{classLobbyPanel_aee35ab6e52d2bc38e1f712066964693a}} 
+\index{LobbyPanel@{LobbyPanel}!localPlayerName@{localPlayerName}}
+\index{localPlayerName@{localPlayerName}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{localPlayerName}{localPlayerName}}
+{\footnotesize\ttfamily std\+::string Lobby\+Panel\+::local\+Player\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a3514aa950a43ce52c86c5ff48076eb2e}\label{classLobbyPanel_a3514aa950a43ce52c86c5ff48076eb2e}} 
+\index{LobbyPanel@{LobbyPanel}!numRounds@{numRounds}}
+\index{numRounds@{numRounds}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{numRounds}{numRounds}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::num\+Rounds = 3}
+
+\mbox{\Hypertarget{classLobbyPanel_a9c7b6fdbb1ccb05115fbf157f6c15aea}\label{classLobbyPanel_a9c7b6fdbb1ccb05115fbf157f6c15aea}} 
+\index{LobbyPanel@{LobbyPanel}!playerListContainerRect@{playerListContainerRect}}
+\index{playerListContainerRect@{playerListContainerRect}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{playerListContainerRect}{playerListContainerRect}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::player\+List\+Container\+Rect\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a81234859486cdde8c415163c28d5a1f5}\label{classLobbyPanel_a81234859486cdde8c415163c28d5a1f5}} 
+\index{LobbyPanel@{LobbyPanel}!playerReadyStatus@{playerReadyStatus}}
+\index{playerReadyStatus@{playerReadyStatus}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{playerReadyStatus}{playerReadyStatus}}
+{\footnotesize\ttfamily std\+::map$<$int, bool$>$ Lobby\+Panel\+::player\+Ready\+Status\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a0b6eed29c00c2c571fe8902b7c43ff9d}\label{classLobbyPanel_a0b6eed29c00c2c571fe8902b7c43ff9d}} 
+\index{LobbyPanel@{LobbyPanel}!previousPlayers@{previousPlayers}}
+\index{previousPlayers@{previousPlayers}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{previousPlayers}{previousPlayers}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}}$>$ Lobby\+Panel\+::previous\+Players\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a62e094f2c0b2a69f7b5646edb25ae7ec}\label{classLobbyPanel_a62e094f2c0b2a69f7b5646edb25ae7ec}} 
+\index{LobbyPanel@{LobbyPanel}!readyAnimations@{readyAnimations}}
+\index{readyAnimations@{readyAnimations}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{readyAnimations}{readyAnimations}}
+{\footnotesize\ttfamily std\+::map$<$int, \mbox{\hyperlink{structLobbyPanel_1_1ReadyAnimState}{Ready\+Anim\+State}}$>$ Lobby\+Panel\+::ready\+Animations\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_af02fe77064a7848bf645bb19a23dc364}\label{classLobbyPanel_af02fe77064a7848bf645bb19a23dc364}} 
+\index{LobbyPanel@{LobbyPanel}!readyButton@{readyButton}}
+\index{readyButton@{readyButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{readyButton}{readyButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::ready\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a4384a24da71610bcbe87c8812f1c1ef0}\label{classLobbyPanel_a4384a24da71610bcbe87c8812f1c1ef0}} 
+\index{LobbyPanel@{LobbyPanel}!readyButtonRects@{readyButtonRects}}
+\index{readyButtonRects@{readyButtonRects}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{readyButtonRects}{readyButtonRects}}
+{\footnotesize\ttfamily std\+::vector$<$sf\+::\+Float\+Rect$>$ Lobby\+Panel\+::ready\+Button\+Rects\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a9b24358d0e3ccb0795c81eba8035b159}\label{classLobbyPanel_a9b24358d0e3ccb0795c81eba8035b159}} 
+\index{LobbyPanel@{LobbyPanel}!readyUpButton@{readyUpButton}}
+\index{readyUpButton@{readyUpButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{readyUpButton}{readyUpButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::ready\+Up\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a6ce948bc9d701a356ea877211bb6eedb}\label{classLobbyPanel_a6ce948bc9d701a356ea877211bb6eedb}} 
+\index{LobbyPanel@{LobbyPanel}!roundIndicator@{roundIndicator}}
+\index{roundIndicator@{roundIndicator}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{roundIndicator}{roundIndicator}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structLobbyPanel_1_1RoundIndicatorBox}{Round\+Indicator\+Box}} Lobby\+Panel\+::round\+Indicator\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_ac9882b116cff5b7de4c82cd7543cdf60}\label{classLobbyPanel_ac9882b116cff5b7de4c82cd7543cdf60}} 
+\index{LobbyPanel@{LobbyPanel}!roundsFieldSquare@{roundsFieldSquare}}
+\index{roundsFieldSquare@{roundsFieldSquare}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{roundsFieldSquare}{roundsFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::rounds\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_afdb51a26ace8163fefbe6c5dfb45b283}\label{classLobbyPanel_afdb51a26ace8163fefbe6c5dfb45b283}} 
+\index{LobbyPanel@{LobbyPanel}!settingsBackgroundRect@{settingsBackgroundRect}}
+\index{settingsBackgroundRect@{settingsBackgroundRect}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{settingsBackgroundRect}{settingsBackgroundRect}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::settings\+Background\+Rect\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_ab5b9072189a31b69205f0217baa985da}\label{classLobbyPanel_ab5b9072189a31b69205f0217baa985da}} 
+\index{LobbyPanel@{LobbyPanel}!settingsContainerRect@{settingsContainerRect}}
+\index{settingsContainerRect@{settingsContainerRect}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{settingsContainerRect}{settingsContainerRect}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::settings\+Container\+Rect\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a61af93b0ba11baf6093b48b0999222ac}\label{classLobbyPanel_a61af93b0ba11baf6093b48b0999222ac}} 
+\index{LobbyPanel@{LobbyPanel}!settingsExtremeMode@{settingsExtremeMode}}
+\index{settingsExtremeMode@{settingsExtremeMode}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{settingsExtremeMode}{settingsExtremeMode}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::settings\+Extreme\+Mode = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a411ae7d02791cadc0c4f17befc74a317}\label{classLobbyPanel_a411ae7d02791cadc0c4f17befc74a317}} 
+\index{LobbyPanel@{LobbyPanel}!settingsRounds@{settingsRounds}}
+\index{settingsRounds@{settingsRounds}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{settingsRounds}{settingsRounds}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::settings\+Rounds = 3\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a39fbe9d57e8ec8f728d01d5b328b8643}\label{classLobbyPanel_a39fbe9d57e8ec8f728d01d5b328b8643}} 
+\index{LobbyPanel@{LobbyPanel}!settingsTimerLength@{settingsTimerLength}}
+\index{settingsTimerLength@{settingsTimerLength}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{settingsTimerLength}{settingsTimerLength}}
+{\footnotesize\ttfamily int Lobby\+Panel\+::settings\+Timer\+Length = 60\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a03f92a775fd391548fbf294770744786}\label{classLobbyPanel_a03f92a775fd391548fbf294770744786}} 
+\index{LobbyPanel@{LobbyPanel}!showCursor@{showCursor}}
+\index{showCursor@{showCursor}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{showCursor}{showCursor}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::show\+Cursor = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_af354bd167c585959a82888edfc1287ae}\label{classLobbyPanel_af354bd167c585959a82888edfc1287ae}} 
+\index{LobbyPanel@{LobbyPanel}!showLeaderboard@{showLeaderboard}}
+\index{showLeaderboard@{showLeaderboard}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{showLeaderboard}{showLeaderboard}}
+{\footnotesize\ttfamily bool Lobby\+Panel\+::show\+Leaderboard = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a54e10eded8ac88902f1fdaf7c0034c1f}\label{classLobbyPanel_a54e10eded8ac88902f1fdaf7c0034c1f}} 
+\index{LobbyPanel@{LobbyPanel}!startButton@{startButton}}
+\index{startButton@{startButton}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{startButton}{startButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobby\+Panel\+::start\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a6eedd1b7c484a1ddff4e0371a3c9d315}\label{classLobbyPanel_a6eedd1b7c484a1ddff4e0371a3c9d315}} 
+\index{LobbyPanel@{LobbyPanel}!timeCursor@{timeCursor}}
+\index{timeCursor@{timeCursor}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{timeCursor}{timeCursor}}
+{\footnotesize\ttfamily float Lobby\+Panel\+::time\+Cursor = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbyPanel_a445584eaf8f05822a177a6f3dbdc85d2}\label{classLobbyPanel_a445584eaf8f05822a177a6f3dbdc85d2}} 
+\index{LobbyPanel@{LobbyPanel}!timerFieldSquare@{timerFieldSquare}}
+\index{timerFieldSquare@{timerFieldSquare}!LobbyPanel@{LobbyPanel}}
+\doxysubsubsection{\texorpdfstring{timerFieldSquare}{timerFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobby\+Panel\+::timer\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{lobbyPanel_8h}{lobby\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{lobbyPanel_8cpp}{lobby\+Panel.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,122 @@
+\hypertarget{gtest__snapshot_8cpp}{}\doxysection{src/test/gtest\+\_\+snapshot.cpp File Reference}
+\label{gtest__snapshot_8cpp}\index{src/test/gtest\_snapshot.cpp@{src/test/gtest\_snapshot.cpp}}
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}server/turn\+Snapshot.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$map$>$}\newline
+Include dependency graph for gtest\+\_\+snapshot.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gtest__snapshot_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}
+\begin{DoxyCompactList}\small\item\em Test fixture for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} and table resetting functionality. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a9aa554c610116342da3439e9e1ff17f7}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+39\+\_\+\+Default\+Constructor)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a00f7b6a601ec8e4bdb4fa39874b583a7}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+40\+\_\+\+Parameterized\+Constructor)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a5ab629813a55fb90bd872890958de09d}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+41\+\_\+\+Capture\+Empty\+Table)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a70f7c2fe6c9d985a9c7c23096c83926f}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+42\+\_\+\+Capture\+Multiple\+Sets)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_aab103e6f29cc702d7b9a6366115e61e7}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+43\+\_\+\+Capture\+Set\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_adf66d4e31c4335cd4b85f6f98fc4a729}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+44\+\_\+\+Capture\+Multiple\+Player\+Racks)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a8db1257528f14898c3d76bca862c6b55}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+45\+\_\+\+Capture\+Empty\+Player\+Rack)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_ab4d0bf96f67d3e94bc109507aff9f709}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+46\+\_\+\+Restore\+Table\+State)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_ad3b46fd5d6477cb844af90b1c90d1e0a}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+47\+\_\+\+Restore\+Player\+Racks)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_aadaf2eae666c0f39f9046cfa92a2aa2e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+48\+\_\+\+Restore\+Complete\+Game\+State)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a12e13da64a29893be81b966a3c383ee6}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+49\+\_\+\+Snapshot\+With\+Special\+Effects)
+\item 
+\mbox{\hyperlink{gtest__snapshot_8cpp_a983d498376b4c541e6e7afc3ff66dafa}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}, M\+T\+\_\+50\+\_\+\+Sequential\+Snapshots)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a9aa554c610116342da3439e9e1ff17f7}\label{gtest__snapshot_8cpp_a9aa554c610116342da3439e9e1ff17f7}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [1/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+39\+\_\+\+Default\+Constructor}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a00f7b6a601ec8e4bdb4fa39874b583a7}\label{gtest__snapshot_8cpp_a00f7b6a601ec8e4bdb4fa39874b583a7}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [2/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+40\+\_\+\+Parameterized\+Constructor}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a5ab629813a55fb90bd872890958de09d}\label{gtest__snapshot_8cpp_a5ab629813a55fb90bd872890958de09d}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [3/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+41\+\_\+\+Capture\+Empty\+Table}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a70f7c2fe6c9d985a9c7c23096c83926f}\label{gtest__snapshot_8cpp_a70f7c2fe6c9d985a9c7c23096c83926f}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [4/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+42\+\_\+\+Capture\+Multiple\+Sets}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_aab103e6f29cc702d7b9a6366115e61e7}\label{gtest__snapshot_8cpp_aab103e6f29cc702d7b9a6366115e61e7}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [5/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+43\+\_\+\+Capture\+Set\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_adf66d4e31c4335cd4b85f6f98fc4a729}\label{gtest__snapshot_8cpp_adf66d4e31c4335cd4b85f6f98fc4a729}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [6/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+44\+\_\+\+Capture\+Multiple\+Player\+Racks}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a8db1257528f14898c3d76bca862c6b55}\label{gtest__snapshot_8cpp_a8db1257528f14898c3d76bca862c6b55}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [7/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+45\+\_\+\+Capture\+Empty\+Player\+Rack}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_ab4d0bf96f67d3e94bc109507aff9f709}\label{gtest__snapshot_8cpp_ab4d0bf96f67d3e94bc109507aff9f709}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [8/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+46\+\_\+\+Restore\+Table\+State}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_ad3b46fd5d6477cb844af90b1c90d1e0a}\label{gtest__snapshot_8cpp_ad3b46fd5d6477cb844af90b1c90d1e0a}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [9/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+47\+\_\+\+Restore\+Player\+Racks}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_aadaf2eae666c0f39f9046cfa92a2aa2e}\label{gtest__snapshot_8cpp_aadaf2eae666c0f39f9046cfa92a2aa2e}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [10/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+48\+\_\+\+Restore\+Complete\+Game\+State}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a12e13da64a29893be81b966a3c383ee6}\label{gtest__snapshot_8cpp_a12e13da64a29893be81b966a3c383ee6}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [11/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+49\+\_\+\+Snapshot\+With\+Special\+Effects}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__snapshot_8cpp_a983d498376b4c541e6e7afc3ff66dafa}\label{gtest__snapshot_8cpp_a983d498376b4c541e6e7afc3ff66dafa}} 
+\index{gtest\_snapshot.cpp@{gtest\_snapshot.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_snapshot.cpp@{gtest\_snapshot.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [12/12]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSnapshotTest}{Snapshot\+Test}}}]{,  }\item[{M\+T\+\_\+50\+\_\+\+Sequential\+Snapshots}]{ }\end{DoxyParamCaption})}
+

@@ -1,0 +1,55 @@
+\hypertarget{tableSet_8h}{}\doxysection{src/common/table\+Set.h File Reference}
+\label{tableSet_8h}\index{src/common/tableSet.h@{src/common/tableSet.h}}
+
+
+Defines the Table\+Set object that contains information about the group/run to be able to apply the game rules. Also contains J\+S\+ON helpers.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}custom\+Types.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$set$>$}\newline
+Include dependency graph for table\+Set.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{tableSet_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{tableSet_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}}
+\begin{DoxyCompactList}\small\item\em Represents a group or run of tiles on the table. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub}{rummikub}}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common}{rummikub\+::common}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aa8a64e8650b7112fc696909a0b474356}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Table\+Set \&s)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aba8f18fe93c793279cb7c6bba0508654}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Table\+Set \&s)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_abe361702b7b9374373099d30cfc0bdc4}{rummikub\+::common\+::has\+\_\+same\+\_\+tiles}} (const Table\+Set \&a, const Table\+Set \&b)
+\begin{DoxyCompactList}\small\item\em Checks if two \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} objects have the same tiles (regardless of order) with the same I\+Ds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the Table\+Set object that contains information about the group/run to be able to apply the game rules. Also contains J\+S\+ON helpers. 
+

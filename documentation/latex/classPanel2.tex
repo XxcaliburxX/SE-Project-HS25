@@ -1,0 +1,189 @@
+\hypertarget{classPanel2}{}\doxysection{Panel2 Class Reference}
+\label{classPanel2}\index{Panel2@{Panel2}}
+
+
+Represents \mbox{\hyperlink{classPanel2}{Panel2}} in the UI.  
+
+
+
+
+{\ttfamily \#include $<$panel2.\+h$>$}
+
+
+
+Inheritance diagram for Panel2\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=129pt]{classPanel2__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Panel2\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPanel2__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPanel2_a3fabe3ce6846959d42344b349fbf21f0}{Panel2}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classPanel2}{Panel2}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPanel2_a2d980bfc5390439037cdd5c278b909c4}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Ticks the \mbox{\hyperlink{classPanel2}{Panel2}} state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPanel2_a8fb0bb5f105ec9f13b2e9c8f3d13958c}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the \mbox{\hyperlink{classPanel2}{Panel2}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPanel2_ac89c5430945764a45d5a1cc9e17cb3ee}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the \mbox{\hyperlink{classPanel2}{Panel2}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPanel2_acf3eb2398156d8a485945debc1ac3390}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the \mbox{\hyperlink{classPanel2}{Panel2}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPanel2_aad90e5841d1d88aba3bd1ed9af64aaf6}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the \mbox{\hyperlink{classPanel2}{Panel2}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classPanel2_a949454829b3e5a43ae34265f3cb6b72d}{color\+Value}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classPanel2_ae27f5bca3152178106f36379ea9244dc}{returnbutton}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classPanel2_a2cc4a781459ce6a76aefdb0c5e308f2d}{credits\+Button}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Represents \mbox{\hyperlink{classPanel2}{Panel2}} in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classPanel2_a3fabe3ce6846959d42344b349fbf21f0}\label{classPanel2_a3fabe3ce6846959d42344b349fbf21f0}} 
+\index{Panel2@{Panel2}!Panel2@{Panel2}}
+\index{Panel2@{Panel2}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{Panel2()}{Panel2()}}
+{\footnotesize\ttfamily Panel2\+::\+Panel2 (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classPanel2}{Panel2}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the \mbox{\hyperlink{classUiController}{Ui\+Controller}} managing the UI \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classPanel2_a8fb0bb5f105ec9f13b2e9c8f3d13958c}\label{classPanel2_a8fb0bb5f105ec9f13b2e9c8f3d13958c}} 
+\index{Panel2@{Panel2}!draw@{draw}}
+\index{draw@{draw}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Panel2\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the \mbox{\hyperlink{classPanel2}{Panel2}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classPanel2_ac89c5430945764a45d5a1cc9e17cb3ee}\label{classPanel2_ac89c5430945764a45d5a1cc9e17cb3ee}} 
+\index{Panel2@{Panel2}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Panel2\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the \mbox{\hyperlink{classPanel2}{Panel2}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classPanel2_acf3eb2398156d8a485945debc1ac3390}\label{classPanel2_acf3eb2398156d8a485945debc1ac3390}} 
+\index{Panel2@{Panel2}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Panel2\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the \mbox{\hyperlink{classPanel2}{Panel2}}. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classPanel2_aad90e5841d1d88aba3bd1ed9af64aaf6}\label{classPanel2_aad90e5841d1d88aba3bd1ed9af64aaf6}} 
+\index{Panel2@{Panel2}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Panel2\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the \mbox{\hyperlink{classPanel2}{Panel2}}. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classPanel2_a2d980bfc5390439037cdd5c278b909c4}\label{classPanel2_a2d980bfc5390439037cdd5c278b909c4}} 
+\index{Panel2@{Panel2}!tick@{tick}}
+\index{tick@{tick}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Panel2\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Ticks the \mbox{\hyperlink{classPanel2}{Panel2}} state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classPanel2_a949454829b3e5a43ae34265f3cb6b72d}\label{classPanel2_a949454829b3e5a43ae34265f3cb6b72d}} 
+\index{Panel2@{Panel2}!colorValue@{colorValue}}
+\index{colorValue@{colorValue}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{colorValue}{colorValue}}
+{\footnotesize\ttfamily int Panel2\+::color\+Value\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classPanel2_a2cc4a781459ce6a76aefdb0c5e308f2d}\label{classPanel2_a2cc4a781459ce6a76aefdb0c5e308f2d}} 
+\index{Panel2@{Panel2}!creditsButton@{creditsButton}}
+\index{creditsButton@{creditsButton}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{creditsButton}{creditsButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Panel2\+::credits\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classPanel2_ae27f5bca3152178106f36379ea9244dc}\label{classPanel2_ae27f5bca3152178106f36379ea9244dc}} 
+\index{Panel2@{Panel2}!returnbutton@{returnbutton}}
+\index{returnbutton@{returnbutton}!Panel2@{Panel2}}
+\doxysubsubsection{\texorpdfstring{returnbutton}{returnbutton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Panel2\+::returnbutton\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{panel2_8h}{panel2.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{panel2_8cpp}{panel2.\+cpp}}\end{DoxyCompactItemize}

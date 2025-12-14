@@ -1,0 +1,399 @@
+\hypertarget{classClientApp}{}\doxysection{Client\+App Class Reference}
+\label{classClientApp}\index{ClientApp@{ClientApp}}
+
+
+Manages the client application state.  
+
+
+
+
+{\ttfamily \#include $<$client\+App.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classClientApp_a73ffbdaed6909a716fe8ecd24f40c88c}{Client\+App}} (const std\+::filesystem\+::path \&\mbox{\hyperlink{classClientApp_abc216f88b35f10a16fe7163e0541b3fe}{assets\+Path}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classClientApp}{Client\+App}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classClientApp_afc7d439596001531d2b669408f9ca81b}{$\sim$\+Client\+App}} ()
+\begin{DoxyCompactList}\small\item\em Destructs the \mbox{\hyperlink{classClientApp}{Client\+App}} object. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classClientApp_a29af7b34ee38d6ffa3bc80bf42edb3ed}{start}} (bool no\+Sound=false)
+\begin{DoxyCompactList}\small\item\em Starts the client application. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a99bdd5792ee17ac69075de1c529d9a33}{stop}} ()
+\begin{DoxyCompactList}\small\item\em Disconnect from server and stop listener thread. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_ae02ee03a8740720c4d10c6009058d717}{set\+Local\+Name}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em Sets the local player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classClientApp_a6d75dc97f2ce3cde53153d2ad086f908}{get\+Local\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the local player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a4a78245d582eb0543cf0d2aee5b9bfd2}{set\+Local\+Id}} (int id)
+\begin{DoxyCompactList}\small\item\em Sets the local player\textquotesingle{}s ID. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classClientApp_ae7403aa0dce806db069053d1675f8dfe}{get\+Local\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the local player\textquotesingle{}s ID. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a57c7f23c5874e8512e1ae4f527f59f9c}{set\+Local\+Lobby\+Id}} (const std\+::string \&id)
+\begin{DoxyCompactList}\small\item\em Sets the local lobby ID. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classClientApp_a904ca9ef07c0b96a932a492bca48c251}{get\+Local\+Lobby\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the local lobby ID. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a5d454dc1fadd06f05d91937f30f7c64d}{set\+Local\+Lobby\+Name}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em Sets the local lobby name. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classClientApp_a3868ef6c33c9878aa6fb9d90d12a3276}{get\+Local\+Lobby\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the local lobby name. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a62536c32bd2e373494965aea154b7ed0}{set\+Local\+Avatar}} (const std\+::string \&avatar)
+\begin{DoxyCompactList}\small\item\em Sets the local player\textquotesingle{}s avatar. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classClientApp_a55ec18bc111df7ecb3d9c3567dce8486}{get\+Local\+Avatar}} () const
+\begin{DoxyCompactList}\small\item\em Gets the local player\textquotesingle{}s avatar. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_a920745872d7d0a89a856396a0c43e9cb}{set\+Used\+Server\+Address}} (const std\+::string \&address)
+\begin{DoxyCompactList}\small\item\em Sets the server address used for connection. \end{DoxyCompactList}\item 
+const std\+::string \& \mbox{\hyperlink{classClientApp_a9447779355b9cd504fbc0790d04adf2c}{get\+Used\+Server\+Address}} () const
+\begin{DoxyCompactList}\small\item\em Gets the server address used for connection. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classClientApp_ab4b5b859923bb12fa26d323681b45079}{set\+Used\+Server\+Port}} (const int \&port)
+\begin{DoxyCompactList}\small\item\em Sets the server port used for connection. \end{DoxyCompactList}\item 
+const int \& \mbox{\hyperlink{classClientApp_aa5cbc35b82d463006955eb3355dee190}{get\+Used\+Server\+Port}} () const
+\begin{DoxyCompactList}\small\item\em Gets the server port used for connection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} $\ast$ \mbox{\hyperlink{classClientApp_a2a55b88ed4818810e8a4fb60186532b8}{get\+Ui\+Controller}} () const
+\begin{DoxyCompactList}\small\item\em Gets the UI controller. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classClientApp_a8ac3bec2ed56b9711361e469fa239236}{local\+Name}}
+\item 
+int \mbox{\hyperlink{classClientApp_a60590e72d479bf470132e50eb2b75996}{local\+Id}} = -\/1
+\item 
+std\+::string \mbox{\hyperlink{classClientApp_a86635b4a1d9b700dff82872117a66d20}{local\+Lobby\+Id}}
+\item 
+std\+::string \mbox{\hyperlink{classClientApp_ae064353fcc4005c85289563c576f37cd}{local\+Lobby\+Name}}
+\item 
+std\+::string \mbox{\hyperlink{classClientApp_af5da04e5157e275727d872fce1d8132f}{local\+Avatar}} = \char`\"{}avatar\+\_\+0\+\_\+100.\+png\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classClientApp_a3d43f4b728304d1883d45c085d5615f8}{used\+Server\+Address}}
+\item 
+int \mbox{\hyperlink{classClientApp_a35d01b3c00c4e4fbcc24cb8b11af2e6a}{used\+Server\+Port}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classUiController}{Ui\+Controller}} $>$ \mbox{\hyperlink{classClientApp_a8621cc54d4fcebeadb8d05d14f2bb7d5}{ui\+Controller}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classNetworkClient}{Network\+Client}} $>$ \mbox{\hyperlink{classClientApp_a4bda3c9e29e1ac8732c3c437a7c53d4a}{network\+Client}}
+\item 
+std\+::filesystem\+::path \mbox{\hyperlink{classClientApp_abc216f88b35f10a16fe7163e0541b3fe}{assets\+Path}}
+\item 
+bool \mbox{\hyperlink{classClientApp_aa9927aed92807c6683d6cd3e1d33e011}{started}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages the client application state. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classClientApp_a73ffbdaed6909a716fe8ecd24f40c88c}\label{classClientApp_a73ffbdaed6909a716fe8ecd24f40c88c}} 
+\index{ClientApp@{ClientApp}!ClientApp@{ClientApp}}
+\index{ClientApp@{ClientApp}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{ClientApp()}{ClientApp()}}
+{\footnotesize\ttfamily Client\+App\+::\+Client\+App (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{assets\+Path }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \mbox{\hyperlink{classClientApp}{Client\+App}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Path} & The path to the assets directory \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_afc7d439596001531d2b669408f9ca81b}\label{classClientApp_afc7d439596001531d2b669408f9ca81b}} 
+\index{ClientApp@{ClientApp}!````~ClientApp@{$\sim$ClientApp}}
+\index{````~ClientApp@{$\sim$ClientApp}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{$\sim$ClientApp()}{~ClientApp()}}
+{\footnotesize\ttfamily Client\+App\+::$\sim$\+Client\+App (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructs the \mbox{\hyperlink{classClientApp}{Client\+App}} object. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classClientApp_a55ec18bc111df7ecb3d9c3567dce8486}\label{classClientApp_a55ec18bc111df7ecb3d9c3567dce8486}} 
+\index{ClientApp@{ClientApp}!getLocalAvatar@{getLocalAvatar}}
+\index{getLocalAvatar@{getLocalAvatar}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getLocalAvatar()}{getLocalAvatar()}}
+{\footnotesize\ttfamily const std\+::string \& Client\+App\+::get\+Local\+Avatar (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the local player\textquotesingle{}s avatar. 
+
+\mbox{\Hypertarget{classClientApp_ae7403aa0dce806db069053d1675f8dfe}\label{classClientApp_ae7403aa0dce806db069053d1675f8dfe}} 
+\index{ClientApp@{ClientApp}!getLocalId@{getLocalId}}
+\index{getLocalId@{getLocalId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getLocalId()}{getLocalId()}}
+{\footnotesize\ttfamily int Client\+App\+::get\+Local\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the local player\textquotesingle{}s ID. 
+
+\mbox{\Hypertarget{classClientApp_a904ca9ef07c0b96a932a492bca48c251}\label{classClientApp_a904ca9ef07c0b96a932a492bca48c251}} 
+\index{ClientApp@{ClientApp}!getLocalLobbyId@{getLocalLobbyId}}
+\index{getLocalLobbyId@{getLocalLobbyId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getLocalLobbyId()}{getLocalLobbyId()}}
+{\footnotesize\ttfamily const std\+::string \& Client\+App\+::get\+Local\+Lobby\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the local lobby ID. 
+
+\mbox{\Hypertarget{classClientApp_a3868ef6c33c9878aa6fb9d90d12a3276}\label{classClientApp_a3868ef6c33c9878aa6fb9d90d12a3276}} 
+\index{ClientApp@{ClientApp}!getLocalLobbyName@{getLocalLobbyName}}
+\index{getLocalLobbyName@{getLocalLobbyName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getLocalLobbyName()}{getLocalLobbyName()}}
+{\footnotesize\ttfamily const std\+::string \& Client\+App\+::get\+Local\+Lobby\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the local lobby name. 
+
+\mbox{\Hypertarget{classClientApp_a6d75dc97f2ce3cde53153d2ad086f908}\label{classClientApp_a6d75dc97f2ce3cde53153d2ad086f908}} 
+\index{ClientApp@{ClientApp}!getLocalName@{getLocalName}}
+\index{getLocalName@{getLocalName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getLocalName()}{getLocalName()}}
+{\footnotesize\ttfamily const std\+::string \& Client\+App\+::get\+Local\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the local player\textquotesingle{}s name. 
+
+\mbox{\Hypertarget{classClientApp_a2a55b88ed4818810e8a4fb60186532b8}\label{classClientApp_a2a55b88ed4818810e8a4fb60186532b8}} 
+\index{ClientApp@{ClientApp}!getUiController@{getUiController}}
+\index{getUiController@{getUiController}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getUiController()}{getUiController()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}$\ast$ Client\+App\+::get\+Ui\+Controller (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the UI controller. 
+
+\mbox{\Hypertarget{classClientApp_a9447779355b9cd504fbc0790d04adf2c}\label{classClientApp_a9447779355b9cd504fbc0790d04adf2c}} 
+\index{ClientApp@{ClientApp}!getUsedServerAddress@{getUsedServerAddress}}
+\index{getUsedServerAddress@{getUsedServerAddress}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getUsedServerAddress()}{getUsedServerAddress()}}
+{\footnotesize\ttfamily const std\+::string \& Client\+App\+::get\+Used\+Server\+Address (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the server address used for connection. 
+
+\mbox{\Hypertarget{classClientApp_aa5cbc35b82d463006955eb3355dee190}\label{classClientApp_aa5cbc35b82d463006955eb3355dee190}} 
+\index{ClientApp@{ClientApp}!getUsedServerPort@{getUsedServerPort}}
+\index{getUsedServerPort@{getUsedServerPort}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{getUsedServerPort()}{getUsedServerPort()}}
+{\footnotesize\ttfamily const int \& Client\+App\+::get\+Used\+Server\+Port (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the server port used for connection. 
+
+\mbox{\Hypertarget{classClientApp_a62536c32bd2e373494965aea154b7ed0}\label{classClientApp_a62536c32bd2e373494965aea154b7ed0}} 
+\index{ClientApp@{ClientApp}!setLocalAvatar@{setLocalAvatar}}
+\index{setLocalAvatar@{setLocalAvatar}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setLocalAvatar()}{setLocalAvatar()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Local\+Avatar (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{avatar }\end{DoxyParamCaption})}
+
+
+
+Sets the local player\textquotesingle{}s avatar. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em avatar} & The avatar to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_a4a78245d582eb0543cf0d2aee5b9bfd2}\label{classClientApp_a4a78245d582eb0543cf0d2aee5b9bfd2}} 
+\index{ClientApp@{ClientApp}!setLocalId@{setLocalId}}
+\index{setLocalId@{setLocalId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setLocalId()}{setLocalId()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Local\+Id (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Sets the local player\textquotesingle{}s ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_a57c7f23c5874e8512e1ae4f527f59f9c}\label{classClientApp_a57c7f23c5874e8512e1ae4f527f59f9c}} 
+\index{ClientApp@{ClientApp}!setLocalLobbyId@{setLocalLobbyId}}
+\index{setLocalLobbyId@{setLocalLobbyId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setLocalLobbyId()}{setLocalLobbyId()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Local\+Lobby\+Id (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id }\end{DoxyParamCaption})}
+
+
+
+Sets the local lobby ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The lobby ID to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_a5d454dc1fadd06f05d91937f30f7c64d}\label{classClientApp_a5d454dc1fadd06f05d91937f30f7c64d}} 
+\index{ClientApp@{ClientApp}!setLocalLobbyName@{setLocalLobbyName}}
+\index{setLocalLobbyName@{setLocalLobbyName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setLocalLobbyName()}{setLocalLobbyName()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Local\+Lobby\+Name (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})}
+
+
+
+Sets the local lobby name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The lobby name to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_ae02ee03a8740720c4d10c6009058d717}\label{classClientApp_ae02ee03a8740720c4d10c6009058d717}} 
+\index{ClientApp@{ClientApp}!setLocalName@{setLocalName}}
+\index{setLocalName@{setLocalName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setLocalName()}{setLocalName()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Local\+Name (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name }\end{DoxyParamCaption})}
+
+
+
+Sets the local player\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The name to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_a920745872d7d0a89a856396a0c43e9cb}\label{classClientApp_a920745872d7d0a89a856396a0c43e9cb}} 
+\index{ClientApp@{ClientApp}!setUsedServerAddress@{setUsedServerAddress}}
+\index{setUsedServerAddress@{setUsedServerAddress}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setUsedServerAddress()}{setUsedServerAddress()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Used\+Server\+Address (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address }\end{DoxyParamCaption})}
+
+
+
+Sets the server address used for connection. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & The server address to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_ab4b5b859923bb12fa26d323681b45079}\label{classClientApp_ab4b5b859923bb12fa26d323681b45079}} 
+\index{ClientApp@{ClientApp}!setUsedServerPort@{setUsedServerPort}}
+\index{setUsedServerPort@{setUsedServerPort}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{setUsedServerPort()}{setUsedServerPort()}}
+{\footnotesize\ttfamily void Client\+App\+::set\+Used\+Server\+Port (\begin{DoxyParamCaption}\item[{const int \&}]{port }\end{DoxyParamCaption})}
+
+
+
+Sets the server port used for connection. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The server port to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classClientApp_a29af7b34ee38d6ffa3bc80bf42edb3ed}\label{classClientApp_a29af7b34ee38d6ffa3bc80bf42edb3ed}} 
+\index{ClientApp@{ClientApp}!start@{start}}
+\index{start@{start}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily int Client\+App\+::start (\begin{DoxyParamCaption}\item[{bool}]{no\+Sound = {\ttfamily false} }\end{DoxyParamCaption})}
+
+
+
+Starts the client application. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em no\+Sound} & Boolean flag to disable sound effects and music \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Integer status code (0 for success) 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classClientApp_a99bdd5792ee17ac69075de1c529d9a33}\label{classClientApp_a99bdd5792ee17ac69075de1c529d9a33}} 
+\index{ClientApp@{ClientApp}!stop@{stop}}
+\index{stop@{stop}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}}
+{\footnotesize\ttfamily void Client\+App\+::stop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Disconnect from server and stop listener thread. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classClientApp_abc216f88b35f10a16fe7163e0541b3fe}\label{classClientApp_abc216f88b35f10a16fe7163e0541b3fe}} 
+\index{ClientApp@{ClientApp}!assetsPath@{assetsPath}}
+\index{assetsPath@{assetsPath}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{assetsPath}{assetsPath}}
+{\footnotesize\ttfamily std\+::filesystem\+::path Client\+App\+::assets\+Path\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_af5da04e5157e275727d872fce1d8132f}\label{classClientApp_af5da04e5157e275727d872fce1d8132f}} 
+\index{ClientApp@{ClientApp}!localAvatar@{localAvatar}}
+\index{localAvatar@{localAvatar}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{localAvatar}{localAvatar}}
+{\footnotesize\ttfamily std\+::string Client\+App\+::local\+Avatar = \char`\"{}avatar\+\_\+0\+\_\+100.\+png\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a60590e72d479bf470132e50eb2b75996}\label{classClientApp_a60590e72d479bf470132e50eb2b75996}} 
+\index{ClientApp@{ClientApp}!localId@{localId}}
+\index{localId@{localId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{localId}{localId}}
+{\footnotesize\ttfamily int Client\+App\+::local\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a86635b4a1d9b700dff82872117a66d20}\label{classClientApp_a86635b4a1d9b700dff82872117a66d20}} 
+\index{ClientApp@{ClientApp}!localLobbyId@{localLobbyId}}
+\index{localLobbyId@{localLobbyId}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{localLobbyId}{localLobbyId}}
+{\footnotesize\ttfamily std\+::string Client\+App\+::local\+Lobby\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_ae064353fcc4005c85289563c576f37cd}\label{classClientApp_ae064353fcc4005c85289563c576f37cd}} 
+\index{ClientApp@{ClientApp}!localLobbyName@{localLobbyName}}
+\index{localLobbyName@{localLobbyName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{localLobbyName}{localLobbyName}}
+{\footnotesize\ttfamily std\+::string Client\+App\+::local\+Lobby\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a8ac3bec2ed56b9711361e469fa239236}\label{classClientApp_a8ac3bec2ed56b9711361e469fa239236}} 
+\index{ClientApp@{ClientApp}!localName@{localName}}
+\index{localName@{localName}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{localName}{localName}}
+{\footnotesize\ttfamily std\+::string Client\+App\+::local\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a4bda3c9e29e1ac8732c3c437a7c53d4a}\label{classClientApp_a4bda3c9e29e1ac8732c3c437a7c53d4a}} 
+\index{ClientApp@{ClientApp}!networkClient@{networkClient}}
+\index{networkClient@{networkClient}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{networkClient}{networkClient}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classNetworkClient}{Network\+Client}}$>$ Client\+App\+::network\+Client\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_aa9927aed92807c6683d6cd3e1d33e011}\label{classClientApp_aa9927aed92807c6683d6cd3e1d33e011}} 
+\index{ClientApp@{ClientApp}!started@{started}}
+\index{started@{started}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{started}{started}}
+{\footnotesize\ttfamily bool Client\+App\+::started = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a8621cc54d4fcebeadb8d05d14f2bb7d5}\label{classClientApp_a8621cc54d4fcebeadb8d05d14f2bb7d5}} 
+\index{ClientApp@{ClientApp}!uiController@{uiController}}
+\index{uiController@{uiController}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classUiController}{Ui\+Controller}}$>$ Client\+App\+::ui\+Controller\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a3d43f4b728304d1883d45c085d5615f8}\label{classClientApp_a3d43f4b728304d1883d45c085d5615f8}} 
+\index{ClientApp@{ClientApp}!usedServerAddress@{usedServerAddress}}
+\index{usedServerAddress@{usedServerAddress}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{usedServerAddress}{usedServerAddress}}
+{\footnotesize\ttfamily std\+::string Client\+App\+::used\+Server\+Address\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classClientApp_a35d01b3c00c4e4fbcc24cb8b11af2e6a}\label{classClientApp_a35d01b3c00c4e4fbcc24cb8b11af2e6a}} 
+\index{ClientApp@{ClientApp}!usedServerPort@{usedServerPort}}
+\index{usedServerPort@{usedServerPort}!ClientApp@{ClientApp}}
+\doxysubsubsection{\texorpdfstring{usedServerPort}{usedServerPort}}
+{\footnotesize\ttfamily int Client\+App\+::used\+Server\+Port\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{clientApp_8h}{client\+App.\+h}}\item 
+src/client/\mbox{\hyperlink{clientApp_8cpp}{client\+App.\+cpp}}\end{DoxyCompactItemize}

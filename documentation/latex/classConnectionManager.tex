@@ -1,0 +1,395 @@
+\hypertarget{classConnectionManager}{}\doxysection{Connection\+Manager Class Reference}
+\label{classConnectionManager}\index{ConnectionManager@{ConnectionManager}}
+
+
+Manages player connections.  
+
+
+
+
+{\ttfamily \#include $<$connection\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Connection\+Manager\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classConnectionManager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classConnectionManager_a12b38d041ec4e81a1f656e6115ab721b}{Connection\+Manager}} (sockpp\+::inet\+\_\+address \mbox{\hyperlink{classConnectionManager_a7c2cadafa5f8b9c7622debc8d88482a4}{address}}, long \mbox{\hyperlink{classConnectionManager_afc252da0882290746287e77506a2ad27}{reconnect\+Timeout\+Ms}}, \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \&\mbox{\hyperlink{classConnectionManager_a27d78e44fc7d7171b7e61589cfe7ec6d}{message\+Handler}}, \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} \&\mbox{\hyperlink{classConnectionManager_acd9108d3597386b16ab4d48685c13fe1}{reconnect\+Manager}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classConnectionManager_a5c2a49d02244fc399deba3ce6ffe77ac}{$\sim$\+Connection\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Destructs the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classConnectionManager_a622663a114fd5be2b42262dd5d8e3a41}{send\+\_\+to\+\_\+client}} (int player\+Id, const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg)
+\begin{DoxyCompactList}\small\item\em Sends a message to a client identified by player\+Id. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classConnectionManager_a649a61d9e49f110c4f21249eb1c76ec9}{get\+\_\+new\+\_\+playerid}} ()
+\begin{DoxyCompactList}\small\item\em Gets a new unique player ID. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classConnectionManager_a9a993325b73daeaac94f95253a36341e}{reassign\+Player\+Id}} (int old\+Id, int new\+Id)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classConnectionManager_ac1c43969cb261bf9f33c5e8cd52e8041}{wait\+For\+Events}} ()
+\begin{DoxyCompactList}\small\item\em Waits for events on all connections using poll. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionManager_afcfa22e199b58a3eec8e143b9b5879a7}{handle\+Events}} ()
+\begin{DoxyCompactList}\small\item\em Handles events that occurred on the connections. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionManager_a66d353775b26843ba729dd61ac1749e7}{check\+\_\+new\+\_\+connections}} ()
+\begin{DoxyCompactList}\small\item\em Checks for new connections and adds them to the list. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classConnectionManager_a6dd3b366fa0a3eefe584fb7491d79cbe}{check\+\_\+incoming\+\_\+messages}} (int i)
+\begin{DoxyCompactList}\small\item\em Checks for incoming messages from a client. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionManager_a3c7f724d2322a67b8a96140e8b70bcc1}{flush\+\_\+outgoing}} (size\+\_\+t i)
+\begin{DoxyCompactList}\small\item\em Flushes outgoing messages to a client. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classConnectionManager_a621b548c14cf19ce260be863c129de75}{next\+Player\+Id}} = 1
+\begin{DoxyCompactList}\small\item\em Next player ID to assign. \end{DoxyCompactList}\item 
+std\+::mutex \mbox{\hyperlink{classConnectionManager_a999c2c133c476a9b1e6385fde44a8fc8}{player\+Id\+Mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex to protect next\+Player\+Id. \end{DoxyCompactList}\item 
+sockpp\+::inet\+\_\+address \mbox{\hyperlink{classConnectionManager_a7c2cadafa5f8b9c7622debc8d88482a4}{address}}
+\begin{DoxyCompactList}\small\item\em Address to bind the acceptor to. \end{DoxyCompactList}\item 
+sockpp\+::tcp\+\_\+acceptor \mbox{\hyperlink{classConnectionManager_a1275be8d8636d777265e4352fc1f046d}{acceptor}}
+\begin{DoxyCompactList}\small\item\em Acceptor for incoming connections. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} $>$ \mbox{\hyperlink{classConnectionManager_a503eeb45838a47126255b54afdfab7ff}{connections}}
+\begin{DoxyCompactList}\small\item\em List of active connections. \end{DoxyCompactList}\item 
+std\+::vector$<$ pollfd $>$ \mbox{\hyperlink{classConnectionManager_a6659d252a9fe622acd307fe34372971c}{fds}}
+\begin{DoxyCompactList}\small\item\em Poll file descriptors. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classConnectionManager_a5a197a8547440aa455a06894abe43c68}{pipefd}} \mbox{[}2\mbox{]}
+\begin{DoxyCompactList}\small\item\em Pipe file descriptors for waking up the poll thread. \end{DoxyCompactList}\item 
+std\+::thread \mbox{\hyperlink{classConnectionManager_a001aa97f0da8ac0b7da4fe781600f06d}{worker}}
+\begin{DoxyCompactList}\small\item\em Worker thread for handling connections. \end{DoxyCompactList}\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classConnectionManager_ab751798466c122e38dd9db7ddf19e1d3}{stop\+Thread}} \{false\}
+\begin{DoxyCompactList}\small\item\em Flag to stop the worker thread. \end{DoxyCompactList}\item 
+std\+::shared\+\_\+mutex \mbox{\hyperlink{classConnectionManager_abda63883d0b6178844a140123c996b79}{connections\+Mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex to protect connections and fds vectors (reader-\/writer lock) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \& \mbox{\hyperlink{classConnectionManager_a27d78e44fc7d7171b7e61589cfe7ec6d}{message\+Handler}}
+\begin{DoxyCompactList}\small\item\em Reference to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} \& \mbox{\hyperlink{classConnectionManager_acd9108d3597386b16ab4d48685c13fe1}{reconnect\+Manager}}
+\begin{DoxyCompactList}\small\item\em Reference to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{classConnectionManager_afc252da0882290746287e77506a2ad27}{reconnect\+Timeout\+Ms}}
+\begin{DoxyCompactList}\small\item\em Timeout for reconnections. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages player connections. 
+
+This header file defines the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} class, which is responsible for accepting new player connections, handling incoming and outgoing messages, and managing the lifecycle of player connections. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classConnectionManager_a12b38d041ec4e81a1f656e6115ab721b}\label{classConnectionManager_a12b38d041ec4e81a1f656e6115ab721b}} 
+\index{ConnectionManager@{ConnectionManager}!ConnectionManager@{ConnectionManager}}
+\index{ConnectionManager@{ConnectionManager}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{ConnectionManager()}{ConnectionManager()}}
+{\footnotesize\ttfamily Connection\+Manager\+::\+Connection\+Manager (\begin{DoxyParamCaption}\item[{sockpp\+::inet\+\_\+address}]{address,  }\item[{long}]{reconnect\+Timeout\+Ms,  }\item[{\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \&}]{message\+Handler,  }\item[{\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} \&}]{reconnect\+Manager }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & The address to bind the acceptor to \\
+\hline
+{\em reconnect\+Timeout\+Ms} & The timeout for reconnections \\
+\hline
+{\em message\+Handler} & Reference to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \\
+\hline
+{\em reconnect\+Manager} & Reference to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}\\
+\hline
+{\em address} & The address to bind the acceptor to \\
+\hline
+{\em reconnect\+Timeout\+Ms} & The timeout for reconnections \\
+\hline
+{\em message\+Handler} & Reference to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \\
+\hline
+{\em reconnect\+Manager} & Reference to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}\\
+\hline
+\end{DoxyParams}
+The constructor initializes the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}}, sets up the acceptor, and starts the worker thread to handle incoming connections and messages. \mbox{\Hypertarget{classConnectionManager_a5c2a49d02244fc399deba3ce6ffe77ac}\label{classConnectionManager_a5c2a49d02244fc399deba3ce6ffe77ac}} 
+\index{ConnectionManager@{ConnectionManager}!````~ConnectionManager@{$\sim$ConnectionManager}}
+\index{````~ConnectionManager@{$\sim$ConnectionManager}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{$\sim$ConnectionManager()}{~ConnectionManager()}}
+{\footnotesize\ttfamily Connection\+Manager\+::$\sim$\+Connection\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructs the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} object. 
+
+Cleans up resources and stops the worker thread. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classConnectionManager_a6dd3b366fa0a3eefe584fb7491d79cbe}\label{classConnectionManager_a6dd3b366fa0a3eefe584fb7491d79cbe}} 
+\index{ConnectionManager@{ConnectionManager}!check\_incoming\_messages@{check\_incoming\_messages}}
+\index{check\_incoming\_messages@{check\_incoming\_messages}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{check\_incoming\_messages()}{check\_incoming\_messages()}}
+{\footnotesize\ttfamily bool Connection\+Manager\+::check\+\_\+incoming\+\_\+messages (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Checks for incoming messages from a client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & The index of the client in the connections list. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the client is still connected, false if disconnected.
+\end{DoxyReturn}
+Checks for incoming messages from a client. 
+\begin{DoxyParams}{Parameters}
+{\em i} & The index of the client in the connections list. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the client is still connected, false if disconnected.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em i} & The index of the client in the connections list. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the client is still connected, false if disconnected.
+\end{DoxyReturn}
+This method reads incoming messages from the client at index i. If the client has disconnected, it returns false. Otherwise, it processes any complete messages received. \mbox{\Hypertarget{classConnectionManager_a66d353775b26843ba729dd61ac1749e7}\label{classConnectionManager_a66d353775b26843ba729dd61ac1749e7}} 
+\index{ConnectionManager@{ConnectionManager}!check\_new\_connections@{check\_new\_connections}}
+\index{check\_new\_connections@{check\_new\_connections}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{check\_new\_connections()}{check\_new\_connections()}}
+{\footnotesize\ttfamily void Connection\+Manager\+::check\+\_\+new\+\_\+connections (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Checks for new connections and adds them to the list. 
+
+\mbox{\Hypertarget{classConnectionManager_a3c7f724d2322a67b8a96140e8b70bcc1}\label{classConnectionManager_a3c7f724d2322a67b8a96140e8b70bcc1}} 
+\index{ConnectionManager@{ConnectionManager}!flush\_outgoing@{flush\_outgoing}}
+\index{flush\_outgoing@{flush\_outgoing}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{flush\_outgoing()}{flush\_outgoing()}}
+{\footnotesize\ttfamily void Connection\+Manager\+::flush\+\_\+outgoing (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Flushes outgoing messages to a client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & The index of the client in the connections list.\\
+\hline
+{\em i} & The index of the client in the connections list.\\
+\hline
+\end{DoxyParams}
+This method attempts to send all queued outgoing messages to the client i. It handles partial writes and updates the poll events accordingly. \mbox{\Hypertarget{classConnectionManager_a649a61d9e49f110c4f21249eb1c76ec9}\label{classConnectionManager_a649a61d9e49f110c4f21249eb1c76ec9}} 
+\index{ConnectionManager@{ConnectionManager}!get\_new\_playerid@{get\_new\_playerid}}
+\index{get\_new\_playerid@{get\_new\_playerid}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{get\_new\_playerid()}{get\_new\_playerid()}}
+{\footnotesize\ttfamily int Connection\+Manager\+::get\+\_\+new\+\_\+playerid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets a new unique player ID. 
+
+\begin{DoxyReturn}{Returns}
+A unique player ID as an integer. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classConnectionManager_afcfa22e199b58a3eec8e143b9b5879a7}\label{classConnectionManager_afcfa22e199b58a3eec8e143b9b5879a7}} 
+\index{ConnectionManager@{ConnectionManager}!handleEvents@{handleEvents}}
+\index{handleEvents@{handleEvents}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{handleEvents()}{handleEvents()}}
+{\footnotesize\ttfamily void Connection\+Manager\+::handle\+Events (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handles events that occurred on the connections. 
+
+This method checks which events occurred on the connections after being woken up by poll. It processes new connections, incoming messages, and outgoing messages as needed. \mbox{\Hypertarget{classConnectionManager_a9a993325b73daeaac94f95253a36341e}\label{classConnectionManager_a9a993325b73daeaac94f95253a36341e}} 
+\index{ConnectionManager@{ConnectionManager}!reassignPlayerId@{reassignPlayerId}}
+\index{reassignPlayerId@{reassignPlayerId}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{reassignPlayerId()}{reassignPlayerId()}}
+{\footnotesize\ttfamily bool Connection\+Manager\+::reassign\+Player\+Id (\begin{DoxyParamCaption}\item[{int}]{old\+Id,  }\item[{int}]{new\+Id }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classConnectionManager_a622663a114fd5be2b42262dd5d8e3a41}\label{classConnectionManager_a622663a114fd5be2b42262dd5d8e3a41}} 
+\index{ConnectionManager@{ConnectionManager}!send\_to\_client@{send\_to\_client}}
+\index{send\_to\_client@{send\_to\_client}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{send\_to\_client()}{send\_to\_client()}}
+{\footnotesize\ttfamily bool Connection\+Manager\+::send\+\_\+to\+\_\+client (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{msg }\end{DoxyParamCaption})}
+
+
+
+Sends a message to a client identified by player\+Id. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to send the message to. \\
+\hline
+{\em msg} & The message to send. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the message was queued successfully, false if the player\+Id was not
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to send the message to. \\
+\hline
+{\em msg} & The message to send. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the message was queued successfully, false if the player\+Id was not found
+\end{DoxyReturn}
+This method finds the connection corresponding to the given player\+Id and queues the message for sending. It also wakes up the poll thread to handle the outgoing message. \mbox{\Hypertarget{classConnectionManager_ac1c43969cb261bf9f33c5e8cd52e8041}\label{classConnectionManager_ac1c43969cb261bf9f33c5e8cd52e8041}} 
+\index{ConnectionManager@{ConnectionManager}!waitForEvents@{waitForEvents}}
+\index{waitForEvents@{waitForEvents}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{waitForEvents()}{waitForEvents()}}
+{\footnotesize\ttfamily void Connection\+Manager\+::wait\+For\+Events (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Waits for events on all connections using poll. 
+
+This method waits for events on all connections using the poll system call. (The thread will not consume unneccessary C\+PU while waiting.) 
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classConnectionManager_a1275be8d8636d777265e4352fc1f046d}\label{classConnectionManager_a1275be8d8636d777265e4352fc1f046d}} 
+\index{ConnectionManager@{ConnectionManager}!acceptor@{acceptor}}
+\index{acceptor@{acceptor}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{acceptor}{acceptor}}
+{\footnotesize\ttfamily sockpp\+::tcp\+\_\+acceptor Connection\+Manager\+::acceptor\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Acceptor for incoming connections. 
+
+\mbox{\Hypertarget{classConnectionManager_a7c2cadafa5f8b9c7622debc8d88482a4}\label{classConnectionManager_a7c2cadafa5f8b9c7622debc8d88482a4}} 
+\index{ConnectionManager@{ConnectionManager}!address@{address}}
+\index{address@{address}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{address}{address}}
+{\footnotesize\ttfamily sockpp\+::inet\+\_\+address Connection\+Manager\+::address\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Address to bind the acceptor to. 
+
+\mbox{\Hypertarget{classConnectionManager_a503eeb45838a47126255b54afdfab7ff}\label{classConnectionManager_a503eeb45838a47126255b54afdfab7ff}} 
+\index{ConnectionManager@{ConnectionManager}!connections@{connections}}
+\index{connections@{connections}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{connections}{connections}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}}$>$ Connection\+Manager\+::connections\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+List of active connections. 
+
+\mbox{\Hypertarget{classConnectionManager_abda63883d0b6178844a140123c996b79}\label{classConnectionManager_abda63883d0b6178844a140123c996b79}} 
+\index{ConnectionManager@{ConnectionManager}!connectionsMutex@{connectionsMutex}}
+\index{connectionsMutex@{connectionsMutex}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{connectionsMutex}{connectionsMutex}}
+{\footnotesize\ttfamily std\+::shared\+\_\+mutex Connection\+Manager\+::connections\+Mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mutex to protect connections and fds vectors (reader-\/writer lock) 
+
+\mbox{\Hypertarget{classConnectionManager_a6659d252a9fe622acd307fe34372971c}\label{classConnectionManager_a6659d252a9fe622acd307fe34372971c}} 
+\index{ConnectionManager@{ConnectionManager}!fds@{fds}}
+\index{fds@{fds}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{fds}{fds}}
+{\footnotesize\ttfamily std\+::vector$<$pollfd$>$ Connection\+Manager\+::fds\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Poll file descriptors. 
+
+\mbox{\Hypertarget{classConnectionManager_a27d78e44fc7d7171b7e61589cfe7ec6d}\label{classConnectionManager_a27d78e44fc7d7171b7e61589cfe7ec6d}} 
+\index{ConnectionManager@{ConnectionManager}!messageHandler@{messageHandler}}
+\index{messageHandler@{messageHandler}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{messageHandler}{messageHandler}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}\& Connection\+Manager\+::message\+Handler\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reference to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+
+\mbox{\Hypertarget{classConnectionManager_a621b548c14cf19ce260be863c129de75}\label{classConnectionManager_a621b548c14cf19ce260be863c129de75}} 
+\index{ConnectionManager@{ConnectionManager}!nextPlayerId@{nextPlayerId}}
+\index{nextPlayerId@{nextPlayerId}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{nextPlayerId}{nextPlayerId}}
+{\footnotesize\ttfamily int Connection\+Manager\+::next\+Player\+Id = 1\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Next player ID to assign. 
+
+\mbox{\Hypertarget{classConnectionManager_a5a197a8547440aa455a06894abe43c68}\label{classConnectionManager_a5a197a8547440aa455a06894abe43c68}} 
+\index{ConnectionManager@{ConnectionManager}!pipefd@{pipefd}}
+\index{pipefd@{pipefd}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{pipefd}{pipefd}}
+{\footnotesize\ttfamily int Connection\+Manager\+::pipefd\mbox{[}2\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pipe file descriptors for waking up the poll thread. 
+
+\mbox{\Hypertarget{classConnectionManager_a999c2c133c476a9b1e6385fde44a8fc8}\label{classConnectionManager_a999c2c133c476a9b1e6385fde44a8fc8}} 
+\index{ConnectionManager@{ConnectionManager}!playerIdMutex@{playerIdMutex}}
+\index{playerIdMutex@{playerIdMutex}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{playerIdMutex}{playerIdMutex}}
+{\footnotesize\ttfamily std\+::mutex Connection\+Manager\+::player\+Id\+Mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mutex to protect next\+Player\+Id. 
+
+\mbox{\Hypertarget{classConnectionManager_acd9108d3597386b16ab4d48685c13fe1}\label{classConnectionManager_acd9108d3597386b16ab4d48685c13fe1}} 
+\index{ConnectionManager@{ConnectionManager}!reconnectManager@{reconnectManager}}
+\index{reconnectManager@{reconnectManager}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{reconnectManager}{reconnectManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}\& Connection\+Manager\+::reconnect\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reference to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}. 
+
+\mbox{\Hypertarget{classConnectionManager_afc252da0882290746287e77506a2ad27}\label{classConnectionManager_afc252da0882290746287e77506a2ad27}} 
+\index{ConnectionManager@{ConnectionManager}!reconnectTimeoutMs@{reconnectTimeoutMs}}
+\index{reconnectTimeoutMs@{reconnectTimeoutMs}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{reconnectTimeoutMs}{reconnectTimeoutMs}}
+{\footnotesize\ttfamily long Connection\+Manager\+::reconnect\+Timeout\+Ms\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timeout for reconnections. 
+
+\mbox{\Hypertarget{classConnectionManager_ab751798466c122e38dd9db7ddf19e1d3}\label{classConnectionManager_ab751798466c122e38dd9db7ddf19e1d3}} 
+\index{ConnectionManager@{ConnectionManager}!stopThread@{stopThread}}
+\index{stopThread@{stopThread}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{stopThread}{stopThread}}
+{\footnotesize\ttfamily std\+::atomic$<$bool$>$ Connection\+Manager\+::stop\+Thread \{false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Flag to stop the worker thread. 
+
+\mbox{\Hypertarget{classConnectionManager_a001aa97f0da8ac0b7da4fe781600f06d}\label{classConnectionManager_a001aa97f0da8ac0b7da4fe781600f06d}} 
+\index{ConnectionManager@{ConnectionManager}!worker@{worker}}
+\index{worker@{worker}!ConnectionManager@{ConnectionManager}}
+\doxysubsubsection{\texorpdfstring{worker}{worker}}
+{\footnotesize\ttfamily std\+::thread Connection\+Manager\+::worker\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Worker thread for handling connections. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{connectionManager_8h}{connection\+Manager.\+h}}\item 
+src/server/\mbox{\hyperlink{connectionManager_8cpp}{connection\+Manager.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,4 @@
+<map id="AIPlayer" name="AIPlayer">
+<area shape="rect" id="node1" title="Represents an AI&#45;controlled player that decides moves based on the game state." alt="" coords="5,95,81,121"/>
+<area shape="rect" id="node2" href="$structMove.html" title=" " alt="" coords="14,5,73,32"/>
+</map>

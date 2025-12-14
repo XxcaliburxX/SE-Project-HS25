@@ -1,0 +1,229 @@
+\hypertarget{classServerApp}{}\doxysection{Server\+App Class Reference}
+\label{classServerApp}\index{ServerApp@{ServerApp}}
+
+
+Implementation of the \mbox{\hyperlink{classServerApp}{Server\+App}} class responsible for managing the server application. This class defines the server app which is the high-\/level server application object. It boots and manages all main server services.  
+
+
+
+
+{\ttfamily \#include $<$server\+App.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classServerApp_a2d8bdd1b615ddfcb7b740f1e40b495c0}{Server\+App}} (const std\+::string \&address=\char`\"{}127.\+0.\+0.\+1\char`\"{}, uint16\+\_\+t port=12345, int \mbox{\hyperlink{classServerApp_a672c92745731e8ab8b512af97731bd1f}{reconnect\+Timeout\+Ms}}=10000)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classServerApp}{Server\+App}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classServerApp_a5e3ac71fdd0950ab4aa14902707407cf}{$\sim$\+Server\+App}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \mbox{\hyperlink{classServerApp}{Server\+App}}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classServerApp_a235de1c0d0647d3ada6356b5f990506c}{start}} ()
+\begin{DoxyCompactList}\small\item\em Starts the server application. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classServerApp_ad93de275c19e12c7d50b7d131658423e}{stop}} ()
+\begin{DoxyCompactList}\small\item\em Stops the server application. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$ \mbox{\hyperlink{classServerApp_aa16d5c3783ca2f7af4937af9df53dc05}{get\+Connection\+Manager}} () const
+\begin{DoxyCompactList}\small\item\em Gets the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $\ast$ \mbox{\hyperlink{classServerApp_afa2ee3d79cd96a70bbb4f8bb7a9042c6}{get\+Message\+Handler}} () const
+\begin{DoxyCompactList}\small\item\em Gets the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $\ast$ \mbox{\hyperlink{classServerApp_ab041059826895fa1f789d831cd2ed85a}{get\+Reconnect\+Manager}} () const
+\begin{DoxyCompactList}\small\item\em Gets the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $>$ \mbox{\hyperlink{classServerApp_aed8b5fab6f5b48aa3a9be16398dcb363}{connection\+Manager}}
+\begin{DoxyCompactList}\small\item\em Unique pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classServerApp_af29df36b5e091482ae6936768c6e87db}{server\+Address}}
+\begin{DoxyCompactList}\small\item\em Server IP address. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{classServerApp_ab46678a87fd828cbced3dd9a03edc532}{server\+Port}}
+\begin{DoxyCompactList}\small\item\em Server port. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classServerApp_a672c92745731e8ab8b512af97731bd1f}{reconnect\+Timeout\+Ms}}
+\begin{DoxyCompactList}\small\item\em Timeout in milliseconds for client reconnections. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classServerApp_a60b4c0c9473467f1b0f8bba07da3871b}{running}} = false
+\begin{DoxyCompactList}\small\item\em Indicates if the server is running. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $>$ \mbox{\hyperlink{classServerApp_a452513714951b27e623885606832241d}{message\+Handler}}
+\begin{DoxyCompactList}\small\item\em Unique pointer to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $>$ \mbox{\hyperlink{classServerApp_a24897449cfc090ab27415fc9564d4ab4}{reconnect\+Manager}}
+\begin{DoxyCompactList}\small\item\em Unique pointer to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $>$ \mbox{\hyperlink{classServerApp_acc1eb1b5f1a884dbf08390d626b491e3}{lobby\+Manager}}
+\begin{DoxyCompactList}\small\item\em Unique pointer to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classServerApp}{Server\+App}} class responsible for managing the server application. This class defines the server app which is the high-\/level server application object. It boots and manages all main server services. 
+
+Declaration of the \mbox{\hyperlink{classServerApp}{Server\+App}} class responsible for managing the server application. This class defines the server app which is the high-\/level server application object. It boots and manages all main server services. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classServerApp_a2d8bdd1b615ddfcb7b740f1e40b495c0}\label{classServerApp_a2d8bdd1b615ddfcb7b740f1e40b495c0}} 
+\index{ServerApp@{ServerApp}!ServerApp@{ServerApp}}
+\index{ServerApp@{ServerApp}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{ServerApp()}{ServerApp()}}
+{\footnotesize\ttfamily Server\+App\+::\+Server\+App (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address = {\ttfamily \char`\"{}127.0.0.1\char`\"{}},  }\item[{uint16\+\_\+t}]{port = {\ttfamily 12345},  }\item[{int}]{reconnect\+Timeout\+Ms = {\ttfamily 10000} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructor for \mbox{\hyperlink{classServerApp}{Server\+App}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & Server IP address to bind to. \\
+\hline
+{\em port} & Server port to bind to. \\
+\hline
+{\em reconnect\+Timeout\+Ms} & Timeout in milliseconds for client reconnections. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classServerApp_a5e3ac71fdd0950ab4aa14902707407cf}\label{classServerApp_a5e3ac71fdd0950ab4aa14902707407cf}} 
+\index{ServerApp@{ServerApp}!````~ServerApp@{$\sim$ServerApp}}
+\index{````~ServerApp@{$\sim$ServerApp}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{$\sim$ServerApp()}{~ServerApp()}}
+{\footnotesize\ttfamily Server\+App\+::$\sim$\+Server\+App (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for \mbox{\hyperlink{classServerApp}{Server\+App}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classServerApp_aa16d5c3783ca2f7af4937af9df53dc05}\label{classServerApp_aa16d5c3783ca2f7af4937af9df53dc05}} 
+\index{ServerApp@{ServerApp}!getConnectionManager@{getConnectionManager}}
+\index{getConnectionManager@{getConnectionManager}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{getConnectionManager()}{getConnectionManager()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$ Server\+App\+::get\+Connection\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. 
+
+\mbox{\Hypertarget{classServerApp_afa2ee3d79cd96a70bbb4f8bb7a9042c6}\label{classServerApp_afa2ee3d79cd96a70bbb4f8bb7a9042c6}} 
+\index{ServerApp@{ServerApp}!getMessageHandler@{getMessageHandler}}
+\index{getMessageHandler@{getMessageHandler}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{getMessageHandler()}{getMessageHandler()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $\ast$ Server\+App\+::get\+Message\+Handler (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. 
+
+\mbox{\Hypertarget{classServerApp_ab041059826895fa1f789d831cd2ed85a}\label{classServerApp_ab041059826895fa1f789d831cd2ed85a}} 
+\index{ServerApp@{ServerApp}!getReconnectManager@{getReconnectManager}}
+\index{getReconnectManager@{getReconnectManager}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{getReconnectManager()}{getReconnectManager()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $\ast$ Server\+App\+::get\+Reconnect\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. 
+
+\mbox{\Hypertarget{classServerApp_a235de1c0d0647d3ada6356b5f990506c}\label{classServerApp_a235de1c0d0647d3ada6356b5f990506c}} 
+\index{ServerApp@{ServerApp}!start@{start}}
+\index{start@{start}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily int Server\+App\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Starts the server application. 
+
+\mbox{\Hypertarget{classServerApp_ad93de275c19e12c7d50b7d131658423e}\label{classServerApp_ad93de275c19e12c7d50b7d131658423e}} 
+\index{ServerApp@{ServerApp}!stop@{stop}}
+\index{stop@{stop}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}}
+{\footnotesize\ttfamily void Server\+App\+::stop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Stops the server application. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classServerApp_aed8b5fab6f5b48aa3a9be16398dcb363}\label{classServerApp_aed8b5fab6f5b48aa3a9be16398dcb363}} 
+\index{ServerApp@{ServerApp}!connectionManager@{connectionManager}}
+\index{connectionManager@{connectionManager}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{connectionManager}{connectionManager}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}}$>$ Server\+App\+::connection\+Manager}
+
+
+
+Unique pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. 
+
+\mbox{\Hypertarget{classServerApp_acc1eb1b5f1a884dbf08390d626b491e3}\label{classServerApp_acc1eb1b5f1a884dbf08390d626b491e3}} 
+\index{ServerApp@{ServerApp}!lobbyManager@{lobbyManager}}
+\index{lobbyManager@{lobbyManager}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{lobbyManager}{lobbyManager}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}}$>$ Server\+App\+::lobby\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Unique pointer to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} instance. 
+
+\mbox{\Hypertarget{classServerApp_a452513714951b27e623885606832241d}\label{classServerApp_a452513714951b27e623885606832241d}} 
+\index{ServerApp@{ServerApp}!messageHandler@{messageHandler}}
+\index{messageHandler@{messageHandler}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{messageHandler}{messageHandler}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classMessageHandler}{Message\+Handler}}$>$ Server\+App\+::message\+Handler\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Unique pointer to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. 
+
+\mbox{\Hypertarget{classServerApp_a24897449cfc090ab27415fc9564d4ab4}\label{classServerApp_a24897449cfc090ab27415fc9564d4ab4}} 
+\index{ServerApp@{ServerApp}!reconnectManager@{reconnectManager}}
+\index{reconnectManager@{reconnectManager}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{reconnectManager}{reconnectManager}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}$>$ Server\+App\+::reconnect\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Unique pointer to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. 
+
+\mbox{\Hypertarget{classServerApp_a672c92745731e8ab8b512af97731bd1f}\label{classServerApp_a672c92745731e8ab8b512af97731bd1f}} 
+\index{ServerApp@{ServerApp}!reconnectTimeoutMs@{reconnectTimeoutMs}}
+\index{reconnectTimeoutMs@{reconnectTimeoutMs}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{reconnectTimeoutMs}{reconnectTimeoutMs}}
+{\footnotesize\ttfamily int Server\+App\+::reconnect\+Timeout\+Ms\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timeout in milliseconds for client reconnections. 
+
+\mbox{\Hypertarget{classServerApp_a60b4c0c9473467f1b0f8bba07da3871b}\label{classServerApp_a60b4c0c9473467f1b0f8bba07da3871b}} 
+\index{ServerApp@{ServerApp}!running@{running}}
+\index{running@{running}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily bool Server\+App\+::running = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Indicates if the server is running. 
+
+\mbox{\Hypertarget{classServerApp_af29df36b5e091482ae6936768c6e87db}\label{classServerApp_af29df36b5e091482ae6936768c6e87db}} 
+\index{ServerApp@{ServerApp}!serverAddress@{serverAddress}}
+\index{serverAddress@{serverAddress}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{serverAddress}{serverAddress}}
+{\footnotesize\ttfamily std\+::string Server\+App\+::server\+Address\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Server IP address. 
+
+\mbox{\Hypertarget{classServerApp_ab46678a87fd828cbced3dd9a03edc532}\label{classServerApp_ab46678a87fd828cbced3dd9a03edc532}} 
+\index{ServerApp@{ServerApp}!serverPort@{serverPort}}
+\index{serverPort@{serverPort}!ServerApp@{ServerApp}}
+\doxysubsubsection{\texorpdfstring{serverPort}{serverPort}}
+{\footnotesize\ttfamily uint16\+\_\+t Server\+App\+::server\+Port\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Server port. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{serverApp_8h}{server\+App.\+h}}\item 
+src/server/\mbox{\hyperlink{serverApp_8cpp}{server\+App.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,15 @@
+<map id="src/client/messageHandler.h" name="src/client/messageHandler.h">
+<area shape="rect" id="node1" title="Declaration of the MessageHandler class responsible for processing incoming messages...." alt="" coords="563,5,770,32"/>
+<area shape="rect" id="node2" href="$networkClient_8h.html" title="Header file for the NetworkClient class This class defines the network client responsible for maintai..." alt="" coords="1010,80,1198,107"/>
+<area shape="rect" id="node5" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="5,162,227,189"/>
+<area shape="rect" id="node3" href="$chatOverlay_8cpp.html" title="Implementation of the ChatOverlay class." alt="" coords="251,162,440,189"/>
+<area shape="rect" id="node4" href="$clientApp_8cpp.html" title="Implementation of the ClientApp class responsible for managing the client application." alt="" coords="464,162,637,189"/>
+<area shape="rect" id="node6" href="$networkClient_8cpp.html" title="Implementation of the NetworkClient class responsible for managing network communication with the ser..." alt="" coords="661,162,864,189"/>
+<area shape="rect" id="node7" href="$connectionPanel_8cpp.html" title="Implements the ConnectionPanel class for hosting or joining lobbies." alt="" coords="888,155,1091,196"/>
+<area shape="rect" id="node8" href="$debugGamePanel_8cpp.html" title="Implementation of DebugGamePanel for testing tile movement and grid system." alt="" coords="1115,155,1325,196"/>
+<area shape="rect" id="node9" href="$gamePanel_8cpp.html" title="Implements the GamePanel class for the game UI This source file contains the implementation of the Ga..." alt="" coords="1350,162,1581,189"/>
+<area shape="rect" id="node10" href="$lobbylistPanel_8cpp.html" title="Implementation file for the LobbylistPanel class." alt="" coords="1605,155,1793,196"/>
+<area shape="rect" id="node11" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="1817,162,2047,189"/>
+<area shape="rect" id="node12" href="$titlePanel_8cpp.html" title="Implementation of the TitlePanel class." alt="" coords="2071,162,2291,189"/>
+<area shape="rect" id="node13" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="2316,162,2503,189"/>
+</map>

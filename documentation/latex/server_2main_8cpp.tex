@@ -1,0 +1,65 @@
+\hypertarget{server_2main_8cpp}{}\doxysection{src/server/main.cpp File Reference}
+\label{server_2main_8cpp}\index{src/server/main.cpp@{src/server/main.cpp}}
+
+
+Entry point for the Rummikub server application.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include \char`\"{}server/server\+App.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/message\+Handler.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/connection\+Manager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/reconnect\+Manager.\+h\char`\"{}}\newline
+Include dependency graph for main.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{server_2main_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{server_2main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char $\ast$$\ast$argv)
+\begin{DoxyCompactList}\small\item\em Program entry point for the server application. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the Rummikub server application. 
+
+This program starts the server application, optionally using command-\/line arguments to configure the server address, port, and reconnect timeout.
+
+Usage\+: ./server \mbox{[}address\mbox{]} \mbox{[}port\mbox{]} \mbox{[}reconnect\+\_\+timeout\+\_\+ms\mbox{]}
+
+Examples\+: ./server ./server 0.\+0.\+0.\+0 12345 ./server 192.\+168.\+0.\+10 23456 15000 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{server_2main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}\label{server_2main_8cpp_a3c04138a5bfe5d72780bb7e82a18e627}} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char $\ast$$\ast$}]{argv }\end{DoxyParamCaption})}
+
+
+
+Program entry point for the server application. 
+
+Initializes server configuration based on command-\/line arguments and starts the \mbox{\hyperlink{classServerApp}{Server\+App}}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Number of command-\/line arguments. \\
+\hline
+{\em argv} & Array of C-\/strings representing the arguments.
+\begin{DoxyItemize}
+\item argv\mbox{[}1\mbox{]} (optional)\+: server address (default\+: \char`\"{}127.\+0.\+0.\+1\char`\"{})
+\item argv\mbox{[}2\mbox{]} (optional)\+: server port (default\+: 12345)
+\item argv\mbox{[}3\mbox{]} (optional)\+: reconnect timeout in milliseconds (default\+: 10000) 
+\end{DoxyItemize}\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Exit code of the application. Returns the result of \mbox{\hyperlink{classServerApp_a235de1c0d0647d3ada6356b5f990506c}{Server\+App\+::start()}}. 
+\end{DoxyReturn}

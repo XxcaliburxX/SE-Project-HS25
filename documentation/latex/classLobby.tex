@@ -1,0 +1,1039 @@
+\hypertarget{classLobby}{}\doxysection{Lobby Class Reference}
+\label{classLobby}\index{Lobby@{Lobby}}
+
+
+Declaration of the \mbox{\hyperlink{classLobby}{Lobby}} class for managing game lobbies This header file contains the declaration of the \mbox{\hyperlink{classLobby}{Lobby}} class, which is responsible for managing game lobbies, including player management, game state, and communication.  
+
+
+
+
+{\ttfamily \#include $<$lobby.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structLobby_1_1leaderboardEntry}{leaderboard\+Entry}}
+\begin{DoxyCompactList}\small\item\em Structure representing a leaderboard entry for a player. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} \{ \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7a1869d56535e8b1449a6da54ff5e11f50}{State\+::\+W\+A\+I\+T\+I\+NG}}, 
+\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7a43491564ebcfd38568918efbd6e840fd}{State\+::\+R\+U\+N\+N\+I\+NG}}, 
+\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7a2c616b2713e2e0aed04b4c4752c88133}{State\+::\+F\+I\+N\+I\+S\+H\+ED}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration representing the state of the lobby. \end{DoxyCompactList}\item 
+using \mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Broadcaster\+Fn}} = std\+::function$<$ void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{rummikub\+::common\+::\+Message}} \&msg, const std\+::vector$<$ int $>$ \&broadcast\+List)$>$
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLobby_a1fa0c2f19d8d70a0bc9bc8e6668507c7}{Lobby}} (std\+::string id, std\+::string name, std\+::string password, int \mbox{\hyperlink{classLobby_a468dc7463273b65e4782df7df2d90109}{host\+Id}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classLobby}{Lobby}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLobby_adcd640fd732073c1761edcc874fb89a8}{$\sim$\+Lobby}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for the \mbox{\hyperlink{classLobby}{Lobby}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a23ee6c38a6c3e9bfc98685b762f2c15a}{add\+Host\+Player}} (const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&host\+Info)
+\begin{DoxyCompactList}\small\item\em Adds the host player to the lobby. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_a579500a657c3eb8d48a77bdfb051f372}{add\+Player}} (const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&player\+Info, const std\+::string \&password, std\+::string \&error\+Txt)
+\begin{DoxyCompactList}\small\item\em Adds a player to the lobby. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_af4c14b386e11af40be190a6e929d5736}{remove\+Player}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Removes a player from the lobby. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_a4d1a28e9817e38b9289418e8ee7549c0}{kick\+Player}} (int sender\+Id, int target\+Player\+Id, const std\+::string \&reason, std\+::string \&error\+Txt)
+\begin{DoxyCompactList}\small\item\em Kicks a player from the lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a977932e5689f7c2977704e9e1468195f}{set\+Ready}} (int player\+Id, bool ready)
+\begin{DoxyCompactList}\small\item\em Sets a player\textquotesingle{}s ready status. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_ad62992a8ba408ee4fd1cad25492f075a}{on\+Ready\+Up}} (int sender\+Id)
+\begin{DoxyCompactList}\small\item\em Handles a player\textquotesingle{}s ready-\/up request. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a03b4ec3c3d938c5c3fd62dd98a90c063}{on\+Leader\+Board}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Handles a player\textquotesingle{}s request to view the leaderboard. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a98370ce13f8c15b6530b751d4d878d79}{broadcast\+Players}} ()
+\begin{DoxyCompactList}\small\item\em Broadcasts the list of players and their ready status to all players in the lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_af0cbb989a373d6fcb506640813283045}{start\+Game}} (int sender\+Id)
+\begin{DoxyCompactList}\small\item\em Starts the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_af13896ee41955f2a2c582f4da04660f8}{update\+Game\+State}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Updates the game state for all players or a specific player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_acfb9ccb874d0bd0b6c16c5249c5bddf0}{send\+Private\+State}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Sends the private game state to a specific player. \end{DoxyCompactList}\item 
+std\+::tuple$<$ int, int, bool $>$ \mbox{\hyperlink{classLobby_a1690be37e2903817e9a5ab4238d3bc3a}{get\+Settings}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the current game settings. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a4edd117656fa4040e934d53b89f61888}{update\+Settings}} (int sender\+Id, std\+::tuple$<$ int, int, bool $>$ new\+Settings)
+\begin{DoxyCompactList}\small\item\em Updates the game settings. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a926bac4b7e9d1b4f3f6814d139489a28}{broadcast\+Settings}} ()
+\begin{DoxyCompactList}\small\item\em Broadcasts the current game settings to all players in the lobby. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLobby_ab9369e36bcb51078e79e537a4d9a4fa3}{get\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the lobby ID. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLobby_ad46309a2d5222702c55b4468fb8cda74}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the lobby name. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLobby_a6c5b0984c6d9ec6f0f6430b4d6389d74}{get\+Password}} () const
+\begin{DoxyCompactList}\small\item\em Gets the lobby password. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} \mbox{\hyperlink{classLobby_a77c14e88db1ea4375011048021dbe8c1}{get\+State}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current state of the lobby. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLobby_a1600899fb216f06e5c73d98b360797dc}{get\+Host\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the host player ID. \end{DoxyCompactList}\item 
+std\+::map$<$ int, \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \mbox{\hyperlink{classLobby_a12685dab72d2ce5d30083a7508f1419d}{get\+Players}} () const
+\begin{DoxyCompactList}\small\item\em Gets the list of players in the lobby. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classLobby_a65a41ba1aba446820badb47702c5aa17}{get\+Player\+Ids\+Except}} (int excluded\+Id) const
+\begin{DoxyCompactList}\small\item\em Gets the list of player I\+Ds in the lobby, excluding a specific player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_abc632ec11d35e124b71e57849fe5810f}{set\+Broadcaster}} (\mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Broadcaster\+Fn}} fn)
+\begin{DoxyCompactList}\small\item\em Sets the broadcaster function for sending messages to players. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a697f0ef5f4fc020ce187353683943c69}{broadcast\+Server\+Message}} (const std\+::string \&text, int player\+Id) const
+\begin{DoxyCompactList}\small\item\em Broadcasts a server message to all players in the lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_aa91de40b55886ca89b9565867a71071d}{broadcast\+Chat\+Message}} (int sender\+Id, const std\+::string \&text) const
+\begin{DoxyCompactList}\small\item\em Broadcasts a chat message from a player to all other players in the lobby. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLobby_aa9ef1a26350308b050c7d9cf4570b18e}{get\+Round\+Number}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the current round number. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_aa15ba0c529e6b7bc2ac83530da4f01c3}{apply\+Round\+Result}} (int winner\+Id, const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&round\+Players)
+\begin{DoxyCompactList}\small\item\em Applies the results of a round to the lobby\textquotesingle{}s leaderboard. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_ae2f79fc62cd67d1a09fb15ed38e3a5e9}{set\+State}} (\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} new\+State)
+\begin{DoxyCompactList}\small\item\em Sets the lobby\textquotesingle{}s state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_a72a8eec424cd767ea8e3df7eda824622}{is\+Match\+Active}} () const
+\begin{DoxyCompactList}\small\item\em Checks if a match is currently active in the lobby. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGame}{Game}} $\ast$ \mbox{\hyperlink{classLobby_ae97c15b642a6c78b23de1121389e89af}{get\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the current \mbox{\hyperlink{classGame}{Game}} instance for the lobby. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classGame}{Game}} $\ast$ \mbox{\hyperlink{classLobby_a4d968cf0a0b5c00878843ce61b6ad5c7}{get\+Game}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the current \mbox{\hyperlink{classGame}{Game}} instance for the lobby. (Immutable version) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_a6c19c362b13a114d682a194236a7d677}{has\+Player}} (int player\+Id) const
+\begin{DoxyCompactList}\small\item\em Checks if a player is in the lobby. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_afe094611e5a59342d51866017190422b}{player\+Exit}} (int player\+Id, const std\+::string \&reason)
+\begin{DoxyCompactList}\small\item\em Removes a player from the lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a0b7d87f03261c6aef810105d795917a5}{broadcast\+Validation}} (int player\+Id, bool valid) const
+\begin{DoxyCompactList}\small\item\em broadcasts current end turn validation \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a8398cae08e32fc034fe78efa233971d8}{mark\+Player\+Connected}} (int player\+Id, bool connected)
+\item 
+void \mbox{\hyperlink{classLobby_a151d18834a6884483636ca33ffac5ea5}{set\+Reconnect\+Window\+Open}} (bool open, int seconds)
+\item 
+bool \mbox{\hyperlink{classLobby_aa9ea14c36879eebba48d62e8fbea2db8}{is\+Reconnect\+Window\+Open}} () const
+\item 
+int \mbox{\hyperlink{classLobby_a1bb4ae664631f81030ed586ce9478de6}{get\+Reconnect\+Window\+Seconds}} () const
+\item 
+int \mbox{\hyperlink{classLobby_a2ceae5ce33d6ad8549ac1310ed508ded}{find\+Disconnected\+Player}} (const std\+::string \&username) const
+\item 
+void \mbox{\hyperlink{classLobby_af1af4831fd673b45efe2c4e2d36c8b46}{check\+A\+I\+Players}} ()
+\item 
+bool \mbox{\hyperlink{classLobby_af86d67f91d1d1fbcb64d8c7113282708}{has\+Only\+AI}} () const
+\item 
+void \mbox{\hyperlink{classLobby_a44695a834ba2e124aa111e257e794501}{tick}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classLobby_ad641506a000eb179593e96df508f7f21}{set\+New\+Player\+Leaderboard\+Entry}} (int player\+Id, const std\+::string \&player\+Name)
+\begin{DoxyCompactList}\small\item\em Sets a new leaderboard entry for a player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a4b98a26347fe935a3f7c6f9dbaf55d84}{remove\+Leaderboard\+Entry}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Removes a player\textquotesingle{}s entry from the leaderboard. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobby_a63c9f4bcee2969939c4e6b7314e071c5}{rebuild\+Leaderboard}} ()
+\begin{DoxyCompactList}\small\item\em Rebuilds the leaderboard according to the current players and settings. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{classLobby_a9231006e8217170aee7b9e75392344c8}{lobby\+Id}}
+\begin{DoxyCompactList}\small\item\em Unique identifier for the lobby. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLobby_a0aa2c2489a3d766b77db71f25294fbd6}{lobby\+Name}}
+\begin{DoxyCompactList}\small\item\em Name of the lobby. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classLobby_ab312c52794736c69cc7644054bc80459}{lobby\+Password}}
+\begin{DoxyCompactList}\small\item\em Password for the lobby. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLobby_a468dc7463273b65e4782df7df2d90109}{host\+Id}}
+\begin{DoxyCompactList}\small\item\em ID of the host player. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classLobby_aa595d579561b2a0bf64c8ef01caac0df}{round\+Number}} = 0
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classGame}{Game}} settings\+: (rounds, timer, extreme mode) \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_af8b3f4e806d1ad76df7f4e7e66e5cdb4}{match\+Active}} = false
+\begin{DoxyCompactList}\small\item\em Indicates if a match is currently active. \end{DoxyCompactList}\item 
+std\+::map$<$ int, \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \mbox{\hyperlink{classLobby_aec1376894c3a1e3ab79440b85dd435fc}{players}}
+\begin{DoxyCompactList}\small\item\em Map of player I\+Ds to \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} objects. \end{DoxyCompactList}\item 
+std\+::tuple$<$ int, int, bool $>$ \mbox{\hyperlink{classLobby_ae14661dce0db4cbd02a245ca7dc77edc}{settings}} \{3, 60, false\}
+\begin{DoxyCompactList}\small\item\em Current game settings\+: (rounds, timer, extreme mode) \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structLobby_1_1leaderboardEntry}{leaderboard\+Entry}} $>$ \mbox{\hyperlink{classLobby_a9152ad71aa62cc4eb0fff9fc309bd3c6}{leaderboard\+Entries}}
+\begin{DoxyCompactList}\small\item\em List of leaderboard entries for players. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} \mbox{\hyperlink{classLobby_aeb854c7f257620c7a00ae4fa062428be}{lobby\+State}} = \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7a1869d56535e8b1449a6da54ff5e11f50}{State\+::\+W\+A\+I\+T\+I\+NG}}
+\item 
+\mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Broadcaster\+Fn}} \mbox{\hyperlink{classLobby_a95874a046e3794302e31839651f4d209}{broadcaster}}
+\begin{DoxyCompactList}\small\item\em Function for broadcasting messages to players. \end{DoxyCompactList}\item 
+std\+::mutex \mbox{\hyperlink{classLobby_af9dc57a86f671cb263d473b0c6b1b360}{lobby\+Mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex for synchronizing access to lobby data. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classGame}{Game}} $>$ \mbox{\hyperlink{classLobby_aae3ae029490da14e4dd85fab8732f2c2}{game}}
+\begin{DoxyCompactList}\small\item\em Pointer to the current \mbox{\hyperlink{classGame}{Game}} instance. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classLobby_ae4700511d7898b3dc006118795f58e8f}{reconnect\+Window\+Open}} = false
+\item 
+int \mbox{\hyperlink{classLobby_a70849797bda5737bcb939202eb63cb7b}{reconnect\+Window\+Seconds}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{classLobby}{Lobby}} class for managing game lobbies This header file contains the declaration of the \mbox{\hyperlink{classLobby}{Lobby}} class, which is responsible for managing game lobbies, including player management, game state, and communication. 
+
+\doxysubsection{Member Typedef Documentation}
+\mbox{\Hypertarget{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}\label{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}} 
+\index{Lobby@{Lobby}!BroadcasterFn@{BroadcasterFn}}
+\index{BroadcasterFn@{BroadcasterFn}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{BroadcasterFn}{BroadcasterFn}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Lobby\+::\+Broadcaster\+Fn}} =  std\+::function$<$void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{rummikub\+::common\+::\+Message}}\& msg, const std\+::vector$<$int$>$\& broadcast\+List)$>$}
+
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classLobby_a51024b0960c4525dc4ab25f4f59372d7}\label{classLobby_a51024b0960c4525dc4ab25f4f59372d7}} 
+\index{Lobby@{Lobby}!State@{State}}
+\index{State@{State}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{State}{State}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{Lobby\+::\+State}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration representing the state of the lobby. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WAITING@{WAITING}!Lobby@{Lobby}}\index{Lobby@{Lobby}!WAITING@{WAITING}}}\mbox{\Hypertarget{classLobby_a51024b0960c4525dc4ab25f4f59372d7a1869d56535e8b1449a6da54ff5e11f50}\label{classLobby_a51024b0960c4525dc4ab25f4f59372d7a1869d56535e8b1449a6da54ff5e11f50}} 
+W\+A\+I\+T\+I\+NG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!Lobby@{Lobby}}\index{Lobby@{Lobby}!RUNNING@{RUNNING}}}\mbox{\Hypertarget{classLobby_a51024b0960c4525dc4ab25f4f59372d7a43491564ebcfd38568918efbd6e840fd}\label{classLobby_a51024b0960c4525dc4ab25f4f59372d7a43491564ebcfd38568918efbd6e840fd}} 
+R\+U\+N\+N\+I\+NG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FINISHED@{FINISHED}!Lobby@{Lobby}}\index{Lobby@{Lobby}!FINISHED@{FINISHED}}}\mbox{\Hypertarget{classLobby_a51024b0960c4525dc4ab25f4f59372d7a2c616b2713e2e0aed04b4c4752c88133}\label{classLobby_a51024b0960c4525dc4ab25f4f59372d7a2c616b2713e2e0aed04b4c4752c88133}} 
+F\+I\+N\+I\+S\+H\+ED&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classLobby_a1fa0c2f19d8d70a0bc9bc8e6668507c7}\label{classLobby_a1fa0c2f19d8d70a0bc9bc8e6668507c7}} 
+\index{Lobby@{Lobby}!Lobby@{Lobby}}
+\index{Lobby@{Lobby}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{Lobby()}{Lobby()}}
+{\footnotesize\ttfamily Lobby\+::\+Lobby (\begin{DoxyParamCaption}\item[{std\+::string}]{id,  }\item[{std\+::string}]{name,  }\item[{std\+::string}]{password,  }\item[{int}]{host\+Id }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classLobby}{Lobby}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The unique identifier for the lobby \\
+\hline
+{\em name} & The name of the lobby \\
+\hline
+{\em password} & The password for the lobby (if any) \\
+\hline
+{\em host\+Id} & The ID of the host player This constructor initializes the lobby with the provided parameters. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_adcd640fd732073c1761edcc874fb89a8}\label{classLobby_adcd640fd732073c1761edcc874fb89a8}} 
+\index{Lobby@{Lobby}!````~Lobby@{$\sim$Lobby}}
+\index{````~Lobby@{$\sim$Lobby}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{$\sim$Lobby()}{~Lobby()}}
+{\footnotesize\ttfamily Lobby\+::$\sim$\+Lobby (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Destructor for the \mbox{\hyperlink{classLobby}{Lobby}} class. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classLobby_a23ee6c38a6c3e9bfc98685b762f2c15a}\label{classLobby_a23ee6c38a6c3e9bfc98685b762f2c15a}} 
+\index{Lobby@{Lobby}!addHostPlayer@{addHostPlayer}}
+\index{addHostPlayer@{addHostPlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{addHostPlayer()}{addHostPlayer()}}
+{\footnotesize\ttfamily void Lobby\+::add\+Host\+Player (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&}]{host\+Info }\end{DoxyParamCaption})}
+
+
+
+Adds the host player to the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em host\+Info} & The \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} of the host player. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a579500a657c3eb8d48a77bdfb051f372}\label{classLobby_a579500a657c3eb8d48a77bdfb051f372}} 
+\index{Lobby@{Lobby}!addPlayer@{addPlayer}}
+\index{addPlayer@{addPlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{addPlayer()}{addPlayer()}}
+{\footnotesize\ttfamily bool Lobby\+::add\+Player (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&}]{player\+Info,  }\item[{const std\+::string \&}]{password,  }\item[{std\+::string \&}]{error\+Txt }\end{DoxyParamCaption})}
+
+
+
+Adds a player to the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Info} & The \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} of the player to add. \\
+\hline
+{\em password} & The password provided by the player. \\
+\hline
+{\em error\+Txt} & A string to hold any error messages. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player was added successfully, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Info} & The \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} of the player to add \\
+\hline
+{\em password} & The password provided by the player \\
+\hline
+{\em error\+Txt} & A string to hold any error messages \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player was added successfully, false otherwise This method checks if the lobby is running, if the password is correct, if the player is already in the lobby, and if the lobby is full before adding the player. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_aa15ba0c529e6b7bc2ac83530da4f01c3}\label{classLobby_aa15ba0c529e6b7bc2ac83530da4f01c3}} 
+\index{Lobby@{Lobby}!applyRoundResult@{applyRoundResult}}
+\index{applyRoundResult@{applyRoundResult}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{applyRoundResult()}{applyRoundResult()}}
+{\footnotesize\ttfamily void Lobby\+::apply\+Round\+Result (\begin{DoxyParamCaption}\item[{int}]{winner\+Id,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&}]{round\+Players }\end{DoxyParamCaption})}
+
+
+
+Applies the results of a round to the lobby\textquotesingle{}s leaderboard. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em winner\+Id} & The ID of the player who won the round. \\
+\hline
+{\em round\+Players} & The list of players who participated in the round. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_aa91de40b55886ca89b9565867a71071d}\label{classLobby_aa91de40b55886ca89b9565867a71071d}} 
+\index{Lobby@{Lobby}!broadcastChatMessage@{broadcastChatMessage}}
+\index{broadcastChatMessage@{broadcastChatMessage}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcastChatMessage()}{broadcastChatMessage()}}
+{\footnotesize\ttfamily void Lobby\+::broadcast\+Chat\+Message (\begin{DoxyParamCaption}\item[{int}]{sender\+Id,  }\item[{const std\+::string \&}]{text }\end{DoxyParamCaption}) const}
+
+
+
+Broadcasts a chat message from a player to all other players in the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the chat message. \\
+\hline
+{\em text} & The chat message text to broadcast. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a98370ce13f8c15b6530b751d4d878d79}\label{classLobby_a98370ce13f8c15b6530b751d4d878d79}} 
+\index{Lobby@{Lobby}!broadcastPlayers@{broadcastPlayers}}
+\index{broadcastPlayers@{broadcastPlayers}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcastPlayers()}{broadcastPlayers()}}
+{\footnotesize\ttfamily void Lobby\+::broadcast\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Broadcasts the list of players and their ready status to all players in the lobby. 
+
+Broadcasts the current list of players in the lobby. This method constructs a message containing the player details. \mbox{\Hypertarget{classLobby_a697f0ef5f4fc020ce187353683943c69}\label{classLobby_a697f0ef5f4fc020ce187353683943c69}} 
+\index{Lobby@{Lobby}!broadcastServerMessage@{broadcastServerMessage}}
+\index{broadcastServerMessage@{broadcastServerMessage}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcastServerMessage()}{broadcastServerMessage()}}
+{\footnotesize\ttfamily void Lobby\+::broadcast\+Server\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{text,  }\item[{int}]{player\+Id }\end{DoxyParamCaption}) const}
+
+
+
+Broadcasts a server message to all players in the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The message text to broadcast. \\
+\hline
+{\em player\+Id} & -\/1 if sending to all players, else provide player ID\\
+\hline
+{\em text} & The message text to broadcast. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a926bac4b7e9d1b4f3f6814d139489a28}\label{classLobby_a926bac4b7e9d1b4f3f6814d139489a28}} 
+\index{Lobby@{Lobby}!broadcastSettings@{broadcastSettings}}
+\index{broadcastSettings@{broadcastSettings}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcastSettings()}{broadcastSettings()}}
+{\footnotesize\ttfamily void Lobby\+::broadcast\+Settings (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Broadcasts the current game settings to all players in the lobby. 
+
+Broadcasts the current lobby settings to all players. \mbox{\Hypertarget{classLobby_a0b7d87f03261c6aef810105d795917a5}\label{classLobby_a0b7d87f03261c6aef810105d795917a5}} 
+\index{Lobby@{Lobby}!broadcastValidation@{broadcastValidation}}
+\index{broadcastValidation@{broadcastValidation}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcastValidation()}{broadcastValidation()}}
+{\footnotesize\ttfamily void Lobby\+::broadcast\+Validation (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{bool}]{valid }\end{DoxyParamCaption}) const}
+
+
+
+broadcasts current end turn validation 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to send the message to. \\
+\hline
+{\em valid} & true if table is valid, false if not. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_af1af4831fd673b45efe2c4e2d36c8b46}\label{classLobby_af1af4831fd673b45efe2c4e2d36c8b46}} 
+\index{Lobby@{Lobby}!checkAIPlayers@{checkAIPlayers}}
+\index{checkAIPlayers@{checkAIPlayers}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{checkAIPlayers()}{checkAIPlayers()}}
+{\footnotesize\ttfamily void Lobby\+::check\+A\+I\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobby_a2ceae5ce33d6ad8549ac1310ed508ded}\label{classLobby_a2ceae5ce33d6ad8549ac1310ed508ded}} 
+\index{Lobby@{Lobby}!findDisconnectedPlayer@{findDisconnectedPlayer}}
+\index{findDisconnectedPlayer@{findDisconnectedPlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{findDisconnectedPlayer()}{findDisconnectedPlayer()}}
+{\footnotesize\ttfamily int Lobby\+::find\+Disconnected\+Player (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{username }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classLobby_ae97c15b642a6c78b23de1121389e89af}\label{classLobby_ae97c15b642a6c78b23de1121389e89af}} 
+\index{Lobby@{Lobby}!getGame@{getGame}}
+\index{getGame@{getGame}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getGame()}{getGame()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGame}{Game}}$\ast$ Lobby\+::get\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the current \mbox{\hyperlink{classGame}{Game}} instance for the lobby. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the \mbox{\hyperlink{classGame}{Game}} instance. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a4d968cf0a0b5c00878843ce61b6ad5c7}\label{classLobby_a4d968cf0a0b5c00878843ce61b6ad5c7}} 
+\index{Lobby@{Lobby}!getGame@{getGame}}
+\index{getGame@{getGame}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getGame()}{getGame()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{classGame}{Game}}$\ast$ Lobby\+::get\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the current \mbox{\hyperlink{classGame}{Game}} instance for the lobby. (Immutable version) 
+
+\begin{DoxyReturn}{Returns}
+A const pointer to the \mbox{\hyperlink{classGame}{Game}} instance. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a1600899fb216f06e5c73d98b360797dc}\label{classLobby_a1600899fb216f06e5c73d98b360797dc}} 
+\index{Lobby@{Lobby}!getHostId@{getHostId}}
+\index{getHostId@{getHostId}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getHostId()}{getHostId()}}
+{\footnotesize\ttfamily int Lobby\+::get\+Host\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the host player ID. 
+
+\begin{DoxyReturn}{Returns}
+The host player ID as an integer. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_ab9369e36bcb51078e79e537a4d9a4fa3}\label{classLobby_ab9369e36bcb51078e79e537a4d9a4fa3}} 
+\index{Lobby@{Lobby}!getId@{getId}}
+\index{getId@{getId}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getId()}{getId()}}
+{\footnotesize\ttfamily std\+::string Lobby\+::get\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the lobby ID. 
+
+\begin{DoxyReturn}{Returns}
+The lobby ID as a string. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_ad46309a2d5222702c55b4468fb8cda74}\label{classLobby_ad46309a2d5222702c55b4468fb8cda74}} 
+\index{Lobby@{Lobby}!getName@{getName}}
+\index{getName@{getName}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily std\+::string Lobby\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the lobby name. 
+
+\begin{DoxyReturn}{Returns}
+The lobby name as a string. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a6c5b0984c6d9ec6f0f6430b4d6389d74}\label{classLobby_a6c5b0984c6d9ec6f0f6430b4d6389d74}} 
+\index{Lobby@{Lobby}!getPassword@{getPassword}}
+\index{getPassword@{getPassword}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getPassword()}{getPassword()}}
+{\footnotesize\ttfamily std\+::string Lobby\+::get\+Password (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the lobby password. 
+
+\begin{DoxyReturn}{Returns}
+The lobby password as a string. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a65a41ba1aba446820badb47702c5aa17}\label{classLobby_a65a41ba1aba446820badb47702c5aa17}} 
+\index{Lobby@{Lobby}!getPlayerIdsExcept@{getPlayerIdsExcept}}
+\index{getPlayerIdsExcept@{getPlayerIdsExcept}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getPlayerIdsExcept()}{getPlayerIdsExcept()}}
+{\footnotesize\ttfamily std\+::vector$<$ int $>$ Lobby\+::get\+Player\+Ids\+Except (\begin{DoxyParamCaption}\item[{int}]{excluded\+Id }\end{DoxyParamCaption}) const}
+
+
+
+Gets the list of player I\+Ds in the lobby, excluding a specific player. 
+
+Retrieves the I\+Ds of all players except the specified one.
+
+
+\begin{DoxyParams}{Parameters}
+{\em excluded\+Id} & The ID of the player to exclude. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of player I\+Ds excluding the specified player. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a12685dab72d2ce5d30083a7508f1419d}\label{classLobby_a12685dab72d2ce5d30083a7508f1419d}} 
+\index{Lobby@{Lobby}!getPlayers@{getPlayers}}
+\index{getPlayers@{getPlayers}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getPlayers()}{getPlayers()}}
+{\footnotesize\ttfamily std\+::map$<$int, \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}}$>$ Lobby\+::get\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the list of players in the lobby. 
+
+\begin{DoxyReturn}{Returns}
+A map of player I\+Ds to \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} objects. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a1bb4ae664631f81030ed586ce9478de6}\label{classLobby_a1bb4ae664631f81030ed586ce9478de6}} 
+\index{Lobby@{Lobby}!getReconnectWindowSeconds@{getReconnectWindowSeconds}}
+\index{getReconnectWindowSeconds@{getReconnectWindowSeconds}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getReconnectWindowSeconds()}{getReconnectWindowSeconds()}}
+{\footnotesize\ttfamily int Lobby\+::get\+Reconnect\+Window\+Seconds (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLobby_aa9ef1a26350308b050c7d9cf4570b18e}\label{classLobby_aa9ef1a26350308b050c7d9cf4570b18e}} 
+\index{Lobby@{Lobby}!getRoundNumber@{getRoundNumber}}
+\index{getRoundNumber@{getRoundNumber}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getRoundNumber()}{getRoundNumber()}}
+{\footnotesize\ttfamily int Lobby\+::get\+Round\+Number (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the current round number. 
+
+\begin{DoxyReturn}{Returns}
+The current round number as an integer. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a1690be37e2903817e9a5ab4238d3bc3a}\label{classLobby_a1690be37e2903817e9a5ab4238d3bc3a}} 
+\index{Lobby@{Lobby}!getSettings@{getSettings}}
+\index{getSettings@{getSettings}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getSettings()}{getSettings()}}
+{\footnotesize\ttfamily std\+::tuple$<$int, int, bool$>$ Lobby\+::get\+Settings (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the current game settings. 
+
+\begin{DoxyReturn}{Returns}
+A tuple containing the number of rounds, timer duration, and extreme mode status 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a77c14e88db1ea4375011048021dbe8c1}\label{classLobby_a77c14e88db1ea4375011048021dbe8c1}} 
+\index{Lobby@{Lobby}!getState@{getState}}
+\index{getState@{getState}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{getState()}{getState()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} Lobby\+::get\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the current state of the lobby. 
+
+\begin{DoxyReturn}{Returns}
+The current State of the lobby. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_af86d67f91d1d1fbcb64d8c7113282708}\label{classLobby_af86d67f91d1d1fbcb64d8c7113282708}} 
+\index{Lobby@{Lobby}!hasOnlyAI@{hasOnlyAI}}
+\index{hasOnlyAI@{hasOnlyAI}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{hasOnlyAI()}{hasOnlyAI()}}
+{\footnotesize\ttfamily bool Lobby\+::has\+Only\+AI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classLobby_a6c19c362b13a114d682a194236a7d677}\label{classLobby_a6c19c362b13a114d682a194236a7d677}} 
+\index{Lobby@{Lobby}!hasPlayer@{hasPlayer}}
+\index{hasPlayer@{hasPlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{hasPlayer()}{hasPlayer()}}
+{\footnotesize\ttfamily bool Lobby\+::has\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption}) const}
+
+
+
+Checks if a player is in the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player is in the lobby, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a72a8eec424cd767ea8e3df7eda824622}\label{classLobby_a72a8eec424cd767ea8e3df7eda824622}} 
+\index{Lobby@{Lobby}!isMatchActive@{isMatchActive}}
+\index{isMatchActive@{isMatchActive}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{isMatchActive()}{isMatchActive()}}
+{\footnotesize\ttfamily bool Lobby\+::is\+Match\+Active (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if a match is currently active in the lobby. 
+
+\begin{DoxyReturn}{Returns}
+True if a match is active, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_aa9ea14c36879eebba48d62e8fbea2db8}\label{classLobby_aa9ea14c36879eebba48d62e8fbea2db8}} 
+\index{Lobby@{Lobby}!isReconnectWindowOpen@{isReconnectWindowOpen}}
+\index{isReconnectWindowOpen@{isReconnectWindowOpen}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{isReconnectWindowOpen()}{isReconnectWindowOpen()}}
+{\footnotesize\ttfamily bool Lobby\+::is\+Reconnect\+Window\+Open (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classLobby_a4d1a28e9817e38b9289418e8ee7549c0}\label{classLobby_a4d1a28e9817e38b9289418e8ee7549c0}} 
+\index{Lobby@{Lobby}!kickPlayer@{kickPlayer}}
+\index{kickPlayer@{kickPlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{kickPlayer()}{kickPlayer()}}
+{\footnotesize\ttfamily bool Lobby\+::kick\+Player (\begin{DoxyParamCaption}\item[{int}]{sender\+Id,  }\item[{int}]{target\+Player\+Id,  }\item[{const std\+::string \&}]{reason,  }\item[{std\+::string \&}]{error\+Txt }\end{DoxyParamCaption})}
+
+
+
+Kicks a player from the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the kick request. \\
+\hline
+{\em target\+Player\+Id} & The ID of the player to be kicked. \\
+\hline
+{\em reason} & The reason for kicking the player. \\
+\hline
+{\em error\+Txt} & A string to hold any error messages. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player was kicked successfully, false otherwise
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the kick request. \\
+\hline
+{\em target\+Player\+Id} & The ID of the player to be kicked. \\
+\hline
+{\em reason} & The reason for kicking the player. \\
+\hline
+{\em error\+Txt} & A string to hold any error messages. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player was kicked successfully, false otherwise.
+\end{DoxyReturn}
+This method checks if the sender is the host, if the target player is in the lobby, and then removes the target player from the lobby, sending them a kick message. \mbox{\Hypertarget{classLobby_a8398cae08e32fc034fe78efa233971d8}\label{classLobby_a8398cae08e32fc034fe78efa233971d8}} 
+\index{Lobby@{Lobby}!markPlayerConnected@{markPlayerConnected}}
+\index{markPlayerConnected@{markPlayerConnected}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{markPlayerConnected()}{markPlayerConnected()}}
+{\footnotesize\ttfamily void Lobby\+::mark\+Player\+Connected (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{bool}]{connected }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobby_a03b4ec3c3d938c5c3fd62dd98a90c063}\label{classLobby_a03b4ec3c3d938c5c3fd62dd98a90c063}} 
+\index{Lobby@{Lobby}!onLeaderBoard@{onLeaderBoard}}
+\index{onLeaderBoard@{onLeaderBoard}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{onLeaderBoard()}{onLeaderBoard()}}
+{\footnotesize\ttfamily void Lobby\+::on\+Leader\+Board (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Handles a player\textquotesingle{}s request to view the leaderboard. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player requesting the leaderboard. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_ad62992a8ba408ee4fd1cad25492f075a}\label{classLobby_ad62992a8ba408ee4fd1cad25492f075a}} 
+\index{Lobby@{Lobby}!onReadyUp@{onReadyUp}}
+\index{onReadyUp@{onReadyUp}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{onReadyUp()}{onReadyUp()}}
+{\footnotesize\ttfamily void Lobby\+::on\+Ready\+Up (\begin{DoxyParamCaption}\item[{int}]{sender\+Id }\end{DoxyParamCaption})}
+
+
+
+Handles a player\textquotesingle{}s ready-\/up request. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the ready-\/up request. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_afe094611e5a59342d51866017190422b}\label{classLobby_afe094611e5a59342d51866017190422b}} 
+\index{Lobby@{Lobby}!playerExit@{playerExit}}
+\index{playerExit@{playerExit}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{playerExit()}{playerExit()}}
+{\footnotesize\ttfamily bool Lobby\+::player\+Exit (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const std\+::string \&}]{reason }\end{DoxyParamCaption})}
+
+
+
+Removes a player from the lobby. 
+
+Handles a player\textquotesingle{}s exit from the lobby.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to remove. \\
+\hline
+{\em reason} & The reason for the player\textquotesingle{}s removal.\\
+\hline
+{\em player\+Id} & The ID of the player exiting the lobby. \\
+\hline
+{\em reason} & The reason for the player\textquotesingle{}s exit. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the lobby is empty after the player\textquotesingle{}s exit, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classLobby_a63c9f4bcee2969939c4e6b7314e071c5}\label{classLobby_a63c9f4bcee2969939c4e6b7314e071c5}} 
+\index{Lobby@{Lobby}!rebuildLeaderboard@{rebuildLeaderboard}}
+\index{rebuildLeaderboard@{rebuildLeaderboard}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{rebuildLeaderboard()}{rebuildLeaderboard()}}
+{\footnotesize\ttfamily void Lobby\+::rebuild\+Leaderboard (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Rebuilds the leaderboard according to the current players and settings. 
+
+\mbox{\Hypertarget{classLobby_a4b98a26347fe935a3f7c6f9dbaf55d84}\label{classLobby_a4b98a26347fe935a3f7c6f9dbaf55d84}} 
+\index{Lobby@{Lobby}!removeLeaderboardEntry@{removeLeaderboardEntry}}
+\index{removeLeaderboardEntry@{removeLeaderboardEntry}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{removeLeaderboardEntry()}{removeLeaderboardEntry()}}
+{\footnotesize\ttfamily void Lobby\+::remove\+Leaderboard\+Entry (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Removes a player\textquotesingle{}s entry from the leaderboard. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player whose leaderboard entry is to be removed. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_af4c14b386e11af40be190a6e929d5736}\label{classLobby_af4c14b386e11af40be190a6e929d5736}} 
+\index{Lobby@{Lobby}!removePlayer@{removePlayer}}
+\index{removePlayer@{removePlayer}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{removePlayer()}{removePlayer()}}
+{\footnotesize\ttfamily bool Lobby\+::remove\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Removes a player from the lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the lobby is empty after removal, false otherwise
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the lobby is empty after removal, false otherwise
+\end{DoxyReturn}
+This method removes the player from the lobby and broadcasts the updated player list. \mbox{\Hypertarget{classLobby_acfb9ccb874d0bd0b6c16c5249c5bddf0}\label{classLobby_acfb9ccb874d0bd0b6c16c5249c5bddf0}} 
+\index{Lobby@{Lobby}!sendPrivateState@{sendPrivateState}}
+\index{sendPrivateState@{sendPrivateState}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{sendPrivateState()}{sendPrivateState()}}
+{\footnotesize\ttfamily void Lobby\+::send\+Private\+State (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Sends the private game state to a specific player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to send the private state to. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_abc632ec11d35e124b71e57849fe5810f}\label{classLobby_abc632ec11d35e124b71e57849fe5810f}} 
+\index{Lobby@{Lobby}!setBroadcaster@{setBroadcaster}}
+\index{setBroadcaster@{setBroadcaster}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{setBroadcaster()}{setBroadcaster()}}
+{\footnotesize\ttfamily void Lobby\+::set\+Broadcaster (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Broadcaster\+Fn}}}]{fn }\end{DoxyParamCaption})}
+
+
+
+Sets the broadcaster function for sending messages to players. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fn} & The broadcaster function to set. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_ad641506a000eb179593e96df508f7f21}\label{classLobby_ad641506a000eb179593e96df508f7f21}} 
+\index{Lobby@{Lobby}!setNewPlayerLeaderboardEntry@{setNewPlayerLeaderboardEntry}}
+\index{setNewPlayerLeaderboardEntry@{setNewPlayerLeaderboardEntry}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{setNewPlayerLeaderboardEntry()}{setNewPlayerLeaderboardEntry()}}
+{\footnotesize\ttfamily void Lobby\+::set\+New\+Player\+Leaderboard\+Entry (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const std\+::string \&}]{player\+Name }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sets a new leaderboard entry for a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player. \\
+\hline
+{\em player\+Name} & The name of the player. This method checks if the player already has a leaderboard entry. If not, it creates a new entry.\\
+\hline
+{\em player\+Id} & The ID of the player \\
+\hline
+{\em player\+Name} & The name of the player\\
+\hline
+\end{DoxyParams}
+This method checks if the player already has a leaderboard entry. If not, it creates a new entry. \mbox{\Hypertarget{classLobby_a977932e5689f7c2977704e9e1468195f}\label{classLobby_a977932e5689f7c2977704e9e1468195f}} 
+\index{Lobby@{Lobby}!setReady@{setReady}}
+\index{setReady@{setReady}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{setReady()}{setReady()}}
+{\footnotesize\ttfamily void Lobby\+::set\+Ready (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{bool}]{ready }\end{DoxyParamCaption})}
+
+
+
+Sets a player\textquotesingle{}s ready status. 
+
+Sets the ready status of a player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player. \\
+\hline
+{\em ready} & The ready status to set. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a151d18834a6884483636ca33ffac5ea5}\label{classLobby_a151d18834a6884483636ca33ffac5ea5}} 
+\index{Lobby@{Lobby}!setReconnectWindowOpen@{setReconnectWindowOpen}}
+\index{setReconnectWindowOpen@{setReconnectWindowOpen}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{setReconnectWindowOpen()}{setReconnectWindowOpen()}}
+{\footnotesize\ttfamily void Lobby\+::set\+Reconnect\+Window\+Open (\begin{DoxyParamCaption}\item[{bool}]{open,  }\item[{int}]{seconds }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobby_ae2f79fc62cd67d1a09fb15ed38e3a5e9}\label{classLobby_ae2f79fc62cd67d1a09fb15ed38e3a5e9}} 
+\index{Lobby@{Lobby}!setState@{setState}}
+\index{setState@{setState}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{setState()}{setState()}}
+{\footnotesize\ttfamily void Lobby\+::set\+State (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}}}]{new\+State }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets the lobby\textquotesingle{}s state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+State} & The new State to set for the lobby. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_af0cbb989a373d6fcb506640813283045}\label{classLobby_af0cbb989a373d6fcb506640813283045}} 
+\index{Lobby@{Lobby}!startGame@{startGame}}
+\index{startGame@{startGame}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{startGame()}{startGame()}}
+{\footnotesize\ttfamily void Lobby\+::start\+Game (\begin{DoxyParamCaption}\item[{int}]{sender\+Id }\end{DoxyParamCaption})}
+
+
+
+Starts the game. 
+
+Starts the game in the lobby.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the start game request.\\
+\hline
+{\em sender\+Id} & The ID of the player requesting to start the game. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a44695a834ba2e124aa111e257e794501}\label{classLobby_a44695a834ba2e124aa111e257e794501}} 
+\index{Lobby@{Lobby}!tick@{tick}}
+\index{tick@{tick}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Lobby\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classLobby_af13896ee41955f2a2c582f4da04660f8}\label{classLobby_af13896ee41955f2a2c582f4da04660f8}} 
+\index{Lobby@{Lobby}!updateGameState@{updateGameState}}
+\index{updateGameState@{updateGameState}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{updateGameState()}{updateGameState()}}
+{\footnotesize\ttfamily void Lobby\+::update\+Game\+State (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Updates the game state for all players or a specific player. 
+
+Updates the game state for players in the lobby.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to send the update to (-\/1 for all players).\\
+\hline
+{\em player\+Id} & The ID of the player to update, or -\/1 to update all players. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobby_a4edd117656fa4040e934d53b89f61888}\label{classLobby_a4edd117656fa4040e934d53b89f61888}} 
+\index{Lobby@{Lobby}!updateSettings@{updateSettings}}
+\index{updateSettings@{updateSettings}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{updateSettings()}{updateSettings()}}
+{\footnotesize\ttfamily void Lobby\+::update\+Settings (\begin{DoxyParamCaption}\item[{int}]{sender\+Id,  }\item[{std\+::tuple$<$ int, int, bool $>$}]{new\+Settings }\end{DoxyParamCaption})}
+
+
+
+Updates the game settings. 
+
+Processes a player\textquotesingle{}s turn in the game.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the update. \\
+\hline
+{\em new\+Settings} & A tuple containing the new settings (rounds, timer, extreme This method updates the lobby\textquotesingle{}s game settings if the sender is the host.\\
+\hline
+{\em player\+Id} & The ID of the player taking the turn. \\
+\hline
+{\em turn\+Data} & The data representing the player\textquotesingle{}s turn. This method checks if the game is active and if it\textquotesingle{}s the player\textquotesingle{}s turn, then processes the turn and updates the game state accordingly. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classLobby_a95874a046e3794302e31839651f4d209}\label{classLobby_a95874a046e3794302e31839651f4d209}} 
+\index{Lobby@{Lobby}!broadcaster@{broadcaster}}
+\index{broadcaster@{broadcaster}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{broadcaster}{broadcaster}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobby_aad3eacacd4f4e110e9baf74b9ef56a36}{Broadcaster\+Fn}} Lobby\+::broadcaster\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Function for broadcasting messages to players. 
+
+\mbox{\Hypertarget{classLobby_aae3ae029490da14e4dd85fab8732f2c2}\label{classLobby_aae3ae029490da14e4dd85fab8732f2c2}} 
+\index{Lobby@{Lobby}!game@{game}}
+\index{game@{game}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{game}{game}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classGame}{Game}}$>$ Lobby\+::game\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the current \mbox{\hyperlink{classGame}{Game}} instance. 
+
+\mbox{\Hypertarget{classLobby_a468dc7463273b65e4782df7df2d90109}\label{classLobby_a468dc7463273b65e4782df7df2d90109}} 
+\index{Lobby@{Lobby}!hostId@{hostId}}
+\index{hostId@{hostId}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{hostId}{hostId}}
+{\footnotesize\ttfamily int Lobby\+::host\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+ID of the host player. 
+
+\mbox{\Hypertarget{classLobby_a9152ad71aa62cc4eb0fff9fc309bd3c6}\label{classLobby_a9152ad71aa62cc4eb0fff9fc309bd3c6}} 
+\index{Lobby@{Lobby}!leaderboardEntries@{leaderboardEntries}}
+\index{leaderboardEntries@{leaderboardEntries}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{leaderboardEntries}{leaderboardEntries}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structLobby_1_1leaderboardEntry}{leaderboard\+Entry}}$>$ Lobby\+::leaderboard\+Entries\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+List of leaderboard entries for players. 
+
+\mbox{\Hypertarget{classLobby_a9231006e8217170aee7b9e75392344c8}\label{classLobby_a9231006e8217170aee7b9e75392344c8}} 
+\index{Lobby@{Lobby}!lobbyId@{lobbyId}}
+\index{lobbyId@{lobbyId}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{lobbyId}{lobbyId}}
+{\footnotesize\ttfamily std\+::string Lobby\+::lobby\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Unique identifier for the lobby. 
+
+\mbox{\Hypertarget{classLobby_af9dc57a86f671cb263d473b0c6b1b360}\label{classLobby_af9dc57a86f671cb263d473b0c6b1b360}} 
+\index{Lobby@{Lobby}!lobbyMutex@{lobbyMutex}}
+\index{lobbyMutex@{lobbyMutex}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{lobbyMutex}{lobbyMutex}}
+{\footnotesize\ttfamily std\+::mutex Lobby\+::lobby\+Mutex\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+
+
+Mutex for synchronizing access to lobby data. 
+
+\mbox{\Hypertarget{classLobby_a0aa2c2489a3d766b77db71f25294fbd6}\label{classLobby_a0aa2c2489a3d766b77db71f25294fbd6}} 
+\index{Lobby@{Lobby}!lobbyName@{lobbyName}}
+\index{lobbyName@{lobbyName}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{lobbyName}{lobbyName}}
+{\footnotesize\ttfamily std\+::string Lobby\+::lobby\+Name\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Name of the lobby. 
+
+\mbox{\Hypertarget{classLobby_ab312c52794736c69cc7644054bc80459}\label{classLobby_ab312c52794736c69cc7644054bc80459}} 
+\index{Lobby@{Lobby}!lobbyPassword@{lobbyPassword}}
+\index{lobbyPassword@{lobbyPassword}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{lobbyPassword}{lobbyPassword}}
+{\footnotesize\ttfamily std\+::string Lobby\+::lobby\+Password\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Password for the lobby. 
+
+\mbox{\Hypertarget{classLobby_aeb854c7f257620c7a00ae4fa062428be}\label{classLobby_aeb854c7f257620c7a00ae4fa062428be}} 
+\index{Lobby@{Lobby}!lobbyState@{lobbyState}}
+\index{lobbyState@{lobbyState}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{lobbyState}{lobbyState}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7}{State}} Lobby\+::lobby\+State = \mbox{\hyperlink{classLobby_a51024b0960c4525dc4ab25f4f59372d7a1869d56535e8b1449a6da54ff5e11f50}{State\+::\+W\+A\+I\+T\+I\+NG}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobby_af8b3f4e806d1ad76df7f4e7e66e5cdb4}\label{classLobby_af8b3f4e806d1ad76df7f4e7e66e5cdb4}} 
+\index{Lobby@{Lobby}!matchActive@{matchActive}}
+\index{matchActive@{matchActive}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{matchActive}{matchActive}}
+{\footnotesize\ttfamily bool Lobby\+::match\+Active = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Indicates if a match is currently active. 
+
+\mbox{\Hypertarget{classLobby_aec1376894c3a1e3ab79440b85dd435fc}\label{classLobby_aec1376894c3a1e3ab79440b85dd435fc}} 
+\index{Lobby@{Lobby}!players@{players}}
+\index{players@{players}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{players}{players}}
+{\footnotesize\ttfamily std\+::map$<$int, \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}}$>$ Lobby\+::players\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Map of player I\+Ds to \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} objects. 
+
+\mbox{\Hypertarget{classLobby_ae4700511d7898b3dc006118795f58e8f}\label{classLobby_ae4700511d7898b3dc006118795f58e8f}} 
+\index{Lobby@{Lobby}!reconnectWindowOpen@{reconnectWindowOpen}}
+\index{reconnectWindowOpen@{reconnectWindowOpen}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{reconnectWindowOpen}{reconnectWindowOpen}}
+{\footnotesize\ttfamily bool Lobby\+::reconnect\+Window\+Open = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobby_a70849797bda5737bcb939202eb63cb7b}\label{classLobby_a70849797bda5737bcb939202eb63cb7b}} 
+\index{Lobby@{Lobby}!reconnectWindowSeconds@{reconnectWindowSeconds}}
+\index{reconnectWindowSeconds@{reconnectWindowSeconds}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{reconnectWindowSeconds}{reconnectWindowSeconds}}
+{\footnotesize\ttfamily int Lobby\+::reconnect\+Window\+Seconds = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobby_aa595d579561b2a0bf64c8ef01caac0df}\label{classLobby_aa595d579561b2a0bf64c8ef01caac0df}} 
+\index{Lobby@{Lobby}!roundNumber@{roundNumber}}
+\index{roundNumber@{roundNumber}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{roundNumber}{roundNumber}}
+{\footnotesize\ttfamily int Lobby\+::round\+Number = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classGame}{Game}} settings\+: (rounds, timer, extreme mode) 
+
+\mbox{\Hypertarget{classLobby_ae14661dce0db4cbd02a245ca7dc77edc}\label{classLobby_ae14661dce0db4cbd02a245ca7dc77edc}} 
+\index{Lobby@{Lobby}!settings@{settings}}
+\index{settings@{settings}!Lobby@{Lobby}}
+\doxysubsubsection{\texorpdfstring{settings}{settings}}
+{\footnotesize\ttfamily std\+::tuple$<$int, int, bool$>$ Lobby\+::settings \{3, 60, false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current game settings\+: (rounds, timer, extreme mode) 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{lobby_8h}{lobby.\+h}}\item 
+src/server/\mbox{\hyperlink{lobby_8cpp}{lobby.\+cpp}}\end{DoxyCompactItemize}

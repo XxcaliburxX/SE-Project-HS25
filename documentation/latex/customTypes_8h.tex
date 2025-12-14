@@ -1,0 +1,101 @@
+\hypertarget{customTypes_8h}{}\doxysection{src/common/custom\+Types.h File Reference}
+\label{customTypes_8h}\index{src/common/customTypes.h@{src/common/customTypes.h}}
+
+
+Defines custom types and enumerations used in the Rummikub game. This header defines all the custom types needed for the normal and extreme version of the game. It defines the namespace to be used and contains several J\+S\+ON helpers.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$cstdint$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for custom\+Types.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=320pt]{customTypes_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{customTypes_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub}{rummikub}}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common}{rummikub\+::common}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}} \{ \newline
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7aa2d9547b5d3dd9f05984475f7c926da0}{rummikub\+::common\+::\+Tile\+Color\+::\+R\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a1b3e1ee9bff86431dea6b181365ba65f}{rummikub\+::common\+::\+Tile\+Color\+::\+B\+L\+UE}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a8a568e5f41b7e4da88fe5c4a00aad34e}{rummikub\+::common\+::\+Tile\+Color\+::\+Y\+E\+L\+L\+OW}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}{rummikub\+::common\+::\+Tile\+Color\+::\+B\+L\+A\+CK}}, 
+\newline
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}{rummikub\+::common\+::\+Tile\+Color\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for tile colors. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{rummikub\+::common\+::\+Table\+Set\+Type}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}{rummikub\+::common\+::\+Table\+Set\+Type\+::\+G\+R\+O\+UP}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a855520d2a5b0b1a64b939e7e30889e2a}{rummikub\+::common\+::\+Table\+Set\+Type\+::\+R\+UN}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for table set types. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{rummikub\+::common\+::\+Table\+Set\+Effect}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40aaeff3f3f2731681b2ed6a27786a56203}{rummikub\+::common\+::\+Table\+Set\+Effect\+::\+L\+O\+C\+K\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40a783998a3f47c19de837bb704569de63b}{rummikub\+::common\+::\+Table\+Set\+Effect\+::\+P\+O\+I\+S\+O\+N\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}{rummikub\+::common\+::\+Table\+Set\+Effect\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for table set effects. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{rummikub\+::common\+::\+Special\+Type}} \{ \newline
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab55a595af875bebe99aae7b1136fe513}{rummikub\+::common\+::\+Special\+Type\+::\+S\+U\+B\+J\+O\+K\+ER}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acaf510b97de4ace11844b85f23d0fc012f}{rummikub\+::common\+::\+Special\+Type\+::\+L\+O\+CK}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca9159b3578e4e1eb31ffdf90acd6f6e40}{rummikub\+::common\+::\+Special\+Type\+::\+L\+O\+OP}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2c0898822ab3baf7f93bea86648adb26}{rummikub\+::common\+::\+Special\+Type\+::\+G\+O\+LD}}, 
+\newline
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca1b7417bf9151374d7b062a64abd29425}{rummikub\+::common\+::\+Special\+Type\+::\+B\+O\+MB}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2a542f30a3c393aff9183c7b72f2b034}{rummikub\+::common\+::\+Special\+Type\+::\+P\+O\+I\+S\+ON}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{rummikub\+::common\+::\+Special\+Type\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for special tile types. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{rummikub\+::common\+::\+Game\+State\+Phase}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+L\+O\+B\+BY}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a43491564ebcfd38568918efbd6e840fd}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+R\+U\+N\+N\+I\+NG}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a99b2439e63f73ad515f7ab2447a80673}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+P\+A\+U\+S\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a2c616b2713e2e0aed04b4c4752c88133}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+F\+I\+N\+I\+S\+H\+ED}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for game state phases. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::int64\+\_\+t \mbox{\hyperlink{namespacerummikub_1_1common_a5a60f82db4b725382e4b3038e9cbdd1d}{rummikub\+::common\+::unix\+Timestamp}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current Unix timestamp. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab71d414b282e538941fbaa71f0eab91f}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Tile\+Color \&c)
+\begin{DoxyCompactList}\small\item\em Serializes and deserializes custom types to/from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a0ee37e5d1afc9b14350d183798144b88}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Tile\+Color \&c)
+\begin{DoxyCompactList}\small\item\em Deserializes a Tile\+Color from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a31762fd284f812fe9a7c0cd7a24b3fef}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Table\+Set\+Type \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Table\+Set\+Type to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a98f21c3947578abc4c6e71166555bd3b}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Table\+Set\+Type \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Table\+Set\+Type from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a37886548f56ee19467519ced544ba96e}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Table\+Set\+Effect \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Table\+Set\+Effect to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a8d1b5b32d0b13477bbc714f55189839e}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Table\+Set\+Effect \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Table\+Set\+Effect from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_acd53d197f4f95a5cf2e6fdc4a842d5a5}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Special\+Type \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Special\+Type to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a762303707f8b198a950aec7dd94aaafc}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Special\+Type \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Special\+Type from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a8b7d798e734ac2bcd86f9ffee8f45e41}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aebaaf1b975cdb6e4d67bf9afc3687dcb}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} from J\+S\+ON. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines custom types and enumerations used in the Rummikub game. This header defines all the custom types needed for the normal and extreme version of the game. It defines the namespace to be used and contains several J\+S\+ON helpers. 
+

@@ -1,0 +1,54 @@
+\hypertarget{lobby_8cpp}{}\doxysection{src/server/lobby.cpp File Reference}
+\label{lobby_8cpp}\index{src/server/lobby.cpp@{src/server/lobby.cpp}}
+
+
+Implements the \mbox{\hyperlink{classLobby}{Lobby}} class for managing game lobbies.  
+
+
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include \char`\"{}server/lobby.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/ai\+Manager.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+Include dependency graph for lobby.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{lobby_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{lobby_8cpp_ac3887f73da402e3b5617ee614b6bbf32}{rack\+Score\+Sum}} (const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&p)
+\begin{DoxyCompactList}\small\item\em Calculates the total score of tiles in a player\textquotesingle{}s rack. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \mbox{\hyperlink{classLobby}{Lobby}} class for managing game lobbies. 
+
+This source file contains the implementation of the \mbox{\hyperlink{classLobby}{Lobby}} class, which is responsible for managing game lobbies, including player management, game state, and communication. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{lobby_8cpp_ac3887f73da402e3b5617ee614b6bbf32}\label{lobby_8cpp_ac3887f73da402e3b5617ee614b6bbf32}} 
+\index{lobby.cpp@{lobby.cpp}!rackScoreSum@{rackScoreSum}}
+\index{rackScoreSum@{rackScoreSum}!lobby.cpp@{lobby.cpp}}
+\doxysubsubsection{\texorpdfstring{rackScoreSum()}{rackScoreSum()}}
+{\footnotesize\ttfamily static int rack\+Score\+Sum (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Calculates the total score of tiles in a player\textquotesingle{}s rack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} object representing the player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The total score of the tiles in the player\textquotesingle{}s rack. 
+\end{DoxyReturn}

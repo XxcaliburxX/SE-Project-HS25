@@ -1,0 +1,34 @@
+<map id="src/client/uiController.h" name="src/client/uiController.h">
+<area shape="rect" id="node1" title="Header file for the UiController class This class defines the ui controller which manages the window,..." alt="" coords="2765,5,2937,32"/>
+<area shape="rect" id="node2" href="$chatOverlay_8cpp.html" title="Implementation of the ChatOverlay class." alt="" coords="5,80,195,107"/>
+<area shape="rect" id="node3" href="$clientApp_8cpp.html" title="Implementation of the ClientApp class responsible for managing the client application." alt="" coords="219,80,392,107"/>
+<area shape="rect" id="node4" href="$client_2main_8cpp.html" title="Entry point for the Rummikub client application." alt="" coords="417,80,562,107"/>
+<area shape="rect" id="node5" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="1287,251,1508,278"/>
+<area shape="rect" id="node6" href="$button_8h.html" title="Declares the Button class for UI interactions." alt="" coords="2041,80,2228,107"/>
+<area shape="rect" id="node8" href="$gamePanel_8cpp.html" title="Implements the GamePanel class for the game UI This source file contains the implementation of the Ga..." alt="" coords="1023,251,1254,278"/>
+<area shape="rect" id="node9" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="2221,251,2408,278"/>
+<area shape="rect" id="node12" href="$connectionPanel_8cpp.html" title="Implements the ConnectionPanel class for hosting or joining lobbies." alt="" coords="1795,244,1997,285"/>
+<area shape="rect" id="node13" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="1539,251,1770,278"/>
+<area shape="rect" id="node14" href="$titlePanel_8cpp.html" title="Implementation of the TitlePanel class." alt="" coords="3238,251,3458,278"/>
+<area shape="rect" id="node15" href="$creditsPanel_8cpp.html" title="Implements the CreditsPanel class for displaying game credits." alt="" coords="2645,244,2821,285"/>
+<area shape="rect" id="node17" href="$debugGamePanel_8cpp.html" title="Implementation of DebugGamePanel for testing tile movement and grid system." alt="" coords="697,244,908,285"/>
+<area shape="rect" id="node20" href="$lobbylistPanel_8cpp.html" title="Implementation file for the LobbylistPanel class." alt="" coords="2433,244,2621,285"/>
+<area shape="rect" id="node23" href="$panel2_8cpp.html" title="Implementation of the Panel2 class." alt="" coords="3620,251,3823,278"/>
+<area shape="rect" id="node25" href="$settingsPanel_8cpp.html" title="Implementation of the SettingsPanel class." alt="" coords="3983,244,4167,285"/>
+<area shape="rect" id="node27" href="$panel_8cpp.html" title="Implementation of the Panel base class This class serves as a baseclass for all panels in the UI...." alt="" coords="4264,80,4459,107"/>
+<area shape="rect" id="node28" href="$slider_8cpp.html" title="Implementation of the Slider class Implements a simple volume slider (used in the Settings Panel)" alt="" coords="4483,80,4677,107"/>
+<area shape="rect" id="node29" href="$switch_8h.html" title="Header file for the Switch UI component." alt="" coords="3640,80,3827,107"/>
+<area shape="rect" id="node31" href="$videoPanel_8h.html" title="Header file for the VideoPanel class." alt="" coords="2889,80,3103,107"/>
+<area shape="rect" id="node7" href="$gamePanel_8h.html" title="Header file for the GamePanel class." alt="" coords="1176,162,1392,189"/>
+<area shape="rect" id="node10" href="$button_8cpp.html" title="Implements the Button class for UI interactions." alt="" coords="2147,162,2349,189"/>
+<area shape="rect" id="node11" href="$connectionPanel_8h.html" title=" " alt="" coords="1920,155,2123,196"/>
+<area shape="rect" id="node16" href="$creditsPanel_8h.html" title=" " alt="" coords="2373,155,2549,196"/>
+<area shape="rect" id="node18" href="$debugGamePanel_8h.html" title=" " alt="" coords="891,155,1101,196"/>
+<area shape="rect" id="node19" href="$lobbylistPanel_8h.html" title="Header file for the LobbylistPanel class." alt="" coords="1707,155,1895,196"/>
+<area shape="rect" id="node21" href="$lobbyPanel_8h.html" title="Header file for the LobbyPanel class." alt="" coords="1417,162,1631,189"/>
+<area shape="rect" id="node22" href="$panel2_8h.html" title="Header file for the Panel2 class." alt="" coords="2625,162,2813,189"/>
+<area shape="rect" id="node24" href="$settingsPanel_8h.html" title="Header file for the SettingsPanel class." alt="" coords="3576,155,3760,196"/>
+<area shape="rect" id="node26" href="$titlePanel_8h.html" title="Header file for the TitlePanel class Defines the main title screen of the game. Contains options to h..." alt="" coords="3245,162,3451,189"/>
+<area shape="rect" id="node30" href="$switch_8cpp.html" title="Implementation of the Switch UI component." alt="" coords="3835,162,4037,189"/>
+<area shape="rect" id="node32" href="$videoPanel_8cpp.html" title="Implementation of the VideoPanel class." alt="" coords="2990,162,3221,189"/>
+</map>

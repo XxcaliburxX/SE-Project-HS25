@@ -1,0 +1,390 @@
+\hypertarget{classAIPlayer}{}\doxysection{A\+I\+Player Class Reference}
+\label{classAIPlayer}\index{AIPlayer@{AIPlayer}}
+
+
+Represents an A\+I-\/controlled player that decides moves based on the game state.  
+
+
+
+
+{\ttfamily \#include $<$ai\+Player.\+h$>$}
+
+
+
+Collaboration diagram for A\+I\+Player\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=137pt]{classAIPlayer__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAIPlayer_a62eee3a9228b8dbdd32a7c54becc9067}{A\+I\+Player}} (int \mbox{\hyperlink{classAIPlayer_a5d010c6077afc7d13d390c19dfe083f0}{player\+Id}}, int \mbox{\hyperlink{classAIPlayer_ae4bc7d7fef8e20ac68867af09b365e21}{difficulty}})
+\begin{DoxyCompactList}\small\item\em Constructs a new AI player. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAIPlayer_a2d879575d692d246da3890b6234104b8}{$\sim$\+A\+I\+Player}} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_a7dc33387df3a81411a6f6ad9e0d33ef0}{decide\+Move}} (\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&current\+Snapshot)
+\begin{DoxyCompactList}\small\item\em Computes and executes the AI\textquotesingle{}s next move based on the current snapshot. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408}{State}} \{ \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408a14a3d01fe723429f67d430e850b8b498}{M\+O\+V\+I\+NG}}, 
+\mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408aeda7dcb9385563f62787bd11fac1ff7a}{I\+D\+LE}}
+ \}
+\begin{DoxyCompactList}\small\item\em current state of the AI \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_a0b25b80d4a30136c3b85d217db679318}{evaluate\+Best\+Move}} (const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&snapshot)
+\begin{DoxyCompactList}\small\item\em Evaluates the best possible move for the current snapshot. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_a5995c81c2235cd9b0b8abbfdded64838}{try\+Lay\+Initial\+Meld}} (const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&snapshot)
+\begin{DoxyCompactList}\small\item\em Attempts to lay the initial meld if possible. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_ab90dd72f3529df5f6c6742b638d2b01e}{try\+Lay\+Additional}} (const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&snapshot)
+\begin{DoxyCompactList}\small\item\em Attempts to lay additional tiles after the initial meld. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_a5ed8b2fc363a08370ecf4e6059624d53}{try\+Rearrange}} (const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&snapshot)
+\begin{DoxyCompactList}\small\item\em Attempts to rearrange existing table sets to enable new plays. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIPlayer_a64649dc843cf502d1dbea9fde8f97d12}{simulate\+Thinking}} ()
+\begin{DoxyCompactList}\small\item\em Simulates thinking time depending on difficulty. (Realism effect). \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ $>$ \mbox{\hyperlink{classAIPlayer_a38370a3f31e039162a73dfe0e533a4a9}{group}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ tiles)
+\begin{DoxyCompactList}\small\item\em Groups tiles by color and number for easier meld detection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_acf2ce19ba0a37eba8c2b5b33d8923439}{try\+Lay\+Additional\+\_\+once}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ hand, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ table)
+\begin{DoxyCompactList}\small\item\em Attempts to lay additional tiles once, returning the move if successful. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classAIPlayer_a8abe693987219debad6df471de84f84d}{collision}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&sets, const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&test\+\_\+set, int newpos)
+\item 
+void \mbox{\hyperlink{classAIPlayer_afe3602cbbf65a98d112596f0192363f6}{make\+\_\+board\+\_\+position\+\_\+prettier}} (const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&current\+Snapshot, \mbox{\hyperlink{structMove}{Move}} \&move)
+\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_a5d8071009e074042c68fb5303d793fd7}{move\+\_\+one\+\_\+stone}} (\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&snapshot)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classAIPlayer_a5d010c6077afc7d13d390c19dfe083f0}{player\+Id}}
+\begin{DoxyCompactList}\small\item\em Unique identifier for the AI player. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classAIPlayer_ae4bc7d7fef8e20ac68867af09b365e21}{difficulty}}
+\begin{DoxyCompactList}\small\item\em Difficulty level (affects decision-\/making speed and strategy). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structMove}{Move}} \mbox{\hyperlink{classAIPlayer_abed876a238c8ee1baa4ce798635b1e64}{goal}}
+\begin{DoxyCompactList}\small\item\em The move the AI intends to make. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408}{A\+I\+Player\+::\+State}} \mbox{\hyperlink{classAIPlayer_a376597bb19820a446c1f66ea07b7e61f}{state}} = \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408aeda7dcb9385563f62787bd11fac1ff7a}{I\+D\+LE}}
+\item 
+long long \mbox{\hyperlink{classAIPlayer_af83f08acd42021c76cd8dd921e924e63}{last\+\_\+move\+\_\+time}} = 0
+\begin{DoxyCompactList}\small\item\em last move time \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents an A\+I-\/controlled player that decides moves based on the game state. 
+
+The \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} evaluates the current turn snapshot and chooses a suitable action such as laying tiles, drawing a tile, or ending the turn. Different difficulty settings influence the behavior and reaction speed of the AI. 
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAIPlayer_a7708db9133ec885c98b645307624d408}\label{classAIPlayer_a7708db9133ec885c98b645307624d408}} 
+\index{AIPlayer@{AIPlayer}!State@{State}}
+\index{State@{State}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{State}{State}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408}{A\+I\+Player\+::\+State}}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+current state of the AI 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOVING@{MOVING}!AIPlayer@{AIPlayer}}\index{AIPlayer@{AIPlayer}!MOVING@{MOVING}}}\mbox{\Hypertarget{classAIPlayer_a7708db9133ec885c98b645307624d408a14a3d01fe723429f67d430e850b8b498}\label{classAIPlayer_a7708db9133ec885c98b645307624d408a14a3d01fe723429f67d430e850b8b498}} 
+M\+O\+V\+I\+NG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IDLE@{IDLE}!AIPlayer@{AIPlayer}}\index{AIPlayer@{AIPlayer}!IDLE@{IDLE}}}\mbox{\Hypertarget{classAIPlayer_a7708db9133ec885c98b645307624d408aeda7dcb9385563f62787bd11fac1ff7a}\label{classAIPlayer_a7708db9133ec885c98b645307624d408aeda7dcb9385563f62787bd11fac1ff7a}} 
+I\+D\+LE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAIPlayer_a62eee3a9228b8dbdd32a7c54becc9067}\label{classAIPlayer_a62eee3a9228b8dbdd32a7c54becc9067}} 
+\index{AIPlayer@{AIPlayer}!AIPlayer@{AIPlayer}}
+\index{AIPlayer@{AIPlayer}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{AIPlayer()}{AIPlayer()}}
+{\footnotesize\ttfamily A\+I\+Player\+::\+A\+I\+Player (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{int}]{diff }\end{DoxyParamCaption})}
+
+
+
+Constructs a new AI player. 
+
+Creates an AI Player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & Unique identifier for the AI player. \\
+\hline
+{\em difficulty} & Difficulty level influencing AI behavior and delays.\\
+\hline
+{\em id} & Unique AI Player ID \\
+\hline
+{\em diff} & Denotes AI Player\textquotesingle{}s difficulty setting \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIPlayer_a2d879575d692d246da3890b6234104b8}\label{classAIPlayer_a2d879575d692d246da3890b6234104b8}} 
+\index{AIPlayer@{AIPlayer}!````~AIPlayer@{$\sim$AIPlayer}}
+\index{````~AIPlayer@{$\sim$AIPlayer}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{$\sim$AIPlayer()}{~AIPlayer()}}
+{\footnotesize\ttfamily A\+I\+Player\+::$\sim$\+A\+I\+Player (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAIPlayer_a8abe693987219debad6df471de84f84d}\label{classAIPlayer_a8abe693987219debad6df471de84f84d}} 
+\index{AIPlayer@{AIPlayer}!collision@{collision}}
+\index{collision@{collision}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{collision()}{collision()}}
+{\footnotesize\ttfamily bool A\+I\+Player\+::collision (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{sets,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{test\+\_\+set,  }\item[{int}]{newpos }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAIPlayer_a7dc33387df3a81411a6f6ad9e0d33ef0}\label{classAIPlayer_a7dc33387df3a81411a6f6ad9e0d33ef0}} 
+\index{AIPlayer@{AIPlayer}!decideMove@{decideMove}}
+\index{decideMove@{decideMove}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{decideMove()}{decideMove()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::decide\+Move (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{current\+Snapshot }\end{DoxyParamCaption})}
+
+
+
+Computes and executes the AI\textquotesingle{}s next move based on the current snapshot. 
+
+Function decides the best move based on the most recent snapshot.
+
+
+\begin{DoxyParams}{Parameters}
+{\em current\+Snapshot} & Current state of the game turn.\\
+\hline
+{\em current\+Snapshot} & The most recent snapshot. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIPlayer_a0b25b80d4a30136c3b85d217db679318}\label{classAIPlayer_a0b25b80d4a30136c3b85d217db679318}} 
+\index{AIPlayer@{AIPlayer}!evaluateBestMove@{evaluateBestMove}}
+\index{evaluateBestMove@{evaluateBestMove}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{evaluateBestMove()}{evaluateBestMove()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::evaluate\+Best\+Move (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{snapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Evaluates the best possible move for the current snapshot. 
+
+Computes the optimal move based on the snapshot provided.
+
+
+\begin{DoxyParams}{Parameters}
+{\em snapshot} & Immutable view of the current game state. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The best move found.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em snapshot} & The current snapshot. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The best move. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAIPlayer_a38370a3f31e039162a73dfe0e533a4a9}\label{classAIPlayer_a38370a3f31e039162a73dfe0e533a4a9}} 
+\index{AIPlayer@{AIPlayer}!group@{group}}
+\index{group@{group}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{group()}{group()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ $>$ A\+I\+Player\+::group (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$}]{tiles }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Groups tiles by color and number for easier meld detection. 
+
+Groups tiles into valid sets (runs or groups) using backtracking.
+
+
+\begin{DoxyParams}{Parameters}
+{\em tiles} & The tiles to group. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of grouped tiles.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em tiles} & The tiles to be grouped. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of grouped tiles, or an empty vector if no grouping is possible. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAIPlayer_afe3602cbbf65a98d112596f0192363f6}\label{classAIPlayer_afe3602cbbf65a98d112596f0192363f6}} 
+\index{AIPlayer@{AIPlayer}!make\_board\_position\_prettier@{make\_board\_position\_prettier}}
+\index{make\_board\_position\_prettier@{make\_board\_position\_prettier}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{make\_board\_position\_prettier()}{make\_board\_position\_prettier()}}
+{\footnotesize\ttfamily void A\+I\+Player\+::make\+\_\+board\+\_\+position\+\_\+prettier (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{current\+Snapshot,  }\item[{\mbox{\hyperlink{structMove}{Move}} \&}]{move }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAIPlayer_a5d8071009e074042c68fb5303d793fd7}\label{classAIPlayer_a5d8071009e074042c68fb5303d793fd7}} 
+\index{AIPlayer@{AIPlayer}!move\_one\_stone@{move\_one\_stone}}
+\index{move\_one\_stone@{move\_one\_stone}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{move\_one\_stone()}{move\_one\_stone()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::move\+\_\+one\+\_\+stone (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{snapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAIPlayer_a64649dc843cf502d1dbea9fde8f97d12}\label{classAIPlayer_a64649dc843cf502d1dbea9fde8f97d12}} 
+\index{AIPlayer@{AIPlayer}!simulateThinking@{simulateThinking}}
+\index{simulateThinking@{simulateThinking}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{simulateThinking()}{simulateThinking()}}
+{\footnotesize\ttfamily void A\+I\+Player\+::simulate\+Thinking (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Simulates thinking time depending on difficulty. (Realism effect). 
+
+Simple time-\/delay function to simulate the thinking time of different difficulties of AI Players. \mbox{\Hypertarget{classAIPlayer_ab90dd72f3529df5f6c6742b638d2b01e}\label{classAIPlayer_ab90dd72f3529df5f6c6742b638d2b01e}} 
+\index{AIPlayer@{AIPlayer}!tryLayAdditional@{tryLayAdditional}}
+\index{tryLayAdditional@{tryLayAdditional}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{tryLayAdditional()}{tryLayAdditional()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::try\+Lay\+Additional (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{snapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Attempts to lay additional tiles after the initial meld. 
+
+Function for trying any move that isn\textquotesingle{}t the first move.
+
+
+\begin{DoxyParams}{Parameters}
+{\em snapshot} & The current snapshot. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The best move. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAIPlayer_acf2ce19ba0a37eba8c2b5b33d8923439}\label{classAIPlayer_acf2ce19ba0a37eba8c2b5b33d8923439}} 
+\index{AIPlayer@{AIPlayer}!tryLayAdditional\_once@{tryLayAdditional\_once}}
+\index{tryLayAdditional\_once@{tryLayAdditional\_once}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{tryLayAdditional\_once()}{tryLayAdditional\_once()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::try\+Lay\+Additional\+\_\+once (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$}]{hand,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$}]{table }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Attempts to lay additional tiles once, returning the move if successful. 
+
+Function is trying to make exactly one move of laying additional tiles.
+
+
+\begin{DoxyParams}{Parameters}
+{\em hand} & The AI player\textquotesingle{}s current hand of tiles. \\
+\hline
+{\em table} & The current sets on the table. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The move if successful, otherwise a move indicating no action.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em hand} & The AI Player\textquotesingle{}s current hand. \\
+\hline
+{\em table} & The current table sets. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+move 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAIPlayer_a5995c81c2235cd9b0b8abbfdded64838}\label{classAIPlayer_a5995c81c2235cd9b0b8abbfdded64838}} 
+\index{AIPlayer@{AIPlayer}!tryLayInitialMeld@{tryLayInitialMeld}}
+\index{tryLayInitialMeld@{tryLayInitialMeld}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{tryLayInitialMeld()}{tryLayInitialMeld()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::try\+Lay\+Initial\+Meld (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{snapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Attempts to lay the initial meld if possible. 
+
+AI Player tries to lay the first meld on the table.
+
+
+\begin{DoxyParams}{Parameters}
+{\em snapshot} & The current snapshot. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The best move. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAIPlayer_a5ed8b2fc363a08370ecf4e6059624d53}\label{classAIPlayer_a5ed8b2fc363a08370ecf4e6059624d53}} 
+\index{AIPlayer@{AIPlayer}!tryRearrange@{tryRearrange}}
+\index{tryRearrange@{tryRearrange}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{tryRearrange()}{tryRearrange()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::try\+Rearrange (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{snapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Attempts to rearrange existing table sets to enable new plays. 
+
+Function tries to rearrange the tiles placed on the table.
+
+
+\begin{DoxyParams}{Parameters}
+{\em snapshot} & The current snapshot. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The best move. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAIPlayer_ae4bc7d7fef8e20ac68867af09b365e21}\label{classAIPlayer_ae4bc7d7fef8e20ac68867af09b365e21}} 
+\index{AIPlayer@{AIPlayer}!difficulty@{difficulty}}
+\index{difficulty@{difficulty}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{difficulty}{difficulty}}
+{\footnotesize\ttfamily int A\+I\+Player\+::difficulty\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Difficulty level (affects decision-\/making speed and strategy). 
+
+\mbox{\Hypertarget{classAIPlayer_abed876a238c8ee1baa4ce798635b1e64}\label{classAIPlayer_abed876a238c8ee1baa4ce798635b1e64}} 
+\index{AIPlayer@{AIPlayer}!goal@{goal}}
+\index{goal@{goal}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{goal}{goal}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structMove}{Move}} A\+I\+Player\+::goal\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The move the AI intends to make. 
+
+\mbox{\Hypertarget{classAIPlayer_af83f08acd42021c76cd8dd921e924e63}\label{classAIPlayer_af83f08acd42021c76cd8dd921e924e63}} 
+\index{AIPlayer@{AIPlayer}!last\_move\_time@{last\_move\_time}}
+\index{last\_move\_time@{last\_move\_time}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{last\_move\_time}{last\_move\_time}}
+{\footnotesize\ttfamily long long A\+I\+Player\+::last\+\_\+move\+\_\+time = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+last move time 
+
+\mbox{\Hypertarget{classAIPlayer_a5d010c6077afc7d13d390c19dfe083f0}\label{classAIPlayer_a5d010c6077afc7d13d390c19dfe083f0}} 
+\index{AIPlayer@{AIPlayer}!playerId@{playerId}}
+\index{playerId@{playerId}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{playerId}{playerId}}
+{\footnotesize\ttfamily int A\+I\+Player\+::player\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Unique identifier for the AI player. 
+
+\mbox{\Hypertarget{classAIPlayer_a376597bb19820a446c1f66ea07b7e61f}\label{classAIPlayer_a376597bb19820a446c1f66ea07b7e61f}} 
+\index{AIPlayer@{AIPlayer}!state@{state}}
+\index{state@{state}!AIPlayer@{AIPlayer}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408}{A\+I\+Player\+::\+State}} A\+I\+Player\+::state = \mbox{\hyperlink{classAIPlayer_a7708db9133ec885c98b645307624d408aeda7dcb9385563f62787bd11fac1ff7a}{I\+D\+LE}}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{aiPlayer_8h}{ai\+Player.\+h}}\item 
+src/server/\mbox{\hyperlink{aiPlayer_8cpp}{ai\+Player.\+cpp}}\end{DoxyCompactItemize}

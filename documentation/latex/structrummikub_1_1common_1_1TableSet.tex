@@ -1,0 +1,146 @@
+\hypertarget{structrummikub_1_1common_1_1TableSet}{}\doxysection{rummikub\+::common\+::Table\+Set Struct Reference}
+\label{structrummikub_1_1common_1_1TableSet}\index{rummikub::common::TableSet@{rummikub::common::TableSet}}
+
+
+Represents a group or run of tiles on the table.  
+
+
+
+
+{\ttfamily \#include $<$table\+Set.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a7b340bc987b055d2dce4b8af8b16244a}{Table\+Set}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_ab62cee9aa781d574e23cb76e24eb0c70}{Table\+Set}} (std\+::string id0, std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ tiles0, int position0, \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} type0, \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} effect0)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a8581e14a5eeeb67f03715260e646b168}{size}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of tiles in the table set. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a9a30c10823669711c9a6978e9b055416}{id}}
+\begin{DoxyCompactList}\small\item\em Unique group/run identifier. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a01ca6aa7d60e43de76d875da782a31aa}{tiles}}
+\begin{DoxyCompactList}\small\item\em List of tiles in the group/run. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a6372301a671d0048ef4329aed6d2e98b}{position}} = 0
+\begin{DoxyCompactList}\small\item\em Position of the leftmost tile on the table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_a6f1e2c364fb3dcd59813ec17432d7218}{type}} = \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}{Table\+Set\+Type\+::\+G\+R\+O\+UP}}
+\begin{DoxyCompactList}\small\item\em Type of the table set (G\+R\+O\+UP or R\+UN) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet_ac470d32a7de1058d22bf72f25fa52d88}{effect}} = \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}{Table\+Set\+Effect\+::\+N\+O\+NE}}
+\begin{DoxyCompactList}\small\item\em Effect applied to the table set (N\+O\+NE, J\+O\+K\+ER, S\+W\+AP) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a group or run of tiles on the table. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a7b340bc987b055d2dce4b8af8b16244a}\label{structrummikub_1_1common_1_1TableSet_a7b340bc987b055d2dce4b8af8b16244a}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!TableSet@{TableSet}}
+\index{TableSet@{TableSet}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{TableSet()}{TableSet()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Table\+Set\+::\+Table\+Set (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_ab62cee9aa781d574e23cb76e24eb0c70}\label{structrummikub_1_1common_1_1TableSet_ab62cee9aa781d574e23cb76e24eb0c70}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!TableSet@{TableSet}}
+\index{TableSet@{TableSet}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{TableSet()}{TableSet()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Table\+Set\+::\+Table\+Set (\begin{DoxyParamCaption}\item[{std\+::string}]{id0,  }\item[{std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$}]{tiles0,  }\item[{int}]{position0,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}}}]{type0,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}}}]{effect0 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parameterized constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id0} & Unique group/run identifier \\
+\hline
+{\em tiles0} & List of tiles in the group/run \\
+\hline
+{\em position0} & Position of the leftmost tile on the table \\
+\hline
+{\em type0} & Type of the table set (G\+R\+O\+UP or R\+UN) \\
+\hline
+{\em effect0} & Effect applied to the table set (N\+O\+NE, J\+O\+K\+ER, S\+W\+AP) \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a8581e14a5eeeb67f03715260e646b168}\label{structrummikub_1_1common_1_1TableSet_a8581e14a5eeeb67f03715260e646b168}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!size@{size}}
+\index{size@{size}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily size\+\_\+t rummikub\+::common\+::\+Table\+Set\+::size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the number of tiles in the table set. 
+
+\begin{DoxyReturn}{Returns}
+Number of tiles 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_ac470d32a7de1058d22bf72f25fa52d88}\label{structrummikub_1_1common_1_1TableSet_ac470d32a7de1058d22bf72f25fa52d88}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!effect@{effect}}
+\index{effect@{effect}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{effect}{effect}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} rummikub\+::common\+::\+Table\+Set\+::effect = \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}{Table\+Set\+Effect\+::\+N\+O\+NE}}}
+
+
+
+Effect applied to the table set (N\+O\+NE, J\+O\+K\+ER, S\+W\+AP) 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a9a30c10823669711c9a6978e9b055416}\label{structrummikub_1_1common_1_1TableSet_a9a30c10823669711c9a6978e9b055416}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!id@{id}}
+\index{id@{id}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily std\+::string rummikub\+::common\+::\+Table\+Set\+::id}
+
+
+
+Unique group/run identifier. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a6372301a671d0048ef4329aed6d2e98b}\label{structrummikub_1_1common_1_1TableSet_a6372301a671d0048ef4329aed6d2e98b}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!position@{position}}
+\index{position@{position}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{position}{position}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Table\+Set\+::position = 0}
+
+
+
+Position of the leftmost tile on the table. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a01ca6aa7d60e43de76d875da782a31aa}\label{structrummikub_1_1common_1_1TableSet_a01ca6aa7d60e43de76d875da782a31aa}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!tiles@{tiles}}
+\index{tiles@{tiles}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{tiles}{tiles}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}}$>$ rummikub\+::common\+::\+Table\+Set\+::tiles}
+
+
+
+List of tiles in the group/run. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1TableSet_a6f1e2c364fb3dcd59813ec17432d7218}\label{structrummikub_1_1common_1_1TableSet_a6f1e2c364fb3dcd59813ec17432d7218}} 
+\index{rummikub::common::TableSet@{rummikub::common::TableSet}!type@{type}}
+\index{type@{type}!rummikub::common::TableSet@{rummikub::common::TableSet}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} rummikub\+::common\+::\+Table\+Set\+::type = \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}{Table\+Set\+Type\+::\+G\+R\+O\+UP}}}
+
+
+
+Type of the table set (G\+R\+O\+UP or R\+UN) 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/common/\mbox{\hyperlink{tableSet_8h}{table\+Set.\+h}}\end{DoxyCompactItemize}

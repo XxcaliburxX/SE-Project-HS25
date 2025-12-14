@@ -1,0 +1,12 @@
+<map id="Game" name="Game">
+<area shape="rect" id="node1" title=" " alt="" coords="108,184,169,211"/>
+<area shape="rect" id="node3" href="$classAIManager.html" title="Manages all AI players participating in a game." alt="" coords="93,273,185,300"/>
+<area shape="rect" id="node2" href="$classLobby.html" title="Declaration of the Lobby class for managing game lobbies This header file contains the declaration of..." alt="" coords="5,95,67,121"/>
+<area shape="rect" id="node4" href="$classConnectionManager.html" title="Manages player connections." alt="" coords="341,95,493,121"/>
+<area shape="rect" id="node8" href="$classMessageHandler.html" title="Responsible for handling incoming messages from the server." alt="" coords="615,184,745,211"/>
+<area shape="rect" id="node5" href="$classReconnectManager.html" title="Declaration of the ReconnectManager class for handling player reconnections. This class manages playe..." alt="" coords="605,273,752,300"/>
+<area shape="rect" id="node6" href="$classLobbyManager.html" title="Implementation of the LobbyManager class for managing multiple game lobbies This source file contains..." alt="" coords="859,95,978,121"/>
+<area shape="rect" id="node7" href="$classServerApp.html" title="Implementation of the ServerApp class responsible for managing the server application...." alt="" coords="874,5,963,32"/>
+<area shape="rect" id="node9" href="$classClientApp.html" title="Manages the client application state." alt="" coords="707,95,792,121"/>
+<area shape="rect" id="node10" href="$classRuleEngine.html" title="Implementation of the RuleEngine class responsible for validating game rules. The RuleEngine class pr..." alt="" coords="91,95,186,121"/>
+</map>

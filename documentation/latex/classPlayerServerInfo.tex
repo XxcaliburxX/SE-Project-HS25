@@ -1,0 +1,327 @@
+\hypertarget{classPlayerServerInfo}{}\doxysection{Player\+Server\+Info Class Reference}
+\label{classPlayerServerInfo}\index{PlayerServerInfo@{PlayerServerInfo}}
+
+
+Declaration of the \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} class for storing player information on the server. This class holds information about a player connected to the server, including their ID, name, connection status, and game-\/related data such as their tile rack and scores.  
+
+
+
+
+{\ttfamily \#include $<$player\+Server\+Info.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPlayerServerInfo_a792065051c56097c16b318bf830eb0fe}{Player\+Server\+Info}} (int \mbox{\hyperlink{classPlayerServerInfo_ae029d8992b8f498549ef4a4e63221db1}{player\+Id}}, std\+::string \mbox{\hyperlink{classPlayerServerInfo_a621ce6f8174661dcedcf3701549e4992}{player\+Name}}, bool \mbox{\hyperlink{classPlayerServerInfo_a215e99a2acef408033a8b7136da1700e}{is\+Host}}=false, bool \mbox{\hyperlink{classPlayerServerInfo_a694bed0880ab745e8daeb8a3b57a4e99}{is\+Ready}}=false, bool \mbox{\hyperlink{classPlayerServerInfo_acee2d8f56a7e4a849b94f61804a7d534}{is\+Connected}}=true, bool \mbox{\hyperlink{classPlayerServerInfo_ab5c733aad36da6b597d9a9da99eb122f}{is\+AI}}=false)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPlayerServerInfo_a765f18f32b8c3f9a2604b7245df584ec}{$\sim$\+Player\+Server\+Info}} ()=default
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayerServerInfo_a32ded8529c5e8fc723541deb384a01c7}{add\+Tile}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&tile)
+\begin{DoxyCompactList}\small\item\em Adds a tile to the player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayerServerInfo_a3a83436b5163e13ae48ff31c2f7a4eae}{remove\+Tile}} (const std\+::string \&tile\+Id)
+\begin{DoxyCompactList}\small\item\em Removes a tile from the player\textquotesingle{}s rack by its ID. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayerServerInfo_afeffec23c433c05899e92c047fdbd86a}{append\+Score}} (int round\+Number, int points)
+\begin{DoxyCompactList}\small\item\em Appends score for a specific round and updates total score. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPlayerServerInfo_a9999dda4d0fced039b48ac8f726e1392}{get\+Player\+Id}} () const
+\begin{DoxyCompactList}\small\item\em Gets the player\textquotesingle{}s ID. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classPlayerServerInfo_a973461b4404ddc9f74cfa1e4af4ee469}{get\+Player\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPlayerServerInfo_a0e0354fe1e45a3dd5d232be3c92b2d9d}{get\+Total\+Score}} () const
+\begin{DoxyCompactList}\small\item\em Gets the player\textquotesingle{}s total score. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classPlayerServerInfo_a04963c1063084dfc0b45058ac1761932}{set\+Connected}} (bool connected)
+\item 
+void \mbox{\hyperlink{classPlayerServerInfo_a832a454adffa4924c42a91c15e23916a}{set\+Avatar}} (const std\+::string \&avatar0)
+\item 
+const std\+::string \& \mbox{\hyperlink{classPlayerServerInfo_a90fbc7b89177b9a52bed8cfc72167f91}{get\+Avatar}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classPlayerServerInfo_a215e99a2acef408033a8b7136da1700e}{is\+Host}}
+\begin{DoxyCompactList}\small\item\em Defines whether player is a host. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPlayerServerInfo_a694bed0880ab745e8daeb8a3b57a4e99}{is\+Ready}}
+\begin{DoxyCompactList}\small\item\em Defines whether player is ready. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPlayerServerInfo_acee2d8f56a7e4a849b94f61804a7d534}{is\+Connected}}
+\begin{DoxyCompactList}\small\item\em Defines whether player is connected. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPlayerServerInfo_ab5c733aad36da6b597d9a9da99eb122f}{is\+AI}}
+\begin{DoxyCompactList}\small\item\em Defines whether player is an AI. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classPlayerServerInfo_a5546c24f74d4f3e68b8336e8e761c501}{has\+Made\+Initial\+Meld}} = false
+\begin{DoxyCompactList}\small\item\em Defines whether player has made their initial meld ($>$=30 points). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPlayerServerInfo_ae029d8992b8f498549ef4a4e63221db1}{player\+Id}}
+\begin{DoxyCompactList}\small\item\em The player\textquotesingle{}s unique ID. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classPlayerServerInfo_a621ce6f8174661dcedcf3701549e4992}{player\+Name}}
+\begin{DoxyCompactList}\small\item\em The player\textquotesingle{}s name. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \mbox{\hyperlink{classPlayerServerInfo_a6f282ba14d41904bd129ff3384f53223}{rack}}
+\begin{DoxyCompactList}\small\item\em The player\textquotesingle{}s tile rack. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classPlayerServerInfo_a3cb5f4751964a765209ceb5b449c4c42}{total\+Score}}
+\begin{DoxyCompactList}\small\item\em The player\textquotesingle{}s total score. \end{DoxyCompactList}\item 
+std\+::map$<$ int, int $>$ \mbox{\hyperlink{classPlayerServerInfo_ac8dcfda0d9884276af25cd714545b353}{round\+Scores}}
+\begin{DoxyCompactList}\small\item\em The player\textquotesingle{}s scores per round, a mapping from round number to points scored. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classPlayerServerInfo_aa53ff85f761f23a0cd306283f15dcab7}{avatar}} = \char`\"{}avatar\+\_\+0\+\_\+100.\+png\char`\"{}
+\begin{DoxyCompactList}\small\item\em player avatar string and getters/setters \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} class for storing player information on the server. This class holds information about a player connected to the server, including their ID, name, connection status, and game-\/related data such as their tile rack and scores. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classPlayerServerInfo_a792065051c56097c16b318bf830eb0fe}\label{classPlayerServerInfo_a792065051c56097c16b318bf830eb0fe}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!PlayerServerInfo@{PlayerServerInfo}}
+\index{PlayerServerInfo@{PlayerServerInfo}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{PlayerServerInfo()}{PlayerServerInfo()}}
+{\footnotesize\ttfamily Player\+Server\+Info\+::\+Player\+Server\+Info (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{std\+::string}]{player\+Name,  }\item[{bool}]{is\+Host = {\ttfamily false},  }\item[{bool}]{is\+Ready = {\ttfamily false},  }\item[{bool}]{is\+Connected = {\ttfamily true},  }\item[{bool}]{is\+AI = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor for \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The unique ID of the player. \\
+\hline
+{\em player\+Name} & The name of the player. \\
+\hline
+{\em is\+Host} & Whether the player is the host of the lobby. \\
+\hline
+{\em is\+Ready} & Whether the player is ready to start the game. \\
+\hline
+{\em is\+Connected} & Whether the player is currently connected. \\
+\hline
+{\em is\+AI} & Whether the player is an A\+I-\/controlled player. This constructor initializes the player information with the provided parameters. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPlayerServerInfo_a765f18f32b8c3f9a2604b7245df584ec}\label{classPlayerServerInfo_a765f18f32b8c3f9a2604b7245df584ec}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!````~PlayerServerInfo@{$\sim$PlayerServerInfo}}
+\index{````~PlayerServerInfo@{$\sim$PlayerServerInfo}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{$\sim$PlayerServerInfo()}{~PlayerServerInfo()}}
+{\footnotesize\ttfamily Player\+Server\+Info\+::$\sim$\+Player\+Server\+Info (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Destructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classPlayerServerInfo_a32ded8529c5e8fc723541deb384a01c7}\label{classPlayerServerInfo_a32ded8529c5e8fc723541deb384a01c7}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!addTile@{addTile}}
+\index{addTile@{addTile}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{addTile()}{addTile()}}
+{\footnotesize\ttfamily void Player\+Server\+Info\+::add\+Tile (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&}]{tile }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Adds a tile to the player\textquotesingle{}s rack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tile} & The tile to add. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPlayerServerInfo_afeffec23c433c05899e92c047fdbd86a}\label{classPlayerServerInfo_afeffec23c433c05899e92c047fdbd86a}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!appendScore@{appendScore}}
+\index{appendScore@{appendScore}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{appendScore()}{appendScore()}}
+{\footnotesize\ttfamily void Player\+Server\+Info\+::append\+Score (\begin{DoxyParamCaption}\item[{int}]{round\+Number,  }\item[{int}]{points }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Appends score for a specific round and updates total score. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em round\+Number} & The round number. \\
+\hline
+{\em points} & The points scored in that round. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPlayerServerInfo_a90fbc7b89177b9a52bed8cfc72167f91}\label{classPlayerServerInfo_a90fbc7b89177b9a52bed8cfc72167f91}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!getAvatar@{getAvatar}}
+\index{getAvatar@{getAvatar}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{getAvatar()}{getAvatar()}}
+{\footnotesize\ttfamily const std\+::string\& Player\+Server\+Info\+::get\+Avatar (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classPlayerServerInfo_a9999dda4d0fced039b48ac8f726e1392}\label{classPlayerServerInfo_a9999dda4d0fced039b48ac8f726e1392}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!getPlayerId@{getPlayerId}}
+\index{getPlayerId@{getPlayerId}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{getPlayerId()}{getPlayerId()}}
+{\footnotesize\ttfamily int Player\+Server\+Info\+::get\+Player\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the player\textquotesingle{}s ID. 
+
+\begin{DoxyReturn}{Returns}
+The player\textquotesingle{}s ID. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classPlayerServerInfo_a973461b4404ddc9f74cfa1e4af4ee469}\label{classPlayerServerInfo_a973461b4404ddc9f74cfa1e4af4ee469}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!getPlayerName@{getPlayerName}}
+\index{getPlayerName@{getPlayerName}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{getPlayerName()}{getPlayerName()}}
+{\footnotesize\ttfamily std\+::string Player\+Server\+Info\+::get\+Player\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the player\textquotesingle{}s name. 
+
+\begin{DoxyReturn}{Returns}
+The player\textquotesingle{}s name. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classPlayerServerInfo_a0e0354fe1e45a3dd5d232be3c92b2d9d}\label{classPlayerServerInfo_a0e0354fe1e45a3dd5d232be3c92b2d9d}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!getTotalScore@{getTotalScore}}
+\index{getTotalScore@{getTotalScore}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{getTotalScore()}{getTotalScore()}}
+{\footnotesize\ttfamily int Player\+Server\+Info\+::get\+Total\+Score (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the player\textquotesingle{}s total score. 
+
+\begin{DoxyReturn}{Returns}
+The player\textquotesingle{}s total score. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classPlayerServerInfo_a3a83436b5163e13ae48ff31c2f7a4eae}\label{classPlayerServerInfo_a3a83436b5163e13ae48ff31c2f7a4eae}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!removeTile@{removeTile}}
+\index{removeTile@{removeTile}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{removeTile()}{removeTile()}}
+{\footnotesize\ttfamily void Player\+Server\+Info\+::remove\+Tile (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{tile\+Id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes a tile from the player\textquotesingle{}s rack by its ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tile\+Id} & The ID of the tile to remove. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPlayerServerInfo_a832a454adffa4924c42a91c15e23916a}\label{classPlayerServerInfo_a832a454adffa4924c42a91c15e23916a}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!setAvatar@{setAvatar}}
+\index{setAvatar@{setAvatar}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{setAvatar()}{setAvatar()}}
+{\footnotesize\ttfamily void Player\+Server\+Info\+::set\+Avatar (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{avatar0 }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classPlayerServerInfo_a04963c1063084dfc0b45058ac1761932}\label{classPlayerServerInfo_a04963c1063084dfc0b45058ac1761932}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!setConnected@{setConnected}}
+\index{setConnected@{setConnected}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{setConnected()}{setConnected()}}
+{\footnotesize\ttfamily void Player\+Server\+Info\+::set\+Connected (\begin{DoxyParamCaption}\item[{bool}]{connected }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classPlayerServerInfo_aa53ff85f761f23a0cd306283f15dcab7}\label{classPlayerServerInfo_aa53ff85f761f23a0cd306283f15dcab7}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!avatar@{avatar}}
+\index{avatar@{avatar}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{avatar}{avatar}}
+{\footnotesize\ttfamily std\+::string Player\+Server\+Info\+::avatar = \char`\"{}avatar\+\_\+0\+\_\+100.\+png\char`\"{}}
+
+
+
+player avatar string and getters/setters 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a5546c24f74d4f3e68b8336e8e761c501}\label{classPlayerServerInfo_a5546c24f74d4f3e68b8336e8e761c501}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!hasMadeInitialMeld@{hasMadeInitialMeld}}
+\index{hasMadeInitialMeld@{hasMadeInitialMeld}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{hasMadeInitialMeld}{hasMadeInitialMeld}}
+{\footnotesize\ttfamily bool Player\+Server\+Info\+::has\+Made\+Initial\+Meld = false}
+
+
+
+Defines whether player has made their initial meld ($>$=30 points). 
+
+\mbox{\Hypertarget{classPlayerServerInfo_ab5c733aad36da6b597d9a9da99eb122f}\label{classPlayerServerInfo_ab5c733aad36da6b597d9a9da99eb122f}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!isAI@{isAI}}
+\index{isAI@{isAI}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{isAI}{isAI}}
+{\footnotesize\ttfamily bool Player\+Server\+Info\+::is\+AI}
+
+
+
+Defines whether player is an AI. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_acee2d8f56a7e4a849b94f61804a7d534}\label{classPlayerServerInfo_acee2d8f56a7e4a849b94f61804a7d534}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{isConnected}{isConnected}}
+{\footnotesize\ttfamily bool Player\+Server\+Info\+::is\+Connected}
+
+
+
+Defines whether player is connected. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a215e99a2acef408033a8b7136da1700e}\label{classPlayerServerInfo_a215e99a2acef408033a8b7136da1700e}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!isHost@{isHost}}
+\index{isHost@{isHost}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{isHost}{isHost}}
+{\footnotesize\ttfamily bool Player\+Server\+Info\+::is\+Host}
+
+
+
+Defines whether player is a host. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a694bed0880ab745e8daeb8a3b57a4e99}\label{classPlayerServerInfo_a694bed0880ab745e8daeb8a3b57a4e99}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!isReady@{isReady}}
+\index{isReady@{isReady}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{isReady}{isReady}}
+{\footnotesize\ttfamily bool Player\+Server\+Info\+::is\+Ready}
+
+
+
+Defines whether player is ready. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_ae029d8992b8f498549ef4a4e63221db1}\label{classPlayerServerInfo_ae029d8992b8f498549ef4a4e63221db1}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!playerId@{playerId}}
+\index{playerId@{playerId}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{playerId}{playerId}}
+{\footnotesize\ttfamily int Player\+Server\+Info\+::player\+Id}
+
+
+
+The player\textquotesingle{}s unique ID. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a621ce6f8174661dcedcf3701549e4992}\label{classPlayerServerInfo_a621ce6f8174661dcedcf3701549e4992}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!playerName@{playerName}}
+\index{playerName@{playerName}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{playerName}{playerName}}
+{\footnotesize\ttfamily std\+::string Player\+Server\+Info\+::player\+Name}
+
+
+
+The player\textquotesingle{}s name. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a6f282ba14d41904bd129ff3384f53223}\label{classPlayerServerInfo_a6f282ba14d41904bd129ff3384f53223}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!rack@{rack}}
+\index{rack@{rack}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{rack}{rack}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}}$>$ Player\+Server\+Info\+::rack}
+
+
+
+The player\textquotesingle{}s tile rack. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_ac8dcfda0d9884276af25cd714545b353}\label{classPlayerServerInfo_ac8dcfda0d9884276af25cd714545b353}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!roundScores@{roundScores}}
+\index{roundScores@{roundScores}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{roundScores}{roundScores}}
+{\footnotesize\ttfamily std\+::map$<$int, int$>$ Player\+Server\+Info\+::round\+Scores}
+
+
+
+The player\textquotesingle{}s scores per round, a mapping from round number to points scored. 
+
+\mbox{\Hypertarget{classPlayerServerInfo_a3cb5f4751964a765209ceb5b449c4c42}\label{classPlayerServerInfo_a3cb5f4751964a765209ceb5b449c4c42}} 
+\index{PlayerServerInfo@{PlayerServerInfo}!totalScore@{totalScore}}
+\index{totalScore@{totalScore}!PlayerServerInfo@{PlayerServerInfo}}
+\doxysubsubsection{\texorpdfstring{totalScore}{totalScore}}
+{\footnotesize\ttfamily int Player\+Server\+Info\+::total\+Score}
+
+
+
+The player\textquotesingle{}s total score. 
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{playerServerInfo_8h}{player\+Server\+Info.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,67 @@
+\hypertarget{aiManager_8cpp}{}\doxysection{src/server/ai\+Manager.cpp File Reference}
+\label{aiManager_8cpp}\index{src/server/aiManager.cpp@{src/server/aiManager.cpp}}
+
+
+Implementation of the \mbox{\hyperlink{classAIManager}{A\+I\+Manager}} class for managing AI players.  
+
+
+{\ttfamily \#include \char`\"{}ai\+Manager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/turn\+Snapshot.\+h\char`\"{}}\newline
+Include dependency graph for ai\+Manager.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{aiManager_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{aiManager_8cpp_aa6c136d151c181f0f5a276d1c543509f}{collision}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&sets, const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&test\+\_\+set, int newpos)
+\begin{DoxyCompactList}\small\item\em Checks for collisions of table sets at a given position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr int \mbox{\hyperlink{aiManager_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}{P\+O\+S\+\_\+\+M\+U\+LT}} = 100000
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classAIManager}{A\+I\+Manager}} class for managing AI players. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{aiManager_8cpp_aa6c136d151c181f0f5a276d1c543509f}\label{aiManager_8cpp_aa6c136d151c181f0f5a276d1c543509f}} 
+\index{aiManager.cpp@{aiManager.cpp}!collision@{collision}}
+\index{collision@{collision}!aiManager.cpp@{aiManager.cpp}}
+\doxysubsubsection{\texorpdfstring{collision()}{collision()}}
+{\footnotesize\ttfamily bool collision (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{sets,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{test\+\_\+set,  }\item[{int}]{newpos }\end{DoxyParamCaption})}
+
+
+
+Checks for collisions of table sets at a given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sets} & The current table sets \\
+\hline
+{\em test\+\_\+set} & The table set to test for collisions \\
+\hline
+{\em newpos} & The new position to test \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if there is a collision, false otherwise 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{aiManager_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}\label{aiManager_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}} 
+\index{aiManager.cpp@{aiManager.cpp}!POS\_MULT@{POS\_MULT}}
+\index{POS\_MULT@{POS\_MULT}!aiManager.cpp@{aiManager.cpp}}
+\doxysubsubsection{\texorpdfstring{POS\_MULT}{POS\_MULT}}
+{\footnotesize\ttfamily constexpr int P\+O\+S\+\_\+\+M\+U\+LT = 100000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+

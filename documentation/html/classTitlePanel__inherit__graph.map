@@ -1,0 +1,4 @@
+<map id="TitlePanel" name="TitlePanel">
+<area shape="rect" id="node1" title="Represents the title panel in the UI." alt="" coords="5,80,92,107"/>
+<area shape="rect" id="node2" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="20,5,77,32"/>
+</map>

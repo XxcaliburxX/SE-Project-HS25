@@ -1,0 +1,4 @@
+<map id="Switch" name="Switch">
+<area shape="rect" id="node1" title="Represents a toggle switch UI component." alt="" coords="22,80,87,107"/>
+<area shape="rect" id="node2" href="$classGuiElement.html" title="Abstract base class for GUI elements." alt="" coords="5,5,104,32"/>
+</map>

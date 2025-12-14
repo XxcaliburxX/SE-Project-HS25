@@ -1,0 +1,9 @@
+<map id="src/client/panels/switch.h" name="src/client/panels/switch.h">
+<area shape="rect" id="node1" title="Header file for the Switch UI component." alt="" coords="285,5,472,32"/>
+<area shape="rect" id="node2" href="$settingsPanel_8cpp.html" title="Implementation of the SettingsPanel class." alt="" coords="5,169,189,211"/>
+<area shape="rect" id="node3" href="$settingsPanel_8h.html" title="Header file for the SettingsPanel class." alt="" coords="69,80,253,121"/>
+<area shape="rect" id="node5" href="$switch_8cpp.html" title="Implementation of the Switch UI component." alt="" coords="278,87,479,114"/>
+<area shape="rect" id="node6" href="$titlePanel_8cpp.html" title="Implementation of the TitlePanel class." alt="" coords="566,177,786,203"/>
+<area shape="rect" id="node7" href="$titlePanel_8h.html" title="Header file for the TitlePanel class Defines the main title screen of the game. Contains options to h..." alt="" coords="504,87,709,114"/>
+<area shape="rect" id="node4" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="319,177,505,203"/>
+</map>

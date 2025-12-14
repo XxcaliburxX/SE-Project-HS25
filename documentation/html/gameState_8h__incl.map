@@ -1,0 +1,12 @@
+<map id="src/common/gameState.h" name="src/common/gameState.h">
+<area shape="rect" id="node1" title="Defines the GameState object that contains information about the current state of the game in order t..." alt="" coords="198,5,387,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,155,68,181"/>
+<area shape="rect" id="node3" title=" " alt="" coords="289,304,435,331"/>
+<area shape="rect" id="node4" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="400,229,519,256"/>
+<area shape="rect" id="node7" href="$tile_8h.html" title="Defines the Tile object that contains information about the tile to be able to apply the game rules...." alt="" coords="264,155,319,181"/>
+<area shape="rect" id="node9" href="$tableSet_8h.html" title="Defines the TableSet object that contains information about the group/run to be able to apply the gam..." alt="" coords="167,80,255,107"/>
+<area shape="rect" id="node5" title=" " alt="" coords="178,304,237,331"/>
+<area shape="rect" id="node6" title=" " alt="" coords="459,304,526,331"/>
+<area shape="rect" id="node8" title=" " alt="" coords="245,229,325,256"/>
+<area shape="rect" id="node10" title=" " alt="" coords="194,155,237,181"/>
+</map>

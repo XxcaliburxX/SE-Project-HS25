@@ -1,0 +1,52 @@
+<map id="src/common/message.h" name="src/common/message.h">
+<area shape="rect" id="node1" title="Defines the default communication object exchanged between server and client. Defines the default com..." alt="" coords="3493,5,3670,32"/>
+<area shape="rect" id="node2" href="$chatOverlay_8cpp.html" title="Implementation of the ChatOverlay class." alt="" coords="5,326,195,353"/>
+<area shape="rect" id="node3" href="$uiController_8h.html" title="Header file for the UiController class This class defines the ui controller which manages the window,..." alt="" coords="1269,80,1441,107"/>
+<area shape="rect" id="node6" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="2855,326,3076,353"/>
+<area shape="rect" id="node8" href="$gamePanel_8h.html" title="Header file for the GamePanel class." alt="" coords="2923,237,3139,263"/>
+<area shape="rect" id="node9" href="$gamePanel_8cpp.html" title="Implements the GamePanel class for the game UI This source file contains the implementation of the Ga..." alt="" coords="3313,326,3543,353"/>
+<area shape="rect" id="node13" href="$connectionPanel_8cpp.html" title="Implements the ConnectionPanel class for hosting or joining lobbies." alt="" coords="2628,319,2831,360"/>
+<area shape="rect" id="node14" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="1714,326,1945,353"/>
+<area shape="rect" id="node19" href="$debugGamePanel_8h.html" title=" " alt="" coords="1959,229,2169,271"/>
+<area shape="rect" id="node21" href="$lobbylistPanel_8cpp.html" title="Implementation file for the LobbylistPanel class." alt="" coords="3101,319,3289,360"/>
+<area shape="rect" id="node30" href="$client_2messageHandler_8h.html" title="Declaration of the MessageHandler class responsible for processing incoming messages...." alt="" coords="2931,155,3138,181"/>
+<area shape="rect" id="node31" href="$networkClient_8h.html" title="Header file for the NetworkClient class This class defines the network client responsible for maintai..." alt="" coords="2397,237,2585,263"/>
+<area shape="rect" id="node33" href="$server_2messageHandler_8h.html" title=" " alt="" coords="4093,80,4304,107"/>
+<area shape="rect" id="node34" href="$game_8h.html" title="Declaration of the Game class for managing game state and logic." alt="" coords="3821,237,3960,263"/>
+<area shape="rect" id="node36" href="$game_8cpp.html" title="Implements the Game class for managing game state and logic." alt="" coords="3717,483,3872,509"/>
+<area shape="rect" id="node37" href="$lobby_8cpp.html" title="Implements the Lobby class for managing game lobbies." alt="" coords="3897,483,4047,509"/>
+<area shape="rect" id="node38" href="$lobby_8h.html" title=" " alt="" coords="4085,408,4221,435"/>
+<area shape="rect" id="node41" href="$reconnectManager_8cpp.html" title="Implementation of the ReconnectManager class for handling player reconnections. This class manages pl..." alt="" coords="4795,483,5032,509"/>
+<area shape="rect" id="node43" href="$gtest__systemtests_8cpp.html" title=" " alt="" coords="3472,483,3693,509"/>
+<area shape="rect" id="node44" href="$connectionManager_8h.html" title=" " alt="" coords="4048,155,4277,181"/>
+<area shape="rect" id="node46" href="$server_2main_8cpp.html" title="Entry point for the Rummikub server application." alt="" coords="4574,326,4725,353"/>
+<area shape="rect" id="node48" href="$reconnectManager_8h.html" title=" " alt="" coords="4363,80,4586,107"/>
+<area shape="rect" id="node49" href="$lobbyManager_8h.html" title=" " alt="" coords="4632,155,4827,181"/>
+<area shape="rect" id="node50" href="$test__message_8cpp.html" title=" " alt="" coords="5053,80,5245,107"/>
+<area shape="rect" id="node4" href="$clientApp_8cpp.html" title="Implementation of the ClientApp class responsible for managing the client application." alt="" coords="2204,326,2377,353"/>
+<area shape="rect" id="node5" href="$client_2main_8cpp.html" title="Entry point for the Rummikub client application." alt="" coords="1617,155,1762,181"/>
+<area shape="rect" id="node7" href="$button_8h.html" title="Declares the Button class for UI interactions." alt="" coords="1405,155,1592,181"/>
+<area shape="rect" id="node10" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="1288,326,1475,353"/>
+<area shape="rect" id="node15" href="$titlePanel_8cpp.html" title="Implementation of the TitlePanel class." alt="" coords="801,326,1021,353"/>
+<area shape="rect" id="node16" href="$creditsPanel_8cpp.html" title="Implements the CreditsPanel class for displaying game credits." alt="" coords="600,319,776,360"/>
+<area shape="rect" id="node18" href="$debugGamePanel_8cpp.html" title="Implementation of DebugGamePanel for testing tile movement and grid system." alt="" coords="1969,319,2180,360"/>
+<area shape="rect" id="node24" href="$panel2_8cpp.html" title="Implementation of the Panel2 class." alt="" coords="339,326,541,353"/>
+<area shape="rect" id="node25" href="$panel_8cpp.html" title="Implementation of the Panel base class This class serves as a baseclass for all panels in the UI...." alt="" coords="289,155,484,181"/>
+<area shape="rect" id="node26" href="$settingsPanel_8cpp.html" title="Implementation of the SettingsPanel class." alt="" coords="239,229,423,271"/>
+<area shape="rect" id="node27" href="$slider_8cpp.html" title="Implementation of the Slider class Implements a simple volume slider (used in the Settings Panel)" alt="" coords="719,155,913,181"/>
+<area shape="rect" id="node28" href="$switch_8h.html" title="Header file for the Switch UI component." alt="" coords="508,155,695,181"/>
+<area shape="rect" id="node29" href="$videoPanel_8h.html" title="Header file for the VideoPanel class." alt="" coords="1103,155,1318,181"/>
+<area shape="rect" id="node11" href="$button_8cpp.html" title="Implements the Button class for UI interactions." alt="" coords="1682,237,1883,263"/>
+<area shape="rect" id="node12" href="$connectionPanel_8h.html" title=" " alt="" coords="1164,229,1367,271"/>
+<area shape="rect" id="node17" href="$creditsPanel_8h.html" title=" " alt="" coords="913,229,1089,271"/>
+<area shape="rect" id="node20" href="$lobbylistPanel_8h.html" title="Header file for the LobbylistPanel class." alt="" coords="2609,229,2797,271"/>
+<area shape="rect" id="node22" href="$lobbyPanel_8h.html" title="Header file for the LobbyPanel class." alt="" coords="1391,237,1606,263"/>
+<area shape="rect" id="node23" href="$panel2_8h.html" title="Header file for the Panel2 class." alt="" coords="549,237,737,263"/>
+<area shape="rect" id="node32" href="$networkClient_8cpp.html" title="Implementation of the NetworkClient class responsible for managing network communication with the ser..." alt="" coords="2401,326,2604,353"/>
+<area shape="rect" id="node40" href="$server_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class for handling server messages. This class processes incomin..." alt="" coords="4307,483,4533,509"/>
+<area shape="rect" id="node47" href="$serverApp_8h.html" title=" " alt="" coords="4405,237,4573,263"/>
+<area shape="rect" id="node35" href="$aiManager_8h.html" title="Declaration of the AIManager class for managing AI players." alt="" coords="3923,326,4093,353"/>
+<area shape="rect" id="node39" href="$lobbyManager_8cpp.html" title=" " alt="" coords="4558,483,4767,509"/>
+<area shape="rect" id="node42" href="$gtest__ruleengine_8cpp.html" title=" " alt="" coords="4072,483,4283,509"/>
+<area shape="rect" id="node45" href="$connectionManager_8cpp.html" title=" " alt="" coords="4035,237,4279,263"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="VideoPanel" name="VideoPanel">
+<area shape="rect" id="node1" title="Represents the video playback panel in the UI." alt="" coords="5,80,100,107"/>
+<area shape="rect" id="node2" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="24,5,81,32"/>
+</map>

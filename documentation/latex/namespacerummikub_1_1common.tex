@@ -1,0 +1,672 @@
+\hypertarget{namespacerummikub_1_1common}{}\doxysection{rummikub\+::common Namespace Reference}
+\label{namespacerummikub_1_1common}\index{rummikub::common@{rummikub::common}}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common_1_1MessageType}{Message\+Type}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}}
+\begin{DoxyCompactList}\small\item\em Represents a communication message exchanged between server and client. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}}
+\begin{DoxyCompactList}\small\item\em Represents information about a player. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}}
+\begin{DoxyCompactList}\small\item\em Represents a group or run of tiles on the table. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}}
+\begin{DoxyCompactList}\small\item\em Represents a tile in the Rummikub game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \{ \newline
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7aa2d9547b5d3dd9f05984475f7c926da0}{Tile\+Color\+::\+R\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a1b3e1ee9bff86431dea6b181365ba65f}{Tile\+Color\+::\+B\+L\+UE}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a8a568e5f41b7e4da88fe5c4a00aad34e}{Tile\+Color\+::\+Y\+E\+L\+L\+OW}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}{Tile\+Color\+::\+B\+L\+A\+CK}}, 
+\newline
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}{Tile\+Color\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for tile colors. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}{Table\+Set\+Type\+::\+G\+R\+O\+UP}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a855520d2a5b0b1a64b939e7e30889e2a}{Table\+Set\+Type\+::\+R\+UN}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for table set types. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40aaeff3f3f2731681b2ed6a27786a56203}{Table\+Set\+Effect\+::\+L\+O\+C\+K\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40a783998a3f47c19de837bb704569de63b}{Table\+Set\+Effect\+::\+P\+O\+I\+S\+O\+N\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}{Table\+Set\+Effect\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for table set effects. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \{ \newline
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab55a595af875bebe99aae7b1136fe513}{Special\+Type\+::\+S\+U\+B\+J\+O\+K\+ER}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acaf510b97de4ace11844b85f23d0fc012f}{Special\+Type\+::\+L\+O\+CK}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca9159b3578e4e1eb31ffdf90acd6f6e40}{Special\+Type\+::\+L\+O\+OP}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2c0898822ab3baf7f93bea86648adb26}{Special\+Type\+::\+G\+O\+LD}}, 
+\newline
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca1b7417bf9151374d7b062a64abd29425}{Special\+Type\+::\+B\+O\+MB}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2a542f30a3c393aff9183c7b72f2b034}{Special\+Type\+::\+P\+O\+I\+S\+ON}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{Special\+Type\+::\+N\+O\+NE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for special tile types. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \{ \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{Game\+State\+Phase\+::\+L\+O\+B\+BY}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a43491564ebcfd38568918efbd6e840fd}{Game\+State\+Phase\+::\+R\+U\+N\+N\+I\+NG}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a99b2439e63f73ad515f7ab2447a80673}{Game\+State\+Phase\+::\+P\+A\+U\+S\+ED}}, 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a2c616b2713e2e0aed04b4c4752c88133}{Game\+State\+Phase\+::\+F\+I\+N\+I\+S\+H\+ED}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enumeration for game state phases. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::int64\+\_\+t \mbox{\hyperlink{namespacerummikub_1_1common_a5a60f82db4b725382e4b3038e9cbdd1d}{unix\+Timestamp}} ()
+\begin{DoxyCompactList}\small\item\em Gets the current Unix timestamp. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab71d414b282e538941fbaa71f0eab91f}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \&c)
+\begin{DoxyCompactList}\small\item\em Serializes and deserializes custom types to/from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a0ee37e5d1afc9b14350d183798144b88}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \&c)
+\begin{DoxyCompactList}\small\item\em Deserializes a Tile\+Color from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a31762fd284f812fe9a7c0cd7a24b3fef}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Table\+Set\+Type to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a98f21c3947578abc4c6e71166555bd3b}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Table\+Set\+Type from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a37886548f56ee19467519ced544ba96e}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Table\+Set\+Effect to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a8d1b5b32d0b13477bbc714f55189839e}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Table\+Set\+Effect from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_acd53d197f4f95a5cf2e6fdc4a842d5a5}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a Special\+Type to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a762303707f8b198a950aec7dd94aaafc}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a Special\+Type from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a8b7d798e734ac2bcd86f9ffee8f45e41}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \&t)
+\begin{DoxyCompactList}\small\item\em Serializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aebaaf1b975cdb6e4d67bf9afc3687dcb}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \&t)
+\begin{DoxyCompactList}\small\item\em Deserializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} from J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab9bfc811bc22dbffe4ec49be73d04507}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&gs)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab0454d1fdebb2c5527e6555b8c05e023}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&gs)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ac424451638ad016037421bd25adb6a3d}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&m)
+\begin{DoxyCompactList}\small\item\em Serializes a \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_af0958fd4698be52ee4adc0897df53c27}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&m)
+\begin{DoxyCompactList}\small\item\em Deserializes a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a96c1af7b2c5c1a6d6b7f458be38a194a}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} \&p)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a912a0389c999d8653580e950f83588e9}{from\+\_\+json}} (nlohmann\+::json \&j, \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} \&p)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aa8a64e8650b7112fc696909a0b474356}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&s)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aba8f18fe93c793279cb7c6bba0508654}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&s)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_abe361702b7b9374373099d30cfc0bdc4}{has\+\_\+same\+\_\+tiles}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&a, const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&b)
+\begin{DoxyCompactList}\small\item\em Checks if two \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} objects have the same tiles (regardless of order) with the same I\+Ds. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a375c0a7773844f4ac9b57a3a9f32eefd}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&t)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object to J\+S\+ON format. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aa6ed726b1373b9942f61b5621d1ea7a7}{from\+\_\+json}} (const nlohmann\+::json \&j, \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&t)
+\begin{DoxyCompactList}\small\item\em Converts J\+S\+ON format to a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_ad12fb3169274139f2eb39a59fa3a8227}{operator$<$}} (\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&a, \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&b)
+\begin{DoxyCompactList}\small\item\em Comparison operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_ad22a1d07f62ec658f92cd1f2d2a79ce7}{operator==}} (\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&a, \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&b)
+\begin{DoxyCompactList}\small\item\em Equality operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}\label{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}} 
+\index{rummikub::common@{rummikub::common}!GameStatePhase@{GameStatePhase}}
+\index{GameStatePhase@{GameStatePhase}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{GameStatePhase}{GameStatePhase}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{rummikub\+::common\+::\+Game\+State\+Phase}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration for game state phases. 
+
+Represents the different phases of the game state. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOBBY@{LOBBY}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!LOBBY@{LOBBY}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}\label{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}} 
+L\+O\+B\+BY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!RUNNING@{RUNNING}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a43491564ebcfd38568918efbd6e840fd}\label{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a43491564ebcfd38568918efbd6e840fd}} 
+R\+U\+N\+N\+I\+NG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PAUSED@{PAUSED}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!PAUSED@{PAUSED}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a99b2439e63f73ad515f7ab2447a80673}\label{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a99b2439e63f73ad515f7ab2447a80673}} 
+P\+A\+U\+S\+ED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FINISHED@{FINISHED}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!FINISHED@{FINISHED}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a2c616b2713e2e0aed04b4c4752c88133}\label{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a2c616b2713e2e0aed04b4c4752c88133}} 
+F\+I\+N\+I\+S\+H\+ED&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}} 
+\index{rummikub::common@{rummikub::common}!SpecialType@{SpecialType}}
+\index{SpecialType@{SpecialType}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{SpecialType}{SpecialType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{rummikub\+::common\+::\+Special\+Type}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration for special tile types. 
+
+Represents the possible special tile types in the game. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SUBJOKER@{SUBJOKER}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!SUBJOKER@{SUBJOKER}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab55a595af875bebe99aae7b1136fe513}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab55a595af875bebe99aae7b1136fe513}} 
+S\+U\+B\+J\+O\+K\+ER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOCK@{LOCK}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!LOCK@{LOCK}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acaf510b97de4ace11844b85f23d0fc012f}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acaf510b97de4ace11844b85f23d0fc012f}} 
+L\+O\+CK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOOP@{LOOP}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!LOOP@{LOOP}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca9159b3578e4e1eb31ffdf90acd6f6e40}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca9159b3578e4e1eb31ffdf90acd6f6e40}} 
+L\+O\+OP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GOLD@{GOLD}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!GOLD@{GOLD}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2c0898822ab3baf7f93bea86648adb26}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2c0898822ab3baf7f93bea86648adb26}} 
+G\+O\+LD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BOMB@{BOMB}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!BOMB@{BOMB}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca1b7417bf9151374d7b062a64abd29425}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca1b7417bf9151374d7b062a64abd29425}} 
+B\+O\+MB&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POISON@{POISON}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!POISON@{POISON}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2a542f30a3c393aff9183c7b72f2b034}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3aca2a542f30a3c393aff9183c7b72f2b034}} 
+P\+O\+I\+S\+ON&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!NONE@{NONE}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}\label{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}} 
+N\+O\+NE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}\label{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}} 
+\index{rummikub::common@{rummikub::common}!TableSetEffect@{TableSetEffect}}
+\index{TableSetEffect@{TableSetEffect}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{TableSetEffect}{TableSetEffect}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{rummikub\+::common\+::\+Table\+Set\+Effect}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration for table set effects. 
+
+Represents the possible effects that can be applied to sets on the game table. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOCKED@{LOCKED}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!LOCKED@{LOCKED}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40aaeff3f3f2731681b2ed6a27786a56203}\label{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40aaeff3f3f2731681b2ed6a27786a56203}} 
+L\+O\+C\+K\+ED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POISONED@{POISONED}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!POISONED@{POISONED}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40a783998a3f47c19de837bb704569de63b}\label{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40a783998a3f47c19de837bb704569de63b}} 
+P\+O\+I\+S\+O\+N\+ED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!NONE@{NONE}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}\label{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40ab50339a10e1de285ac99d4c3990b8693}} 
+N\+O\+NE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}\label{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}} 
+\index{rummikub::common@{rummikub::common}!TableSetType@{TableSetType}}
+\index{TableSetType@{TableSetType}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{TableSetType}{TableSetType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{rummikub\+::common\+::\+Table\+Set\+Type}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration for table set types. 
+
+Represents the possible types of sets on the game table. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GROUP@{GROUP}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!GROUP@{GROUP}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}\label{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a720909a4b948fc9e33633b61960d6b3c}} 
+G\+R\+O\+UP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUN@{RUN}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!RUN@{RUN}}}\mbox{\Hypertarget{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a855520d2a5b0b1a64b939e7e30889e2a}\label{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9a855520d2a5b0b1a64b939e7e30889e2a}} 
+R\+UN&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}} 
+\index{rummikub::common@{rummikub::common}!TileColor@{TileColor}}
+\index{TileColor@{TileColor}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{TileColor}{TileColor}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enumeration for tile colors. 
+
+Represents the possible colors of tiles in the game. \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RED@{RED}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!RED@{RED}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7aa2d9547b5d3dd9f05984475f7c926da0}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7aa2d9547b5d3dd9f05984475f7c926da0}} 
+R\+ED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BLUE@{BLUE}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!BLUE@{BLUE}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a1b3e1ee9bff86431dea6b181365ba65f}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a1b3e1ee9bff86431dea6b181365ba65f}} 
+B\+L\+UE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{YELLOW@{YELLOW}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!YELLOW@{YELLOW}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a8a568e5f41b7e4da88fe5c4a00aad34e}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a8a568e5f41b7e4da88fe5c4a00aad34e}} 
+Y\+E\+L\+L\+OW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BLACK@{BLACK}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!BLACK@{BLACK}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}} 
+B\+L\+A\+CK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!rummikub::common@{rummikub::common}}\index{rummikub::common@{rummikub::common}!NONE@{NONE}}}\mbox{\Hypertarget{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}\label{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}} 
+N\+O\+NE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ab0454d1fdebb2c5527e6555b8c05e023}\label{namespacerummikub_1_1common_ab0454d1fdebb2c5527e6555b8c05e023}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [1/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&}]{gs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to convert \\
+\hline
+{\em gs} & \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object to populate \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_aebaaf1b975cdb6e4d67bf9afc3687dcb}\label{namespacerummikub_1_1common_aebaaf1b975cdb6e4d67bf9afc3687dcb}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [2/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & \mbox{\hyperlink{classGame}{Game}} state phase to be deserialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_af0958fd4698be52ee4adc0897df53c27}\label{namespacerummikub_1_1common_af0958fd4698be52ee4adc0897df53c27}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [3/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{m }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to deserialize \\
+\hline
+{\em m} & \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object to populate \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a762303707f8b198a950aec7dd94aaafc}\label{namespacerummikub_1_1common_a762303707f8b198a950aec7dd94aaafc}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [4/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a Special\+Type from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Special tile type to be deserialized.\\
+\hline
+\end{DoxyParams}
+Used for special tiles in the game. \mbox{\Hypertarget{namespacerummikub_1_1common_aba8f18fe93c793279cb7c6bba0508654}\label{namespacerummikub_1_1common_aba8f18fe93c793279cb7c6bba0508654}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [5/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to convert \\
+\hline
+{\em s} & \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object to populate \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a8d1b5b32d0b13477bbc714f55189839e}\label{namespacerummikub_1_1common_a8d1b5b32d0b13477bbc714f55189839e}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [6/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a Table\+Set\+Effect from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Table set effect to be deserialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a98f21c3947578abc4c6e71166555bd3b}\label{namespacerummikub_1_1common_a98f21c3947578abc4c6e71166555bd3b}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [7/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a Table\+Set\+Type from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Table set type to be deserialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_aa6ed726b1373b9942f61b5621d1ea7a7}\label{namespacerummikub_1_1common_aa6ed726b1373b9942f61b5621d1ea7a7}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [8/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts J\+S\+ON format to a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object containing the tile data \\
+\hline
+{\em t} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object to be populated \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a0ee37e5d1afc9b14350d183798144b88}\label{namespacerummikub_1_1common_a0ee37e5d1afc9b14350d183798144b88}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [9/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \&}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Deserializes a Tile\+Color from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em c} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} color to be deserialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a912a0389c999d8653580e950f83588e9}\label{namespacerummikub_1_1common_a912a0389c999d8653580e950f83588e9}} 
+\index{rummikub::common@{rummikub::common}!from\_json@{from\_json}}
+\index{from\_json@{from\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{from\_json()}{from\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [10/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::from\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to convert \\
+\hline
+{\em p} & \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object to populate Deserialization function for \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} from J\+S\+ON. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_abe361702b7b9374373099d30cfc0bdc4}\label{namespacerummikub_1_1common_abe361702b7b9374373099d30cfc0bdc4}} 
+\index{rummikub::common@{rummikub::common}!has\_same\_tiles@{has\_same\_tiles}}
+\index{has\_same\_tiles@{has\_same\_tiles}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{has\_same\_tiles()}{has\_same\_tiles()}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::has\+\_\+same\+\_\+tiles (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&}]{a,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if two \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} objects have the same tiles (regardless of order) with the same I\+Ds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object \\
+\hline
+{\em b} & Second \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if both \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} objects have the same tiles, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ad12fb3169274139f2eb39a59fa3a8227}\label{namespacerummikub_1_1common_ad12fb3169274139f2eb39a59fa3a8227}} 
+\index{rummikub::common@{rummikub::common}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::operator$<$ (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&}]{a,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Comparison operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object \\
+\hline
+{\em b} & Second \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the ID of the first tile is less than the second, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ad22a1d07f62ec658f92cd1f2d2a79ce7}\label{namespacerummikub_1_1common_ad22a1d07f62ec658f92cd1f2d2a79ce7}} 
+\index{rummikub::common@{rummikub::common}!operator==@{operator==}}
+\index{operator==@{operator==}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::operator== (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&}]{a,  }\item[{\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} const \&}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Equality operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object \\
+\hline
+{\em b} & Second \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the I\+Ds of both tiles are equal, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ab9bfc811bc22dbffe4ec49be73d04507}\label{namespacerummikub_1_1common_ab9bfc811bc22dbffe4ec49be73d04507}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [1/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&}]{gs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to populate \\
+\hline
+{\em gs} & \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object to convert \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a8b7d798e734ac2bcd86f9ffee8f45e41}\label{namespacerummikub_1_1common_a8b7d798e734ac2bcd86f9ffee8f45e41}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [2/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a \mbox{\hyperlink{structGameStatePhase}{Game\+State\+Phase}} to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & \mbox{\hyperlink{classGame}{Game}} state phase to be serialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ac424451638ad016037421bd25adb6a3d}\label{namespacerummikub_1_1common_ac424451638ad016037421bd25adb6a3d}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [3/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{m }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to populate \\
+\hline
+{\em m} & \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} object to serialize \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a96c1af7b2c5c1a6d6b7f458be38a194a}\label{namespacerummikub_1_1common_a96c1af7b2c5c1a6d6b7f458be38a194a}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [4/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to populate \\
+\hline
+{\em p} & \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object to convert Serialization function for \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} to J\+S\+ON. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_acd53d197f4f95a5cf2e6fdc4a842d5a5}\label{namespacerummikub_1_1common_acd53d197f4f95a5cf2e6fdc4a842d5a5}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [5/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a Special\+Type to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Special tile type to be serialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_aa8a64e8650b7112fc696909a0b474356}\label{namespacerummikub_1_1common_aa8a64e8650b7112fc696909a0b474356}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [6/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \&}]{s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to populate \\
+\hline
+{\em s} & \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} object to convert \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a37886548f56ee19467519ced544ba96e}\label{namespacerummikub_1_1common_a37886548f56ee19467519ced544ba96e}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [7/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{namespacerummikub_1_1common_a5a994ddf456d77cf76f2fcd1f6f3de40}{Table\+Set\+Effect}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a Table\+Set\+Effect to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Table set effect to be serialized.\\
+\hline
+\end{DoxyParams}
+Used for special tiles (e.\+g. L\+O\+C\+K\+ED, P\+O\+I\+S\+O\+N\+ED). \mbox{\Hypertarget{namespacerummikub_1_1common_a31762fd284f812fe9a7c0cd7a24b3fef}\label{namespacerummikub_1_1common_a31762fd284f812fe9a7c0cd7a24b3fef}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [8/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a Table\+Set\+Type to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em t} & Table set type to be serialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a375c0a7773844f4ac9b57a3a9f32eefd}\label{namespacerummikub_1_1common_a375c0a7773844f4ac9b57a3a9f32eefd}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [9/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object to J\+S\+ON format. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to store the tile data \\
+\hline
+{\em t} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object to be converted \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_ab71d414b282e538941fbaa71f0eab91f}\label{namespacerummikub_1_1common_ab71d414b282e538941fbaa71f0eab91f}} 
+\index{rummikub::common@{rummikub::common}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}\hspace{0.1cm}{\footnotesize\ttfamily [10/10]}}
+{\footnotesize\ttfamily void rummikub\+::common\+::to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \&}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes and deserializes custom types to/from J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object. \\
+\hline
+{\em c} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} color to be serialized. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{namespacerummikub_1_1common_a5a60f82db4b725382e4b3038e9cbdd1d}\label{namespacerummikub_1_1common_a5a60f82db4b725382e4b3038e9cbdd1d}} 
+\index{rummikub::common@{rummikub::common}!unixTimestamp@{unixTimestamp}}
+\index{unixTimestamp@{unixTimestamp}!rummikub::common@{rummikub::common}}
+\doxysubsubsection{\texorpdfstring{unixTimestamp()}{unixTimestamp()}}
+{\footnotesize\ttfamily std\+::int64\+\_\+t rummikub\+::common\+::unix\+Timestamp (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the current Unix timestamp. 
+
+\begin{DoxyReturn}{Returns}
+Current Unix timestamp as int64\+\_\+t. 
+\end{DoxyReturn}

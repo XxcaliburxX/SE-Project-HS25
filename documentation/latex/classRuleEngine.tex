@@ -1,0 +1,379 @@
+\hypertarget{classRuleEngine}{}\doxysection{Rule\+Engine Class Reference}
+\label{classRuleEngine}\index{RuleEngine@{RuleEngine}}
+
+
+Implementation of the \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class responsible for validating game rules. The \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class provides methods to validate melds and the game table, check for valid runs and groups, compute scores, and apply special tile rules. It ensures that the game adheres to the defined rules and manages scoring based on the current game mode (e.\+g., extreme mode).  
+
+
+
+
+{\ttfamily \#include $<$rule\+Engine.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRuleEngine_adf6a8bc76581c7d15fd1e044bc0bee4c}{Rule\+Engine}} (int \mbox{\hyperlink{classRuleEngine_adfcec63aba670685ee279ee639a933f7}{min\+Meld\+Points}}, bool \mbox{\hyperlink{classRuleEngine_a73ec6f8a031a893c3a2932ea26bcdf4a}{extreme\+Mode}})
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRuleEngine_a19c7b743d0db6f0cd2c71ea3852af4c7}{$\sim$\+Rule\+Engine}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a9a5b5c6e4f06b31909bfffcdd56c7d04}{validate\+Meld}} (const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&players, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&table, \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} history, int current\+Player\+Id) const
+\begin{DoxyCompactList}\small\item\em Validates a meld based on the current game state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a8f575ec457ba08beb0f5bec0aeced089}{validate\+Table}} (const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&rack, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&table, \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} history, int current\+Player\+Id) const
+\begin{DoxyCompactList}\small\item\em Validates the game table based on the current game state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a700a75cb60a5da25efb0eef82e4f9000}{is\+Valid\+Run}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&set) const
+\begin{DoxyCompactList}\small\item\em Checks if a given Table\+Set is a valid run. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a4b436e813f121c639eaecb359ee7e887}{is\+Valid\+Group}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&set) const
+\begin{DoxyCompactList}\small\item\em Checks if a given Table\+Set is a valid group. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a0380067dd0b9f792577428784bed650e}{compute\+Scores}} ()
+\begin{DoxyCompactList}\small\item\em Computes scores for players based on the current game state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRuleEngine_a421b1670b7346040d7898eb5ea2bb22f}{apply\+Special\+Tile\+Rules}} ()
+\begin{DoxyCompactList}\small\item\em Applies special tile rules based on the current game mode. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classRuleEngine_ac757670105af2f08562df290da42af9a}{get\+Min\+Meld\+Points}} () const
+\begin{DoxyCompactList}\small\item\em Gets the minimum meld points required. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classRuleEngine_a915d49e8dab5d24e3efca32cc6703a90}{get\+Set\+Points}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&set) const
+\begin{DoxyCompactList}\small\item\em Calculates the points for a given Table\+Set. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classRuleEngine_aa45d91528fc3e15b186cad82029d5762}{calculate\+Set\+Points}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&set) const
+\begin{DoxyCompactList}\small\item\em Calculates the points for a given Table\+Set. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classRuleEngine_abe59719356546e617535b86dda8ded46}{check\+No\+Duplicate\+Tiles}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&table) const
+\begin{DoxyCompactList}\small\item\em Checks for duplicate tiles on the game table. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_ae593d66febdfc465c2640dbb1f59874e}{tiles\+Equal}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&a, const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&b) const
+\begin{DoxyCompactList}\small\item\em Compares two tiles for equality. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classRuleEngine_adfcec63aba670685ee279ee639a933f7}{min\+Meld\+Points}} = 30
+\begin{DoxyCompactList}\small\item\em Minimum points required for a valid meld. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRuleEngine_a73ec6f8a031a893c3a2932ea26bcdf4a}{extreme\+Mode}}
+\begin{DoxyCompactList}\small\item\em Boolean flag indicating if extreme mode rules are applied. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class responsible for validating game rules. The \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class provides methods to validate melds and the game table, check for valid runs and groups, compute scores, and apply special tile rules. It ensures that the game adheres to the defined rules and manages scoring based on the current game mode (e.\+g., extreme mode). 
+
+Declaration of the \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class responsible for validating game rules. The \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} class provides methods to validate melds and the game table, check for valid runs and groups, compute scores, and apply special tile rules. It ensures that the game adheres to the defined rules and manages scoring based on the current game mode (e.\+g., extreme mode). 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classRuleEngine_adf6a8bc76581c7d15fd1e044bc0bee4c}\label{classRuleEngine_adf6a8bc76581c7d15fd1e044bc0bee4c}} 
+\index{RuleEngine@{RuleEngine}!RuleEngine@{RuleEngine}}
+\index{RuleEngine@{RuleEngine}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{RuleEngine()}{RuleEngine()}}
+{\footnotesize\ttfamily Rule\+Engine\+::\+Rule\+Engine (\begin{DoxyParamCaption}\item[{int}]{min\+Meld\+Points,  }\item[{bool}]{extreme\+Mode }\end{DoxyParamCaption})}
+
+
+
+Constructor for \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em min\+Meld\+Points} & Minimum points required for a valid meld. \\
+\hline
+{\em extreme\+Mode} & Boolean flag indicating if extreme mode rules are applied. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classRuleEngine_a19c7b743d0db6f0cd2c71ea3852af4c7}\label{classRuleEngine_a19c7b743d0db6f0cd2c71ea3852af4c7}} 
+\index{RuleEngine@{RuleEngine}!````~RuleEngine@{$\sim$RuleEngine}}
+\index{````~RuleEngine@{$\sim$RuleEngine}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{$\sim$RuleEngine()}{~RuleEngine()}}
+{\footnotesize\ttfamily Rule\+Engine\+::$\sim$\+Rule\+Engine (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classRuleEngine_a421b1670b7346040d7898eb5ea2bb22f}\label{classRuleEngine_a421b1670b7346040d7898eb5ea2bb22f}} 
+\index{RuleEngine@{RuleEngine}!applySpecialTileRules@{applySpecialTileRules}}
+\index{applySpecialTileRules@{applySpecialTileRules}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{applySpecialTileRules()}{applySpecialTileRules()}}
+{\footnotesize\ttfamily void Rule\+Engine\+::apply\+Special\+Tile\+Rules (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Applies special tile rules based on the current game mode. 
+
+\mbox{\Hypertarget{classRuleEngine_aa45d91528fc3e15b186cad82029d5762}\label{classRuleEngine_aa45d91528fc3e15b186cad82029d5762}} 
+\index{RuleEngine@{RuleEngine}!calculateSetPoints@{calculateSetPoints}}
+\index{calculateSetPoints@{calculateSetPoints}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{calculateSetPoints()}{calculateSetPoints()}}
+{\footnotesize\ttfamily int Rule\+Engine\+::calculate\+Set\+Points (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{set }\end{DoxyParamCaption}) const}
+
+
+
+Calculates the points for a given Table\+Set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set for which points are to be calculated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Points of the given set. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_abe59719356546e617535b86dda8ded46}\label{classRuleEngine_abe59719356546e617535b86dda8ded46}} 
+\index{RuleEngine@{RuleEngine}!checkNoDuplicateTiles@{checkNoDuplicateTiles}}
+\index{checkNoDuplicateTiles@{checkNoDuplicateTiles}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{checkNoDuplicateTiles()}{checkNoDuplicateTiles()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::check\+No\+Duplicate\+Tiles (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{table }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Checks for duplicate tiles on the game table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if no duplicate tiles are found, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if no duplicate tiles are found, false otherwise. Duplicates are determined by tile ID, excluding jokers. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a0380067dd0b9f792577428784bed650e}\label{classRuleEngine_a0380067dd0b9f792577428784bed650e}} 
+\index{RuleEngine@{RuleEngine}!computeScores@{computeScores}}
+\index{computeScores@{computeScores}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{computeScores()}{computeScores()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::compute\+Scores (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Computes scores for players based on the current game state. 
+
+Computes the scores for the current game state.
+
+\begin{DoxyReturn}{Returns}
+True if scores were computed successfully, false otherwise.
+
+True if the scores were successfully computed, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_ac757670105af2f08562df290da42af9a}\label{classRuleEngine_ac757670105af2f08562df290da42af9a}} 
+\index{RuleEngine@{RuleEngine}!getMinMeldPoints@{getMinMeldPoints}}
+\index{getMinMeldPoints@{getMinMeldPoints}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{getMinMeldPoints()}{getMinMeldPoints()}}
+{\footnotesize\ttfamily int Rule\+Engine\+::get\+Min\+Meld\+Points (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the minimum meld points required. 
+
+\begin{DoxyReturn}{Returns}
+Minimum meld points. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a915d49e8dab5d24e3efca32cc6703a90}\label{classRuleEngine_a915d49e8dab5d24e3efca32cc6703a90}} 
+\index{RuleEngine@{RuleEngine}!getSetPoints@{getSetPoints}}
+\index{getSetPoints@{getSetPoints}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{getSetPoints()}{getSetPoints()}}
+{\footnotesize\ttfamily int Rule\+Engine\+::get\+Set\+Points (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{set }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Calculates the points for a given Table\+Set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set for which points are to be calculated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Points of the given set. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a4b436e813f121c639eaecb359ee7e887}\label{classRuleEngine_a4b436e813f121c639eaecb359ee7e887}} 
+\index{RuleEngine@{RuleEngine}!isValidGroup@{isValidGroup}}
+\index{isValidGroup@{isValidGroup}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{isValidGroup()}{isValidGroup()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::is\+Valid\+Group (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{set }\end{DoxyParamCaption}) const}
+
+
+
+Checks if a given Table\+Set is a valid group. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set to be validated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the set is a valid group, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set to be validated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the set is a valid group, false otherwise. A valid group consists of 3 or 4 tiles of the same number but different colors 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a700a75cb60a5da25efb0eef82e4f9000}\label{classRuleEngine_a700a75cb60a5da25efb0eef82e4f9000}} 
+\index{RuleEngine@{RuleEngine}!isValidRun@{isValidRun}}
+\index{isValidRun@{isValidRun}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{isValidRun()}{isValidRun()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::is\+Valid\+Run (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} \&}]{set }\end{DoxyParamCaption}) const}
+
+
+
+Checks if a given Table\+Set is a valid run. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set to be validated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the set is a valid run, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em set} & Table\+Set to be validated. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the set is a valid run, false otherwise. A valid run consists of at least three consecutive tiles of the same color. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_ae593d66febdfc465c2640dbb1f59874e}\label{classRuleEngine_ae593d66febdfc465c2640dbb1f59874e}} 
+\index{RuleEngine@{RuleEngine}!tilesEqual@{tilesEqual}}
+\index{tilesEqual@{tilesEqual}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{tilesEqual()}{tilesEqual()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::tiles\+Equal (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&}]{a,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&}]{b }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Compares two tiles for equality. 
+
+Compares two tiles for equality based on their ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First tile to compare. \\
+\hline
+{\em b} & Second tile to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tiles are equal, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em a} & First tile. \\
+\hline
+{\em b} & Second tile. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tiles are equal, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a9a5b5c6e4f06b31909bfffcdd56c7d04}\label{classRuleEngine_a9a5b5c6e4f06b31909bfffcdd56c7d04}} 
+\index{RuleEngine@{RuleEngine}!validateMeld@{validateMeld}}
+\index{validateMeld@{validateMeld}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{validateMeld()}{validateMeld()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::validate\+Meld (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&}]{players,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{table,  }\item[{\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}}]{history,  }\item[{int}]{current\+Player\+Id }\end{DoxyParamCaption}) const}
+
+
+
+Validates a meld based on the current game state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em players} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the players. \\
+\hline
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+{\em history} & \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} representing the history of turns. \\
+\hline
+{\em current\+Player\+Id} & ID of the current player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the meld is valid, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em players} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the players. \\
+\hline
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+{\em history} & \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} representing the history of turns. \\
+\hline
+{\em current\+Player\+Id} & ID of the current player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the meld is valid, false otherwise. Function checks if the proposed meld adheres to game rules, including set validity and minimum points. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classRuleEngine_a8f575ec457ba08beb0f5bec0aeced089}\label{classRuleEngine_a8f575ec457ba08beb0f5bec0aeced089}} 
+\index{RuleEngine@{RuleEngine}!validateTable@{validateTable}}
+\index{validateTable@{validateTable}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{validateTable()}{validateTable()}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::validate\+Table (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \&}]{players,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{table,  }\item[{\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}}]{history,  }\item[{int}]{current\+Player\+Id }\end{DoxyParamCaption}) const}
+
+
+
+Validates the game table based on the current game state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rack} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the player\textquotesingle{}s rack. \\
+\hline
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+{\em history} & \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} representing the history of turns. \\
+\hline
+{\em current\+Player\+Id} & ID of the current player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the table is valid, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em rack} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the player\textquotesingle{}s rack. \\
+\hline
+{\em table} & Vector of Table\+Set representing the current game table. \\
+\hline
+{\em history} & \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} representing the history of turns. \\
+\hline
+{\em current\+Player\+Id} & ID of the current player. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the table is valid, false otherwise. Validate each set on the table and ensure no illegal tile movements occurred. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classRuleEngine_a73ec6f8a031a893c3a2932ea26bcdf4a}\label{classRuleEngine_a73ec6f8a031a893c3a2932ea26bcdf4a}} 
+\index{RuleEngine@{RuleEngine}!extremeMode@{extremeMode}}
+\index{extremeMode@{extremeMode}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{extremeMode}{extremeMode}}
+{\footnotesize\ttfamily bool Rule\+Engine\+::extreme\+Mode\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Boolean flag indicating if extreme mode rules are applied. 
+
+\mbox{\Hypertarget{classRuleEngine_adfcec63aba670685ee279ee639a933f7}\label{classRuleEngine_adfcec63aba670685ee279ee639a933f7}} 
+\index{RuleEngine@{RuleEngine}!minMeldPoints@{minMeldPoints}}
+\index{minMeldPoints@{minMeldPoints}!RuleEngine@{RuleEngine}}
+\doxysubsubsection{\texorpdfstring{minMeldPoints}{minMeldPoints}}
+{\footnotesize\ttfamily int Rule\+Engine\+::min\+Meld\+Points = 30\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Minimum points required for a valid meld. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{ruleEngine_8h}{rule\+Engine.\+h}}\item 
+src/server/\mbox{\hyperlink{ruleEngine_8cpp}{rule\+Engine.\+cpp}}\end{DoxyCompactItemize}

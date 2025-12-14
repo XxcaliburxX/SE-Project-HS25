@@ -1,0 +1,9 @@
+<map id="src/server/lobbyManager.h" name="src/server/lobbyManager.h">
+<area shape="rect" id="node1" title=" " alt="" coords="254,5,449,32"/>
+<area shape="rect" id="node2" href="$lobbyManager_8cpp.html" title=" " alt="" coords="5,155,215,181"/>
+<area shape="rect" id="node3" href="$server_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class for handling server messages. This class processes incomin..." alt="" coords="239,155,466,181"/>
+<area shape="rect" id="node4" href="$reconnectManager_8cpp.html" title="Implementation of the ReconnectManager class for handling player reconnections. This class manages pl..." alt="" coords="521,80,758,107"/>
+<area shape="rect" id="node5" href="$serverApp_8h.html" title=" " alt="" coords="329,80,497,107"/>
+<area shape="rect" id="node6" href="$server_2main_8cpp.html" title="Entry point for the Rummikub server application." alt="" coords="491,155,641,181"/>
+<area shape="rect" id="node7" href="$serverApp_8cpp.html" title=" " alt="" coords="665,155,848,181"/>
+</map>

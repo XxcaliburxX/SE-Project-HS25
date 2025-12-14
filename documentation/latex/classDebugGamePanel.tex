@@ -1,0 +1,2130 @@
+\hypertarget{classDebugGamePanel}{}\doxysection{Debug\+Game\+Panel Class Reference}
+\label{classDebugGamePanel}\index{DebugGamePanel@{DebugGamePanel}}
+
+
+A panel for debugging the game, allowing tile movement and grid testing.  
+
+
+
+
+{\ttfamily \#include $<$debug\+Game\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Debug\+Game\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=184pt]{classDebugGamePanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Debug\+Game\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classDebugGamePanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDebugGamePanel_1_1AvatarInfo}{Avatar\+Info}}
+\begin{DoxyCompactList}\small\item\em Structure representing player avatar information. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDebugGamePanel_1_1ChatMessage}{Chat\+Message}}
+\item 
+struct \mbox{\hyperlink{structDebugGamePanel_1_1RackAnimationSlot}{Rack\+Animation\+Slot}}
+\begin{DoxyCompactList}\small\item\em Structure representing a slot in the rack animation. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}}
+\begin{DoxyCompactList}\small\item\em Structure representing a row of table sets. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDebugGamePanel_1_1Shockwave}{Shockwave}}
+\begin{DoxyCompactList}\small\item\em Structure representing a shockwave effect. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classDebugGamePanel_a60ee47684b1fa8b9e7c801bf6ea35e6c}{Debug\+Game\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classDebugGamePanel}{Debug\+Game\+Panel}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classDebugGamePanel_a643cf9fc38ec9186a10614cea09bc03d}{$\sim$\+Debug\+Game\+Panel}} () override
+\begin{DoxyCompactList}\small\item\em Destructor for \mbox{\hyperlink{classDebugGamePanel}{Debug\+Game\+Panel}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a0b9ee4c243e8a79d8182665247e04cf6}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Update the panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ab4aa21ed67a435e67625ea2aef1cce18}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draw the panel contents. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a5fb33f210d461d0f12547ae51257b337}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handle input events. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a3a47a7d97b115c285d7379ac84c000b7}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_aad798dc2dc5dd2bb8c4883d1b3cb65de}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_add49b3b34aedd27d5aa835bf4862220a}{set\+Current\+Turn}} (int t)
+\begin{DoxyCompactList}\small\item\em Set the current turn number. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a45ab205fd58316a52a16ad20ec6a16ca}{set\+Current\+Player\+Turn}} (int id)
+\begin{DoxyCompactList}\small\item\em Set the current player number. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a37c15c445bd758d2a31f15be3892afc6}{set\+Server\+Paused\+Game}} (bool paused)
+\begin{DoxyCompactList}\small\item\em Set the current game state. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_aca3ddea3a3a2ad4d55ad6737046ba1e2}{is\+Server\+Paused\+Game}} () const
+\begin{DoxyCompactList}\small\item\em Check if the server has paused the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_afeea6842576c458ba3b8bdf3ea6e5202}{append\+Chat\+Message}} (const std\+::string \&sender, const std\+::string \&text, bool self=false)
+\begin{DoxyCompactList}\small\item\em Append a chat message to the chat panel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_af93a014b3f3a406f29a02d27d2ea5945}{is\+Player\+Turn}} ()
+\begin{DoxyCompactList}\small\item\em Check if it is the player\textquotesingle{}s turn. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a315b11a625f318fc2690bd987ff9d54f}{toggle\+Pause\+Menu}} ()
+\begin{DoxyCompactList}\small\item\em Toggle the pause menu visibility. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a49f8179c9d9bac2ac5e5dc9551dc4080}{handle\+Pause\+Menu\+Leave}} ()
+\begin{DoxyCompactList}\small\item\em Handle leave button click in pause menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a2ee8443346afab5de8ad1a964850016c}{on\+End\+Turn}} ()
+\begin{DoxyCompactList}\small\item\em Handle resume button click in pause menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_af4f4f4725b943c5b90b6231d2c8a4f71}{on\+Reset\+Table}} ()
+\begin{DoxyCompactList}\small\item\em Handle reset table button click. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ab96b6c52d89ea2789492b5f8bd93c216}{on\+Timer\+Ended}} ()
+\begin{DoxyCompactList}\small\item\em Handle timer ended event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a6f8442419aa1ef34d0be4816809038eb}{send\+Table\+State}} ()
+\begin{DoxyCompactList}\small\item\em Send the current table state to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a91e35ca9e4233e964319f9c57f92ee86}{on\+End\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Handle end game event. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_af110f46e0c224cd0aa709c05bd98edf7}{draw\+Turn\+Indicator}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the turn indicator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a2d90e789f163b249fb5649d289cbec48}{draw\+Timer\+Indicator}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the timer indicator. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \mbox{\hyperlink{classDebugGamePanel_aff248d3f5d86d138440e11d42195b796}{build\+Tile\+Pool}} ()
+\begin{DoxyCompactList}\small\item\em Build the initial tile pool. \end{DoxyCompactList}\item 
+const sf\+::\+Texture $\ast$ \mbox{\hyperlink{classDebugGamePanel_aae434f8869363bf4d29f741004997e66}{tile\+Texture}} (const \mbox{\hyperlink{classUiController}{Ui\+Controller}} \&ui, const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&t)
+\begin{DoxyCompactList}\small\item\em Get the texture for a given tile. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a848f9da8021ba7a5865df079982e321d}{deal\+Initial\+Tiles}} (std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&tile\+Pool, int n=14)
+\begin{DoxyCompactList}\small\item\em Deal initial tiles to the player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_aec47087dd5b84edeffc35456429642b1}{compute\+Dimensions}} ()
+\begin{DoxyCompactList}\small\item\em Compute dimensions for grid and slots. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a483353707fc5690e36bd432ffa86838e}{compute\+Rack\+Dimensions}} ()
+\begin{DoxyCompactList}\small\item\em Compute dimensions for rack slots. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a19fff1a48476927fba3a1742bda25566}{compute\+Rack\+Pos}} ()
+\begin{DoxyCompactList}\small\item\em Compute position for grid. \end{DoxyCompactList}\item 
+sf\+::\+Vector2i \mbox{\hyperlink{classDebugGamePanel_a662710f504a7ff9ca9c8e1912901516f}{get\+Slot}} (const sf\+::\+Vector2f \&p) const
+\begin{DoxyCompactList}\small\item\em Get the slot indices for a given position. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classDebugGamePanel_a592bc7fa5c52ea50f79f2386e18af8ad}{slot\+Bounds}} (int row, int col) const
+\begin{DoxyCompactList}\small\item\em Get the bounds of a specific slot. \end{DoxyCompactList}\item 
+sf\+::\+Vector2i \mbox{\hyperlink{classDebugGamePanel_afed9b09ce9f60f2ced8ebd63784555b0}{get\+Rack\+Slot}} (const sf\+::\+Vector2f \&p) const
+\begin{DoxyCompactList}\small\item\em Get the rack slot indices for a given position. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classDebugGamePanel_a63649b2e929c6d5125ace919ee3607dd}{rack\+Slot\+Bounds}} (int row, int col) const
+\begin{DoxyCompactList}\small\item\em Get the bounds of a specific rack slot. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_a99620e7d7d228f9c9c6e5c1bd88032fa}{adjust\+Tile\+Scale}} (const sf\+::\+Texture $\ast$texture) const
+\begin{DoxyCompactList}\small\item\em Adjust the tile scale based on texture size. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_aeb26d72e8ac1b37de48a9981f32d42e4}{adjust\+Rack\+Tile\+Scale}} (const sf\+::\+Texture $\ast$texture) const
+\begin{DoxyCompactList}\small\item\em Adjust the rack tile scale based on texture size. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_aeff2b8f0447eec6863754e804a7c3185}{draw\+Background}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the background of the panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ade39c636c3284028225e70c8ae394a9a}{draw\+Grid}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the grid of tiles. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_abf3398fd08692d30bdca9c4727c3175e}{draw\+Shockwave}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw shockwave effects. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a37d18d363a9f6933f28cab1536c76115}{draw\+Table}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the game table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ac4177f0fa9729b48426b3678da81bc23}{draw\+Rack}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a55b4c1b34a3b3b5c13fe2e550569e023}{draw\+Highlight}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw highlighted slots. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a1f5c75611877c4f660dcd8aab469b582}{draw\+Avatars}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw player avatars. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_aee15b43e4090fabe6854e0691971a840}{draw\+Server\+Paused\+Game}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the game state when paused by the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a4718907a421b9605e94a3ee7fa64eac4}{draw\+Pause\+Menu}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the pause menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_acc9c1e5b6ef8ff286b29a23fcb455dc9}{draw\+Chat}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw the chat panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a10df411ebe85ca8f2bf16ec53868b51d}{draw\+Notification}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draw notifications on the panel. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \mbox{\hyperlink{classDebugGamePanel_a2a8075b9fa565e4ef502540900d0e32b}{build\+Row\+Ts}} (int row) const
+\begin{DoxyCompactList}\small\item\em Build row table sets for a given row. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_adf7bf7cb910c842a0c77681f1c233a5f}{rebuild\+Table}} (int row, const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets)
+\begin{DoxyCompactList}\small\item\em Rebuild the table for a specific row. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_ae6b634de2666447d62122ca81a89c65b}{find\+Tile\+Set}} (const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets, int col) const
+\begin{DoxyCompactList}\small\item\em Find the tile set index for a given column. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_ab0e5ff385ba48885f9d3a20d019c04e3}{find\+Left\+Set}} (const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets, int col) const
+\begin{DoxyCompactList}\small\item\em Find the left adjacent tile set index for a given column. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_a25d561d72feb69c2307e1fa39c840f89}{find\+Right\+Set}} (const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets, int col) const
+\begin{DoxyCompactList}\small\item\em Find the right adjacent tile set index for a given column. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a35e5b41d7106c90b3224fcb3f394d586}{adjust\+Row\+Ts}} (std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets) const
+\begin{DoxyCompactList}\small\item\em Adjust the starting columns of row table sets. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_a100fa4e67ecf23555fb5a510c003f1a1}{get\+Row\+Max\+Col}} (const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&row\+Sets) const
+\begin{DoxyCompactList}\small\item\em Get the maximum column index occupied by row table sets. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ae08a98689d5d78b2c2dd618ef198e85d}{remove\+Tile}} (int set\+Idx, int index\+In\+Ts)
+\begin{DoxyCompactList}\small\item\em Remove a tile from a specific tile set. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a294b11ea216dae25b74687b9741efa8f}{place\+Tile}} (int row, int col, const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&tile)
+\begin{DoxyCompactList}\small\item\em Place a tile at a specific position on the table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_acfb6c29ae2a0d396e3e7214379114722}{remove\+Rack\+Tile}} (int row, int col)
+\begin{DoxyCompactList}\small\item\em Remove a tile from the player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a35c8a6632c0a7ec01efd2b37ca9be7c9}{place\+Rack\+Tile}} (int row, int col, const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&tile)
+\begin{DoxyCompactList}\small\item\em Place a tile on the player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a544889993a36d687ae0ae88544bd4ee4}{ensure\+Space}} (int col)
+\begin{DoxyCompactList}\small\item\em Ensure there is space in the rack for a new tile. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a06228ab1fa157b426e8a8e7775db2a35}{shrink\+Space}} ()
+\begin{DoxyCompactList}\small\item\em Shrink the grid space if there is unused space. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_adaa52be29aa0dc287100fde4f2a8f788}{sort\+Rack\+By\+Number}} ()
+\begin{DoxyCompactList}\small\item\em Sort the rack tiles by number. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_ad0e77fb928def7d7918c5055ba487e66}{sort\+Rack\+By\+Color}} ()
+\begin{DoxyCompactList}\small\item\em Sort the rack tiles by color. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_afe761d38ca9cbfaeb48ed0ba1db8edac}{create\+Shockwave}} (int row, int col, \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}} tile\+Color)
+\begin{DoxyCompactList}\small\item\em Create a shockwave effect at the specified position with the given tile color. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a8d37b7334d25b136de89608fa5951b4b}{start\+Rack\+Animation}} ()
+\begin{DoxyCompactList}\small\item\em Start the rack animation for occupied slots. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_a100cf7a6eac486e0892fbc10d7092abd}{rack\+Animation\+Scale}} (int row, int col, float \&out) const
+\begin{DoxyCompactList}\small\item\em Calculate the rack animation scale for a specific slot. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a39882c71bdaa79266ab114dc27edc41b}{rack\+Animation\+Has\+Slot}} (int row, int col) const
+\begin{DoxyCompactList}\small\item\em Check if a rack animation is active for a specific slot. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_aca6cda82c1cfd8ccd2850ae367b72567}{send\+Chat\+Message}} (const std\+::string \&text)
+\begin{DoxyCompactList}\small\item\em Send a chat message to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classDebugGamePanel_a30defc304172f0e560d878f13ee2ac68}{play\+Current\+Game\+Music}} ()
+\begin{DoxyCompactList}\small\item\em Play the current game music from the playlist. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_ac9f19e15b1bd31c60dd31f1ec5de3fdf}{return\+Button}}
+\begin{DoxyCompactList}\small\item\em Buttons for various actions. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_acfcec5fc7336f37f0b85906313bad68f}{sort\+Number\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_a21871599a3c18db6def0516c19bcd4d8}{sort\+Color\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_ae40094a546cc3949ca2c84106538c40f}{end\+Turn\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_a6564e6cc8ee855991c52f8e9239332d8}{reset\+Table\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_afdcd7ce26893d4cd489251b4f77c1737}{resume\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_ac97bad31846cbb9a7b3b21711265a00b}{leave\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classDebugGamePanel_ad850c872e92417ed0e4cff42ee10afab}{chat\+Button}}
+\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{rummikub\+::common\+::\+Game\+State\+Phase}} \mbox{\hyperlink{classDebugGamePanel_a9411426cae4d1fa2e9342e6a7ae10cd5}{state}} = \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+L\+O\+B\+BY}}
+\begin{DoxyCompactList}\small\item\em Current game state phase. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \mbox{\hyperlink{classDebugGamePanel_a5181c35067ad2f12160179861ba9611a}{table\+Sets}}
+\begin{DoxyCompactList}\small\item\em Table sets representing the current state of the game table. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ std\+::optional$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ $>$ $>$ \mbox{\hyperlink{classDebugGamePanel_ad0c60b6d567bc05df62beabd57b25483}{rack\+Tiles}}
+\begin{DoxyCompactList}\small\item\em Rack tiles for each player. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_a1dbff595e59b32f498ca575657cc0245}{current\+Turn}} = 1
+\begin{DoxyCompactList}\small\item\em Current turn and round information. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classDebugGamePanel_af6ded511686ebb558dd0f2a8fac44394}{current\+Round}} = 0
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a1de5beaf76571e6ade3c23e19b7926f3}{current\+Player\+Id\+Turn}} = -\/1
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a94b086b144170ab513688b2ca2c3c66c}{server\+Paused\+Game}} = false
+\begin{DoxyCompactList}\small\item\em Whether the server has paused the game. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_af15aacb0c9ad44996101ff725d2e11c2}{pause\+Menu\+Open}} = false
+\begin{DoxyCompactList}\small\item\em Whether the pause menu is open. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_ae86e4b945b322fff2b6f96b79e7dc7a1}{sent\+Timer\+Ended}} = false
+\begin{DoxyCompactList}\small\item\em Whether the timer ended event has been sent. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classDebugGamePanel_a73e2ff1c4787c3333ddd1e01cc5fd9e9}{turn\+Indicator}}
+\begin{DoxyCompactList}\small\item\em Current turn indicator. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_a971055eacbdcd2ee23cdb4e360f3ce3a}{timer\+Remaining}} = 0.f
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classDebugGamePanel_a28355370c63b7b9a3c10fb07f09ef0e7}{timer\+Indicator}}
+\item 
+sf\+::\+Clock \mbox{\hyperlink{classDebugGamePanel_a79ce9587fc591c565232591b16643c0e}{timer\+Clock}}
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_ae5587713a10feb57519eaeff76fcb64e}{timer\+Running}} = false
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a21b1a4371d77e728dd216dff19903ff4}{low\+Timer\+Active}} = false
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a8771ce9a158eb7a854b068e83bfe25fb}{blink\+On}} = false
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a6bfd6b2b9041ae03ba70b02d8eb60c38}{blink\+Timer}} = 0.f
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a95085d5942ec619ee5428167ed37cc7f}{low\+Timer\+Music\+Id}} = -\/1
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a8e1279e92eb013d2d9957885a47632b4}{rack\+Rows}} = 2
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a6e1bf0308581a664707f2cd35639f1a9}{rack\+Cols}} = 10
+\item 
+sf\+::\+Vector2f \mbox{\hyperlink{classDebugGamePanel_aed9589c82fd0aa4ec946da3ce9b51225}{rack\+Pos}}
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a1b8b69a199e5d995e3b88315b903d3cb}{rack\+Margin}} = 10.f
+\item 
+sf\+::\+Vector2f \mbox{\hyperlink{classDebugGamePanel_a9fb474a3535eb4c96090ce02f439ea03}{grid\+Pos}}
+\item 
+sf\+::\+Vector2f \mbox{\hyperlink{classDebugGamePanel_aa3db974e4afb395d0975b874265ee747}{grid\+Size}}
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a1c5c2c5a24decd72740be13372ee1fa0}{cols}} = 16
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a1abe059dcb53c5df3dd8beade496a558}{min\+Cols}} = 16
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_aa06bd6e64e4d8d06905b05db1cef1f4f}{rack\+Min\+Cols}} = 10
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_aa54c701d85df8119cc5f21801a3dbfe4}{rows}} = 6
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}} = 96.f
+\begin{DoxyCompactList}\small\item\em Size of each tile slot. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_a769e4a248b0761c2f90f98c379890d2f}{min\+Slot\+Size}} = 48.f
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a69754eed65da48fa280a611298848166}{slot\+Padding}} = 4.f
+\begin{DoxyCompactList}\small\item\em Dynamic Tile slot parameters. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_a85d14e4d9e2e1f6e089cf9ce0247c40c}{slot\+Width}} = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a58149af2ca984809b590da195ef926da}{slot\+Height}} = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_ac7904c6dbd09c2eff7938eb016a4ba01}{tile\+Scale}} = 1.f
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a634d24f505e1f77e38a1ae2ff1225643}{rack\+Slot\+Padding}} = 4.f
+\begin{DoxyCompactList}\small\item\em Dynamic Rack slot parameters. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classDebugGamePanel_add9a6311e555245c263859b9d958cf0c}{rack\+Slot\+Width}} = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a0d8d89ad65f09ba5cb972b9bae645737}{rack\+Slot\+Height}} = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a1ae2b3ac5b0047ff730b7caead18bdb2}{rack\+Tile\+Scale}} = 1.f
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_ab66b58f88f081f3ef0827fc4625bcf51}{moving}} = false
+\begin{DoxyCompactList}\small\item\em Moving tile state parameters. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a98ff1d2e8de646b23a1677532d8eaaca}{moving\+From\+Table}} = false
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_adeadd275cc092f389d4a349f3a50637a}{moving\+Prev\+Row}} = -\/1
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_ac121dad0b38651162f1a2fcc3b7e89a8}{moving\+Prev\+Col}} = -\/1
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a217d3d1d591b34fb783130cf86ba63f3}{moving\+From\+Rack}} = false
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a4f5affc4ac54e0c3421dadb565600334}{moving\+Prev\+Rack\+Row}} = -\/1
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a027d5b7fef343b1a6e65c4376e5ce072}{moving\+Prev\+Rack\+Col}} = -\/1
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \mbox{\hyperlink{classDebugGamePanel_a8776a3e1d859da3c5f3bbdea5abaaba7}{moving\+Tile}}
+\begin{DoxyCompactList}\small\item\em Moving tile state parameters. \end{DoxyCompactList}\item 
+std\+::optional$<$ sf\+::\+Sprite $>$ \mbox{\hyperlink{classDebugGamePanel_aea00e34cfc58c1916709ce91cb0ad6b2}{moving\+Sprite}}
+\item 
+sf\+::\+Vector2f \mbox{\hyperlink{classDebugGamePanel_a09f0f224abd623b4a300d161aeb4f6c3}{moving\+Offset}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1Shockwave}{Shockwave}} $>$ \mbox{\hyperlink{classDebugGamePanel_a69c3e50d240d4e6681d152fe9209daf4}{shockwaves}}
+\begin{DoxyCompactList}\small\item\em Active shockwave effects. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1AvatarInfo}{Avatar\+Info}} $>$ \mbox{\hyperlink{classDebugGamePanel_a53b46306d3f85f681f98f49f99c4eae3}{avatars}}
+\begin{DoxyCompactList}\small\item\em Player avatars information. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classDebugGamePanel_acef394e676254a274033091995aa4d25}{rack\+Animation\+Active}} = false
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a3163653c4ba911f878fb160212b8c0e4}{rack\+Animation\+Elapsed}} = 0.f
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a246a902a7d1014feb3860e91c9f2501e}{rack\+Animation\+Duration}} = 0.f
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_ab12753abcc61c1551493da1bd6fca7a3}{rack\+Animation\+Stagger}} = 0.f
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_a9622802dea133a1b312f480bf2527f4b}{rack\+Animation\+End\+Time}} = 0.f
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RackAnimationSlot}{Rack\+Animation\+Slot}} $>$ \mbox{\hyperlink{classDebugGamePanel_ab3a64a4deca60696837c6a9db4535679}{rack\+Animation\+Slots}}
+\item 
+std\+::unordered\+\_\+map$<$ int, float $>$ \mbox{\hyperlink{classDebugGamePanel_aae182e3b8a74043c3aff63a734a1c168}{rack\+Animation\+Start\+Time}}
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_a38d3903949b1e7c63fead04ea3bfef1a}{animation\+Sound\+Id}} = -\/1
+\item 
+std\+::unordered\+\_\+set$<$ int $>$ \mbox{\hyperlink{classDebugGamePanel_a00f85cba9168b5e0d1531b2c4abdbd40}{animation\+Slot\+Sound\+Played}}
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a0d24534ff350e3cc3b32c8f608a91fa5}{chat\+Open}} = false
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a0ccbad73ebfcb5657910c741602c38be}{chat\+Input\+Active}} = false
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_a645096e812cb7054f14dfb974f707c9f}{chat\+Has\+Unread}} = false
+\item 
+std\+::string \mbox{\hyperlink{classDebugGamePanel_a438cd74156aeb171a7388097776c318e}{chat\+Input\+Text}}
+\item 
+std\+::deque$<$ \mbox{\hyperlink{structDebugGamePanel_1_1ChatMessage}{Chat\+Message}} $>$ \mbox{\hyperlink{classDebugGamePanel_aa0fac95fddd3e89bc5b952f9bedbbbf3}{chat\+Messages}}
+\item 
+std\+::size\+\_\+t \mbox{\hyperlink{classDebugGamePanel_a7bd17ab2c13a1c67d33aba79936b6103}{max\+Chat\+Messages}} = 128
+\item 
+float \mbox{\hyperlink{classDebugGamePanel_ad4d6c109be44c83f9b3c58b5a17093c3}{chat\+Time\+Cursor}} = 0.f
+\item 
+bool \mbox{\hyperlink{classDebugGamePanel_aac677189792ccad1dbf31ec778f68035}{chat\+Show\+Cursor}} = false
+\item 
+int \mbox{\hyperlink{classDebugGamePanel_afb7e5277b06a01dbeb3d7bae133ac103}{game\+Music\+Id}} = -\/1
+\item 
+std\+::vector$<$ int $>$ \mbox{\hyperlink{classDebugGamePanel_a39f7253c11c793094feb18f563613a87}{game\+Music\+Playlist}}
+\item 
+std\+::size\+\_\+t \mbox{\hyperlink{classDebugGamePanel_a473b47b78e4b855769226f5389200c5e}{current\+Game\+Music\+Index}} = 0
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+A panel for debugging the game, allowing tile movement and grid testing. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classDebugGamePanel_a60ee47684b1fa8b9e7c801bf6ea35e6c}\label{classDebugGamePanel_a60ee47684b1fa8b9e7c801bf6ea35e6c}} 
+\index{DebugGamePanel@{DebugGamePanel}!DebugGamePanel@{DebugGamePanel}}
+\index{DebugGamePanel@{DebugGamePanel}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{DebugGamePanel()}{DebugGamePanel()}}
+{\footnotesize\ttfamily Debug\+Game\+Panel\+::\+Debug\+Game\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructor for \mbox{\hyperlink{classDebugGamePanel}{Debug\+Game\+Panel}}. 
+
+Construct a new Debug \mbox{\hyperlink{classGame}{Game}} \mbox{\hyperlink{classPanel}{Panel}}\+:\+: Debug \mbox{\hyperlink{classGame}{Game}} \mbox{\hyperlink{classPanel}{Panel}} object.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the UI controller\\
+\hline
+{\em ui} & Reference to the UI controller \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a643cf9fc38ec9186a10614cea09bc03d}\label{classDebugGamePanel_a643cf9fc38ec9186a10614cea09bc03d}} 
+\index{DebugGamePanel@{DebugGamePanel}!````~DebugGamePanel@{$\sim$DebugGamePanel}}
+\index{````~DebugGamePanel@{$\sim$DebugGamePanel}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{$\sim$DebugGamePanel()}{~DebugGamePanel()}}
+{\footnotesize\ttfamily Debug\+Game\+Panel\+::$\sim$\+Debug\+Game\+Panel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+
+
+Destructor for \mbox{\hyperlink{classDebugGamePanel}{Debug\+Game\+Panel}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classDebugGamePanel_aeb26d72e8ac1b37de48a9981f32d42e4}\label{classDebugGamePanel_aeb26d72e8ac1b37de48a9981f32d42e4}} 
+\index{DebugGamePanel@{DebugGamePanel}!adjustRackTileScale@{adjustRackTileScale}}
+\index{adjustRackTileScale@{adjustRackTileScale}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{adjustRackTileScale()}{adjustRackTileScale()}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::adjust\+Rack\+Tile\+Scale (\begin{DoxyParamCaption}\item[{const sf\+::\+Texture $\ast$}]{texture }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Adjust the rack tile scale based on texture size. 
+
+Adjust the rack tile scale for a specific texture.
+
+
+\begin{DoxyParams}{Parameters}
+{\em texture} & The texture of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The adjusted scale factor
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em texture} & Pointer to the texture of the rack tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The adjusted rack tile scale 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a35e5b41d7106c90b3224fcb3f394d586}\label{classDebugGamePanel_a35e5b41d7106c90b3224fcb3f394d586}} 
+\index{DebugGamePanel@{DebugGamePanel}!adjustRowTs@{adjustRowTs}}
+\index{adjustRowTs@{adjustRowTs}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{adjustRowTs()}{adjustRowTs()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::adjust\+Row\+Ts (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Adjust the starting columns of row table sets. 
+
+Adjust the starting columns of the tile sets to ensure proper spacing.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The row table sets to adjust ~\newline
+\\
+\hline
+{\em row\+Sets} & Reference to the vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a99620e7d7d228f9c9c6e5c1bd88032fa}\label{classDebugGamePanel_a99620e7d7d228f9c9c6e5c1bd88032fa}} 
+\index{DebugGamePanel@{DebugGamePanel}!adjustTileScale@{adjustTileScale}}
+\index{adjustTileScale@{adjustTileScale}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{adjustTileScale()}{adjustTileScale()}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::adjust\+Tile\+Scale (\begin{DoxyParamCaption}\item[{const sf\+::\+Texture $\ast$}]{texture }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Adjust the tile scale based on texture size. 
+
+Adjust the tile scale for a specific texture.
+
+
+\begin{DoxyParams}{Parameters}
+{\em texture} & The texture of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The adjusted scale factor
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em texture} & Pointer to the texture of the tile \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The adjusted tile scale 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_afeea6842576c458ba3b8bdf3ea6e5202}\label{classDebugGamePanel_afeea6842576c458ba3b8bdf3ea6e5202}} 
+\index{DebugGamePanel@{DebugGamePanel}!appendChatMessage@{appendChatMessage}}
+\index{appendChatMessage@{appendChatMessage}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{appendChatMessage()}{appendChatMessage()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::append\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{sender,  }\item[{const std\+::string \&}]{text,  }\item[{bool}]{self = {\ttfamily false} }\end{DoxyParamCaption})}
+
+
+
+Append a chat message to the chat panel. 
+
+Append a chat message to the chat history.
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender} & The sender of the message \\
+\hline
+{\em text} & The message text \\
+\hline
+{\em self} & True if the message is from the player themselves\\
+\hline
+{\em sender} & The sender of the chat message \\
+\hline
+{\em text} & The chat message text \\
+\hline
+{\em self} & Indicates if the message is from the local player \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a2a8075b9fa565e4ef502540900d0e32b}\label{classDebugGamePanel_a2a8075b9fa565e4ef502540900d0e32b}} 
+\index{DebugGamePanel@{DebugGamePanel}!buildRowTs@{buildRowTs}}
+\index{buildRowTs@{buildRowTs}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{buildRowTs()}{buildRowTs()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Debug\+Game\+Panel\+::\+Row\+Ts}} $>$ Debug\+Game\+Panel\+::build\+Row\+Ts (\begin{DoxyParamCaption}\item[{int}]{row }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Build row table sets for a given row. 
+
+Build the row tile sets for a given row.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the row\textquotesingle{}s table sets
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_aff248d3f5d86d138440e11d42195b796}\label{classDebugGamePanel_aff248d3f5d86d138440e11d42195b796}} 
+\index{DebugGamePanel@{DebugGamePanel}!buildTilePool@{buildTilePool}}
+\index{buildTilePool@{buildTilePool}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{buildTilePool()}{buildTilePool()}}
+{\footnotesize\ttfamily std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ Debug\+Game\+Panel\+::build\+Tile\+Pool (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Build the initial tile pool. 
+
+Build the initial tile pool for the game. \mbox{\Hypertarget{classDebugGamePanel_aec47087dd5b84edeffc35456429642b1}\label{classDebugGamePanel_aec47087dd5b84edeffc35456429642b1}} 
+\index{DebugGamePanel@{DebugGamePanel}!computeDimensions@{computeDimensions}}
+\index{computeDimensions@{computeDimensions}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{computeDimensions()}{computeDimensions()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::compute\+Dimensions (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Compute dimensions for grid and slots. 
+
+Compute the dimensions of the game grid and tiles. \mbox{\Hypertarget{classDebugGamePanel_a483353707fc5690e36bd432ffa86838e}\label{classDebugGamePanel_a483353707fc5690e36bd432ffa86838e}} 
+\index{DebugGamePanel@{DebugGamePanel}!computeRackDimensions@{computeRackDimensions}}
+\index{computeRackDimensions@{computeRackDimensions}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{computeRackDimensions()}{computeRackDimensions()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::compute\+Rack\+Dimensions (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Compute dimensions for rack slots. 
+
+Compute the dimensions of the player\textquotesingle{}s rack and tiles. \mbox{\Hypertarget{classDebugGamePanel_a19fff1a48476927fba3a1742bda25566}\label{classDebugGamePanel_a19fff1a48476927fba3a1742bda25566}} 
+\index{DebugGamePanel@{DebugGamePanel}!computeRackPos@{computeRackPos}}
+\index{computeRackPos@{computeRackPos}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{computeRackPos()}{computeRackPos()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::compute\+Rack\+Pos (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Compute position for grid. 
+
+Compute the position of the player\textquotesingle{}s rack. \mbox{\Hypertarget{classDebugGamePanel_afe761d38ca9cbfaeb48ed0ba1db8edac}\label{classDebugGamePanel_afe761d38ca9cbfaeb48ed0ba1db8edac}} 
+\index{DebugGamePanel@{DebugGamePanel}!createShockwave@{createShockwave}}
+\index{createShockwave@{createShockwave}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{createShockwave()}{createShockwave()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::create\+Shockwave (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}}}]{tile\+Color }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Create a shockwave effect at the specified position with the given tile color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+{\em tile\+Color} & The color of the tile \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a848f9da8021ba7a5865df079982e321d}\label{classDebugGamePanel_a848f9da8021ba7a5865df079982e321d}} 
+\index{DebugGamePanel@{DebugGamePanel}!dealInitialTiles@{dealInitialTiles}}
+\index{dealInitialTiles@{dealInitialTiles}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{dealInitialTiles()}{dealInitialTiles()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::deal\+Initial\+Tiles (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&}]{tile\+Pool,  }\item[{int}]{n = {\ttfamily 14} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Deal initial tiles to the player\textquotesingle{}s rack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tile\+Pool} & The pool of tiles to deal from \\
+\hline
+{\em n} & The number of tiles to deal (default is 14)\\
+\hline
+{\em tile\+Pool} & The pool of tiles to draw from \\
+\hline
+{\em n} & The number of tiles to deal \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_ab4aa21ed67a435e67625ea2aef1cce18}\label{classDebugGamePanel_ab4aa21ed67a435e67625ea2aef1cce18}} 
+\index{DebugGamePanel@{DebugGamePanel}!draw@{draw}}
+\index{draw@{draw}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draw the panel contents. 
+
+Main draw function for the game panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classDebugGamePanel_a1f5c75611877c4f660dcd8aab469b582}\label{classDebugGamePanel_a1f5c75611877c4f660dcd8aab469b582}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawAvatars@{drawAvatars}}
+\index{drawAvatars@{drawAvatars}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawAvatars()}{drawAvatars()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Avatars (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw player avatars. 
+
+Draw the avatars of the players.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_aeff2b8f0447eec6863754e804a7c3185}\label{classDebugGamePanel_aeff2b8f0447eec6863754e804a7c3185}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawBackground@{drawBackground}}
+\index{drawBackground@{drawBackground}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawBackground()}{drawBackground()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Background (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the background of the panel. 
+
+Draw the background of the game panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_acc9c1e5b6ef8ff286b29a23fcb455dc9}\label{classDebugGamePanel_acc9c1e5b6ef8ff286b29a23fcb455dc9}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawChat@{drawChat}}
+\index{drawChat@{drawChat}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawChat()}{drawChat()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Chat (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the chat panel. 
+
+Draw the chat overlay.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_ade39c636c3284028225e70c8ae394a9a}\label{classDebugGamePanel_ade39c636c3284028225e70c8ae394a9a}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawGrid@{drawGrid}}
+\index{drawGrid@{drawGrid}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawGrid()}{drawGrid()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Grid (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the grid of tiles. 
+
+Draw the grid of the game panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a55b4c1b34a3b3b5c13fe2e550569e023}\label{classDebugGamePanel_a55b4c1b34a3b3b5c13fe2e550569e023}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawHighlight@{drawHighlight}}
+\index{drawHighlight@{drawHighlight}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawHighlight()}{drawHighlight()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Highlight (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw highlighted slots. 
+
+Draw highlight effects when moving a tile.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a10df411ebe85ca8f2bf16ec53868b51d}\label{classDebugGamePanel_a10df411ebe85ca8f2bf16ec53868b51d}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawNotification@{drawNotification}}
+\index{drawNotification@{drawNotification}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawNotification()}{drawNotification()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Notification (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw notifications on the panel. 
+
+Draw the chat notification icon.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a4718907a421b9605e94a3ee7fa64eac4}\label{classDebugGamePanel_a4718907a421b9605e94a3ee7fa64eac4}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawPauseMenu@{drawPauseMenu}}
+\index{drawPauseMenu@{drawPauseMenu}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawPauseMenu()}{drawPauseMenu()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Pause\+Menu (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the pause menu. 
+
+Draw the pause menu overlay.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_ac4177f0fa9729b48426b3678da81bc23}\label{classDebugGamePanel_ac4177f0fa9729b48426b3678da81bc23}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawRack@{drawRack}}
+\index{drawRack@{drawRack}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawRack()}{drawRack()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Rack (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the player\textquotesingle{}s rack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_aee15b43e4090fabe6854e0691971a840}\label{classDebugGamePanel_aee15b43e4090fabe6854e0691971a840}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawServerPausedGame@{drawServerPausedGame}}
+\index{drawServerPausedGame@{drawServerPausedGame}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawServerPausedGame()}{drawServerPausedGame()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Server\+Paused\+Game (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the game state when paused by the server. 
+
+Draw the server paused game overlay.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_abf3398fd08692d30bdca9c4727c3175e}\label{classDebugGamePanel_abf3398fd08692d30bdca9c4727c3175e}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawShockwave@{drawShockwave}}
+\index{drawShockwave@{drawShockwave}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawShockwave()}{drawShockwave()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Shockwave (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw shockwave effects. 
+
+Draw shockwave effects on the grid.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a37d18d363a9f6933f28cab1536c76115}\label{classDebugGamePanel_a37d18d363a9f6933f28cab1536c76115}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawTable@{drawTable}}
+\index{drawTable@{drawTable}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawTable()}{drawTable()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Table (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the game table. 
+
+Draw the tiles on the game table.
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The render window to draw on\\
+\hline
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a2d90e789f163b249fb5649d289cbec48}\label{classDebugGamePanel_a2d90e789f163b249fb5649d289cbec48}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawTimerIndicator@{drawTimerIndicator}}
+\index{drawTimerIndicator@{drawTimerIndicator}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawTimerIndicator()}{drawTimerIndicator()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Timer\+Indicator (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the timer indicator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_af110f46e0c224cd0aa709c05bd98edf7}\label{classDebugGamePanel_af110f46e0c224cd0aa709c05bd98edf7}} 
+\index{DebugGamePanel@{DebugGamePanel}!drawTurnIndicator@{drawTurnIndicator}}
+\index{drawTurnIndicator@{drawTurnIndicator}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{drawTurnIndicator()}{drawTurnIndicator()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::draw\+Turn\+Indicator (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draw the turn indicator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a544889993a36d687ae0ae88544bd4ee4}\label{classDebugGamePanel_a544889993a36d687ae0ae88544bd4ee4}} 
+\index{DebugGamePanel@{DebugGamePanel}!ensureSpace@{ensureSpace}}
+\index{ensureSpace@{ensureSpace}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{ensureSpace()}{ensureSpace()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::ensure\+Space (\begin{DoxyParamCaption}\item[{int}]{col }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Ensure there is space in the rack for a new tile. 
+
+Ensure there is enough space for the specified column.
+
+
+\begin{DoxyParams}{Parameters}
+{\em col} & The column index to ensure space for\\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_ab0e5ff385ba48885f9d3a20d019c04e3}\label{classDebugGamePanel_ab0e5ff385ba48885f9d3a20d019c04e3}} 
+\index{DebugGamePanel@{DebugGamePanel}!findLeftSet@{findLeftSet}}
+\index{findLeftSet@{findLeftSet}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{findLeftSet()}{findLeftSet()}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::find\+Left\+Set (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Find the left adjacent tile set index for a given column. 
+
+Find the tile set immediately to the left of the specified column.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The row table sets \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the left adjacent tile set
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+{\em col} & The column index to search for \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the left tile set, or -\/1 if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a25d561d72feb69c2307e1fa39c840f89}\label{classDebugGamePanel_a25d561d72feb69c2307e1fa39c840f89}} 
+\index{DebugGamePanel@{DebugGamePanel}!findRightSet@{findRightSet}}
+\index{findRightSet@{findRightSet}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{findRightSet()}{findRightSet()}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::find\+Right\+Set (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Find the right adjacent tile set index for a given column. 
+
+Find the tile set immediately to the right of the specified column.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The row table sets \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the right adjacent tile set
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+{\em col} & The column index to search for \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the right tile set, or -\/1 if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_ae6b634de2666447d62122ca81a89c65b}\label{classDebugGamePanel_ae6b634de2666447d62122ca81a89c65b}} 
+\index{DebugGamePanel@{DebugGamePanel}!findTileSet@{findTileSet}}
+\index{findTileSet@{findTileSet}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{findTileSet()}{findTileSet()}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::find\+Tile\+Set (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Find the tile set index for a given column. 
+
+Find the tile set that contains the specified column.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The row table sets \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the tile set containing the column
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+{\em col} & The column index to search for \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the tile set containing the column, or -\/1 if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_afed9b09ce9f60f2ced8ebd63784555b0}\label{classDebugGamePanel_afed9b09ce9f60f2ced8ebd63784555b0}} 
+\index{DebugGamePanel@{DebugGamePanel}!getRackSlot@{getRackSlot}}
+\index{getRackSlot@{getRackSlot}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{getRackSlot()}{getRackSlot()}}
+{\footnotesize\ttfamily sf\+::\+Vector2i Debug\+Game\+Panel\+::get\+Rack\+Slot (\begin{DoxyParamCaption}\item[{const sf\+::\+Vector2f \&}]{p }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the rack slot indices for a given position. 
+
+Get the rack slot at a specific position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The position to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row and column indices of the rack slot
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The position to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row and column of the rack slot at the specified position 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a100fa4e67ecf23555fb5a510c003f1a1}\label{classDebugGamePanel_a100fa4e67ecf23555fb5a510c003f1a1}} 
+\index{DebugGamePanel@{DebugGamePanel}!getRowMaxCol@{getRowMaxCol}}
+\index{getRowMaxCol@{getRowMaxCol}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{getRowMaxCol()}{getRowMaxCol()}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::get\+Row\+Max\+Col (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the maximum column index occupied by row table sets. 
+
+Get the maximum column index occupied by the tile sets in the row.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The row table sets \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The maximum column index
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row\+Sets} & The vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The maximum column index 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a662710f504a7ff9ca9c8e1912901516f}\label{classDebugGamePanel_a662710f504a7ff9ca9c8e1912901516f}} 
+\index{DebugGamePanel@{DebugGamePanel}!getSlot@{getSlot}}
+\index{getSlot@{getSlot}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{getSlot()}{getSlot()}}
+{\footnotesize\ttfamily sf\+::\+Vector2i Debug\+Game\+Panel\+::get\+Slot (\begin{DoxyParamCaption}\item[{const sf\+::\+Vector2f \&}]{p }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the slot indices for a given position. 
+
+Get the grid slot at a specific position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The position to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row and column indices of the slot
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em p} & The position to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row and column of the grid slot at the specified position 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a5fb33f210d461d0f12547ae51257b337}\label{classDebugGamePanel_a5fb33f210d461d0f12547ae51257b337}} 
+\index{DebugGamePanel@{DebugGamePanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handle input events. 
+
+Handle input events for the debug game panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The input event to handle \\
+\hline
+{\em window} & The render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classDebugGamePanel_a49f8179c9d9bac2ac5e5dc9551dc4080}\label{classDebugGamePanel_a49f8179c9d9bac2ac5e5dc9551dc4080}} 
+\index{DebugGamePanel@{DebugGamePanel}!handlePauseMenuLeave@{handlePauseMenuLeave}}
+\index{handlePauseMenuLeave@{handlePauseMenuLeave}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{handlePauseMenuLeave()}{handlePauseMenuLeave()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::handle\+Pause\+Menu\+Leave (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handle leave button click in pause menu. 
+
+Handle the action of leaving the pause menu. \mbox{\Hypertarget{classDebugGamePanel_af93a014b3f3a406f29a02d27d2ea5945}\label{classDebugGamePanel_af93a014b3f3a406f29a02d27d2ea5945}} 
+\index{DebugGamePanel@{DebugGamePanel}!isPlayerTurn@{isPlayerTurn}}
+\index{isPlayerTurn@{isPlayerTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{isPlayerTurn()}{isPlayerTurn()}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::is\+Player\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Check if it is the player\textquotesingle{}s turn. 
+
+Check if it\textquotesingle{}s the local player\textquotesingle{}s turn. \mbox{\Hypertarget{classDebugGamePanel_aca3ddea3a3a2ad4d55ad6737046ba1e2}\label{classDebugGamePanel_aca3ddea3a3a2ad4d55ad6737046ba1e2}} 
+\index{DebugGamePanel@{DebugGamePanel}!isServerPausedGame@{isServerPausedGame}}
+\index{isServerPausedGame@{isServerPausedGame}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{isServerPausedGame()}{isServerPausedGame()}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::is\+Server\+Paused\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Check if the server has paused the game. 
+
+\begin{DoxyReturn}{Returns}
+True if the server has paused the game, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a3a47a7d97b115c285d7379ac84c000b7}\label{classDebugGamePanel_a3a47a7d97b115c285d7379ac84c000b7}} 
+\index{DebugGamePanel@{DebugGamePanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the panel. 
+
+Called when entering the game panel. 
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classDebugGamePanel_aad798dc2dc5dd2bb8c4883d1b3cb65de}\label{classDebugGamePanel_aad798dc2dc5dd2bb8c4883d1b3cb65de}} 
+\index{DebugGamePanel@{DebugGamePanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the panel. 
+
+Called when exiting the game panel. 
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classDebugGamePanel_a91e35ca9e4233e964319f9c57f92ee86}\label{classDebugGamePanel_a91e35ca9e4233e964319f9c57f92ee86}} 
+\index{DebugGamePanel@{DebugGamePanel}!onEndGame@{onEndGame}}
+\index{onEndGame@{onEndGame}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{onEndGame()}{onEndGame()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+End\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handle end game event. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a2ee8443346afab5de8ad1a964850016c}\label{classDebugGamePanel_a2ee8443346afab5de8ad1a964850016c}} 
+\index{DebugGamePanel@{DebugGamePanel}!onEndTurn@{onEndTurn}}
+\index{onEndTurn@{onEndTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{onEndTurn()}{onEndTurn()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+End\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handle resume button click in pause menu. 
+
+Handle the end turn action. \mbox{\Hypertarget{classDebugGamePanel_af4f4f4725b943c5b90b6231d2c8a4f71}\label{classDebugGamePanel_af4f4f4725b943c5b90b6231d2c8a4f71}} 
+\index{DebugGamePanel@{DebugGamePanel}!onResetTable@{onResetTable}}
+\index{onResetTable@{onResetTable}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{onResetTable()}{onResetTable()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+Reset\+Table (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handle reset table button click. 
+
+Handle the reset table action. \mbox{\Hypertarget{classDebugGamePanel_ab96b6c52d89ea2789492b5f8bd93c216}\label{classDebugGamePanel_ab96b6c52d89ea2789492b5f8bd93c216}} 
+\index{DebugGamePanel@{DebugGamePanel}!onTimerEnded@{onTimerEnded}}
+\index{onTimerEnded@{onTimerEnded}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{onTimerEnded()}{onTimerEnded()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::on\+Timer\+Ended (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Handle timer ended event. 
+
+Handle the timer ended action. \mbox{\Hypertarget{classDebugGamePanel_a35c8a6632c0a7ec01efd2b37ca9be7c9}\label{classDebugGamePanel_a35c8a6632c0a7ec01efd2b37ca9be7c9}} 
+\index{DebugGamePanel@{DebugGamePanel}!placeRackTile@{placeRackTile}}
+\index{placeRackTile@{placeRackTile}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{placeRackTile()}{placeRackTile()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::place\+Rack\+Tile (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&}]{tile }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Place a tile on the player\textquotesingle{}s rack. 
+
+Place a tile at the specified rack position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+{\em tile} & The tile to place\\
+\hline
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+{\em tile} & The tile to be placed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tile was placed successfully, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a294b11ea216dae25b74687b9741efa8f}\label{classDebugGamePanel_a294b11ea216dae25b74687b9741efa8f}} 
+\index{DebugGamePanel@{DebugGamePanel}!placeTile@{placeTile}}
+\index{placeTile@{placeTile}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{placeTile()}{placeTile()}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::place\+Tile (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&}]{tile }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Place a tile at a specific position on the table. 
+
+Place a tile at the specified row and column.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+{\em tile} & The tile to place \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tile was placed successfully, false otherwise
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+{\em tile} & The tile to be placed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the tile was placed successfully, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a30defc304172f0e560d878f13ee2ac68}\label{classDebugGamePanel_a30defc304172f0e560d878f13ee2ac68}} 
+\index{DebugGamePanel@{DebugGamePanel}!playCurrentGameMusic@{playCurrentGameMusic}}
+\index{playCurrentGameMusic@{playCurrentGameMusic}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{playCurrentGameMusic()}{playCurrentGameMusic()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::play\+Current\+Game\+Music (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Play the current game music from the playlist. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a39882c71bdaa79266ab114dc27edc41b}\label{classDebugGamePanel_a39882c71bdaa79266ab114dc27edc41b}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationHasSlot@{rackAnimationHasSlot}}
+\index{rackAnimationHasSlot@{rackAnimationHasSlot}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationHasSlot()}{rackAnimationHasSlot()}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::rack\+Animation\+Has\+Slot (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Check if a rack animation is active for a specific slot. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row of the rack slot \\
+\hline
+{\em col} & The column of the rack slot \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the rack animation is active for the specified slot, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a100cf7a6eac486e0892fbc10d7092abd}\label{classDebugGamePanel_a100cf7a6eac486e0892fbc10d7092abd}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationScale@{rackAnimationScale}}
+\index{rackAnimationScale@{rackAnimationScale}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationScale()}{rackAnimationScale()}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Animation\+Scale (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col,  }\item[{float \&}]{out }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Calculate the rack animation scale for a specific slot. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row of the rack slot \\
+\hline
+{\em col} & The column of the rack slot \\
+\hline
+{\em out} & Output parameter to receive the calculated scale \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The calculated scale for the rack animation 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a63649b2e929c6d5125ace919ee3607dd}\label{classDebugGamePanel_a63649b2e929c6d5125ace919ee3607dd}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackSlotBounds@{rackSlotBounds}}
+\index{rackSlotBounds@{rackSlotBounds}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackSlotBounds()}{rackSlotBounds()}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Debug\+Game\+Panel\+::rack\+Slot\+Bounds (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the bounds of a specific rack slot. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The bounding rectangle of the rack slot
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row of the rack slot \\
+\hline
+{\em col} & The column of the rack slot \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The bounds of the specified rack slot 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_adf7bf7cb910c842a0c77681f1c233a5f}\label{classDebugGamePanel_adf7bf7cb910c842a0c77681f1c233a5f}} 
+\index{DebugGamePanel@{DebugGamePanel}!rebuildTable@{rebuildTable}}
+\index{rebuildTable@{rebuildTable}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rebuildTable()}{rebuildTable()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::rebuild\+Table (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} $>$ \&}]{row\+Sets }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Rebuild the table for a specific row. 
+
+Rebuild the table sets for a given row from the provided row tile sets.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em row\+Sets} & The row table sets to use for rebuilding\\
+\hline
+{\em row} & The row index \\
+\hline
+{\em row\+Sets} & The vector of \mbox{\hyperlink{structDebugGamePanel_1_1RowTs}{Row\+Ts}} representing the tile sets in the row \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_acfb6c29ae2a0d396e3e7214379114722}\label{classDebugGamePanel_acfb6c29ae2a0d396e3e7214379114722}} 
+\index{DebugGamePanel@{DebugGamePanel}!removeRackTile@{removeRackTile}}
+\index{removeRackTile@{removeRackTile}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{removeRackTile()}{removeRackTile()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::remove\+Rack\+Tile (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Remove a tile from the player\textquotesingle{}s rack. 
+
+Remove a tile from the specified rack position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_ae08a98689d5d78b2c2dd618ef198e85d}\label{classDebugGamePanel_ae08a98689d5d78b2c2dd618ef198e85d}} 
+\index{DebugGamePanel@{DebugGamePanel}!removeTile@{removeTile}}
+\index{removeTile@{removeTile}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{removeTile()}{removeTile()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::remove\+Tile (\begin{DoxyParamCaption}\item[{int}]{set\+Idx,  }\item[{int}]{index\+In\+Ts }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Remove a tile from a specific tile set. 
+
+Remove a tile from a specified table set and index.
+
+
+\begin{DoxyParams}{Parameters}
+{\em set\+Idx} & The index of the tile set \\
+\hline
+{\em index\+In\+Ts} & The index of the tile within the tile set\\
+\hline
+{\em set\+Idx} & The index of the table set in the table\+Sets vector \\
+\hline
+{\em index\+In\+Ts} & The index of the tile within the specified table set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_aca6cda82c1cfd8ccd2850ae367b72567}\label{classDebugGamePanel_aca6cda82c1cfd8ccd2850ae367b72567}} 
+\index{DebugGamePanel@{DebugGamePanel}!sendChatMessage@{sendChatMessage}}
+\index{sendChatMessage@{sendChatMessage}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sendChatMessage()}{sendChatMessage()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::send\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{text }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Send a chat message to the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The chat message text to send \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a6f8442419aa1ef34d0be4816809038eb}\label{classDebugGamePanel_a6f8442419aa1ef34d0be4816809038eb}} 
+\index{DebugGamePanel@{DebugGamePanel}!sendTableState@{sendTableState}}
+\index{sendTableState@{sendTableState}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sendTableState()}{sendTableState()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::send\+Table\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Send the current table state to the server. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a45ab205fd58316a52a16ad20ec6a16ca}\label{classDebugGamePanel_a45ab205fd58316a52a16ad20ec6a16ca}} 
+\index{DebugGamePanel@{DebugGamePanel}!setCurrentPlayerTurn@{setCurrentPlayerTurn}}
+\index{setCurrentPlayerTurn@{setCurrentPlayerTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{setCurrentPlayerTurn()}{setCurrentPlayerTurn()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::set\+Current\+Player\+Turn (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the current player number. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The player number \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_add49b3b34aedd27d5aa835bf4862220a}\label{classDebugGamePanel_add49b3b34aedd27d5aa835bf4862220a}} 
+\index{DebugGamePanel@{DebugGamePanel}!setCurrentTurn@{setCurrentTurn}}
+\index{setCurrentTurn@{setCurrentTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{setCurrentTurn()}{setCurrentTurn()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::set\+Current\+Turn (\begin{DoxyParamCaption}\item[{int}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the current turn number. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The turn number \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a37c15c445bd758d2a31f15be3892afc6}\label{classDebugGamePanel_a37c15c445bd758d2a31f15be3892afc6}} 
+\index{DebugGamePanel@{DebugGamePanel}!setServerPausedGame@{setServerPausedGame}}
+\index{setServerPausedGame@{setServerPausedGame}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{setServerPausedGame()}{setServerPausedGame()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::set\+Server\+Paused\+Game (\begin{DoxyParamCaption}\item[{bool}]{paused }\end{DoxyParamCaption})}
+
+
+
+Set the current game state. 
+
+Set the server paused state of the game.
+
+
+\begin{DoxyParams}{Parameters}
+{\em paused} & The game state phase, true if paused, false otherwise\\
+\hline
+{\em paused} & True if the server has paused the game, false otherwise \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classDebugGamePanel_a06228ab1fa157b426e8a8e7775db2a35}\label{classDebugGamePanel_a06228ab1fa157b426e8a8e7775db2a35}} 
+\index{DebugGamePanel@{DebugGamePanel}!shrinkSpace@{shrinkSpace}}
+\index{shrinkSpace@{shrinkSpace}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{shrinkSpace()}{shrinkSpace()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::shrink\+Space (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Shrink the grid space if there is unused space. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a592bc7fa5c52ea50f79f2386e18af8ad}\label{classDebugGamePanel_a592bc7fa5c52ea50f79f2386e18af8ad}} 
+\index{DebugGamePanel@{DebugGamePanel}!slotBounds@{slotBounds}}
+\index{slotBounds@{slotBounds}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{slotBounds()}{slotBounds()}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Debug\+Game\+Panel\+::slot\+Bounds (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the bounds of a specific slot. 
+
+Get the bounds of a specific grid slot.
+
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row index \\
+\hline
+{\em col} & The column index \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The bounding rectangle of the slot
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em row} & The row of the grid slot \\
+\hline
+{\em col} & The column of the grid slot \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The bounds of the specified grid slot 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_ad0e77fb928def7d7918c5055ba487e66}\label{classDebugGamePanel_ad0e77fb928def7d7918c5055ba487e66}} 
+\index{DebugGamePanel@{DebugGamePanel}!sortRackByColor@{sortRackByColor}}
+\index{sortRackByColor@{sortRackByColor}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sortRackByColor()}{sortRackByColor()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::sort\+Rack\+By\+Color (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sort the rack tiles by color. 
+
+\mbox{\Hypertarget{classDebugGamePanel_adaa52be29aa0dc287100fde4f2a8f788}\label{classDebugGamePanel_adaa52be29aa0dc287100fde4f2a8f788}} 
+\index{DebugGamePanel@{DebugGamePanel}!sortRackByNumber@{sortRackByNumber}}
+\index{sortRackByNumber@{sortRackByNumber}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sortRackByNumber()}{sortRackByNumber()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::sort\+Rack\+By\+Number (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sort the rack tiles by number. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a8d37b7334d25b136de89608fa5951b4b}\label{classDebugGamePanel_a8d37b7334d25b136de89608fa5951b4b}} 
+\index{DebugGamePanel@{DebugGamePanel}!startRackAnimation@{startRackAnimation}}
+\index{startRackAnimation@{startRackAnimation}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{startRackAnimation()}{startRackAnimation()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::start\+Rack\+Animation (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Start the rack animation for occupied slots. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a0b9ee4c243e8a79d8182665247e04cf6}\label{classDebugGamePanel_a0b9ee4c243e8a79d8182665247e04cf6}} 
+\index{DebugGamePanel@{DebugGamePanel}!tick@{tick}}
+\index{tick@{tick}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Update the panel state. 
+
+Update the game panel state. 
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+\mbox{\Hypertarget{classDebugGamePanel_aae434f8869363bf4d29f741004997e66}\label{classDebugGamePanel_aae434f8869363bf4d29f741004997e66}} 
+\index{DebugGamePanel@{DebugGamePanel}!tileTexture@{tileTexture}}
+\index{tileTexture@{tileTexture}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{tileTexture()}{tileTexture()}}
+{\footnotesize\ttfamily const sf\+::\+Texture $\ast$ Debug\+Game\+Panel\+::tile\+Texture (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui,  }\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} \&}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Get the texture for a given tile. 
+
+Get the texture for a specific tile.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui} & Reference to the UI controller \\
+\hline
+{\em t} & The tile to get the texture for \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the tile texture
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em ui} & Reference to the UI controller \\
+\hline
+{\em t} & The tile for which to get the texture \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the texture of the specified tile 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classDebugGamePanel_a315b11a625f318fc2690bd987ff9d54f}\label{classDebugGamePanel_a315b11a625f318fc2690bd987ff9d54f}} 
+\index{DebugGamePanel@{DebugGamePanel}!togglePauseMenu@{togglePauseMenu}}
+\index{togglePauseMenu@{togglePauseMenu}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{togglePauseMenu()}{togglePauseMenu()}}
+{\footnotesize\ttfamily void Debug\+Game\+Panel\+::toggle\+Pause\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Toggle the pause menu visibility. 
+
+Toggle the pause menu open or closed. 
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classDebugGamePanel_a00f85cba9168b5e0d1531b2c4abdbd40}\label{classDebugGamePanel_a00f85cba9168b5e0d1531b2c4abdbd40}} 
+\index{DebugGamePanel@{DebugGamePanel}!animationSlotSoundPlayed@{animationSlotSoundPlayed}}
+\index{animationSlotSoundPlayed@{animationSlotSoundPlayed}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{animationSlotSoundPlayed}{animationSlotSoundPlayed}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+set$<$int$>$ Debug\+Game\+Panel\+::animation\+Slot\+Sound\+Played\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a38d3903949b1e7c63fead04ea3bfef1a}\label{classDebugGamePanel_a38d3903949b1e7c63fead04ea3bfef1a}} 
+\index{DebugGamePanel@{DebugGamePanel}!animationSoundId@{animationSoundId}}
+\index{animationSoundId@{animationSoundId}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{animationSoundId}{animationSoundId}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::animation\+Sound\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a53b46306d3f85f681f98f49f99c4eae3}\label{classDebugGamePanel_a53b46306d3f85f681f98f49f99c4eae3}} 
+\index{DebugGamePanel@{DebugGamePanel}!avatars@{avatars}}
+\index{avatars@{avatars}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{avatars}{avatars}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structDebugGamePanel_1_1AvatarInfo}{Avatar\+Info}}$>$ Debug\+Game\+Panel\+::avatars\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Player avatars information. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a8771ce9a158eb7a854b068e83bfe25fb}\label{classDebugGamePanel_a8771ce9a158eb7a854b068e83bfe25fb}} 
+\index{DebugGamePanel@{DebugGamePanel}!blinkOn@{blinkOn}}
+\index{blinkOn@{blinkOn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{blinkOn}{blinkOn}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::blink\+On = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a6bfd6b2b9041ae03ba70b02d8eb60c38}\label{classDebugGamePanel_a6bfd6b2b9041ae03ba70b02d8eb60c38}} 
+\index{DebugGamePanel@{DebugGamePanel}!blinkTimer@{blinkTimer}}
+\index{blinkTimer@{blinkTimer}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{blinkTimer}{blinkTimer}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::blink\+Timer = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ad850c872e92417ed0e4cff42ee10afab}\label{classDebugGamePanel_ad850c872e92417ed0e4cff42ee10afab}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatButton@{chatButton}}
+\index{chatButton@{chatButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatButton}{chatButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::chat\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a645096e812cb7054f14dfb974f707c9f}\label{classDebugGamePanel_a645096e812cb7054f14dfb974f707c9f}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatHasUnread@{chatHasUnread}}
+\index{chatHasUnread@{chatHasUnread}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatHasUnread}{chatHasUnread}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::chat\+Has\+Unread = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a0ccbad73ebfcb5657910c741602c38be}\label{classDebugGamePanel_a0ccbad73ebfcb5657910c741602c38be}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatInputActive@{chatInputActive}}
+\index{chatInputActive@{chatInputActive}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatInputActive}{chatInputActive}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::chat\+Input\+Active = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a438cd74156aeb171a7388097776c318e}\label{classDebugGamePanel_a438cd74156aeb171a7388097776c318e}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatInputText@{chatInputText}}
+\index{chatInputText@{chatInputText}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatInputText}{chatInputText}}
+{\footnotesize\ttfamily std\+::string Debug\+Game\+Panel\+::chat\+Input\+Text\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aa0fac95fddd3e89bc5b952f9bedbbbf3}\label{classDebugGamePanel_aa0fac95fddd3e89bc5b952f9bedbbbf3}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatMessages@{chatMessages}}
+\index{chatMessages@{chatMessages}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatMessages}{chatMessages}}
+{\footnotesize\ttfamily std\+::deque$<$\mbox{\hyperlink{structDebugGamePanel_1_1ChatMessage}{Chat\+Message}}$>$ Debug\+Game\+Panel\+::chat\+Messages\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a0d24534ff350e3cc3b32c8f608a91fa5}\label{classDebugGamePanel_a0d24534ff350e3cc3b32c8f608a91fa5}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatOpen@{chatOpen}}
+\index{chatOpen@{chatOpen}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatOpen}{chatOpen}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::chat\+Open = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aac677189792ccad1dbf31ec778f68035}\label{classDebugGamePanel_aac677189792ccad1dbf31ec778f68035}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatShowCursor@{chatShowCursor}}
+\index{chatShowCursor@{chatShowCursor}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatShowCursor}{chatShowCursor}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::chat\+Show\+Cursor = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ad4d6c109be44c83f9b3c58b5a17093c3}\label{classDebugGamePanel_ad4d6c109be44c83f9b3c58b5a17093c3}} 
+\index{DebugGamePanel@{DebugGamePanel}!chatTimeCursor@{chatTimeCursor}}
+\index{chatTimeCursor@{chatTimeCursor}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{chatTimeCursor}{chatTimeCursor}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::chat\+Time\+Cursor = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a1c5c2c5a24decd72740be13372ee1fa0}\label{classDebugGamePanel_a1c5c2c5a24decd72740be13372ee1fa0}} 
+\index{DebugGamePanel@{DebugGamePanel}!cols@{cols}}
+\index{cols@{cols}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{cols}{cols}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::cols = 16\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a473b47b78e4b855769226f5389200c5e}\label{classDebugGamePanel_a473b47b78e4b855769226f5389200c5e}} 
+\index{DebugGamePanel@{DebugGamePanel}!currentGameMusicIndex@{currentGameMusicIndex}}
+\index{currentGameMusicIndex@{currentGameMusicIndex}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{currentGameMusicIndex}{currentGameMusicIndex}}
+{\footnotesize\ttfamily std\+::size\+\_\+t Debug\+Game\+Panel\+::current\+Game\+Music\+Index = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a1de5beaf76571e6ade3c23e19b7926f3}\label{classDebugGamePanel_a1de5beaf76571e6ade3c23e19b7926f3}} 
+\index{DebugGamePanel@{DebugGamePanel}!currentPlayerIdTurn@{currentPlayerIdTurn}}
+\index{currentPlayerIdTurn@{currentPlayerIdTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{currentPlayerIdTurn}{currentPlayerIdTurn}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::current\+Player\+Id\+Turn = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_af6ded511686ebb558dd0f2a8fac44394}\label{classDebugGamePanel_af6ded511686ebb558dd0f2a8fac44394}} 
+\index{DebugGamePanel@{DebugGamePanel}!currentRound@{currentRound}}
+\index{currentRound@{currentRound}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{currentRound}{currentRound}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::current\+Round = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a1dbff595e59b32f498ca575657cc0245}\label{classDebugGamePanel_a1dbff595e59b32f498ca575657cc0245}} 
+\index{DebugGamePanel@{DebugGamePanel}!currentTurn@{currentTurn}}
+\index{currentTurn@{currentTurn}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{currentTurn}{currentTurn}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::current\+Turn = 1\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current turn and round information. 
+
+\mbox{\Hypertarget{classDebugGamePanel_ae40094a546cc3949ca2c84106538c40f}\label{classDebugGamePanel_ae40094a546cc3949ca2c84106538c40f}} 
+\index{DebugGamePanel@{DebugGamePanel}!endTurnButton@{endTurnButton}}
+\index{endTurnButton@{endTurnButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{endTurnButton}{endTurnButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::end\+Turn\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_afb7e5277b06a01dbeb3d7bae133ac103}\label{classDebugGamePanel_afb7e5277b06a01dbeb3d7bae133ac103}} 
+\index{DebugGamePanel@{DebugGamePanel}!gameMusicId@{gameMusicId}}
+\index{gameMusicId@{gameMusicId}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{gameMusicId}{gameMusicId}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::game\+Music\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a39f7253c11c793094feb18f563613a87}\label{classDebugGamePanel_a39f7253c11c793094feb18f563613a87}} 
+\index{DebugGamePanel@{DebugGamePanel}!gameMusicPlaylist@{gameMusicPlaylist}}
+\index{gameMusicPlaylist@{gameMusicPlaylist}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{gameMusicPlaylist}{gameMusicPlaylist}}
+{\footnotesize\ttfamily std\+::vector$<$int$>$ Debug\+Game\+Panel\+::game\+Music\+Playlist\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a9fb474a3535eb4c96090ce02f439ea03}\label{classDebugGamePanel_a9fb474a3535eb4c96090ce02f439ea03}} 
+\index{DebugGamePanel@{DebugGamePanel}!gridPos@{gridPos}}
+\index{gridPos@{gridPos}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{gridPos}{gridPos}}
+{\footnotesize\ttfamily sf\+::\+Vector2f Debug\+Game\+Panel\+::grid\+Pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aa3db974e4afb395d0975b874265ee747}\label{classDebugGamePanel_aa3db974e4afb395d0975b874265ee747}} 
+\index{DebugGamePanel@{DebugGamePanel}!gridSize@{gridSize}}
+\index{gridSize@{gridSize}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{gridSize}{gridSize}}
+{\footnotesize\ttfamily sf\+::\+Vector2f Debug\+Game\+Panel\+::grid\+Size\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ac97bad31846cbb9a7b3b21711265a00b}\label{classDebugGamePanel_ac97bad31846cbb9a7b3b21711265a00b}} 
+\index{DebugGamePanel@{DebugGamePanel}!leaveButton@{leaveButton}}
+\index{leaveButton@{leaveButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{leaveButton}{leaveButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::leave\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a21b1a4371d77e728dd216dff19903ff4}\label{classDebugGamePanel_a21b1a4371d77e728dd216dff19903ff4}} 
+\index{DebugGamePanel@{DebugGamePanel}!lowTimerActive@{lowTimerActive}}
+\index{lowTimerActive@{lowTimerActive}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{lowTimerActive}{lowTimerActive}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::low\+Timer\+Active = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a95085d5942ec619ee5428167ed37cc7f}\label{classDebugGamePanel_a95085d5942ec619ee5428167ed37cc7f}} 
+\index{DebugGamePanel@{DebugGamePanel}!lowTimerMusicId@{lowTimerMusicId}}
+\index{lowTimerMusicId@{lowTimerMusicId}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{lowTimerMusicId}{lowTimerMusicId}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::low\+Timer\+Music\+Id = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a7bd17ab2c13a1c67d33aba79936b6103}\label{classDebugGamePanel_a7bd17ab2c13a1c67d33aba79936b6103}} 
+\index{DebugGamePanel@{DebugGamePanel}!maxChatMessages@{maxChatMessages}}
+\index{maxChatMessages@{maxChatMessages}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{maxChatMessages}{maxChatMessages}}
+{\footnotesize\ttfamily std\+::size\+\_\+t Debug\+Game\+Panel\+::max\+Chat\+Messages = 128\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a1abe059dcb53c5df3dd8beade496a558}\label{classDebugGamePanel_a1abe059dcb53c5df3dd8beade496a558}} 
+\index{DebugGamePanel@{DebugGamePanel}!minCols@{minCols}}
+\index{minCols@{minCols}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{minCols}{minCols}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::min\+Cols = 16\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a769e4a248b0761c2f90f98c379890d2f}\label{classDebugGamePanel_a769e4a248b0761c2f90f98c379890d2f}} 
+\index{DebugGamePanel@{DebugGamePanel}!minSlotSize@{minSlotSize}}
+\index{minSlotSize@{minSlotSize}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{minSlotSize}{minSlotSize}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::min\+Slot\+Size = 48.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ab66b58f88f081f3ef0827fc4625bcf51}\label{classDebugGamePanel_ab66b58f88f081f3ef0827fc4625bcf51}} 
+\index{DebugGamePanel@{DebugGamePanel}!moving@{moving}}
+\index{moving@{moving}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{moving}{moving}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::moving = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Moving tile state parameters. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a217d3d1d591b34fb783130cf86ba63f3}\label{classDebugGamePanel_a217d3d1d591b34fb783130cf86ba63f3}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingFromRack@{movingFromRack}}
+\index{movingFromRack@{movingFromRack}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingFromRack}{movingFromRack}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::moving\+From\+Rack = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a98ff1d2e8de646b23a1677532d8eaaca}\label{classDebugGamePanel_a98ff1d2e8de646b23a1677532d8eaaca}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingFromTable@{movingFromTable}}
+\index{movingFromTable@{movingFromTable}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingFromTable}{movingFromTable}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::moving\+From\+Table = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a09f0f224abd623b4a300d161aeb4f6c3}\label{classDebugGamePanel_a09f0f224abd623b4a300d161aeb4f6c3}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingOffset@{movingOffset}}
+\index{movingOffset@{movingOffset}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingOffset}{movingOffset}}
+{\footnotesize\ttfamily sf\+::\+Vector2f Debug\+Game\+Panel\+::moving\+Offset\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ac121dad0b38651162f1a2fcc3b7e89a8}\label{classDebugGamePanel_ac121dad0b38651162f1a2fcc3b7e89a8}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingPrevCol@{movingPrevCol}}
+\index{movingPrevCol@{movingPrevCol}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingPrevCol}{movingPrevCol}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::moving\+Prev\+Col = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a027d5b7fef343b1a6e65c4376e5ce072}\label{classDebugGamePanel_a027d5b7fef343b1a6e65c4376e5ce072}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingPrevRackCol@{movingPrevRackCol}}
+\index{movingPrevRackCol@{movingPrevRackCol}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingPrevRackCol}{movingPrevRackCol}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::moving\+Prev\+Rack\+Col = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a4f5affc4ac54e0c3421dadb565600334}\label{classDebugGamePanel_a4f5affc4ac54e0c3421dadb565600334}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingPrevRackRow@{movingPrevRackRow}}
+\index{movingPrevRackRow@{movingPrevRackRow}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingPrevRackRow}{movingPrevRackRow}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::moving\+Prev\+Rack\+Row = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_adeadd275cc092f389d4a349f3a50637a}\label{classDebugGamePanel_adeadd275cc092f389d4a349f3a50637a}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingPrevRow@{movingPrevRow}}
+\index{movingPrevRow@{movingPrevRow}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingPrevRow}{movingPrevRow}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::moving\+Prev\+Row = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aea00e34cfc58c1916709ce91cb0ad6b2}\label{classDebugGamePanel_aea00e34cfc58c1916709ce91cb0ad6b2}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingSprite@{movingSprite}}
+\index{movingSprite@{movingSprite}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingSprite}{movingSprite}}
+{\footnotesize\ttfamily std\+::optional$<$sf\+::\+Sprite$>$ Debug\+Game\+Panel\+::moving\+Sprite\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a8776a3e1d859da3c5f3bbdea5abaaba7}\label{classDebugGamePanel_a8776a3e1d859da3c5f3bbdea5abaaba7}} 
+\index{DebugGamePanel@{DebugGamePanel}!movingTile@{movingTile}}
+\index{movingTile@{movingTile}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{movingTile}{movingTile}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} Debug\+Game\+Panel\+::moving\+Tile\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Moving tile state parameters. 
+
+\mbox{\Hypertarget{classDebugGamePanel_af15aacb0c9ad44996101ff725d2e11c2}\label{classDebugGamePanel_af15aacb0c9ad44996101ff725d2e11c2}} 
+\index{DebugGamePanel@{DebugGamePanel}!pauseMenuOpen@{pauseMenuOpen}}
+\index{pauseMenuOpen@{pauseMenuOpen}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{pauseMenuOpen}{pauseMenuOpen}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::pause\+Menu\+Open = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Whether the pause menu is open. 
+
+\mbox{\Hypertarget{classDebugGamePanel_acef394e676254a274033091995aa4d25}\label{classDebugGamePanel_acef394e676254a274033091995aa4d25}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationActive@{rackAnimationActive}}
+\index{rackAnimationActive@{rackAnimationActive}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationActive}{rackAnimationActive}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::rack\+Animation\+Active = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a246a902a7d1014feb3860e91c9f2501e}\label{classDebugGamePanel_a246a902a7d1014feb3860e91c9f2501e}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationDuration@{rackAnimationDuration}}
+\index{rackAnimationDuration@{rackAnimationDuration}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationDuration}{rackAnimationDuration}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Animation\+Duration = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a3163653c4ba911f878fb160212b8c0e4}\label{classDebugGamePanel_a3163653c4ba911f878fb160212b8c0e4}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationElapsed@{rackAnimationElapsed}}
+\index{rackAnimationElapsed@{rackAnimationElapsed}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationElapsed}{rackAnimationElapsed}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Animation\+Elapsed = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a9622802dea133a1b312f480bf2527f4b}\label{classDebugGamePanel_a9622802dea133a1b312f480bf2527f4b}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationEndTime@{rackAnimationEndTime}}
+\index{rackAnimationEndTime@{rackAnimationEndTime}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationEndTime}{rackAnimationEndTime}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Animation\+End\+Time = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ab3a64a4deca60696837c6a9db4535679}\label{classDebugGamePanel_ab3a64a4deca60696837c6a9db4535679}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationSlots@{rackAnimationSlots}}
+\index{rackAnimationSlots@{rackAnimationSlots}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationSlots}{rackAnimationSlots}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structDebugGamePanel_1_1RackAnimationSlot}{Rack\+Animation\+Slot}}$>$ Debug\+Game\+Panel\+::rack\+Animation\+Slots\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ab12753abcc61c1551493da1bd6fca7a3}\label{classDebugGamePanel_ab12753abcc61c1551493da1bd6fca7a3}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationStagger@{rackAnimationStagger}}
+\index{rackAnimationStagger@{rackAnimationStagger}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationStagger}{rackAnimationStagger}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Animation\+Stagger = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aae182e3b8a74043c3aff63a734a1c168}\label{classDebugGamePanel_aae182e3b8a74043c3aff63a734a1c168}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackAnimationStartTime@{rackAnimationStartTime}}
+\index{rackAnimationStartTime@{rackAnimationStartTime}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackAnimationStartTime}{rackAnimationStartTime}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$int, float$>$ Debug\+Game\+Panel\+::rack\+Animation\+Start\+Time\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a6e1bf0308581a664707f2cd35639f1a9}\label{classDebugGamePanel_a6e1bf0308581a664707f2cd35639f1a9}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackCols@{rackCols}}
+\index{rackCols@{rackCols}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackCols}{rackCols}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::rack\+Cols = 10\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a1b8b69a199e5d995e3b88315b903d3cb}\label{classDebugGamePanel_a1b8b69a199e5d995e3b88315b903d3cb}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackMargin@{rackMargin}}
+\index{rackMargin@{rackMargin}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackMargin}{rackMargin}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Margin = 10.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aa06bd6e64e4d8d06905b05db1cef1f4f}\label{classDebugGamePanel_aa06bd6e64e4d8d06905b05db1cef1f4f}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackMinCols@{rackMinCols}}
+\index{rackMinCols@{rackMinCols}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackMinCols}{rackMinCols}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::rack\+Min\+Cols = 10\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_aed9589c82fd0aa4ec946da3ce9b51225}\label{classDebugGamePanel_aed9589c82fd0aa4ec946da3ce9b51225}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackPos@{rackPos}}
+\index{rackPos@{rackPos}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackPos}{rackPos}}
+{\footnotesize\ttfamily sf\+::\+Vector2f Debug\+Game\+Panel\+::rack\+Pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a8e1279e92eb013d2d9957885a47632b4}\label{classDebugGamePanel_a8e1279e92eb013d2d9957885a47632b4}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackRows@{rackRows}}
+\index{rackRows@{rackRows}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackRows}{rackRows}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::rack\+Rows = 2\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a0d8d89ad65f09ba5cb972b9bae645737}\label{classDebugGamePanel_a0d8d89ad65f09ba5cb972b9bae645737}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackSlotHeight@{rackSlotHeight}}
+\index{rackSlotHeight@{rackSlotHeight}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackSlotHeight}{rackSlotHeight}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Slot\+Height = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a634d24f505e1f77e38a1ae2ff1225643}\label{classDebugGamePanel_a634d24f505e1f77e38a1ae2ff1225643}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackSlotPadding@{rackSlotPadding}}
+\index{rackSlotPadding@{rackSlotPadding}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackSlotPadding}{rackSlotPadding}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Slot\+Padding = 4.f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dynamic Rack slot parameters. 
+
+\mbox{\Hypertarget{classDebugGamePanel_add9a6311e555245c263859b9d958cf0c}\label{classDebugGamePanel_add9a6311e555245c263859b9d958cf0c}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackSlotWidth@{rackSlotWidth}}
+\index{rackSlotWidth@{rackSlotWidth}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackSlotWidth}{rackSlotWidth}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Slot\+Width = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ad0c60b6d567bc05df62beabd57b25483}\label{classDebugGamePanel_ad0c60b6d567bc05df62beabd57b25483}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackTiles@{rackTiles}}
+\index{rackTiles@{rackTiles}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackTiles}{rackTiles}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::vector$<$std\+::optional$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ $>$ $>$ Debug\+Game\+Panel\+::rack\+Tiles\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Rack tiles for each player. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a1ae2b3ac5b0047ff730b7caead18bdb2}\label{classDebugGamePanel_a1ae2b3ac5b0047ff730b7caead18bdb2}} 
+\index{DebugGamePanel@{DebugGamePanel}!rackTileScale@{rackTileScale}}
+\index{rackTileScale@{rackTileScale}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rackTileScale}{rackTileScale}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::rack\+Tile\+Scale = 1.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a6564e6cc8ee855991c52f8e9239332d8}\label{classDebugGamePanel_a6564e6cc8ee855991c52f8e9239332d8}} 
+\index{DebugGamePanel@{DebugGamePanel}!resetTableButton@{resetTableButton}}
+\index{resetTableButton@{resetTableButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{resetTableButton}{resetTableButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::reset\+Table\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_afdcd7ce26893d4cd489251b4f77c1737}\label{classDebugGamePanel_afdcd7ce26893d4cd489251b4f77c1737}} 
+\index{DebugGamePanel@{DebugGamePanel}!resumeButton@{resumeButton}}
+\index{resumeButton@{resumeButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{resumeButton}{resumeButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::resume\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ac9f19e15b1bd31c60dd31f1ec5de3fdf}\label{classDebugGamePanel_ac9f19e15b1bd31c60dd31f1ec5de3fdf}} 
+\index{DebugGamePanel@{DebugGamePanel}!returnButton@{returnButton}}
+\index{returnButton@{returnButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{returnButton}{returnButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::return\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Buttons for various actions. 
+
+\mbox{\Hypertarget{classDebugGamePanel_aa54c701d85df8119cc5f21801a3dbfe4}\label{classDebugGamePanel_aa54c701d85df8119cc5f21801a3dbfe4}} 
+\index{DebugGamePanel@{DebugGamePanel}!rows@{rows}}
+\index{rows@{rows}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{rows}{rows}}
+{\footnotesize\ttfamily int Debug\+Game\+Panel\+::rows = 6\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ae86e4b945b322fff2b6f96b79e7dc7a1}\label{classDebugGamePanel_ae86e4b945b322fff2b6f96b79e7dc7a1}} 
+\index{DebugGamePanel@{DebugGamePanel}!sentTimerEnded@{sentTimerEnded}}
+\index{sentTimerEnded@{sentTimerEnded}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sentTimerEnded}{sentTimerEnded}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::sent\+Timer\+Ended = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Whether the timer ended event has been sent. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a94b086b144170ab513688b2ca2c3c66c}\label{classDebugGamePanel_a94b086b144170ab513688b2ca2c3c66c}} 
+\index{DebugGamePanel@{DebugGamePanel}!serverPausedGame@{serverPausedGame}}
+\index{serverPausedGame@{serverPausedGame}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{serverPausedGame}{serverPausedGame}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::server\+Paused\+Game = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Whether the server has paused the game. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a69c3e50d240d4e6681d152fe9209daf4}\label{classDebugGamePanel_a69c3e50d240d4e6681d152fe9209daf4}} 
+\index{DebugGamePanel@{DebugGamePanel}!shockwaves@{shockwaves}}
+\index{shockwaves@{shockwaves}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{shockwaves}{shockwaves}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structDebugGamePanel_1_1Shockwave}{Shockwave}}$>$ Debug\+Game\+Panel\+::shockwaves\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Active shockwave effects. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a58149af2ca984809b590da195ef926da}\label{classDebugGamePanel_a58149af2ca984809b590da195ef926da}} 
+\index{DebugGamePanel@{DebugGamePanel}!slotHeight@{slotHeight}}
+\index{slotHeight@{slotHeight}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{slotHeight}{slotHeight}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::slot\+Height = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a69754eed65da48fa280a611298848166}\label{classDebugGamePanel_a69754eed65da48fa280a611298848166}} 
+\index{DebugGamePanel@{DebugGamePanel}!slotPadding@{slotPadding}}
+\index{slotPadding@{slotPadding}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{slotPadding}{slotPadding}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::slot\+Padding = 4.f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Dynamic Tile slot parameters. 
+
+\mbox{\Hypertarget{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}\label{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}} 
+\index{DebugGamePanel@{DebugGamePanel}!slotSize@{slotSize}}
+\index{slotSize@{slotSize}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{slotSize}{slotSize}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::slot\+Size = 96.f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Size of each tile slot. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a85d14e4d9e2e1f6e089cf9ce0247c40c}\label{classDebugGamePanel_a85d14e4d9e2e1f6e089cf9ce0247c40c}} 
+\index{DebugGamePanel@{DebugGamePanel}!slotWidth@{slotWidth}}
+\index{slotWidth@{slotWidth}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{slotWidth}{slotWidth}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::slot\+Width = \mbox{\hyperlink{classDebugGamePanel_abca3b6c775781181941408eabcc2f151}{slot\+Size}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a21871599a3c18db6def0516c19bcd4d8}\label{classDebugGamePanel_a21871599a3c18db6def0516c19bcd4d8}} 
+\index{DebugGamePanel@{DebugGamePanel}!sortColorButton@{sortColorButton}}
+\index{sortColorButton@{sortColorButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sortColorButton}{sortColorButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::sort\+Color\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_acfcec5fc7336f37f0b85906313bad68f}\label{classDebugGamePanel_acfcec5fc7336f37f0b85906313bad68f}} 
+\index{DebugGamePanel@{DebugGamePanel}!sortNumberButton@{sortNumberButton}}
+\index{sortNumberButton@{sortNumberButton}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{sortNumberButton}{sortNumberButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Debug\+Game\+Panel\+::sort\+Number\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a9411426cae4d1fa2e9342e6a7ae10cd5}\label{classDebugGamePanel_a9411426cae4d1fa2e9342e6a7ae10cd5}} 
+\index{DebugGamePanel@{DebugGamePanel}!state@{state}}
+\index{state@{state}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{rummikub\+::common\+::\+Game\+State\+Phase}} Debug\+Game\+Panel\+::state = \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{rummikub\+::common\+::\+Game\+State\+Phase\+::\+L\+O\+B\+BY}}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current game state phase. 
+
+\mbox{\Hypertarget{classDebugGamePanel_a5181c35067ad2f12160179861ba9611a}\label{classDebugGamePanel_a5181c35067ad2f12160179861ba9611a}} 
+\index{DebugGamePanel@{DebugGamePanel}!tableSets@{tableSets}}
+\index{tableSets@{tableSets}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{tableSets}{tableSets}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}}$>$ Debug\+Game\+Panel\+::table\+Sets\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Table sets representing the current state of the game table. 
+
+\mbox{\Hypertarget{classDebugGamePanel_ac7904c6dbd09c2eff7938eb016a4ba01}\label{classDebugGamePanel_ac7904c6dbd09c2eff7938eb016a4ba01}} 
+\index{DebugGamePanel@{DebugGamePanel}!tileScale@{tileScale}}
+\index{tileScale@{tileScale}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{tileScale}{tileScale}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::tile\+Scale = 1.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a79ce9587fc591c565232591b16643c0e}\label{classDebugGamePanel_a79ce9587fc591c565232591b16643c0e}} 
+\index{DebugGamePanel@{DebugGamePanel}!timerClock@{timerClock}}
+\index{timerClock@{timerClock}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{timerClock}{timerClock}}
+{\footnotesize\ttfamily sf\+::\+Clock Debug\+Game\+Panel\+::timer\+Clock\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a28355370c63b7b9a3c10fb07f09ef0e7}\label{classDebugGamePanel_a28355370c63b7b9a3c10fb07f09ef0e7}} 
+\index{DebugGamePanel@{DebugGamePanel}!timerIndicator@{timerIndicator}}
+\index{timerIndicator@{timerIndicator}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{timerIndicator}{timerIndicator}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Debug\+Game\+Panel\+::timer\+Indicator\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a971055eacbdcd2ee23cdb4e360f3ce3a}\label{classDebugGamePanel_a971055eacbdcd2ee23cdb4e360f3ce3a}} 
+\index{DebugGamePanel@{DebugGamePanel}!timerRemaining@{timerRemaining}}
+\index{timerRemaining@{timerRemaining}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{timerRemaining}{timerRemaining}}
+{\footnotesize\ttfamily float Debug\+Game\+Panel\+::timer\+Remaining = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_ae5587713a10feb57519eaeff76fcb64e}\label{classDebugGamePanel_ae5587713a10feb57519eaeff76fcb64e}} 
+\index{DebugGamePanel@{DebugGamePanel}!timerRunning@{timerRunning}}
+\index{timerRunning@{timerRunning}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{timerRunning}{timerRunning}}
+{\footnotesize\ttfamily bool Debug\+Game\+Panel\+::timer\+Running = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classDebugGamePanel_a73e2ff1c4787c3333ddd1e01cc5fd9e9}\label{classDebugGamePanel_a73e2ff1c4787c3333ddd1e01cc5fd9e9}} 
+\index{DebugGamePanel@{DebugGamePanel}!turnIndicator@{turnIndicator}}
+\index{turnIndicator@{turnIndicator}!DebugGamePanel@{DebugGamePanel}}
+\doxysubsubsection{\texorpdfstring{turnIndicator}{turnIndicator}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Debug\+Game\+Panel\+::turn\+Indicator\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current turn indicator. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{debugGamePanel_8h}{debug\+Game\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{debugGamePanel_8cpp}{debug\+Game\+Panel.\+cpp}}\end{DoxyCompactItemize}

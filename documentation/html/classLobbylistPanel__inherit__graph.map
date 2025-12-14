@@ -1,0 +1,4 @@
+<map id="LobbylistPanel" name="LobbylistPanel">
+<area shape="rect" id="node1" title="Represents the lobby list panel in the UI." alt="" coords="5,80,121,107"/>
+<area shape="rect" id="node2" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="35,5,92,32"/>
+</map>

@@ -1,0 +1,152 @@
+\hypertarget{structConnectionInfo}{}\doxysection{Connection\+Info Struct Reference}
+\label{structConnectionInfo}\index{ConnectionInfo@{ConnectionInfo}}
+
+
+Manages player connection info.  
+
+
+
+
+{\ttfamily \#include $<$connection\+Info.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structConnectionInfo_a9276d03e68becd7e728c4335f56df62d}{Connection\+Info}} ()=default
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structConnectionInfo_a0ac2eaaa243ebe23f19c659df9ec117b}{Connection\+Info}} (\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structMove}{Move}} constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \& \mbox{\hyperlink{structConnectionInfo_adc08dc66744a7fd9617937203a393961}{operator=}} (\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structMove}{Move}} assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structConnectionInfo_a1fb44e55bdc8bbd530d7f924494e7af0}{Connection\+Info}} (const \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&)=delete
+\item 
+\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \& \mbox{\hyperlink{structConnectionInfo_af89de613ad609bc69838616cbf5945c5}{operator=}} (const \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&)=delete
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structConnectionInfo_a50fc4719aba1748c07cd2c2880fbfec3}{player\+Id}}
+\item 
+sockpp\+::tcp\+\_\+socket \mbox{\hyperlink{structConnectionInfo_ac20225dafd3ddb87e25946ac8f542d78}{client\+Socket}}
+\item 
+std\+::string \mbox{\hyperlink{structConnectionInfo_a43d79b738de72128ed1fe383498d67e2}{player\+Username}}
+\item 
+long \mbox{\hyperlink{structConnectionInfo_a2b344de78ddedc9b3964b390bf4357a5}{last\+Heartbeat}}
+\item 
+std\+::string \mbox{\hyperlink{structConnectionInfo_a8b65f43dc0c4a3c05aaa4fe433afba08}{message\+Buffer}}
+\item 
+std\+::mutex \mbox{\hyperlink{structConnectionInfo_ad9911c2d0f8fc6172718b7a4f7fd89bd}{outgoing\+Mutex}}
+\item 
+std\+::deque$<$ std\+::string $>$ \mbox{\hyperlink{structConnectionInfo_ab263bac5d9467efddb33c53279a6a7c8}{outgoing\+Queue}}
+\item 
+bool \mbox{\hyperlink{structConnectionInfo_a26e44e7037e77deac0684163a622ce14}{needs\+Write}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages player connection info. 
+
+This header file lists all the necessary structures for storing and managing the connnection information of players running an instance of the game. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structConnectionInfo_a9276d03e68becd7e728c4335f56df62d}\label{structConnectionInfo_a9276d03e68becd7e728c4335f56df62d}} 
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{ConnectionInfo()}{ConnectionInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily Connection\+Info\+::\+Connection\+Info (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Constructs a \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} object. 
+
+\mbox{\Hypertarget{structConnectionInfo_a0ac2eaaa243ebe23f19c659df9ec117b}\label{structConnectionInfo_a0ac2eaaa243ebe23f19c659df9ec117b}} 
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{ConnectionInfo()}{ConnectionInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Connection\+Info\+::\+Connection\+Info (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&\&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+\mbox{\hyperlink{structMove}{Move}} constructor. 
+
+\mbox{\Hypertarget{structConnectionInfo_a1fb44e55bdc8bbd530d7f924494e7af0}\label{structConnectionInfo_a1fb44e55bdc8bbd530d7f924494e7af0}} 
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\index{ConnectionInfo@{ConnectionInfo}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{ConnectionInfo()}{ConnectionInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Connection\+Info\+::\+Connection\+Info (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{structConnectionInfo_adc08dc66744a7fd9617937203a393961}\label{structConnectionInfo_adc08dc66744a7fd9617937203a393961}} 
+\index{ConnectionInfo@{ConnectionInfo}!operator=@{operator=}}
+\index{operator=@{operator=}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}}\& Connection\+Info\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&\&}]{other }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+\mbox{\hyperlink{structMove}{Move}} assignment operator. 
+
+\mbox{\Hypertarget{structConnectionInfo_af89de613ad609bc69838616cbf5945c5}\label{structConnectionInfo_af89de613ad609bc69838616cbf5945c5}} 
+\index{ConnectionInfo@{ConnectionInfo}!operator=@{operator=}}
+\index{operator=@{operator=}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}}\& Connection\+Info\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structConnectionInfo}{Connection\+Info}} \&}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structConnectionInfo_ac20225dafd3ddb87e25946ac8f542d78}\label{structConnectionInfo_ac20225dafd3ddb87e25946ac8f542d78}} 
+\index{ConnectionInfo@{ConnectionInfo}!clientSocket@{clientSocket}}
+\index{clientSocket@{clientSocket}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{clientSocket}{clientSocket}}
+{\footnotesize\ttfamily sockpp\+::tcp\+\_\+socket Connection\+Info\+::client\+Socket}
+
+\mbox{\Hypertarget{structConnectionInfo_a2b344de78ddedc9b3964b390bf4357a5}\label{structConnectionInfo_a2b344de78ddedc9b3964b390bf4357a5}} 
+\index{ConnectionInfo@{ConnectionInfo}!lastHeartbeat@{lastHeartbeat}}
+\index{lastHeartbeat@{lastHeartbeat}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{lastHeartbeat}{lastHeartbeat}}
+{\footnotesize\ttfamily long Connection\+Info\+::last\+Heartbeat}
+
+\mbox{\Hypertarget{structConnectionInfo_a8b65f43dc0c4a3c05aaa4fe433afba08}\label{structConnectionInfo_a8b65f43dc0c4a3c05aaa4fe433afba08}} 
+\index{ConnectionInfo@{ConnectionInfo}!messageBuffer@{messageBuffer}}
+\index{messageBuffer@{messageBuffer}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{messageBuffer}{messageBuffer}}
+{\footnotesize\ttfamily std\+::string Connection\+Info\+::message\+Buffer}
+
+\mbox{\Hypertarget{structConnectionInfo_a26e44e7037e77deac0684163a622ce14}\label{structConnectionInfo_a26e44e7037e77deac0684163a622ce14}} 
+\index{ConnectionInfo@{ConnectionInfo}!needsWrite@{needsWrite}}
+\index{needsWrite@{needsWrite}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{needsWrite}{needsWrite}}
+{\footnotesize\ttfamily bool Connection\+Info\+::needs\+Write = false}
+
+\mbox{\Hypertarget{structConnectionInfo_ad9911c2d0f8fc6172718b7a4f7fd89bd}\label{structConnectionInfo_ad9911c2d0f8fc6172718b7a4f7fd89bd}} 
+\index{ConnectionInfo@{ConnectionInfo}!outgoingMutex@{outgoingMutex}}
+\index{outgoingMutex@{outgoingMutex}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{outgoingMutex}{outgoingMutex}}
+{\footnotesize\ttfamily std\+::mutex Connection\+Info\+::outgoing\+Mutex}
+
+\mbox{\Hypertarget{structConnectionInfo_ab263bac5d9467efddb33c53279a6a7c8}\label{structConnectionInfo_ab263bac5d9467efddb33c53279a6a7c8}} 
+\index{ConnectionInfo@{ConnectionInfo}!outgoingQueue@{outgoingQueue}}
+\index{outgoingQueue@{outgoingQueue}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{outgoingQueue}{outgoingQueue}}
+{\footnotesize\ttfamily std\+::deque$<$std\+::string$>$ Connection\+Info\+::outgoing\+Queue}
+
+\mbox{\Hypertarget{structConnectionInfo_a50fc4719aba1748c07cd2c2880fbfec3}\label{structConnectionInfo_a50fc4719aba1748c07cd2c2880fbfec3}} 
+\index{ConnectionInfo@{ConnectionInfo}!playerId@{playerId}}
+\index{playerId@{playerId}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{playerId}{playerId}}
+{\footnotesize\ttfamily int Connection\+Info\+::player\+Id}
+
+\mbox{\Hypertarget{structConnectionInfo_a43d79b738de72128ed1fe383498d67e2}\label{structConnectionInfo_a43d79b738de72128ed1fe383498d67e2}} 
+\index{ConnectionInfo@{ConnectionInfo}!playerUsername@{playerUsername}}
+\index{playerUsername@{playerUsername}!ConnectionInfo@{ConnectionInfo}}
+\doxysubsubsection{\texorpdfstring{playerUsername}{playerUsername}}
+{\footnotesize\ttfamily std\+::string Connection\+Info\+::player\+Username}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{connectionInfo_8h}{connection\+Info.\+h}}\end{DoxyCompactItemize}

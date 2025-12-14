@@ -1,0 +1,249 @@
+\hypertarget{classSlider}{}\doxysection{Slider Class Reference}
+\label{classSlider}\index{Slider@{Slider}}
+
+
+Represents a slider UI component.  
+
+
+
+
+{\ttfamily \#include $<$slider.\+h$>$}
+
+
+
+Inheritance diagram for Slider\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{classSlider__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Slider\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSlider__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSlider_a35920d38cc740c1faeddb0e4eb22cb8b}{Slider}} (int \mbox{\hyperlink{classSlider_ad2d879cf76921c5dc5b1dd54f9ea40e1}{x}}, int \mbox{\hyperlink{classSlider_a466d1fcd1c1a235f95be8cf04e0679a6}{y}}, int \mbox{\hyperlink{classSlider_af0c5acd00b3b08044abb39835b9f8839}{width}}, int \mbox{\hyperlink{classSlider_a412bb46ba775fd467b148c1f30844b6b}{height}}, \mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classSlider_a4424996cbc1cbadb8e47a03ecbdf8e48}{ui\+Controller}}, float initial\+Value=0.\+5f, std\+::function$<$ void(float)$>$ \mbox{\hyperlink{classSlider_a485bc2d1c25e36ed8fe866a34146e5c4}{on\+Change}}=\{\}, const std\+::string \&\mbox{\hyperlink{classSlider_aa821d78bfcf93669a7b45576f5517bdd}{knob\+Texture}}=\char`\"{}\char`\"{})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classSlider}{Slider}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSlider_a602d2cf2e443a3a9222390947d9b5b2e}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Ticks the \mbox{\hyperlink{classSlider}{Slider}} state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSlider_a8d2355aa14e267385d7d0f79300ffc6b}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the \mbox{\hyperlink{classSlider}{Slider}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSlider_a1d9f6588b2e6f18d2632ba316742b1a1}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the \mbox{\hyperlink{classSlider}{Slider}}. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classSlider_a9f5c36c34d9421a610366115d8adfee5}{get\+Value}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current value of the \mbox{\hyperlink{classSlider}{Slider}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSlider_a0507090b7bdc2a03593ef4fd983c8919}{set\+Value}} (float v)
+\begin{DoxyCompactList}\small\item\em Sets the value of the \mbox{\hyperlink{classSlider}{Slider}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classSlider_ad2d879cf76921c5dc5b1dd54f9ea40e1}{x}}
+\item 
+int \mbox{\hyperlink{classSlider_a466d1fcd1c1a235f95be8cf04e0679a6}{y}}
+\item 
+int \mbox{\hyperlink{classSlider_af0c5acd00b3b08044abb39835b9f8839}{width}}
+\item 
+int \mbox{\hyperlink{classSlider_a412bb46ba775fd467b148c1f30844b6b}{height}}
+\item 
+float \mbox{\hyperlink{classSlider_ae7a169abde25f6d0c42837b1b201f11a}{value}}
+\item 
+bool \mbox{\hyperlink{classSlider_a4d91ee0492fcde7969591943628ca2d9}{dragging}} = false
+\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classSlider_a4424996cbc1cbadb8e47a03ecbdf8e48}{ui\+Controller}}
+\item 
+std\+::function$<$ void(float)$>$ \mbox{\hyperlink{classSlider_a485bc2d1c25e36ed8fe866a34146e5c4}{on\+Change}}
+\item 
+std\+::string \mbox{\hyperlink{classSlider_aa821d78bfcf93669a7b45576f5517bdd}{knob\+Texture}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a slider UI component. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSlider_a35920d38cc740c1faeddb0e4eb22cb8b}\label{classSlider_a35920d38cc740c1faeddb0e4eb22cb8b}} 
+\index{Slider@{Slider}!Slider@{Slider}}
+\index{Slider@{Slider}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{Slider()}{Slider()}}
+{\footnotesize\ttfamily Slider\+::\+Slider (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y,  }\item[{int}]{width,  }\item[{int}]{height,  }\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller,  }\item[{float}]{initial\+Value = {\ttfamily 0.5f},  }\item[{std\+::function$<$ void(float)$>$}]{on\+Change = {\ttfamily \{\}},  }\item[{const std\+::string \&}]{knob\+Texture = {\ttfamily \char`\"{}\char`\"{}} }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classSlider}{Slider}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X position of the slider \\
+\hline
+{\em y} & Y position of the slider \\
+\hline
+{\em width} & Width of the slider \\
+\hline
+{\em height} & Height of the slider \\
+\hline
+{\em ui\+Controller} & Reference to the \mbox{\hyperlink{classUiController}{Ui\+Controller}} managing the UI \\
+\hline
+{\em initial\+Value} & Initial value of the slider (0.\+0 to 1.\+0) \\
+\hline
+{\em on\+Change} & Callback function to call when the slider value changes \\
+\hline
+{\em knob\+Texture} & Texture filename for the slider knob \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSlider_a8d2355aa14e267385d7d0f79300ffc6b}\label{classSlider_a8d2355aa14e267385d7d0f79300ffc6b}} 
+\index{Slider@{Slider}!draw@{draw}}
+\index{draw@{draw}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Slider\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the \mbox{\hyperlink{classSlider}{Slider}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classSlider_a9f5c36c34d9421a610366115d8adfee5}\label{classSlider_a9f5c36c34d9421a610366115d8adfee5}} 
+\index{Slider@{Slider}!getValue@{getValue}}
+\index{getValue@{getValue}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{getValue()}{getValue()}}
+{\footnotesize\ttfamily float Slider\+::get\+Value (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Gets the current value of the \mbox{\hyperlink{classSlider}{Slider}}. 
+
+\mbox{\Hypertarget{classSlider_a1d9f6588b2e6f18d2632ba316742b1a1}\label{classSlider_a1d9f6588b2e6f18d2632ba316742b1a1}} 
+\index{Slider@{Slider}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Slider\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the \mbox{\hyperlink{classSlider}{Slider}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classSlider_a0507090b7bdc2a03593ef4fd983c8919}\label{classSlider_a0507090b7bdc2a03593ef4fd983c8919}} 
+\index{Slider@{Slider}!setValue@{setValue}}
+\index{setValue@{setValue}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{setValue()}{setValue()}}
+{\footnotesize\ttfamily void Slider\+::set\+Value (\begin{DoxyParamCaption}\item[{float}]{v }\end{DoxyParamCaption})}
+
+
+
+Sets the value of the \mbox{\hyperlink{classSlider}{Slider}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & The new value to set (0.\+0 to 1.\+0\\
+\hline
+{\em v} & The new value to set (0.\+0 to 1.\+0) \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSlider_a602d2cf2e443a3a9222390947d9b5b2e}\label{classSlider_a602d2cf2e443a3a9222390947d9b5b2e}} 
+\index{Slider@{Slider}!tick@{tick}}
+\index{tick@{tick}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Slider\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Ticks the \mbox{\hyperlink{classSlider}{Slider}} state. 
+
+
+
+Implements \mbox{\hyperlink{classGuiElement_a7a108d9b1a73478553f823b458f679ea}{Gui\+Element}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classSlider_a4d91ee0492fcde7969591943628ca2d9}\label{classSlider_a4d91ee0492fcde7969591943628ca2d9}} 
+\index{Slider@{Slider}!dragging@{dragging}}
+\index{dragging@{dragging}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{dragging}{dragging}}
+{\footnotesize\ttfamily bool Slider\+::dragging = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_a412bb46ba775fd467b148c1f30844b6b}\label{classSlider_a412bb46ba775fd467b148c1f30844b6b}} 
+\index{Slider@{Slider}!height@{height}}
+\index{height@{height}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{height}{height}}
+{\footnotesize\ttfamily int Slider\+::height\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_aa821d78bfcf93669a7b45576f5517bdd}\label{classSlider_aa821d78bfcf93669a7b45576f5517bdd}} 
+\index{Slider@{Slider}!knobTexture@{knobTexture}}
+\index{knobTexture@{knobTexture}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{knobTexture}{knobTexture}}
+{\footnotesize\ttfamily std\+::string Slider\+::knob\+Texture\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_a485bc2d1c25e36ed8fe866a34146e5c4}\label{classSlider_a485bc2d1c25e36ed8fe866a34146e5c4}} 
+\index{Slider@{Slider}!onChange@{onChange}}
+\index{onChange@{onChange}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{onChange}{onChange}}
+{\footnotesize\ttfamily std\+::function$<$void(float)$>$ Slider\+::on\+Change\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_a4424996cbc1cbadb8e47a03ecbdf8e48}\label{classSlider_a4424996cbc1cbadb8e47a03ecbdf8e48}} 
+\index{Slider@{Slider}!uiController@{uiController}}
+\index{uiController@{uiController}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Slider\+::ui\+Controller\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_ae7a169abde25f6d0c42837b1b201f11a}\label{classSlider_ae7a169abde25f6d0c42837b1b201f11a}} 
+\index{Slider@{Slider}!value@{value}}
+\index{value@{value}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{value}{value}}
+{\footnotesize\ttfamily float Slider\+::value\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_af0c5acd00b3b08044abb39835b9f8839}\label{classSlider_af0c5acd00b3b08044abb39835b9f8839}} 
+\index{Slider@{Slider}!width@{width}}
+\index{width@{width}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{width}{width}}
+{\footnotesize\ttfamily int Slider\+::width\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_ad2d879cf76921c5dc5b1dd54f9ea40e1}\label{classSlider_ad2d879cf76921c5dc5b1dd54f9ea40e1}} 
+\index{Slider@{Slider}!x@{x}}
+\index{x@{x}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily int Slider\+::x\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSlider_a466d1fcd1c1a235f95be8cf04e0679a6}\label{classSlider_a466d1fcd1c1a235f95be8cf04e0679a6}} 
+\index{Slider@{Slider}!y@{y}}
+\index{y@{y}!Slider@{Slider}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily int Slider\+::y\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{slider_8h}{slider.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{slider_8cpp}{slider.\+cpp}}\end{DoxyCompactItemize}

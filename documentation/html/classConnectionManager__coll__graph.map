@@ -1,0 +1,8 @@
+<map id="ConnectionManager" name="ConnectionManager">
+<area shape="rect" id="node1" title="Manages player connections." alt="" coords="398,95,550,121"/>
+<area shape="rect" id="node5" href="$classMessageHandler.html" title="Responsible for handling incoming messages from the server." alt="" coords="187,184,318,211"/>
+<area shape="rect" id="node2" href="$classReconnectManager.html" title="Declaration of the ReconnectManager class for handling player reconnections. This class manages playe..." alt="" coords="123,273,270,300"/>
+<area shape="rect" id="node3" href="$classLobbyManager.html" title="Implementation of the LobbyManager class for managing multiple game lobbies This source file contains..." alt="" coords="5,95,124,121"/>
+<area shape="rect" id="node4" href="$classServerApp.html" title="Implementation of the ServerApp class responsible for managing the server application...." alt="" coords="20,5,109,32"/>
+<area shape="rect" id="node6" href="$classClientApp.html" title="Manages the client application state." alt="" coords="171,95,257,121"/>
+</map>

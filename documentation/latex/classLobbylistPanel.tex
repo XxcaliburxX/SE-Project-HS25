@@ -1,0 +1,443 @@
+\hypertarget{classLobbylistPanel}{}\doxysection{Lobbylist\+Panel Class Reference}
+\label{classLobbylistPanel}\index{LobbylistPanel@{LobbylistPanel}}
+
+
+Represents the lobby list panel in the UI.  
+
+
+
+
+{\ttfamily \#include $<$lobbylist\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Lobbylist\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=167pt]{classLobbylistPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Lobbylist\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classLobbylistPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLobbylistPanel_a6c1341467721fa5897330f9d0ae7cf38}{Lobbylist\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructor for the \mbox{\hyperlink{classLobbylistPanel}{Lobbylist\+Panel}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a33b23035e2992a89a90cd8da01dca905}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the lobby list panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a5cffb9a88402d2ae2e3925f7a2a784c3}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the lobby list panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a8ec63b198d8d4a1cd54f2a4deaa900bd}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the lobby list panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a5830e022fe043d51d321478827e87d0e}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the lobby list panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a6fbc0a760499604ca59128a27362b16e}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the lobby list panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a1546547522e56f0e3d950c46d080b5b4}{on\+Lobbies\+Info}} (const std\+::vector$<$ \mbox{\hyperlink{structLobbyInfo}{Lobby\+Info}} $>$ \&new\+Lobbies)
+\begin{DoxyCompactList}\small\item\em Handles the reception of lobby information from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a605dfdde4b2a4f51256b1c8cb492b6b8}{refresh}} ()
+\begin{DoxyCompactList}\small\item\em Refreshes the lobby list from the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_ad083e5c203f020dc8266727770b30bbf}{join\+Lobby}} ()
+\begin{DoxyCompactList}\small\item\em Joins the selected lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a126dac41523a3f6508b6de069add4ffe}{select\+Lobby}} (std\+::string lobby\+Id)
+\begin{DoxyCompactList}\small\item\em Selects a lobby by its ID. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classLobbylistPanel_a04a933c7ddc38efc8f711687c022abf7}{on\+Join\+Lobby\+Success}} ()
+\begin{DoxyCompactList}\small\item\em Called when successfully joined a lobby. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_a4c5fa141d8e0462a120c955d24bd7997}{return\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_a31c0146b9f9a5bc4efc48b65053de8ec}{refresh\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_ac67dbc88547b51eb48cc5849ddc3c159}{connect\+Button0}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_a3d52f25c31f4023fcc0e309bec79d54d}{connect\+Button1}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_a014036b775aa49e20a316b650207a6f9}{connect\+Button2}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classLobbylistPanel_a8eef09bb225cbf663e660d243ccd07e2}{connect\+Button3}}
+\item 
+bool \mbox{\hyperlink{classLobbylistPanel_aa508f629ed15c65fb7a69b891f1e07cd}{show\+Cursor}} = true
+\item 
+float \mbox{\hyperlink{classLobbylistPanel_a8bbb962e5c035cb953c3b173a85a63ae}{time\+Cursor}} = 0.\+0f
+\item 
+bool \mbox{\hyperlink{classLobbylistPanel_aa753e95eb07169141de2828962a6a953}{is\+Loading}} = false
+\item 
+bool \mbox{\hyperlink{classLobbylistPanel_a7da1ca248b2fd6b3ba609f0782213474}{is\+Connecting}} = false
+\item 
+int \mbox{\hyperlink{classLobbylistPanel_abe5162c1cc6ff71b14ea0a18d5a78c06}{focus\+Field}} = -\/1
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a42deda01b26ec73333d5de659a92d981}{selected\+Lobby\+Id}} = \char`\"{}\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a1c59b34ccf458b557c29c948cb287773}{lobby\+Password\+Field}} = \char`\"{}\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a1fb2651bd6df182c0fa4bc4758f42891}{lobby\+Password\+Field0}} = \char`\"{}\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a493c1eff2f3afc14bacdf394c424ab9b}{lobby\+Password\+Field1}} = \char`\"{}\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a96c876282df0cd84a7023fddedba976b}{lobby\+Password\+Field2}} = \char`\"{}\char`\"{}
+\item 
+std\+::string \mbox{\hyperlink{classLobbylistPanel_a240f9c8fbeef69fbed7099a7d28fff72}{lobby\+Password\+Field3}} = \char`\"{}\char`\"{}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_a25bf033e3e4fd3c4cf42be9baea85895}{lobby\+Password\+Field\+Square0}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_ae9319970eb9a19e69bbfd851aeb41aaa}{lobby\+Password\+Field\+Square1}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_a767309b23a35b75d80431afab6949c82}{lobby\+Password\+Field\+Square2}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_a642d5c53eb5d852e9c8f57ac97251acb}{lobby\+Password\+Field\+Square3}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_aa3107428f078cac173119b7f7f9dfd62}{lobby\+Square0}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_a5b4b0025a13415d6523b5241ef293414}{lobby\+Square1}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_ab087f33c02dcbef7afe87a035c87e00e}{lobby\+Square2}}
+\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classLobbylistPanel_a3eb9bdd127440657bee0ef3eb3920472}{lobby\+Square3}}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structLobbyInfo}{Lobby\+Info}} $>$ \mbox{\hyperlink{classLobbylistPanel_a9ccfbfda5defa591b38493c543427252}{lobbies}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Represents the lobby list panel in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classLobbylistPanel_a6c1341467721fa5897330f9d0ae7cf38}\label{classLobbylistPanel_a6c1341467721fa5897330f9d0ae7cf38}} 
+\index{LobbylistPanel@{LobbylistPanel}!LobbylistPanel@{LobbylistPanel}}
+\index{LobbylistPanel@{LobbylistPanel}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{LobbylistPanel()}{LobbylistPanel()}}
+{\footnotesize\ttfamily Lobbylist\+Panel\+::\+Lobbylist\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \mbox{\hyperlink{classLobbylistPanel}{Lobbylist\+Panel}} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the UI controller \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classLobbylistPanel_a5cffb9a88402d2ae2e3925f7a2a784c3}\label{classLobbylistPanel_a5cffb9a88402d2ae2e3925f7a2a784c3}} 
+\index{LobbylistPanel@{LobbylistPanel}!draw@{draw}}
+\index{draw@{draw}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the lobby list panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classLobbylistPanel_a8ec63b198d8d4a1cd54f2a4deaa900bd}\label{classLobbylistPanel_a8ec63b198d8d4a1cd54f2a4deaa900bd}} 
+\index{LobbylistPanel@{LobbylistPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the lobby list panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classLobbylistPanel_ad083e5c203f020dc8266727770b30bbf}\label{classLobbylistPanel_ad083e5c203f020dc8266727770b30bbf}} 
+\index{LobbylistPanel@{LobbylistPanel}!joinLobby@{joinLobby}}
+\index{joinLobby@{joinLobby}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{joinLobby()}{joinLobby()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::join\+Lobby (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Joins the selected lobby. 
+
+Sends a request to join the selected lobby. \mbox{\Hypertarget{classLobbylistPanel_a5830e022fe043d51d321478827e87d0e}\label{classLobbylistPanel_a5830e022fe043d51d321478827e87d0e}} 
+\index{LobbylistPanel@{LobbylistPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the lobby list panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classLobbylistPanel_a6fbc0a760499604ca59128a27362b16e}\label{classLobbylistPanel_a6fbc0a760499604ca59128a27362b16e}} 
+\index{LobbylistPanel@{LobbylistPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the lobby list panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classLobbylistPanel_a04a933c7ddc38efc8f711687c022abf7}\label{classLobbylistPanel_a04a933c7ddc38efc8f711687c022abf7}} 
+\index{LobbylistPanel@{LobbylistPanel}!onJoinLobbySuccess@{onJoinLobbySuccess}}
+\index{onJoinLobbySuccess@{onJoinLobbySuccess}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{onJoinLobbySuccess()}{onJoinLobbySuccess()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::on\+Join\+Lobby\+Success (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Called when successfully joined a lobby. 
+
+Called when the client successfully joins a lobby. \mbox{\Hypertarget{classLobbylistPanel_a1546547522e56f0e3d950c46d080b5b4}\label{classLobbylistPanel_a1546547522e56f0e3d950c46d080b5b4}} 
+\index{LobbylistPanel@{LobbylistPanel}!onLobbiesInfo@{onLobbiesInfo}}
+\index{onLobbiesInfo@{onLobbiesInfo}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{onLobbiesInfo()}{onLobbiesInfo()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::on\+Lobbies\+Info (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structLobbyInfo}{Lobby\+Info}} $>$ \&}]{new\+Lobbies }\end{DoxyParamCaption})}
+
+
+
+Handles the reception of lobby information from the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em new\+Lobbies} & The vector of \mbox{\hyperlink{structLobbyInfo}{Lobby\+Info}} objects received from the server \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbylistPanel_a605dfdde4b2a4f51256b1c8cb492b6b8}\label{classLobbylistPanel_a605dfdde4b2a4f51256b1c8cb492b6b8}} 
+\index{LobbylistPanel@{LobbylistPanel}!refresh@{refresh}}
+\index{refresh@{refresh}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{refresh()}{refresh()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::refresh (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Refreshes the lobby list from the server. 
+
+Sends a request to refresh the list of lobbies from the server. \mbox{\Hypertarget{classLobbylistPanel_a126dac41523a3f6508b6de069add4ffe}\label{classLobbylistPanel_a126dac41523a3f6508b6de069add4ffe}} 
+\index{LobbylistPanel@{LobbylistPanel}!selectLobby@{selectLobby}}
+\index{selectLobby@{selectLobby}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{selectLobby()}{selectLobby()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::select\+Lobby (\begin{DoxyParamCaption}\item[{std\+::string}]{lobby\+Id }\end{DoxyParamCaption})}
+
+
+
+Selects a lobby by its ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lobby\+Id} & The ID of the lobby to select \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classLobbylistPanel_a33b23035e2992a89a90cd8da01dca905}\label{classLobbylistPanel_a33b23035e2992a89a90cd8da01dca905}} 
+\index{LobbylistPanel@{LobbylistPanel}!tick@{tick}}
+\index{tick@{tick}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Lobbylist\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the lobby list panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classLobbylistPanel_ac67dbc88547b51eb48cc5849ddc3c159}\label{classLobbylistPanel_ac67dbc88547b51eb48cc5849ddc3c159}} 
+\index{LobbylistPanel@{LobbylistPanel}!connectButton0@{connectButton0}}
+\index{connectButton0@{connectButton0}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{connectButton0}{connectButton0}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::connect\+Button0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a3d52f25c31f4023fcc0e309bec79d54d}\label{classLobbylistPanel_a3d52f25c31f4023fcc0e309bec79d54d}} 
+\index{LobbylistPanel@{LobbylistPanel}!connectButton1@{connectButton1}}
+\index{connectButton1@{connectButton1}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{connectButton1}{connectButton1}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::connect\+Button1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a014036b775aa49e20a316b650207a6f9}\label{classLobbylistPanel_a014036b775aa49e20a316b650207a6f9}} 
+\index{LobbylistPanel@{LobbylistPanel}!connectButton2@{connectButton2}}
+\index{connectButton2@{connectButton2}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{connectButton2}{connectButton2}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::connect\+Button2\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a8eef09bb225cbf663e660d243ccd07e2}\label{classLobbylistPanel_a8eef09bb225cbf663e660d243ccd07e2}} 
+\index{LobbylistPanel@{LobbylistPanel}!connectButton3@{connectButton3}}
+\index{connectButton3@{connectButton3}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{connectButton3}{connectButton3}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::connect\+Button3\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_abe5162c1cc6ff71b14ea0a18d5a78c06}\label{classLobbylistPanel_abe5162c1cc6ff71b14ea0a18d5a78c06}} 
+\index{LobbylistPanel@{LobbylistPanel}!focusField@{focusField}}
+\index{focusField@{focusField}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{focusField}{focusField}}
+{\footnotesize\ttfamily int Lobbylist\+Panel\+::focus\+Field = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a7da1ca248b2fd6b3ba609f0782213474}\label{classLobbylistPanel_a7da1ca248b2fd6b3ba609f0782213474}} 
+\index{LobbylistPanel@{LobbylistPanel}!isConnecting@{isConnecting}}
+\index{isConnecting@{isConnecting}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{isConnecting}{isConnecting}}
+{\footnotesize\ttfamily bool Lobbylist\+Panel\+::is\+Connecting = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_aa753e95eb07169141de2828962a6a953}\label{classLobbylistPanel_aa753e95eb07169141de2828962a6a953}} 
+\index{LobbylistPanel@{LobbylistPanel}!isLoading@{isLoading}}
+\index{isLoading@{isLoading}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{isLoading}{isLoading}}
+{\footnotesize\ttfamily bool Lobbylist\+Panel\+::is\+Loading = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a9ccfbfda5defa591b38493c543427252}\label{classLobbylistPanel_a9ccfbfda5defa591b38493c543427252}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbies@{lobbies}}
+\index{lobbies@{lobbies}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbies}{lobbies}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structLobbyInfo}{Lobby\+Info}}$>$ Lobbylist\+Panel\+::lobbies\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a1c59b34ccf458b557c29c948cb287773}\label{classLobbylistPanel_a1c59b34ccf458b557c29c948cb287773}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordField@{lobbyPasswordField}}
+\index{lobbyPasswordField@{lobbyPasswordField}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField}{lobbyPasswordField}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::lobby\+Password\+Field = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a1fb2651bd6df182c0fa4bc4758f42891}\label{classLobbylistPanel_a1fb2651bd6df182c0fa4bc4758f42891}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordField0@{lobbyPasswordField0}}
+\index{lobbyPasswordField0@{lobbyPasswordField0}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField0}{lobbyPasswordField0}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::lobby\+Password\+Field0 = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a493c1eff2f3afc14bacdf394c424ab9b}\label{classLobbylistPanel_a493c1eff2f3afc14bacdf394c424ab9b}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordField1@{lobbyPasswordField1}}
+\index{lobbyPasswordField1@{lobbyPasswordField1}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField1}{lobbyPasswordField1}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::lobby\+Password\+Field1 = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a96c876282df0cd84a7023fddedba976b}\label{classLobbylistPanel_a96c876282df0cd84a7023fddedba976b}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordField2@{lobbyPasswordField2}}
+\index{lobbyPasswordField2@{lobbyPasswordField2}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField2}{lobbyPasswordField2}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::lobby\+Password\+Field2 = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a240f9c8fbeef69fbed7099a7d28fff72}\label{classLobbylistPanel_a240f9c8fbeef69fbed7099a7d28fff72}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordField3@{lobbyPasswordField3}}
+\index{lobbyPasswordField3@{lobbyPasswordField3}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField3}{lobbyPasswordField3}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::lobby\+Password\+Field3 = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a25bf033e3e4fd3c4cf42be9baea85895}\label{classLobbylistPanel_a25bf033e3e4fd3c4cf42be9baea85895}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordFieldSquare0@{lobbyPasswordFieldSquare0}}
+\index{lobbyPasswordFieldSquare0@{lobbyPasswordFieldSquare0}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordFieldSquare0}{lobbyPasswordFieldSquare0}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Password\+Field\+Square0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_ae9319970eb9a19e69bbfd851aeb41aaa}\label{classLobbylistPanel_ae9319970eb9a19e69bbfd851aeb41aaa}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordFieldSquare1@{lobbyPasswordFieldSquare1}}
+\index{lobbyPasswordFieldSquare1@{lobbyPasswordFieldSquare1}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordFieldSquare1}{lobbyPasswordFieldSquare1}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Password\+Field\+Square1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a767309b23a35b75d80431afab6949c82}\label{classLobbylistPanel_a767309b23a35b75d80431afab6949c82}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordFieldSquare2@{lobbyPasswordFieldSquare2}}
+\index{lobbyPasswordFieldSquare2@{lobbyPasswordFieldSquare2}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordFieldSquare2}{lobbyPasswordFieldSquare2}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Password\+Field\+Square2\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a642d5c53eb5d852e9c8f57ac97251acb}\label{classLobbylistPanel_a642d5c53eb5d852e9c8f57ac97251acb}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbyPasswordFieldSquare3@{lobbyPasswordFieldSquare3}}
+\index{lobbyPasswordFieldSquare3@{lobbyPasswordFieldSquare3}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordFieldSquare3}{lobbyPasswordFieldSquare3}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Password\+Field\+Square3\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_aa3107428f078cac173119b7f7f9dfd62}\label{classLobbylistPanel_aa3107428f078cac173119b7f7f9dfd62}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbySquare0@{lobbySquare0}}
+\index{lobbySquare0@{lobbySquare0}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbySquare0}{lobbySquare0}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Square0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a5b4b0025a13415d6523b5241ef293414}\label{classLobbylistPanel_a5b4b0025a13415d6523b5241ef293414}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbySquare1@{lobbySquare1}}
+\index{lobbySquare1@{lobbySquare1}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbySquare1}{lobbySquare1}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Square1\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_ab087f33c02dcbef7afe87a035c87e00e}\label{classLobbylistPanel_ab087f33c02dcbef7afe87a035c87e00e}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbySquare2@{lobbySquare2}}
+\index{lobbySquare2@{lobbySquare2}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbySquare2}{lobbySquare2}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Square2\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a3eb9bdd127440657bee0ef3eb3920472}\label{classLobbylistPanel_a3eb9bdd127440657bee0ef3eb3920472}} 
+\index{LobbylistPanel@{LobbylistPanel}!lobbySquare3@{lobbySquare3}}
+\index{lobbySquare3@{lobbySquare3}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{lobbySquare3}{lobbySquare3}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Lobbylist\+Panel\+::lobby\+Square3\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a31c0146b9f9a5bc4efc48b65053de8ec}\label{classLobbylistPanel_a31c0146b9f9a5bc4efc48b65053de8ec}} 
+\index{LobbylistPanel@{LobbylistPanel}!refreshButton@{refreshButton}}
+\index{refreshButton@{refreshButton}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{refreshButton}{refreshButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::refresh\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a4c5fa141d8e0462a120c955d24bd7997}\label{classLobbylistPanel_a4c5fa141d8e0462a120c955d24bd7997}} 
+\index{LobbylistPanel@{LobbylistPanel}!returnButton@{returnButton}}
+\index{returnButton@{returnButton}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{returnButton}{returnButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Lobbylist\+Panel\+::return\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a42deda01b26ec73333d5de659a92d981}\label{classLobbylistPanel_a42deda01b26ec73333d5de659a92d981}} 
+\index{LobbylistPanel@{LobbylistPanel}!selectedLobbyId@{selectedLobbyId}}
+\index{selectedLobbyId@{selectedLobbyId}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{selectedLobbyId}{selectedLobbyId}}
+{\footnotesize\ttfamily std\+::string Lobbylist\+Panel\+::selected\+Lobby\+Id = \char`\"{}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_aa508f629ed15c65fb7a69b891f1e07cd}\label{classLobbylistPanel_aa508f629ed15c65fb7a69b891f1e07cd}} 
+\index{LobbylistPanel@{LobbylistPanel}!showCursor@{showCursor}}
+\index{showCursor@{showCursor}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{showCursor}{showCursor}}
+{\footnotesize\ttfamily bool Lobbylist\+Panel\+::show\+Cursor = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classLobbylistPanel_a8bbb962e5c035cb953c3b173a85a63ae}\label{classLobbylistPanel_a8bbb962e5c035cb953c3b173a85a63ae}} 
+\index{LobbylistPanel@{LobbylistPanel}!timeCursor@{timeCursor}}
+\index{timeCursor@{timeCursor}!LobbylistPanel@{LobbylistPanel}}
+\doxysubsubsection{\texorpdfstring{timeCursor}{timeCursor}}
+{\footnotesize\ttfamily float Lobbylist\+Panel\+::time\+Cursor = 0.\+0f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{lobbylistPanel_8h}{lobbylist\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{lobbylistPanel_8cpp}{lobbylist\+Panel.\+cpp}}\end{DoxyCompactItemize}

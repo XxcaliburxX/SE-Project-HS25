@@ -1,0 +1,324 @@
+\hypertarget{classButton}{}\doxysection{Button Class Reference}
+\label{classButton}\index{Button@{Button}}
+
+
+{\ttfamily \#include $<$button.\+h$>$}
+
+
+
+Inheritance diagram for Button\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{classButton__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Button\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classButton__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classButton_abe3bf7d0c1c769a36c051cce63502679}{Button}} (int \mbox{\hyperlink{classButton_a2ec3bc40025b64b44319e7464164d61f}{x}}, int \mbox{\hyperlink{classButton_afff35ce0c47f662c3b096e5b644648a5}{y}}, int \mbox{\hyperlink{classButton_a94051f6f79d4436d8a268a81b828863a}{width}}, int \mbox{\hyperlink{classButton_a1c43732d529541e53c6b83607bdc5673}{height}}, sf\+::\+Vector2f \mbox{\hyperlink{classButton_ab0df7ffbe886858873853fece09c4466}{scale}}, std\+::string image\+Name, std\+::string sound\+Name, std\+::string \mbox{\hyperlink{classButton_ae0495ded918806414811aef215ade634}{label}}, std\+::function$<$ void()$>$ \mbox{\hyperlink{classButton_a30b76ab312dc7f66e67596ae20540ec2}{on\+Click}}, \mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classButton_ae8bf5b7fbbc7cae60cec2d15e05ba088}{ui\+Controller}}, int \mbox{\hyperlink{classButton_ae064bba0714b1980b0f9502e7d695a40}{font\+Size}}=70)
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classButton}{Button}} object with specified parameters. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classButton_a455048308def8d938defaa250da3889b}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the button state, particularly for hover effects. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classButton_a57937c3a08fac52fede0362b8ee6c39e}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Renders the button onto the provided S\+F\+ML window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classButton_adde0486a43cb858840909007d8a094c0}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles S\+F\+ML events for the button, including mouse hover and click detection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classButton_a2ec3bc40025b64b44319e7464164d61f}{x}}
+\begin{DoxyCompactList}\small\item\em X/\+Y-\/coordinates of the button, width \& height of button. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classButton_afff35ce0c47f662c3b096e5b644648a5}{y}}
+\item 
+int \mbox{\hyperlink{classButton_a94051f6f79d4436d8a268a81b828863a}{width}}
+\item 
+int \mbox{\hyperlink{classButton_a1c43732d529541e53c6b83607bdc5673}{height}}
+\item 
+sf\+::\+Vector2f \mbox{\hyperlink{classButton_ab0df7ffbe886858873853fece09c4466}{scale}}
+\begin{DoxyCompactList}\small\item\em Scale factor for the button. \end{DoxyCompactList}\item 
+std\+::optional$<$ sf\+::\+Sprite $>$ \mbox{\hyperlink{classButton_af5da1536f611f50449c85c5448f84b82}{button\+Sprite}}
+\begin{DoxyCompactList}\small\item\em S\+F\+ML Sprite representing the button. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classButton_ae0495ded918806414811aef215ade634}{label}}
+\begin{DoxyCompactList}\small\item\em Text label displayed on the button. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classButton_ad0561e852d8be742f7d87a7314d8fff6}{font}}
+\begin{DoxyCompactList}\small\item\em Font filename for the button label. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classButton_ae064bba0714b1980b0f9502e7d695a40}{font\+Size}}
+\begin{DoxyCompactList}\small\item\em Font size of the button label. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classButton_a8b60c40f27e0c37a45569008d163ef38}{soundid}}
+\begin{DoxyCompactList}\small\item\em I\+Ds for sound and image resources. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classButton_a75fc0d8696a9d21982525145e9814009}{imageid}}
+\begin{DoxyCompactList}\small\item\em ID for image resource. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classButton_ae8bf5b7fbbc7cae60cec2d15e05ba088}{ui\+Controller}}
+\begin{DoxyCompactList}\small\item\em Reference to the UI controller for resource management. \end{DoxyCompactList}\item 
+std\+::function$<$ void()$>$ \mbox{\hyperlink{classButton_a30b76ab312dc7f66e67596ae20540ec2}{on\+Click}}
+\begin{DoxyCompactList}\small\item\em Callback function to execute on button click. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classButton_aea75a43b214285e5cd3ed49fef0dca2e}{mouse\+Hovered}} = false
+\begin{DoxyCompactList}\small\item\em Hover state of the button. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classButton_affbf8547de736ed1d83e3e2ef486fbe1}{hover\+State}} = 0.f
+\begin{DoxyCompactList}\small\item\em Current hover animation state. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classButton_a4cba2c7ffc8a387f2202ce5fdbffd9c7}{hover\+Speed}} = 8.f
+\begin{DoxyCompactList}\small\item\em Speed of hover animation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classButton_abe3bf7d0c1c769a36c051cce63502679}\label{classButton_abe3bf7d0c1c769a36c051cce63502679}} 
+\index{Button@{Button}!Button@{Button}}
+\index{Button@{Button}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{Button()}{Button()}}
+{\footnotesize\ttfamily Button\+::\+Button (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y,  }\item[{int}]{width,  }\item[{int}]{height,  }\item[{sf\+::\+Vector2f}]{scale,  }\item[{std\+::string}]{image\+Name,  }\item[{std\+::string}]{sound\+Name,  }\item[{std\+::string}]{label,  }\item[{std\+::function$<$ void()$>$}]{on\+Click,  }\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller,  }\item[{int}]{font\+Size = {\ttfamily 70} }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classButton}{Button}} object with specified parameters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/coordinate of the button \\
+\hline
+{\em y} & Y-\/coordinate of the button \\
+\hline
+{\em width} & Width of the button (set to 0 to use scale) \\
+\hline
+{\em height} & Height of the button (set to 0 to use scale) \\
+\hline
+{\em scale} & Scale factor for the button (used if width and height are 0) \\
+\hline
+{\em image\+Name} & Filename of the button image \\
+\hline
+{\em sound\+Name} & Filename of the button click sound \\
+\hline
+{\em label} & Text label displayed on the button \\
+\hline
+{\em on\+Click} & Callback function to execute on button click \\
+\hline
+{\em ui\+Controller} & Reference to the UI controller for resource management \\
+\hline
+{\em font\+Size} & Font size of the button label the button either gets scaled through scale (maintains image ratio) or through width and height. In each case the other has to be set to 0. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classButton_a57937c3a08fac52fede0362b8ee6c39e}\label{classButton_a57937c3a08fac52fede0362b8ee6c39e}} 
+\index{Button@{Button}!draw@{draw}}
+\index{draw@{draw}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Button\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Renders the button onto the provided S\+F\+ML window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the S\+F\+ML Render\+Window where the button will be drawn. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classButton_adde0486a43cb858840909007d8a094c0}\label{classButton_adde0486a43cb858840909007d8a094c0}} 
+\index{Button@{Button}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Button\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles S\+F\+ML events for the button, including mouse hover and click detection. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Reference to the S\+F\+ML Event to be handled \\
+\hline
+{\em window} & Reference to the S\+F\+ML Render\+Window for coordinate mapping \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classButton_a455048308def8d938defaa250da3889b}\label{classButton_a455048308def8d938defaa250da3889b}} 
+\index{Button@{Button}!tick@{tick}}
+\index{tick@{tick}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Button\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the button state, particularly for hover effects. 
+
+
+
+Implements \mbox{\hyperlink{classGuiElement_a7a108d9b1a73478553f823b458f679ea}{Gui\+Element}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classButton_af5da1536f611f50449c85c5448f84b82}\label{classButton_af5da1536f611f50449c85c5448f84b82}} 
+\index{Button@{Button}!buttonSprite@{buttonSprite}}
+\index{buttonSprite@{buttonSprite}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{buttonSprite}{buttonSprite}}
+{\footnotesize\ttfamily std\+::optional$<$sf\+::\+Sprite$>$ Button\+::button\+Sprite\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+S\+F\+ML Sprite representing the button. 
+
+\mbox{\Hypertarget{classButton_ad0561e852d8be742f7d87a7314d8fff6}\label{classButton_ad0561e852d8be742f7d87a7314d8fff6}} 
+\index{Button@{Button}!font@{font}}
+\index{font@{font}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{font}{font}}
+{\footnotesize\ttfamily std\+::string Button\+::font\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Font filename for the button label. 
+
+\mbox{\Hypertarget{classButton_ae064bba0714b1980b0f9502e7d695a40}\label{classButton_ae064bba0714b1980b0f9502e7d695a40}} 
+\index{Button@{Button}!fontSize@{fontSize}}
+\index{fontSize@{fontSize}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{fontSize}{fontSize}}
+{\footnotesize\ttfamily int Button\+::font\+Size\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Font size of the button label. 
+
+\mbox{\Hypertarget{classButton_a1c43732d529541e53c6b83607bdc5673}\label{classButton_a1c43732d529541e53c6b83607bdc5673}} 
+\index{Button@{Button}!height@{height}}
+\index{height@{height}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{height}{height}}
+{\footnotesize\ttfamily int Button\+::height\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classButton_a4cba2c7ffc8a387f2202ce5fdbffd9c7}\label{classButton_a4cba2c7ffc8a387f2202ce5fdbffd9c7}} 
+\index{Button@{Button}!hoverSpeed@{hoverSpeed}}
+\index{hoverSpeed@{hoverSpeed}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{hoverSpeed}{hoverSpeed}}
+{\footnotesize\ttfamily float Button\+::hover\+Speed = 8.f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Speed of hover animation. 
+
+\mbox{\Hypertarget{classButton_affbf8547de736ed1d83e3e2ef486fbe1}\label{classButton_affbf8547de736ed1d83e3e2ef486fbe1}} 
+\index{Button@{Button}!hoverState@{hoverState}}
+\index{hoverState@{hoverState}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{hoverState}{hoverState}}
+{\footnotesize\ttfamily float Button\+::hover\+State = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current hover animation state. 
+
+\mbox{\Hypertarget{classButton_a75fc0d8696a9d21982525145e9814009}\label{classButton_a75fc0d8696a9d21982525145e9814009}} 
+\index{Button@{Button}!imageid@{imageid}}
+\index{imageid@{imageid}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{imageid}{imageid}}
+{\footnotesize\ttfamily int Button\+::imageid\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+ID for image resource. 
+
+\mbox{\Hypertarget{classButton_ae0495ded918806414811aef215ade634}\label{classButton_ae0495ded918806414811aef215ade634}} 
+\index{Button@{Button}!label@{label}}
+\index{label@{label}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{label}{label}}
+{\footnotesize\ttfamily std\+::string Button\+::label\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Text label displayed on the button. 
+
+\mbox{\Hypertarget{classButton_aea75a43b214285e5cd3ed49fef0dca2e}\label{classButton_aea75a43b214285e5cd3ed49fef0dca2e}} 
+\index{Button@{Button}!mouseHovered@{mouseHovered}}
+\index{mouseHovered@{mouseHovered}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{mouseHovered}{mouseHovered}}
+{\footnotesize\ttfamily bool Button\+::mouse\+Hovered = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Hover state of the button. 
+
+\mbox{\Hypertarget{classButton_a30b76ab312dc7f66e67596ae20540ec2}\label{classButton_a30b76ab312dc7f66e67596ae20540ec2}} 
+\index{Button@{Button}!onClick@{onClick}}
+\index{onClick@{onClick}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{onClick}{onClick}}
+{\footnotesize\ttfamily std\+::function$<$void()$>$ Button\+::on\+Click\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Callback function to execute on button click. 
+
+\mbox{\Hypertarget{classButton_ab0df7ffbe886858873853fece09c4466}\label{classButton_ab0df7ffbe886858873853fece09c4466}} 
+\index{Button@{Button}!scale@{scale}}
+\index{scale@{scale}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{scale}{scale}}
+{\footnotesize\ttfamily sf\+::\+Vector2f Button\+::scale\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Scale factor for the button. 
+
+\mbox{\Hypertarget{classButton_a8b60c40f27e0c37a45569008d163ef38}\label{classButton_a8b60c40f27e0c37a45569008d163ef38}} 
+\index{Button@{Button}!soundid@{soundid}}
+\index{soundid@{soundid}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{soundid}{soundid}}
+{\footnotesize\ttfamily int Button\+::soundid\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+I\+Ds for sound and image resources. 
+
+\mbox{\Hypertarget{classButton_ae8bf5b7fbbc7cae60cec2d15e05ba088}\label{classButton_ae8bf5b7fbbc7cae60cec2d15e05ba088}} 
+\index{Button@{Button}!uiController@{uiController}}
+\index{uiController@{uiController}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Button\+::ui\+Controller\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Reference to the UI controller for resource management. 
+
+\mbox{\Hypertarget{classButton_a94051f6f79d4436d8a268a81b828863a}\label{classButton_a94051f6f79d4436d8a268a81b828863a}} 
+\index{Button@{Button}!width@{width}}
+\index{width@{width}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{width}{width}}
+{\footnotesize\ttfamily int Button\+::width\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classButton_a2ec3bc40025b64b44319e7464164d61f}\label{classButton_a2ec3bc40025b64b44319e7464164d61f}} 
+\index{Button@{Button}!x@{x}}
+\index{x@{x}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily int Button\+::x\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+X/\+Y-\/coordinates of the button, width \& height of button. 
+
+\mbox{\Hypertarget{classButton_afff35ce0c47f662c3b096e5b644648a5}\label{classButton_afff35ce0c47f662c3b096e5b644648a5}} 
+\index{Button@{Button}!y@{y}}
+\index{y@{y}!Button@{Button}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily int Button\+::y\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{button_8h}{button.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{button_8cpp}{button.\+cpp}}\end{DoxyCompactItemize}

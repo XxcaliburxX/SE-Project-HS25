@@ -1,0 +1,30 @@
+\hypertarget{server_2messageHandler_8cpp}{}\doxysection{src/server/message\+Handler.cpp File Reference}
+\label{server_2messageHandler_8cpp}\index{src/server/messageHandler.cpp@{src/server/messageHandler.cpp}}
+
+
+Implementation of the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} class for handling server messages. This class processes incoming messages from clients, manages player disconnections, and interacts with the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} to handle lobby-\/related actions.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}server/message\+Handler.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/custom\+Types.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/lobby\+Manager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/lobby.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/player\+Server\+Info.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/server\+App.\+h\char`\"{}}\newline
+Include dependency graph for message\+Handler.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{server_2messageHandler_8cpp__incl}
+\end{center}
+\end{figure}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} class for handling server messages. This class processes incoming messages from clients, manages player disconnections, and interacts with the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} to handle lobby-\/related actions. 
+

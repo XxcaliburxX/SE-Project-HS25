@@ -1,0 +1,36 @@
+\hypertarget{client_2messageHandler_8h}{}\doxysection{src/client/message\+Handler.h File Reference}
+\label{client_2messageHandler_8h}\index{src/client/messageHandler.h@{src/client/messageHandler.h}}
+
+
+Declaration of the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} class responsible for processing incoming messages. This class defines the message handler responsible for invoking other operations based on the type of message received. Messages are received from the network client and pushed into the queue. It goes through the queue dispatches operations via the ui controller.  
+
+
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+Include dependency graph for message\+Handler.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{client_2messageHandler_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{client_2messageHandler_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}
+\begin{DoxyCompactList}\small\item\em Responsible for handling incoming messages from the server. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} class responsible for processing incoming messages. This class defines the message handler responsible for invoking other operations based on the type of message received. Messages are received from the network client and pushed into the queue. It goes through the queue dispatches operations via the ui controller. 
+

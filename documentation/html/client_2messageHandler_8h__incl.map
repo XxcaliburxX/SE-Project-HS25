@@ -1,0 +1,10 @@
+<map id="src/client/messageHandler.h" name="src/client/messageHandler.h">
+<area shape="rect" id="node1" title="Declaration of the MessageHandler class responsible for processing incoming messages...." alt="" coords="21,5,228,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,80,68,107"/>
+<area shape="rect" id="node3" title=" " alt="" coords="93,80,157,107"/>
+<area shape="rect" id="node4" href="$message_8h.html" title="Defines the default communication object exchanged between server and client. Defines the default com..." alt="" coords="181,80,335,107"/>
+<area shape="rect" id="node5" title=" " alt="" coords="131,229,190,256"/>
+<area shape="rect" id="node6" title=" " alt="" coords="305,229,451,256"/>
+<area shape="rect" id="node7" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="199,155,317,181"/>
+<area shape="rect" id="node8" title=" " alt="" coords="214,229,281,256"/>
+</map>

@@ -1,0 +1,93 @@
+\hypertarget{uiController_8cpp}{}\doxysection{src/client/ui\+Controller.cpp File Reference}
+\label{uiController_8cpp}\index{src/client/uiController.cpp@{src/client/uiController.cpp}}
+
+
+Implementation of the \mbox{\hyperlink{classUiController}{Ui\+Controller}} class responsible for managing the user interface.  
+
+
+{\ttfamily \#include $<$S\+F\+M\+L/\+Graphics/\+Rect.\+hpp$>$}\newline
+{\ttfamily \#include $<$S\+F\+M\+L/\+Graphics/\+Render\+Window.\+hpp$>$}\newline
+{\ttfamily \#include $<$S\+F\+M\+L/\+System/\+Vector2.\+hpp$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$S\+F\+M\+L/\+Graphics.\+hpp$>$}\newline
+{\ttfamily \#include $<$S\+F\+M\+L/\+Audio.\+hpp$>$}\newline
+{\ttfamily \#include $<$filesystem$>$}\newline
+{\ttfamily \#include $<$optional$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include \char`\"{}ui\+Controller.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}network\+Client.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client\+App.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/soundmanager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/imagemanager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/title\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/lobbylist\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/panel2.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/settings\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/credits\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}panels/connection\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}panels/game\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}panels/video\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/lobby\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/debug\+Game\+Panel.\+h\char`\"{}}\newline
+Include dependency graph for ui\+Controller.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{uiController_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{uiController_8cpp_afb7b0f7d19ddd711807c404a9e256b3a}{resize\+View\+\_\+fixed\+\_\+ratio}} (sf\+::\+Render\+Window \&window, sf\+::\+View \&view)
+\begin{DoxyCompactList}\small\item\em Resizes the view to maintain a fixed aspect ratio. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{uiController_8cpp_a4da87ed61ad5d1089740bba981e41333}{resize\+\_\+fixed}} (sf\+::\+Render\+Window \&window, sf\+::\+View \&view, unsigned int target\+Width, unsigned int target\+Height)
+\begin{DoxyCompactList}\small\item\em Resizes the view to fixed dimensions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the \mbox{\hyperlink{classUiController}{Ui\+Controller}} class responsible for managing the user interface. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{uiController_8cpp_a4da87ed61ad5d1089740bba981e41333}\label{uiController_8cpp_a4da87ed61ad5d1089740bba981e41333}} 
+\index{uiController.cpp@{uiController.cpp}!resize\_fixed@{resize\_fixed}}
+\index{resize\_fixed@{resize\_fixed}!uiController.cpp@{uiController.cpp}}
+\doxysubsubsection{\texorpdfstring{resize\_fixed()}{resize\_fixed()}}
+{\footnotesize\ttfamily void resize\+\_\+fixed (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window,  }\item[{sf\+::\+View \&}]{view,  }\item[{unsigned int}]{target\+Width,  }\item[{unsigned int}]{target\+Height }\end{DoxyParamCaption})}
+
+
+
+Resizes the view to fixed dimensions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window. \\
+\hline
+{\em view} & The S\+F\+ML view to resize. \\
+\hline
+{\em target\+Width} & The target width. \\
+\hline
+{\em target\+Height} & The target height. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{uiController_8cpp_afb7b0f7d19ddd711807c404a9e256b3a}\label{uiController_8cpp_afb7b0f7d19ddd711807c404a9e256b3a}} 
+\index{uiController.cpp@{uiController.cpp}!resizeView\_fixed\_ratio@{resizeView\_fixed\_ratio}}
+\index{resizeView\_fixed\_ratio@{resizeView\_fixed\_ratio}!uiController.cpp@{uiController.cpp}}
+\doxysubsubsection{\texorpdfstring{resizeView\_fixed\_ratio()}{resizeView\_fixed\_ratio()}}
+{\footnotesize\ttfamily void resize\+View\+\_\+fixed\+\_\+ratio (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window,  }\item[{sf\+::\+View \&}]{view }\end{DoxyParamCaption})}
+
+
+
+Resizes the view to maintain a fixed aspect ratio. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window. \\
+\hline
+{\em view} & The S\+F\+ML view to resize. \\
+\hline
+\end{DoxyParams}

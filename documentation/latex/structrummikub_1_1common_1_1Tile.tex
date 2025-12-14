@@ -1,0 +1,156 @@
+\hypertarget{structrummikub_1_1common_1_1Tile}{}\doxysection{rummikub\+::common\+::Tile Struct Reference}
+\label{structrummikub_1_1common_1_1Tile}\index{rummikub::common::Tile@{rummikub::common::Tile}}
+
+
+Represents a tile in the Rummikub game.  
+
+
+
+
+{\ttfamily \#include $<$tile.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a63b25f5432699b9fb3de01ab486dd889}{Tile}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a71984856e33b43e7f71121da566b6097}{Tile}} (std\+::string id0, int number0, \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} color0=\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}{Tile\+Color\+::\+B\+L\+A\+CK}}, bool is\+Rack0=false, bool is\+Joker0=false, \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} Special\+Type0=\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{Special\+Type\+::\+N\+O\+NE}}, int value0=0)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor to initialize a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a9f2d848a3d1faeb0a359c9afca050da1}{id}}
+\begin{DoxyCompactList}\small\item\em Unique tile identifier, e.\+g. \char`\"{}\+R1\char`\"{} or \char`\"{}\+B\+L\+U10\char`\"{}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_ab5465570461a6aca8a939ed5b56b4251}{number}} = 0
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} number (1 to 13), 0 for special tiles. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a2f7bd2b13aa8944c22abef444464df20}{color}} = \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}{Tile\+Color\+::\+N\+O\+NE}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} color. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a9588429bf9713fcb6e15d5a80a8b09a6}{is\+Rack}} = false
+\begin{DoxyCompactList}\small\item\em Indicates if the tile is currently on a player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_a612035d68f2e6d391312798d7df5ca80}{is\+Joker}} = false
+\begin{DoxyCompactList}\small\item\em Indicates if the tile is a joker. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_af5764bf9a3b17978717e5c063e91124b}{special\+Type}} = \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{Special\+Type\+::\+N\+O\+NE}}
+\begin{DoxyCompactList}\small\item\em Type of special tile (N\+O\+NE, P\+L\+US, M\+I\+N\+US) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1Tile_ac4d84b89920e1c1d1f4ddb383b838811}{value}} = 0
+\begin{DoxyCompactList}\small\item\em Point value of the tile, 30 for joker, 15 for special. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a tile in the Rummikub game. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a63b25f5432699b9fb3de01ab486dd889}\label{structrummikub_1_1common_1_1Tile_a63b25f5432699b9fb3de01ab486dd889}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!Tile@{Tile}}
+\index{Tile@{Tile}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{Tile()}{Tile()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Tile\+::\+Tile (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a71984856e33b43e7f71121da566b6097}\label{structrummikub_1_1common_1_1Tile_a71984856e33b43e7f71121da566b6097}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!Tile@{Tile}}
+\index{Tile@{Tile}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{Tile()}{Tile()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Tile\+::\+Tile (\begin{DoxyParamCaption}\item[{std\+::string}]{id0,  }\item[{int}]{number0,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}}}]{color0 = {\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7a08d0012388564e95c3b4a7407cf04965}{Tile\+Color\+::\+B\+L\+A\+CK}}},  }\item[{bool}]{is\+Rack0 = {\ttfamily false},  }\item[{bool}]{is\+Joker0 = {\ttfamily false},  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}}}]{Special\+Type0 = {\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{Special\+Type\+::\+N\+O\+NE}}},  }\item[{int}]{value0 = {\ttfamily 0} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parameterized constructor to initialize a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id0} & Unique tile identifier \\
+\hline
+{\em number0} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} number \\
+\hline
+{\em color0} & \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} color \\
+\hline
+{\em is\+Rack0} & Indicates if the tile is on a player\textquotesingle{}s rack \\
+\hline
+{\em is\+Joker0} & Indicates if the tile is a joker \\
+\hline
+{\em Special\+Type0} & Type of special tile \\
+\hline
+{\em value0} & Point value of the tile \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a2f7bd2b13aa8944c22abef444464df20}\label{structrummikub_1_1common_1_1Tile_a2f7bd2b13aa8944c22abef444464df20}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!color@{color}}
+\index{color@{color}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{color}{color}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} rummikub\+::common\+::\+Tile\+::color = \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7ab50339a10e1de285ac99d4c3990b8693}{Tile\+Color\+::\+N\+O\+NE}}}
+
+
+
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} color. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a9f2d848a3d1faeb0a359c9afca050da1}\label{structrummikub_1_1common_1_1Tile_a9f2d848a3d1faeb0a359c9afca050da1}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!id@{id}}
+\index{id@{id}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily std\+::string rummikub\+::common\+::\+Tile\+::id}
+
+
+
+Unique tile identifier, e.\+g. \char`\"{}\+R1\char`\"{} or \char`\"{}\+B\+L\+U10\char`\"{}. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a612035d68f2e6d391312798d7df5ca80}\label{structrummikub_1_1common_1_1Tile_a612035d68f2e6d391312798d7df5ca80}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!isJoker@{isJoker}}
+\index{isJoker@{isJoker}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{isJoker}{isJoker}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Tile\+::is\+Joker = false}
+
+
+
+Indicates if the tile is a joker. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_a9588429bf9713fcb6e15d5a80a8b09a6}\label{structrummikub_1_1common_1_1Tile_a9588429bf9713fcb6e15d5a80a8b09a6}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!isRack@{isRack}}
+\index{isRack@{isRack}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{isRack}{isRack}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Tile\+::is\+Rack = false}
+
+
+
+Indicates if the tile is currently on a player\textquotesingle{}s rack. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_ab5465570461a6aca8a939ed5b56b4251}\label{structrummikub_1_1common_1_1Tile_ab5465570461a6aca8a939ed5b56b4251}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!number@{number}}
+\index{number@{number}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{number}{number}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Tile\+::number = 0}
+
+
+
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} number (1 to 13), 0 for special tiles. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_af5764bf9a3b17978717e5c063e91124b}\label{structrummikub_1_1common_1_1Tile_af5764bf9a3b17978717e5c063e91124b}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!specialType@{specialType}}
+\index{specialType@{specialType}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{specialType}{specialType}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3ac}{Special\+Type}} rummikub\+::common\+::\+Tile\+::special\+Type = \mbox{\hyperlink{namespacerummikub_1_1common_a84626f8fb81e2230c036d6affa01b3acab50339a10e1de285ac99d4c3990b8693}{Special\+Type\+::\+N\+O\+NE}}}
+
+
+
+Type of special tile (N\+O\+NE, P\+L\+US, M\+I\+N\+US) 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Tile_ac4d84b89920e1c1d1f4ddb383b838811}\label{structrummikub_1_1common_1_1Tile_ac4d84b89920e1c1d1f4ddb383b838811}} 
+\index{rummikub::common::Tile@{rummikub::common::Tile}!value@{value}}
+\index{value@{value}!rummikub::common::Tile@{rummikub::common::Tile}}
+\doxysubsubsection{\texorpdfstring{value}{value}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Tile\+::value = 0}
+
+
+
+Point value of the tile, 30 for joker, 15 for special. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/common/\mbox{\hyperlink{tile_8h}{tile.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,9 @@
+<map id="NetworkClient" name="NetworkClient">
+<area shape="rect" id="node1" title="Represents the network client responsible for communication with the server." alt="" coords="652,273,767,300"/>
+<area shape="rect" id="node2" href="$classMessageHandler.html" title="Responsible for handling incoming messages from the server." alt="" coords="193,184,324,211"/>
+<area shape="rect" id="node3" href="$classReconnectManager.html" title="Declaration of the ReconnectManager class for handling player reconnections. This class manages playe..." alt="" coords="5,273,152,300"/>
+<area shape="rect" id="node6" href="$classConnectionManager.html" title="Manages player connections." alt="" coords="256,363,408,389"/>
+<area shape="rect" id="node4" href="$classLobbyManager.html" title="Implementation of the LobbyManager class for managing multiple game lobbies This source file contains..." alt="" coords="33,95,151,121"/>
+<area shape="rect" id="node5" href="$classServerApp.html" title="Implementation of the ServerApp class responsible for managing the server application...." alt="" coords="47,5,137,32"/>
+<area shape="rect" id="node7" href="$classClientApp.html" title="Manages the client application state." alt="" coords="216,95,301,121"/>
+</map>

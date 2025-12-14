@@ -1,0 +1,112 @@
+\hypertarget{structrummikub_1_1common_1_1Message}{}\doxysection{rummikub\+::common\+::Message Struct Reference}
+\label{structrummikub_1_1common_1_1Message}\index{rummikub::common::Message@{rummikub::common::Message}}
+
+
+Represents a communication message exchanged between server and client.  
+
+
+
+
+{\ttfamily \#include $<$message.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Message_ab091f0bc67219a113658028f000722d9}{Message}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Message_a0e34a88db3c29cbbb03278c2ff2f230b}{Message}} (std\+::string type0, nlohmann\+::json payload0=\{\}, int sender0=-\/1)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{structrummikub_1_1common_1_1Message_a15bbcc8b5f18ae3f15c5d3304d1e1a5e}{type}}
+\begin{DoxyCompactList}\small\item\em Unique message type identifier. \end{DoxyCompactList}\item 
+nlohmann\+::json \mbox{\hyperlink{structrummikub_1_1common_1_1Message_a2929d994949e4cf918bf2c9166ecea8d}{payload}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} payload, arbitrary J\+S\+ON data. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1Message_a33cd943af2eee09ca0314e23883b0270}{sender}}
+\begin{DoxyCompactList}\small\item\em Sender player username. \end{DoxyCompactList}\item 
+std\+::int64\+\_\+t \mbox{\hyperlink{structrummikub_1_1common_1_1Message_a18d3f8c1b6480c95f6436d8c145e6451}{timestamp}} = 0
+\begin{DoxyCompactList}\small\item\em Timestamp when the message was created. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a communication message exchanged between server and client. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_ab091f0bc67219a113658028f000722d9}\label{structrummikub_1_1common_1_1Message_ab091f0bc67219a113658028f000722d9}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!Message@{Message}}
+\index{Message@{Message}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{Message()}{Message()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Message\+::\+Message (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_a0e34a88db3c29cbbb03278c2ff2f230b}\label{structrummikub_1_1common_1_1Message_a0e34a88db3c29cbbb03278c2ff2f230b}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!Message@{Message}}
+\index{Message@{Message}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{Message()}{Message()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Message\+::\+Message (\begin{DoxyParamCaption}\item[{std\+::string}]{type0,  }\item[{nlohmann\+::json}]{payload0 = {\ttfamily \{\}},  }\item[{int}]{sender0 = {\ttfamily -\/1} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parameterized constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type0} & \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} type identifier \\
+\hline
+{\em payload0} & \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} payload (default\+: empty J\+S\+ON object) \\
+\hline
+{\em sender0} & Sender player username (default\+: -\/1) \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_a2929d994949e4cf918bf2c9166ecea8d}\label{structrummikub_1_1common_1_1Message_a2929d994949e4cf918bf2c9166ecea8d}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!payload@{payload}}
+\index{payload@{payload}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{payload}{payload}}
+{\footnotesize\ttfamily nlohmann\+::json rummikub\+::common\+::\+Message\+::payload}
+
+
+
+\mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} payload, arbitrary J\+S\+ON data. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_a33cd943af2eee09ca0314e23883b0270}\label{structrummikub_1_1common_1_1Message_a33cd943af2eee09ca0314e23883b0270}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!sender@{sender}}
+\index{sender@{sender}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{sender}{sender}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Message\+::sender}
+
+
+
+Sender player username. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_a18d3f8c1b6480c95f6436d8c145e6451}\label{structrummikub_1_1common_1_1Message_a18d3f8c1b6480c95f6436d8c145e6451}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!timestamp@{timestamp}}
+\index{timestamp@{timestamp}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{timestamp}{timestamp}}
+{\footnotesize\ttfamily std\+::int64\+\_\+t rummikub\+::common\+::\+Message\+::timestamp = 0}
+
+
+
+Timestamp when the message was created. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1Message_a15bbcc8b5f18ae3f15c5d3304d1e1a5e}\label{structrummikub_1_1common_1_1Message_a15bbcc8b5f18ae3f15c5d3304d1e1a5e}} 
+\index{rummikub::common::Message@{rummikub::common::Message}!type@{type}}
+\index{type@{type}!rummikub::common::Message@{rummikub::common::Message}}
+\doxysubsubsection{\texorpdfstring{type}{type}}
+{\footnotesize\ttfamily std\+::string rummikub\+::common\+::\+Message\+::type}
+
+
+
+Unique message type identifier. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/common/\mbox{\hyperlink{message_8h}{message.\+h}}\end{DoxyCompactItemize}

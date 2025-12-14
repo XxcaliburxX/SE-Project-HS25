@@ -1,0 +1,5 @@
+<map id="src/client/panels/creditsPanel.h" name="src/client/panels/creditsPanel.h">
+<area shape="rect" id="node1" title=" " alt="" coords="108,5,284,47"/>
+<area shape="rect" id="node2" href="$creditsPanel_8cpp.html" title="Implements the CreditsPanel class for displaying game credits." alt="" coords="5,95,181,136"/>
+<area shape="rect" id="node3" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="205,102,392,129"/>
+</map>

@@ -1,0 +1,184 @@
+\hypertarget{classPanel}{}\doxysection{Panel Class Reference}
+\label{classPanel}\index{Panel@{Panel}}
+
+
+Base class for all UI panels.  
+
+
+
+
+{\ttfamily \#include $<$panel.\+h$>$}
+
+
+
+Inheritance diagram for Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=263pt]{classPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPanel_a8bed27c9e6df6af808425ec7e9dadc15}{Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classPanel}{Panel}} object. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classPanel_a93893b8e3923462b52e06e0003d11448}{$\sim$\+Panel}} ()
+\begin{DoxyCompactList}\small\item\em Destructs the \mbox{\hyperlink{classPanel}{Panel}} object. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{tick}} ()
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classPanel}{Panel}} lifecycle methods. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{draw}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draws the panel. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Handles input events for the panel. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{on\+\_\+enter}} ()
+\begin{DoxyCompactList}\small\item\em Called when entering the panel. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{on\+\_\+exit}} ()
+\begin{DoxyCompactList}\small\item\em Called when exiting the panel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Base class for all UI panels. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classPanel_a8bed27c9e6df6af808425ec7e9dadc15}\label{classPanel_a8bed27c9e6df6af808425ec7e9dadc15}} 
+\index{Panel@{Panel}!Panel@{Panel}}
+\index{Panel@{Panel}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{Panel()}{Panel()}}
+{\footnotesize\ttfamily Panel\+::\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classPanel}{Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the \mbox{\hyperlink{classUiController}{Ui\+Controller}} managing the UI \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classPanel_a93893b8e3923462b52e06e0003d11448}\label{classPanel_a93893b8e3923462b52e06e0003d11448}} 
+\index{Panel@{Panel}!````~Panel@{$\sim$Panel}}
+\index{````~Panel@{$\sim$Panel}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{$\sim$Panel()}{~Panel()}}
+{\footnotesize\ttfamily Panel\+::$\sim$\+Panel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Destructs the \mbox{\hyperlink{classPanel}{Panel}} object. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classPanel_ab11696b3987bedfc8e40ef28680e2486}\label{classPanel_ab11696b3987bedfc8e40ef28680e2486}} 
+\index{Panel@{Panel}!draw@{draw}}
+\index{draw@{draw}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Draws the panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented in \mbox{\hyperlink{classGamePanel_a41c5bf39430c75f6c47dd25c284bd901}{Game\+Panel}}, \mbox{\hyperlink{classCreditsPanel_a6fc2903a7e687d3347e9a7e8d1ec9e74}{Credits\+Panel}}, \mbox{\hyperlink{classTitlePanel_ac75d8540ec5f1f9908cc543811a27fd6}{Title\+Panel}}, \mbox{\hyperlink{classVideoPanel_a67bfb2af247e8cd145cb1fd6bc2299d0}{Video\+Panel}}, \mbox{\hyperlink{classLobbyPanel_aff20697658acc277cda58088c8d0e05b}{Lobby\+Panel}}, \mbox{\hyperlink{classDebugGamePanel_ab4aa21ed67a435e67625ea2aef1cce18}{Debug\+Game\+Panel}}, \mbox{\hyperlink{classSettingsPanel_a48fd624b18a5fbdaddcbc2df60e0f41f}{Settings\+Panel}}, \mbox{\hyperlink{classLobbylistPanel_a5cffb9a88402d2ae2e3925f7a2a784c3}{Lobbylist\+Panel}}, \mbox{\hyperlink{classConnectionPanel_a448e9f01d7804f6292b981551ae44fa4}{Connection\+Panel}}, and \mbox{\hyperlink{classPanel2_a8fb0bb5f105ec9f13b2e9c8f3d13958c}{Panel2}}.
+
+\mbox{\Hypertarget{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}\label{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}} 
+\index{Panel@{Panel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Handles input events for the panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented in \mbox{\hyperlink{classGamePanel_ab3cf9171e9dee93906d30d99d53757e7}{Game\+Panel}}, \mbox{\hyperlink{classCreditsPanel_ac037a91beb1f24e6bf109321cc94180b}{Credits\+Panel}}, \mbox{\hyperlink{classTitlePanel_ab92a7db603a0fbc187cd75b11644757c}{Title\+Panel}}, \mbox{\hyperlink{classVideoPanel_a5dd45cd5be854b6ee6cb06351913ff08}{Video\+Panel}}, \mbox{\hyperlink{classLobbyPanel_a0ac76402bf36c083f5b896bf144e9185}{Lobby\+Panel}}, \mbox{\hyperlink{classDebugGamePanel_a5fb33f210d461d0f12547ae51257b337}{Debug\+Game\+Panel}}, \mbox{\hyperlink{classSettingsPanel_aaed7ef1689696f6c57532349c0cd9866}{Settings\+Panel}}, \mbox{\hyperlink{classLobbylistPanel_a8ec63b198d8d4a1cd54f2a4deaa900bd}{Lobbylist\+Panel}}, \mbox{\hyperlink{classConnectionPanel_ad9500875e68584b0197d16cdc1f10876}{Connection\+Panel}}, and \mbox{\hyperlink{classPanel2_ac89c5430945764a45d5a1cc9e17cb3ee}{Panel2}}.
+
+\mbox{\Hypertarget{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}\label{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}} 
+\index{Panel@{Panel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Called when entering the panel. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classGamePanel_af50b9ba0c90d42c0c6c0f1db964625d8}{Game\+Panel}}, \mbox{\hyperlink{classCreditsPanel_a574756cb944f7af619c70ab3e3a6bb79}{Credits\+Panel}}, \mbox{\hyperlink{classTitlePanel_ac87258565f6b8f386eef568a1d4c7b96}{Title\+Panel}}, \mbox{\hyperlink{classDebugGamePanel_a3a47a7d97b115c285d7379ac84c000b7}{Debug\+Game\+Panel}}, \mbox{\hyperlink{classSettingsPanel_ad209978526d117d2f1023a6da4780348}{Settings\+Panel}}, \mbox{\hyperlink{classLobbylistPanel_a5830e022fe043d51d321478827e87d0e}{Lobbylist\+Panel}}, \mbox{\hyperlink{classConnectionPanel_aa896ed5d374e3ee94414314c392a9f57}{Connection\+Panel}}, \mbox{\hyperlink{classPanel2_acf3eb2398156d8a485945debc1ac3390}{Panel2}}, \mbox{\hyperlink{classVideoPanel_acb4f8ae931168d2962017c17d595f751}{Video\+Panel}}, and \mbox{\hyperlink{classLobbyPanel_ac600079c9b06f322772597c30b30f7c3}{Lobby\+Panel}}.
+
+\mbox{\Hypertarget{classPanel_a095d78006524c9adc684f9e6be3214eb}\label{classPanel_a095d78006524c9adc684f9e6be3214eb}} 
+\index{Panel@{Panel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Called when exiting the panel. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classGamePanel_a119adc2ab390ff72bdf42fcff5202d93}{Game\+Panel}}, \mbox{\hyperlink{classCreditsPanel_a1a1a2be9296c29c533fbe46c184f64e6}{Credits\+Panel}}, \mbox{\hyperlink{classTitlePanel_ab51664e81f2022c1079bee7ce30fae91}{Title\+Panel}}, \mbox{\hyperlink{classDebugGamePanel_aad798dc2dc5dd2bb8c4883d1b3cb65de}{Debug\+Game\+Panel}}, \mbox{\hyperlink{classSettingsPanel_a6ced58f24d800fbce1bf3622e5d1473d}{Settings\+Panel}}, \mbox{\hyperlink{classLobbylistPanel_a6fbc0a760499604ca59128a27362b16e}{Lobbylist\+Panel}}, \mbox{\hyperlink{classConnectionPanel_a4c69cc1a38b30109249512ce855d865d}{Connection\+Panel}}, \mbox{\hyperlink{classPanel2_aad90e5841d1d88aba3bd1ed9af64aaf6}{Panel2}}, \mbox{\hyperlink{classVideoPanel_a0951145fccd7f6790f81486d4bf93b83}{Video\+Panel}}, and \mbox{\hyperlink{classLobbyPanel_a35e88ee4d0b9ba5c388a8aeaf24df688}{Lobby\+Panel}}.
+
+\mbox{\Hypertarget{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}\label{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}} 
+\index{Panel@{Panel}!tick@{tick}}
+\index{tick@{tick}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+\mbox{\hyperlink{classPanel}{Panel}} lifecycle methods. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classGamePanel_abb27ab2ac5c14ce072286d67f3f691b8}{Game\+Panel}}, \mbox{\hyperlink{classCreditsPanel_afcd5b064bea7b1b9fdc85c2441c08a27}{Credits\+Panel}}, \mbox{\hyperlink{classTitlePanel_aeaaeb0d3984715e034d091c3d7ba5d41}{Title\+Panel}}, \mbox{\hyperlink{classVideoPanel_a9ec16c8060dcd5ed19482b1a749bc447}{Video\+Panel}}, \mbox{\hyperlink{classLobbyPanel_a45e8fcbe3fdb5e7e0f81ab0eea7f2ee8}{Lobby\+Panel}}, \mbox{\hyperlink{classDebugGamePanel_a0b9ee4c243e8a79d8182665247e04cf6}{Debug\+Game\+Panel}}, \mbox{\hyperlink{classSettingsPanel_abb8387f6bafc4492371e3e35d686e454}{Settings\+Panel}}, \mbox{\hyperlink{classLobbylistPanel_a33b23035e2992a89a90cd8da01dca905}{Lobbylist\+Panel}}, \mbox{\hyperlink{classConnectionPanel_aacf147eab687da1056494ce84b0cd279}{Connection\+Panel}}, and \mbox{\hyperlink{classPanel2_a2d980bfc5390439037cdd5c278b909c4}{Panel2}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}\label{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}} 
+\index{Panel@{Panel}!uiController@{uiController}}
+\index{uiController@{uiController}!Panel@{Panel}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Panel\+::ui\+Controller}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{panel_8h}{panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{panel_8cpp}{panel.\+cpp}}\end{DoxyCompactItemize}

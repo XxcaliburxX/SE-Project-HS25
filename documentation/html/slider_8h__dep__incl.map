@@ -1,0 +1,7 @@
+<map id="src/client/panels/slider.h" name="src/client/panels/slider.h">
+<area shape="rect" id="node1" title="Header file for the Slider class Implements a simple volume slider (used in the Settings Panel)" alt="" coords="137,5,316,32"/>
+<area shape="rect" id="node2" href="$settingsPanel_8cpp.html" title="Implementation of the SettingsPanel class." alt="" coords="5,169,189,211"/>
+<area shape="rect" id="node3" href="$settingsPanel_8h.html" title="Header file for the SettingsPanel class." alt="" coords="135,80,319,121"/>
+<area shape="rect" id="node5" href="$slider_8cpp.html" title="Implementation of the Slider class Implements a simple volume slider (used in the Settings Panel)" alt="" coords="343,87,537,114"/>
+<area shape="rect" id="node4" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="213,177,400,203"/>
+</map>

@@ -1,0 +1,271 @@
+\hypertarget{classSwitch}{}\doxysection{Switch Class Reference}
+\label{classSwitch}\index{Switch@{Switch}}
+
+
+Represents a toggle switch UI component.  
+
+
+
+
+{\ttfamily \#include $<$switch.\+h$>$}
+
+
+
+Inheritance diagram for Switch\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=154pt]{classSwitch__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Switch\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSwitch__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSwitch_a6c00a555c16a72f32c8bb956a3b98f20}{Switch}} (int \mbox{\hyperlink{classSwitch_a283ce2d2745cd8e428de2e3c5cac0a4e}{x}}, int \mbox{\hyperlink{classSwitch_ae4cf02fed15d599b1a0e4fa54bb20f8b}{y}}, int \mbox{\hyperlink{classSwitch_a794a529bd024500439c95c170b91283b}{width}}, int \mbox{\hyperlink{classSwitch_abb4267337ba68f5d5b1ab7f757b3eae1}{height}}, std\+::string circle\+Image\+Name, std\+::string on\+Image\+Name, std\+::string off\+Image\+Name, std\+::string on\+Sound\+Name, std\+::string off\+Sound\+Name, std\+::function$<$ void()$>$ \mbox{\hyperlink{classSwitch_a8d5e3450ab8ecdf08e54e8760c4bba0d}{on\+Turn\+On}}, std\+::function$<$ void()$>$ \mbox{\hyperlink{classSwitch_a1b68f31158a69cdcb93c899281115a75}{on\+Turn\+Off}}, \mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classSwitch_a5e1b4ef2e126a087a2960519fb688e51}{ui\+Controller}}, bool initial\+State=false)
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classSwitch}{Switch}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSwitch_ab4e326d000d07461ce3ace21da56f4f1}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Ticks the switch state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSwitch_a2fd8b1d83f7d9fbe3cfe14a41c6e6c6e}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the switch on the given render window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSwitch_a43274a8617c5e08bb949c7942331ea83}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles an S\+F\+ML event for the switch. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classSwitch_a977cdf19bb3e6166c752ff3d8f940711}{turned\+\_\+on}} = false
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classSwitch_a283ce2d2745cd8e428de2e3c5cac0a4e}{x}}
+\item 
+int \mbox{\hyperlink{classSwitch_ae4cf02fed15d599b1a0e4fa54bb20f8b}{y}}
+\item 
+int \mbox{\hyperlink{classSwitch_a794a529bd024500439c95c170b91283b}{width}}
+\item 
+int \mbox{\hyperlink{classSwitch_abb4267337ba68f5d5b1ab7f757b3eae1}{height}}
+\item 
+int \mbox{\hyperlink{classSwitch_aa717921fba2b79ce949b4dfc152e110b}{on\+Sound\+Id}}
+\item 
+int \mbox{\hyperlink{classSwitch_a5308b5b68379de83489bf15d1462ad9b}{off\+Sound\+Id}}
+\item 
+int \mbox{\hyperlink{classSwitch_a10253c584af90ae5e260406e3b50677b}{circle\+Image\+Id}}
+\item 
+int \mbox{\hyperlink{classSwitch_af6c492779d3638dd3c2781886491bcb6}{on\+Image\+Id}}
+\item 
+int \mbox{\hyperlink{classSwitch_a14437250f9910febee363aa382ffc811}{off\+Image\+Id}}
+\item 
+float \mbox{\hyperlink{classSwitch_a6ea1e4418a255cc63423f899fcdf411f}{turned\+\_\+on\+\_\+progress}} = 0
+\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classSwitch_a5e1b4ef2e126a087a2960519fb688e51}{ui\+Controller}}
+\item 
+std\+::function$<$ void()$>$ \mbox{\hyperlink{classSwitch_a8d5e3450ab8ecdf08e54e8760c4bba0d}{on\+Turn\+On}}
+\item 
+std\+::function$<$ void()$>$ \mbox{\hyperlink{classSwitch_a1b68f31158a69cdcb93c899281115a75}{on\+Turn\+Off}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a toggle switch UI component. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSwitch_a6c00a555c16a72f32c8bb956a3b98f20}\label{classSwitch_a6c00a555c16a72f32c8bb956a3b98f20}} 
+\index{Switch@{Switch}!Switch@{Switch}}
+\index{Switch@{Switch}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{Switch()}{Switch()}}
+{\footnotesize\ttfamily Switch\+::\+Switch (\begin{DoxyParamCaption}\item[{int}]{x,  }\item[{int}]{y,  }\item[{int}]{width,  }\item[{int}]{height,  }\item[{std\+::string}]{circle\+Image\+Name,  }\item[{std\+::string}]{on\+Image\+Name,  }\item[{std\+::string}]{off\+Image\+Name,  }\item[{std\+::string}]{on\+Sound\+Name,  }\item[{std\+::string}]{off\+Sound\+Name,  }\item[{std\+::function$<$ void()$>$}]{on\+Turn\+On,  }\item[{std\+::function$<$ void()$>$}]{on\+Turn\+Off,  }\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller,  }\item[{bool}]{initial\+State = {\ttfamily false} }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classSwitch}{Switch}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & The x position of the switch \\
+\hline
+{\em y} & The y position of the switch \\
+\hline
+{\em width} & The width of the switch \\
+\hline
+{\em height} & The height of the switch \\
+\hline
+{\em circle\+Image\+Name} & The image name for the switch circle (placed on the switch) \\
+\hline
+{\em on\+Image\+Name} & The image name for the \char`\"{}on\char`\"{} state \\
+\hline
+{\em off\+Image\+Name} & The image name for the \char`\"{}off\char`\"{} state \\
+\hline
+{\em on\+Sound\+Name} & The sound name for the \char`\"{}on\char`\"{} state \\
+\hline
+{\em off\+Sound\+Name} & The sound name for the \char`\"{}off\char`\"{} state \\
+\hline
+{\em on\+Turn\+On} & Callback function when the switch is turned on \\
+\hline
+{\em on\+Turn\+Off} & Callback function when the switch is turned off \\
+\hline
+{\em ui\+Controller} & Reference to the UI controller \\
+\hline
+{\em initial\+State} & The initial state of the switch (on/off) \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSwitch_a2fd8b1d83f7d9fbe3cfe14a41c6e6c6e}\label{classSwitch_a2fd8b1d83f7d9fbe3cfe14a41c6e6c6e}} 
+\index{Switch@{Switch}!draw@{draw}}
+\index{draw@{draw}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Switch\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the switch on the given render window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classSwitch_a43274a8617c5e08bb949c7942331ea83}\label{classSwitch_a43274a8617c5e08bb949c7942331ea83}} 
+\index{Switch@{Switch}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Switch\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles an S\+F\+ML event for the switch. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}{Gui\+Element}}.
+
+\mbox{\Hypertarget{classSwitch_ab4e326d000d07461ce3ace21da56f4f1}\label{classSwitch_ab4e326d000d07461ce3ace21da56f4f1}} 
+\index{Switch@{Switch}!tick@{tick}}
+\index{tick@{tick}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Switch\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Ticks the switch state. 
+
+
+
+Implements \mbox{\hyperlink{classGuiElement_a7a108d9b1a73478553f823b458f679ea}{Gui\+Element}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classSwitch_a10253c584af90ae5e260406e3b50677b}\label{classSwitch_a10253c584af90ae5e260406e3b50677b}} 
+\index{Switch@{Switch}!circleImageId@{circleImageId}}
+\index{circleImageId@{circleImageId}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{circleImageId}{circleImageId}}
+{\footnotesize\ttfamily int Switch\+::circle\+Image\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_abb4267337ba68f5d5b1ab7f757b3eae1}\label{classSwitch_abb4267337ba68f5d5b1ab7f757b3eae1}} 
+\index{Switch@{Switch}!height@{height}}
+\index{height@{height}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{height}{height}}
+{\footnotesize\ttfamily int Switch\+::height\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a14437250f9910febee363aa382ffc811}\label{classSwitch_a14437250f9910febee363aa382ffc811}} 
+\index{Switch@{Switch}!offImageId@{offImageId}}
+\index{offImageId@{offImageId}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{offImageId}{offImageId}}
+{\footnotesize\ttfamily int Switch\+::off\+Image\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a5308b5b68379de83489bf15d1462ad9b}\label{classSwitch_a5308b5b68379de83489bf15d1462ad9b}} 
+\index{Switch@{Switch}!offSoundId@{offSoundId}}
+\index{offSoundId@{offSoundId}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{offSoundId}{offSoundId}}
+{\footnotesize\ttfamily int Switch\+::off\+Sound\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_af6c492779d3638dd3c2781886491bcb6}\label{classSwitch_af6c492779d3638dd3c2781886491bcb6}} 
+\index{Switch@{Switch}!onImageId@{onImageId}}
+\index{onImageId@{onImageId}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{onImageId}{onImageId}}
+{\footnotesize\ttfamily int Switch\+::on\+Image\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_aa717921fba2b79ce949b4dfc152e110b}\label{classSwitch_aa717921fba2b79ce949b4dfc152e110b}} 
+\index{Switch@{Switch}!onSoundId@{onSoundId}}
+\index{onSoundId@{onSoundId}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{onSoundId}{onSoundId}}
+{\footnotesize\ttfamily int Switch\+::on\+Sound\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a1b68f31158a69cdcb93c899281115a75}\label{classSwitch_a1b68f31158a69cdcb93c899281115a75}} 
+\index{Switch@{Switch}!onTurnOff@{onTurnOff}}
+\index{onTurnOff@{onTurnOff}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{onTurnOff}{onTurnOff}}
+{\footnotesize\ttfamily std\+::function$<$void()$>$ Switch\+::on\+Turn\+Off\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a8d5e3450ab8ecdf08e54e8760c4bba0d}\label{classSwitch_a8d5e3450ab8ecdf08e54e8760c4bba0d}} 
+\index{Switch@{Switch}!onTurnOn@{onTurnOn}}
+\index{onTurnOn@{onTurnOn}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{onTurnOn}{onTurnOn}}
+{\footnotesize\ttfamily std\+::function$<$void()$>$ Switch\+::on\+Turn\+On\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a977cdf19bb3e6166c752ff3d8f940711}\label{classSwitch_a977cdf19bb3e6166c752ff3d8f940711}} 
+\index{Switch@{Switch}!turned\_on@{turned\_on}}
+\index{turned\_on@{turned\_on}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{turned\_on}{turned\_on}}
+{\footnotesize\ttfamily bool Switch\+::turned\+\_\+on = false}
+
+\mbox{\Hypertarget{classSwitch_a6ea1e4418a255cc63423f899fcdf411f}\label{classSwitch_a6ea1e4418a255cc63423f899fcdf411f}} 
+\index{Switch@{Switch}!turned\_on\_progress@{turned\_on\_progress}}
+\index{turned\_on\_progress@{turned\_on\_progress}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{turned\_on\_progress}{turned\_on\_progress}}
+{\footnotesize\ttfamily float Switch\+::turned\+\_\+on\+\_\+progress = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a5e1b4ef2e126a087a2960519fb688e51}\label{classSwitch_a5e1b4ef2e126a087a2960519fb688e51}} 
+\index{Switch@{Switch}!uiController@{uiController}}
+\index{uiController@{uiController}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Switch\+::ui\+Controller\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a794a529bd024500439c95c170b91283b}\label{classSwitch_a794a529bd024500439c95c170b91283b}} 
+\index{Switch@{Switch}!width@{width}}
+\index{width@{width}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{width}{width}}
+{\footnotesize\ttfamily int Switch\+::width\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_a283ce2d2745cd8e428de2e3c5cac0a4e}\label{classSwitch_a283ce2d2745cd8e428de2e3c5cac0a4e}} 
+\index{Switch@{Switch}!x@{x}}
+\index{x@{x}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{x}{x}}
+{\footnotesize\ttfamily int Switch\+::x\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSwitch_ae4cf02fed15d599b1a0e4fa54bb20f8b}\label{classSwitch_ae4cf02fed15d599b1a0e4fa54bb20f8b}} 
+\index{Switch@{Switch}!y@{y}}
+\index{y@{y}!Switch@{Switch}}
+\doxysubsubsection{\texorpdfstring{y}{y}}
+{\footnotesize\ttfamily int Switch\+::y\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{switch_8h}{switch.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{switch_8cpp}{switch.\+cpp}}\end{DoxyCompactItemize}

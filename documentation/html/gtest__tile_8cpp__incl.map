@@ -1,0 +1,10 @@
+<map id="src/test/gtest_tile.cpp" name="src/test/gtest_tile.cpp">
+<area shape="rect" id="node1" title=" " alt="" coords="143,5,305,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="37,80,141,107"/>
+<area shape="rect" id="node3" href="$tile_8h.html" title="Defines the Tile object that contains information about the tile to be able to apply the game rules...." alt="" coords="166,80,282,107"/>
+<area shape="rect" id="node6" title=" " alt="" coords="181,229,328,256"/>
+<area shape="rect" id="node4" title=" " alt="" coords="261,155,341,181"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,229,64,256"/>
+<area shape="rect" id="node7" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="67,155,186,181"/>
+<area shape="rect" id="node8" title=" " alt="" coords="91,229,157,256"/>
+</map>

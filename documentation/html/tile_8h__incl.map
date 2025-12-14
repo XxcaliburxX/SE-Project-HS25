@@ -1,0 +1,8 @@
+<map id="src/common/tile.h" name="src/common/tile.h">
+<area shape="rect" id="node1" title="Defines the Tile object that contains information about the tile to be able to apply the game rules...." alt="" coords="101,5,240,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,80,85,107"/>
+<area shape="rect" id="node3" title=" " alt="" coords="93,155,152,181"/>
+<area shape="rect" id="node4" title=" " alt="" coords="267,155,413,181"/>
+<area shape="rect" id="node5" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="161,80,279,107"/>
+<area shape="rect" id="node6" title=" " alt="" coords="176,155,243,181"/>
+</map>

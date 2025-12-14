@@ -1,0 +1,8 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="node1" title=" " alt="" coords="5,107,53,133"/>
+<area shape="rect" id="node2" href="$classRuleEngineTest.html" title=" " alt="" coords="101,5,223,32"/>
+<area shape="rect" id="node3" href="$classSnapshotTest.html" title="Test fixture for TurnSnapshot and table resetting functionality." alt="" coords="108,56,216,83"/>
+<area shape="rect" id="node4" href="$classSystemTest.html" title="System Test Suite for Rummikub Game." alt="" coords="113,107,211,133"/>
+<area shape="rect" id="node5" href="$classTableSetTest.html" title=" " alt="" coords="111,157,213,184"/>
+<area shape="rect" id="node6" href="$classTileTest.html" title=" " alt="" coords="126,208,198,235"/>
+</map>

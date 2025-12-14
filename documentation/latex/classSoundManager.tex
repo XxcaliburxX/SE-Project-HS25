@@ -1,0 +1,486 @@
+\hypertarget{classSoundManager}{}\doxysection{Sound\+Manager Class Reference}
+\label{classSoundManager}\index{SoundManager@{SoundManager}}
+
+
+Manages sound effects and music playback using S\+F\+ML.  
+
+
+
+
+{\ttfamily \#include $<$soundmanager.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSoundManager_1_1Entry}{Entry}}
+\begin{DoxyCompactList}\small\item\em Represents a sound entry with its type, index, and name. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSoundManager_abcc1fbf3488be5788a42c9a4fe56df35}{Sound\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classSoundManager}{Sound\+Manager}}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_ad4a13f98dffbb30419e31cb2e174ef21}{init}} (const std\+::filesystem\+::path \&assets\+Dir)
+\begin{DoxyCompactList}\small\item\em Initializes the \mbox{\hyperlink{classSoundManager}{Sound\+Manager}} with audio files from the specified assets directory. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classSoundManager_adf047cdc169ef0c4a145825dd2b16cdb}{get\+Id\+From\+Filename}} (const std\+::string \&filename) const
+\begin{DoxyCompactList}\small\item\em Retrieves the sound ID associated with the given filename. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_a824aec93ed23bd0552b9aeb5f7f7404f}{play}} (int id)
+\begin{DoxyCompactList}\small\item\em Plays the sound or music associated with the given sound ID. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_a2eff18dff62816a1f7574c2591327756}{stop\+Music}} (int id)
+\begin{DoxyCompactList}\small\item\em Stops the sound or music associated with the given sound ID. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSoundManager_ae029046486ff59360a540fefe7710107}{stop\+All}} ()
+\begin{DoxyCompactList}\small\item\em Stops all currently playing sounds and music. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSoundManager_a23aa7cfec4a6801ba5da92cbfc1bfc39}{stop\+All\+Music}} ()
+\begin{DoxyCompactList}\small\item\em Stops all currently playing music. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_a020dbf735b45bebd3a07ae971d0d1769}{play\+Music}} (int id, bool loop)
+\begin{DoxyCompactList}\small\item\em Sets the volume for the music associated with the given sound ID. \end{DoxyCompactList}\item 
+sf\+::\+Music\+::\+Status \mbox{\hyperlink{classSoundManager_a24e6c4b01b126f8e2f88d3a521c8c302}{get\+Music\+Status}} (int id) const
+\begin{DoxyCompactList}\small\item\em Gets the current status of the music associated with the given sound ID. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_a9b1f7aa92c483f8c45f90ef8ca4bf126}{is\+Music}} (int id) const
+\begin{DoxyCompactList}\small\item\em Sets the global volume for all music. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_a770503997c58a547210d3d68e0d4a3a7}{set\+Music\+Volume}} (int id, float volume)
+\begin{DoxyCompactList}\small\item\em Sets the global volume for all music. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSoundManager_a5bdfcddff5c5353b5d3daace885a26e1}{set\+All\+Music\+Volume}} (float volume)
+\begin{DoxyCompactList}\small\item\em Sets the global volume for all music. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSoundManager_a46eb9112ff067c07419bf124d2950e62}{set\+Global\+Music\+ON}} (bool on)
+\begin{DoxyCompactList}\small\item\em Enables or disables global music playback. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSoundManager_a5e526cce8463c5fec97798b11ccce079}{set\+Global\+Sound\+Effects}} (bool on)
+\begin{DoxyCompactList}\small\item\em Enables or disables global sound effects playback. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classSoundManager_aa97f8f2b4835844afe109ac4b068e24b}{get\+Global\+Music\+On}} () const
+\begin{DoxyCompactList}\small\item\em Gets the current status of global music playback. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{classSoundManager_ac4bad4f9b2d7fdf02acf18892271ec59}{settings\+Volume}} = 100.f
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1d}{Type}} \{ \mbox{\hyperlink{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da47dcbd834e669233d7eb8a51456ed217}{Type\+::\+Music}}, 
+\mbox{\hyperlink{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da7e62bc342f41c946868f0ea6f0b712d8}{Type\+::\+Buffer}}
+ \}
+\begin{DoxyCompactList}\small\item\em Represents the type of sound entry (Music or Buffer). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classSoundManager_af98631489de880859a76adf07c040bf6}{init\+\_\+read\+\_\+in\+\_\+audio\+\_\+files}} (const std\+::filesystem\+::path \&assets\+Dir)
+\begin{DoxyCompactList}\small\item\em Initializes the \mbox{\hyperlink{classSoundManager}{Sound\+Manager}} by reading audio files from the specified assets directory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{classSoundManager_ad0a7174b4c5959250e700dc891b76273}{global\+Volume}} = 100.f
+\item 
+bool \mbox{\hyperlink{classSoundManager_ae71cb8bdc70c87726cb368bf6970a607}{global\+Music\+ON}} = true
+\item 
+bool \mbox{\hyperlink{classSoundManager_a09e1f0d5c14608b2025322431b3fb653}{global\+Sound\+Effects\+ON}} = true
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structSoundManager_1_1Entry}{Entry}} $>$ \mbox{\hyperlink{classSoundManager_af07d77d37e9e3537277caa88001d73ce}{entries}}
+\item 
+std\+::vector$<$ std\+::unique\+\_\+ptr$<$ sf\+::\+Music $>$ $>$ \mbox{\hyperlink{classSoundManager_ab9766b643220cb66d0e77f83f00a1b7e}{musics}}
+\item 
+std\+::vector$<$ sf\+::\+Sound\+Buffer $>$ \mbox{\hyperlink{classSoundManager_a9997eebe1d649c78d2bd5798e8395708}{buffers}}
+\item 
+std\+::vector$<$ std\+::unique\+\_\+ptr$<$ sf\+::\+Sound $>$ $>$ \mbox{\hyperlink{classSoundManager_ac43145b466d3d20461b50fbcdac86ee7}{sound\+Pool}}
+\item 
+std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \mbox{\hyperlink{classSoundManager_a6e4920bfa10d7082db6bdfb90f2f531b}{name\+To\+Id}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages sound effects and music playback using S\+F\+ML. 
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1d}\label{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1d}} 
+\index{SoundManager@{SoundManager}!Type@{Type}}
+\index{Type@{Type}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{Type}{Type}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1d}{Sound\+Manager\+::\+Type}}\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+
+
+Represents the type of sound entry (Music or Buffer). 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Music@{Music}!SoundManager@{SoundManager}}\index{SoundManager@{SoundManager}!Music@{Music}}}\mbox{\Hypertarget{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da47dcbd834e669233d7eb8a51456ed217}\label{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da47dcbd834e669233d7eb8a51456ed217}} 
+Music&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Buffer@{Buffer}!SoundManager@{SoundManager}}\index{SoundManager@{SoundManager}!Buffer@{Buffer}}}\mbox{\Hypertarget{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da7e62bc342f41c946868f0ea6f0b712d8}\label{classSoundManager_a0b81fc2281f062cd6489ab281fc3be1da7e62bc342f41c946868f0ea6f0b712d8}} 
+Buffer&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSoundManager_abcc1fbf3488be5788a42c9a4fe56df35}\label{classSoundManager_abcc1fbf3488be5788a42c9a4fe56df35}} 
+\index{SoundManager@{SoundManager}!SoundManager@{SoundManager}}
+\index{SoundManager@{SoundManager}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{SoundManager()}{SoundManager()}}
+{\footnotesize\ttfamily Sound\+Manager\+::\+Sound\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor for \mbox{\hyperlink{classSoundManager}{Sound\+Manager}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSoundManager_aa97f8f2b4835844afe109ac4b068e24b}\label{classSoundManager_aa97f8f2b4835844afe109ac4b068e24b}} 
+\index{SoundManager@{SoundManager}!getGlobalMusicOn@{getGlobalMusicOn}}
+\index{getGlobalMusicOn@{getGlobalMusicOn}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{getGlobalMusicOn()}{getGlobalMusicOn()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::get\+Global\+Music\+On (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Gets the current status of global music playback. 
+
+\begin{DoxyReturn}{Returns}
+True if global music is enabled, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_adf047cdc169ef0c4a145825dd2b16cdb}\label{classSoundManager_adf047cdc169ef0c4a145825dd2b16cdb}} 
+\index{SoundManager@{SoundManager}!getIdFromFilename@{getIdFromFilename}}
+\index{getIdFromFilename@{getIdFromFilename}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{getIdFromFilename()}{getIdFromFilename()}}
+{\footnotesize\ttfamily int Sound\+Manager\+::get\+Id\+From\+Filename (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename }\end{DoxyParamCaption}) const}
+
+
+
+Retrieves the sound ID associated with the given filename. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The filename of the sound. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The sound ID, or -\/1 if not found. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_a24e6c4b01b126f8e2f88d3a521c8c302}\label{classSoundManager_a24e6c4b01b126f8e2f88d3a521c8c302}} 
+\index{SoundManager@{SoundManager}!getMusicStatus@{getMusicStatus}}
+\index{getMusicStatus@{getMusicStatus}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{getMusicStatus()}{getMusicStatus()}}
+{\footnotesize\ttfamily sf\+::\+Music\+::\+Status Sound\+Manager\+::get\+Music\+Status (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption}) const}
+
+
+
+Gets the current status of the music associated with the given sound ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The current status of the music (Playing, Paused, Stopped). 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_ad4a13f98dffbb30419e31cb2e174ef21}\label{classSoundManager_ad4a13f98dffbb30419e31cb2e174ef21}} 
+\index{SoundManager@{SoundManager}!init@{init}}
+\index{init@{init}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::init (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{assets\+Dir }\end{DoxyParamCaption})}
+
+
+
+Initializes the \mbox{\hyperlink{classSoundManager}{Sound\+Manager}} with audio files from the specified assets directory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Dir} & The path to the assets directory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if initialization was successful, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_af98631489de880859a76adf07c040bf6}\label{classSoundManager_af98631489de880859a76adf07c040bf6}} 
+\index{SoundManager@{SoundManager}!init\_read\_in\_audio\_files@{init\_read\_in\_audio\_files}}
+\index{init\_read\_in\_audio\_files@{init\_read\_in\_audio\_files}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{init\_read\_in\_audio\_files()}{init\_read\_in\_audio\_files()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::init\+\_\+read\+\_\+in\+\_\+audio\+\_\+files (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{assets\+Dir }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Initializes the \mbox{\hyperlink{classSoundManager}{Sound\+Manager}} by reading audio files from the specified assets directory. 
+
+Reads in audio files from the specified assets directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Dir} & The path to the assets directory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if initialization was successful, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Dir} & The path to the assets directory. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if audio files were successfully read in, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_a9b1f7aa92c483f8c45f90ef8ca4bf126}\label{classSoundManager_a9b1f7aa92c483f8c45f90ef8ca4bf126}} 
+\index{SoundManager@{SoundManager}!isMusic@{isMusic}}
+\index{isMusic@{isMusic}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{isMusic()}{isMusic()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::is\+Music (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption}) const}
+
+
+
+Sets the global volume for all music. 
+
+Checks if the given sound ID corresponds to music.
+
+
+\begin{DoxyParams}{Parameters}
+{\em volume} & The volume level (0.\+0 to 100.\+0). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the sound ID corresponds to music, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the sound ID corresponds to music, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_a824aec93ed23bd0552b9aeb5f7f7404f}\label{classSoundManager_a824aec93ed23bd0552b9aeb5f7f7404f}} 
+\index{SoundManager@{SoundManager}!play@{play}}
+\index{play@{play}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{play()}{play()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::play (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Plays the sound or music associated with the given sound ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the sound or music was successfully played, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_a020dbf735b45bebd3a07ae971d0d1769}\label{classSoundManager_a020dbf735b45bebd3a07ae971d0d1769}} 
+\index{SoundManager@{SoundManager}!playMusic@{playMusic}}
+\index{playMusic@{playMusic}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{playMusic()}{playMusic()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::play\+Music (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{bool}]{loop }\end{DoxyParamCaption})}
+
+
+
+Sets the volume for the music associated with the given sound ID. 
+
+Plays the music associated with the given sound ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+{\em volume} & The volume level (0.\+0 to 100.\+0). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the volume was successfully set, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+{\em loop} & True to loop the music, false otherwise. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the music was successfully played, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_a5bdfcddff5c5353b5d3daace885a26e1}\label{classSoundManager_a5bdfcddff5c5353b5d3daace885a26e1}} 
+\index{SoundManager@{SoundManager}!setAllMusicVolume@{setAllMusicVolume}}
+\index{setAllMusicVolume@{setAllMusicVolume}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{setAllMusicVolume()}{setAllMusicVolume()}}
+{\footnotesize\ttfamily void Sound\+Manager\+::set\+All\+Music\+Volume (\begin{DoxyParamCaption}\item[{float}]{volume }\end{DoxyParamCaption})}
+
+
+
+Sets the global volume for all music. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em volume} & The volume level (0.\+0 to 100.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSoundManager_a46eb9112ff067c07419bf124d2950e62}\label{classSoundManager_a46eb9112ff067c07419bf124d2950e62}} 
+\index{SoundManager@{SoundManager}!setGlobalMusicON@{setGlobalMusicON}}
+\index{setGlobalMusicON@{setGlobalMusicON}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{setGlobalMusicON()}{setGlobalMusicON()}}
+{\footnotesize\ttfamily void Sound\+Manager\+::set\+Global\+Music\+ON (\begin{DoxyParamCaption}\item[{bool}]{on }\end{DoxyParamCaption})}
+
+
+
+Enables or disables global music playback. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em on} & True to enable music, false to disable. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSoundManager_a5e526cce8463c5fec97798b11ccce079}\label{classSoundManager_a5e526cce8463c5fec97798b11ccce079}} 
+\index{SoundManager@{SoundManager}!setGlobalSoundEffects@{setGlobalSoundEffects}}
+\index{setGlobalSoundEffects@{setGlobalSoundEffects}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{setGlobalSoundEffects()}{setGlobalSoundEffects()}}
+{\footnotesize\ttfamily void Sound\+Manager\+::set\+Global\+Sound\+Effects (\begin{DoxyParamCaption}\item[{bool}]{on }\end{DoxyParamCaption})}
+
+
+
+Enables or disables global sound effects playback. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em on} & True to enable sound effects, false to disable. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classSoundManager_a770503997c58a547210d3d68e0d4a3a7}\label{classSoundManager_a770503997c58a547210d3d68e0d4a3a7}} 
+\index{SoundManager@{SoundManager}!setMusicVolume@{setMusicVolume}}
+\index{setMusicVolume@{setMusicVolume}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{setMusicVolume()}{setMusicVolume()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::set\+Music\+Volume (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{float}]{volume }\end{DoxyParamCaption})}
+
+
+
+Sets the global volume for all music. 
+
+Sets the volume for the music associated with the given sound ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em volume} & The volume level (0.\+0 to 100.\+0). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the volume was successfully set, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+{\em volume} & The volume level (0.\+0 to 100.\+0). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the volume was successfully set, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classSoundManager_ae029046486ff59360a540fefe7710107}\label{classSoundManager_ae029046486ff59360a540fefe7710107}} 
+\index{SoundManager@{SoundManager}!stopAll@{stopAll}}
+\index{stopAll@{stopAll}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{stopAll()}{stopAll()}}
+{\footnotesize\ttfamily void Sound\+Manager\+::stop\+All (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Stops all currently playing sounds and music. 
+
+\mbox{\Hypertarget{classSoundManager_a23aa7cfec4a6801ba5da92cbfc1bfc39}\label{classSoundManager_a23aa7cfec4a6801ba5da92cbfc1bfc39}} 
+\index{SoundManager@{SoundManager}!stopAllMusic@{stopAllMusic}}
+\index{stopAllMusic@{stopAllMusic}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{stopAllMusic()}{stopAllMusic()}}
+{\footnotesize\ttfamily void Sound\+Manager\+::stop\+All\+Music (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Stops all currently playing music. 
+
+\mbox{\Hypertarget{classSoundManager_a2eff18dff62816a1f7574c2591327756}\label{classSoundManager_a2eff18dff62816a1f7574c2591327756}} 
+\index{SoundManager@{SoundManager}!stopMusic@{stopMusic}}
+\index{stopMusic@{stopMusic}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{stopMusic()}{stopMusic()}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::stop\+Music (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption})}
+
+
+
+Stops the sound or music associated with the given sound ID. 
+
+Stops the music associated with the given sound ID.
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the sound or music was successfully stopped, false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The sound ID. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the music was successfully stopped, false otherwise. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classSoundManager_a9997eebe1d649c78d2bd5798e8395708}\label{classSoundManager_a9997eebe1d649c78d2bd5798e8395708}} 
+\index{SoundManager@{SoundManager}!buffers@{buffers}}
+\index{buffers@{buffers}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{buffers}{buffers}}
+{\footnotesize\ttfamily std\+::vector$<$sf\+::\+Sound\+Buffer$>$ Sound\+Manager\+::buffers\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_af07d77d37e9e3537277caa88001d73ce}\label{classSoundManager_af07d77d37e9e3537277caa88001d73ce}} 
+\index{SoundManager@{SoundManager}!entries@{entries}}
+\index{entries@{entries}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{entries}{entries}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structSoundManager_1_1Entry}{Entry}}$>$ Sound\+Manager\+::entries\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_ae71cb8bdc70c87726cb368bf6970a607}\label{classSoundManager_ae71cb8bdc70c87726cb368bf6970a607}} 
+\index{SoundManager@{SoundManager}!globalMusicON@{globalMusicON}}
+\index{globalMusicON@{globalMusicON}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{globalMusicON}{globalMusicON}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::global\+Music\+ON = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_a09e1f0d5c14608b2025322431b3fb653}\label{classSoundManager_a09e1f0d5c14608b2025322431b3fb653}} 
+\index{SoundManager@{SoundManager}!globalSoundEffectsON@{globalSoundEffectsON}}
+\index{globalSoundEffectsON@{globalSoundEffectsON}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{globalSoundEffectsON}{globalSoundEffectsON}}
+{\footnotesize\ttfamily bool Sound\+Manager\+::global\+Sound\+Effects\+ON = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_ad0a7174b4c5959250e700dc891b76273}\label{classSoundManager_ad0a7174b4c5959250e700dc891b76273}} 
+\index{SoundManager@{SoundManager}!globalVolume@{globalVolume}}
+\index{globalVolume@{globalVolume}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{globalVolume}{globalVolume}}
+{\footnotesize\ttfamily float Sound\+Manager\+::global\+Volume = 100.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_ab9766b643220cb66d0e77f83f00a1b7e}\label{classSoundManager_ab9766b643220cb66d0e77f83f00a1b7e}} 
+\index{SoundManager@{SoundManager}!musics@{musics}}
+\index{musics@{musics}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{musics}{musics}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::unique\+\_\+ptr$<$sf\+::\+Music$>$ $>$ Sound\+Manager\+::musics\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_a6e4920bfa10d7082db6bdfb90f2f531b}\label{classSoundManager_a6e4920bfa10d7082db6bdfb90f2f531b}} 
+\index{SoundManager@{SoundManager}!nameToId@{nameToId}}
+\index{nameToId@{nameToId}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{nameToId}{nameToId}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string, int$>$ Sound\+Manager\+::name\+To\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSoundManager_ac4bad4f9b2d7fdf02acf18892271ec59}\label{classSoundManager_ac4bad4f9b2d7fdf02acf18892271ec59}} 
+\index{SoundManager@{SoundManager}!settingsVolume@{settingsVolume}}
+\index{settingsVolume@{settingsVolume}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{settingsVolume}{settingsVolume}}
+{\footnotesize\ttfamily float Sound\+Manager\+::settings\+Volume = 100.f}
+
+\mbox{\Hypertarget{classSoundManager_ac43145b466d3d20461b50fbcdac86ee7}\label{classSoundManager_ac43145b466d3d20461b50fbcdac86ee7}} 
+\index{SoundManager@{SoundManager}!soundPool@{soundPool}}
+\index{soundPool@{soundPool}!SoundManager@{SoundManager}}
+\doxysubsubsection{\texorpdfstring{soundPool}{soundPool}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::unique\+\_\+ptr$<$sf\+::\+Sound$>$ $>$ Sound\+Manager\+::sound\+Pool\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{soundmanager_8h}{soundmanager.\+h}}\item 
+src/client/\mbox{\hyperlink{soundmanager_8cpp}{soundmanager.\+cpp}}\end{DoxyCompactItemize}

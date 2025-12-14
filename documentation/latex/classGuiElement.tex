@@ -1,0 +1,110 @@
+\hypertarget{classGuiElement}{}\doxysection{Gui\+Element Class Reference}
+\label{classGuiElement}\index{GuiElement@{GuiElement}}
+
+
+Abstract base class for G\+UI elements.  
+
+
+
+
+{\ttfamily \#include $<$gui\+Element.\+h$>$}
+
+
+
+Inheritance diagram for Gui\+Element\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=259pt]{classGuiElement__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classGuiElement_a6df31d12f9500549da3f537ccdf57285}{$\sim$\+Gui\+Element}} ()=default
+\begin{DoxyCompactList}\small\item\em Virtual destructor. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classGuiElement_a7a108d9b1a73478553f823b458f679ea}{tick}} ()=0
+\begin{DoxyCompactList}\small\item\em Updates the G\+UI element state. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}{draw}} (sf\+::\+Render\+Window \&window)=0
+\begin{DoxyCompactList}\small\item\em Draws the G\+UI element. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window)=0
+\begin{DoxyCompactList}\small\item\em Handles input events for the G\+UI element. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Abstract base class for G\+UI elements. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGuiElement_a6df31d12f9500549da3f537ccdf57285}\label{classGuiElement_a6df31d12f9500549da3f537ccdf57285}} 
+\index{GuiElement@{GuiElement}!````~GuiElement@{$\sim$GuiElement}}
+\index{````~GuiElement@{$\sim$GuiElement}!GuiElement@{GuiElement}}
+\doxysubsubsection{\texorpdfstring{$\sim$GuiElement()}{~GuiElement()}}
+{\footnotesize\ttfamily virtual Gui\+Element\+::$\sim$\+Gui\+Element (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [default]}}
+
+
+
+Virtual destructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}\label{classGuiElement_ae1f7cfcc68ffb6e6cd30a5757b9a2b3e}} 
+\index{GuiElement@{GuiElement}!draw@{draw}}
+\index{draw@{draw}!GuiElement@{GuiElement}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily virtual void Gui\+Element\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Draws the G\+UI element. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classButton_a57937c3a08fac52fede0362b8ee6c39e}{Button}}, \mbox{\hyperlink{classSwitch_a2fd8b1d83f7d9fbe3cfe14a41c6e6c6e}{Switch}}, and \mbox{\hyperlink{classSlider_a8d2355aa14e267385d7d0f79300ffc6b}{Slider}}.
+
+\mbox{\Hypertarget{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}\label{classGuiElement_aafb0f3e8efd281e261cf068a3f29ec0f}} 
+\index{GuiElement@{GuiElement}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!GuiElement@{GuiElement}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily virtual void Gui\+Element\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Handles input events for the G\+UI element. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classButton_adde0486a43cb858840909007d8a094c0}{Button}}, \mbox{\hyperlink{classSwitch_a43274a8617c5e08bb949c7942331ea83}{Switch}}, and \mbox{\hyperlink{classSlider_a1d9f6588b2e6f18d2632ba316742b1a1}{Slider}}.
+
+\mbox{\Hypertarget{classGuiElement_a7a108d9b1a73478553f823b458f679ea}\label{classGuiElement_a7a108d9b1a73478553f823b458f679ea}} 
+\index{GuiElement@{GuiElement}!tick@{tick}}
+\index{tick@{tick}!GuiElement@{GuiElement}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily virtual void Gui\+Element\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Updates the G\+UI element state. 
+
+
+
+Implemented in \mbox{\hyperlink{classButton_a455048308def8d938defaa250da3889b}{Button}}, \mbox{\hyperlink{classSwitch_ab4e326d000d07461ce3ace21da56f4f1}{Switch}}, and \mbox{\hyperlink{classSlider_a602d2cf2e443a3a9222390947d9b5b2e}{Slider}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{guiElement_8h}{gui\+Element.\+h}}\end{DoxyCompactItemize}

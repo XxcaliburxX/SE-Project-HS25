@@ -1,0 +1,245 @@
+\hypertarget{classAIManager}{}\doxysection{A\+I\+Manager Class Reference}
+\label{classAIManager}\index{AIManager@{AIManager}}
+
+
+Manages all AI players participating in a game.  
+
+
+
+
+{\ttfamily \#include $<$ai\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for A\+I\+Manager\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classAIManager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAIManager_a484bb4bbbc8d70a81fece29a97fbe562}{A\+I\+Manager}} (bool \mbox{\hyperlink{classAIManager_aa03366aa5136de4841f6f4b76bc346a7}{active}}, std\+::map$<$ int, \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} $\ast$ $>$ \mbox{\hyperlink{classAIManager_a815e220b151b3a1499694775fbec63c8}{ai\+Players}}, \mbox{\hyperlink{classGame}{Game}} $\ast$\mbox{\hyperlink{classAIManager_a6de75e9177debcd195291168c111a56e}{game}})
+\begin{DoxyCompactList}\small\item\em Constructs a new AI manager. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAIManager_a07762cbbf5de6bffd7499f86987a8dd5}{$\sim$\+A\+I\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Destructor that handles cleanup of managed AI players. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIManager_aba43f715f2129ae481020ce7dbc7165d}{register\+A\+I\+Player}} (int player\+Id, int difficulty)
+\begin{DoxyCompactList}\small\item\em Registers a new AI player. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIManager_a38e3cc36e828bde82199d0eef1135c2e}{unregister\+A\+I\+Player}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Removes an AI player from management. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIManager_a9065a1618db7606231247649ad5b5c93}{take\+Over}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Assigns AI control to a player who disconnected. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIManager_a0d4f22f851ce9e5932ee6c022b19b142}{release}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Restores control of a previously A\+I-\/managed player back to a human. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAIManager_aca35ae0f187a60d968a2786d8e816c96}{make\+Move}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Executes the AI player\textquotesingle{}s move logic. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAIManager_a057d90b0904226702d7cd8a30d3e96aa}{make\+\_\+board\+\_\+position\+\_\+prettier}} (\mbox{\hyperlink{structMove}{Move}} \&move)
+\begin{DoxyCompactList}\small\item\em Makes a move for the specified AI player prettier by adjusting table set positions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classAIManager_aa03366aa5136de4841f6f4b76bc346a7}{active}}
+\begin{DoxyCompactList}\small\item\em Indicates whether the AI manager is currently active. \end{DoxyCompactList}\item 
+std\+::map$<$ int, \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} $\ast$ $>$ \mbox{\hyperlink{classAIManager_a815e220b151b3a1499694775fbec63c8}{ai\+Players}}
+\begin{DoxyCompactList}\small\item\em Maps player I\+Ds to their associated \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} instances. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGame}{Game}} $\ast$ \mbox{\hyperlink{classAIManager_a6de75e9177debcd195291168c111a56e}{game}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages all AI players participating in a game. 
+
+The \mbox{\hyperlink{classAIManager}{A\+I\+Manager}} is responsible for creating, removing, and coordinating AI players. It can take over disconnected human players and release control back to them. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAIManager_a484bb4bbbc8d70a81fece29a97fbe562}\label{classAIManager_a484bb4bbbc8d70a81fece29a97fbe562}} 
+\index{AIManager@{AIManager}!AIManager@{AIManager}}
+\index{AIManager@{AIManager}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{AIManager()}{AIManager()}}
+{\footnotesize\ttfamily A\+I\+Manager\+::\+A\+I\+Manager (\begin{DoxyParamCaption}\item[{bool}]{active,  }\item[{std\+::map$<$ int, \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} $\ast$ $>$}]{ai\+Players,  }\item[{\mbox{\hyperlink{classGame}{Game}} $\ast$}]{game }\end{DoxyParamCaption})}
+
+
+
+Constructs a new AI manager. 
+
+Constructs an \mbox{\hyperlink{classAIManager}{A\+I\+Manager}}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em active} & Whether the AI manager is currently active. \\
+\hline
+{\em ai\+Players} & Initial mapping of player I\+Ds to \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} instances.\\
+\hline
+{\em active} & Whether AI management is active \\
+\hline
+{\em ai\+Players} & A map of player I\+Ds to their corresponding \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} instances \\
+\hline
+{\em game} & Pointer to the current game instance \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_a07762cbbf5de6bffd7499f86987a8dd5}\label{classAIManager_a07762cbbf5de6bffd7499f86987a8dd5}} 
+\index{AIManager@{AIManager}!````~AIManager@{$\sim$AIManager}}
+\index{````~AIManager@{$\sim$AIManager}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{$\sim$AIManager()}{~AIManager()}}
+{\footnotesize\ttfamily A\+I\+Manager\+::$\sim$\+A\+I\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor that handles cleanup of managed AI players. 
+
+Destructor for \mbox{\hyperlink{classAIManager}{A\+I\+Manager}}, cleans up \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} instances. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAIManager_a057d90b0904226702d7cd8a30d3e96aa}\label{classAIManager_a057d90b0904226702d7cd8a30d3e96aa}} 
+\index{AIManager@{AIManager}!make\_board\_position\_prettier@{make\_board\_position\_prettier}}
+\index{make\_board\_position\_prettier@{make\_board\_position\_prettier}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{make\_board\_position\_prettier()}{make\_board\_position\_prettier()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::make\+\_\+board\+\_\+position\+\_\+prettier (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structMove}{Move}} \&}]{move }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Makes a move for the specified AI player prettier by adjusting table set positions. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em move} & The move to adjust. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_aca35ae0f187a60d968a2786d8e816c96}\label{classAIManager_aca35ae0f187a60d968a2786d8e816c96}} 
+\index{AIManager@{AIManager}!makeMove@{makeMove}}
+\index{makeMove@{makeMove}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{makeMove()}{makeMove()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::make\+Move (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Executes the AI player\textquotesingle{}s move logic. 
+
+Makes a move for the specified AI player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & ID of the AI player performing the move.\\
+\hline
+{\em player\+Id} & The ID of the AI player to make a move for \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_aba43f715f2129ae481020ce7dbc7165d}\label{classAIManager_aba43f715f2129ae481020ce7dbc7165d}} 
+\index{AIManager@{AIManager}!registerAIPlayer@{registerAIPlayer}}
+\index{registerAIPlayer@{registerAIPlayer}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{registerAIPlayer()}{registerAIPlayer()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::register\+A\+I\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{int}]{difficulty }\end{DoxyParamCaption})}
+
+
+
+Registers a new AI player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & ID of the player to become A\+I-\/controlled. \\
+\hline
+{\em difficulty} & Difficulty setting for the AI player.\\
+\hline
+{\em player\+Id} & The ID of the player to register as AI \\
+\hline
+{\em difficulty} & The difficulty level of the AI player \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_a0d4f22f851ce9e5932ee6c022b19b142}\label{classAIManager_a0d4f22f851ce9e5932ee6c022b19b142}} 
+\index{AIManager@{AIManager}!release@{release}}
+\index{release@{release}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{release()}{release()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::release (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Restores control of a previously A\+I-\/managed player back to a human. 
+
+Releases control of a player from AI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & ID of the player to release.\\
+\hline
+{\em player\+Id} & The ID of the player to release \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_a9065a1618db7606231247649ad5b5c93}\label{classAIManager_a9065a1618db7606231247649ad5b5c93}} 
+\index{AIManager@{AIManager}!takeOver@{takeOver}}
+\index{takeOver@{takeOver}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{takeOver()}{takeOver()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::take\+Over (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Assigns AI control to a player who disconnected. 
+
+Takes over a player as an AI.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & ID of the disconnected player.\\
+\hline
+{\em player\+Id} & The ID of the player to take over \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classAIManager_a38e3cc36e828bde82199d0eef1135c2e}\label{classAIManager_a38e3cc36e828bde82199d0eef1135c2e}} 
+\index{AIManager@{AIManager}!unregisterAIPlayer@{unregisterAIPlayer}}
+\index{unregisterAIPlayer@{unregisterAIPlayer}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{unregisterAIPlayer()}{unregisterAIPlayer()}}
+{\footnotesize\ttfamily void A\+I\+Manager\+::unregister\+A\+I\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Removes an AI player from management. 
+
+Unregisters an AI player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & ID of the AI player to remove.\\
+\hline
+{\em player\+Id} & The ID of the player to unregister \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAIManager_aa03366aa5136de4841f6f4b76bc346a7}\label{classAIManager_aa03366aa5136de4841f6f4b76bc346a7}} 
+\index{AIManager@{AIManager}!active@{active}}
+\index{active@{active}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily bool A\+I\+Manager\+::active\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Indicates whether the AI manager is currently active. 
+
+\mbox{\Hypertarget{classAIManager_a815e220b151b3a1499694775fbec63c8}\label{classAIManager_a815e220b151b3a1499694775fbec63c8}} 
+\index{AIManager@{AIManager}!aiPlayers@{aiPlayers}}
+\index{aiPlayers@{aiPlayers}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{aiPlayers}{aiPlayers}}
+{\footnotesize\ttfamily std\+::map$<$int, \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}}$\ast$$>$ A\+I\+Manager\+::ai\+Players\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Maps player I\+Ds to their associated \mbox{\hyperlink{classAIPlayer}{A\+I\+Player}} instances. 
+
+\mbox{\Hypertarget{classAIManager_a6de75e9177debcd195291168c111a56e}\label{classAIManager_a6de75e9177debcd195291168c111a56e}} 
+\index{AIManager@{AIManager}!game@{game}}
+\index{game@{game}!AIManager@{AIManager}}
+\doxysubsubsection{\texorpdfstring{game}{game}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGame}{Game}}$\ast$ A\+I\+Manager\+::game\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{aiManager_8h}{ai\+Manager.\+h}}\item 
+src/server/\mbox{\hyperlink{aiManager_8cpp}{ai\+Manager.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,6 @@
+<map id="src/client/panels/gamePanel.h" name="src/client/panels/gamePanel.h">
+<area shape="rect" id="node1" title="Header file for the GamePanel class." alt="" coords="259,5,475,32"/>
+<area shape="rect" id="node2" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="5,80,227,107"/>
+<area shape="rect" id="node3" href="$gamePanel_8cpp.html" title="Implements the GamePanel class for the game UI This source file contains the implementation of the Ga..." alt="" coords="251,80,482,107"/>
+<area shape="rect" id="node4" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="507,80,693,107"/>
+</map>

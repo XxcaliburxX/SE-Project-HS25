@@ -1,0 +1,283 @@
+\hypertarget{gtest__ruleengine_8cpp}{}\doxysection{src/test/gtest\+\_\+ruleengine.cpp File Reference}
+\label{gtest__ruleengine_8cpp}\index{src/test/gtest\_ruleengine.cpp@{src/test/gtest\_ruleengine.cpp}}
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}server/rule\+Engine.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}server/lobby.\+h\char`\"{}}\newline
+Include dependency graph for gtest\+\_\+ruleengine.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gtest__ruleengine_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_ad1ac36c538711cab5e900b409c458221}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+02\+\_\+\+Valid\+Run\+\_\+\+Three\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a9d576151293dc7fae38d5c605369a823}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+03\+\_\+\+Valid\+Run\+\_\+\+Long\+Sequence)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_afadbf7d2e0a164ecfcd2e95264032bb8}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+04\+\_\+\+Valid\+Run\+\_\+\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a1d873ab93c04d10ba22528fd19264767}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+05\+\_\+\+Valid\+Run\+\_\+\+Multiple\+Jokers)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a2a83a237e9a6d4f5b46ed084f1c40af9}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+06\+\_\+\+Invalid\+Run\+\_\+\+Too\+Few\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a2c2a66022f8a42861100874a8fded4ae}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+07\+\_\+\+Invalid\+Run\+\_\+\+Too\+Many\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a5c1fc906e969b3e148fac4f8df5a80ec}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+08\+\_\+\+Invalid\+Run\+\_\+\+Not\+Consecutive)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_ad6a528e3dd1c332ef1d16e18b7463003}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+09\+\_\+\+Invalid\+Run\+\_\+\+Mixed\+Colors)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_aa701ea68d6329f278910eadd0a20cadc}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+10\+\_\+\+Invalid\+Run\+\_\+\+Only\+Jokers)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_aa9882c01dc6f6e702c6184f9795ff6ad}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+11\+\_\+\+Valid\+Group\+\_\+\+Three\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a516dbe6d9ecf3fd7105a9c6ffd624568}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+12\+\_\+\+Valid\+Group\+\_\+\+Four\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a6ee30b34feaed8f6595c78bae1338cb6}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+13\+\_\+\+Valid\+Group\+\_\+\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a1d35e398a4bdaa6e3e28c9ab291de918}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+14\+\_\+\+Invalid\+Group\+\_\+\+Too\+Few\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a538565b64f71019ff5a10ded4b0edb04}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+15\+\_\+\+Invalid\+Group\+\_\+\+Too\+Many\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_ab0184f88b624c57495145f6f4fc3fa86}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+16\+\_\+\+Invalid\+Group\+\_\+\+Different\+Numbers)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a31f79de743d8543b371bf939127d7a12}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+17\+\_\+\+Invalid\+Group\+\_\+\+Duplicate\+Color)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a293f9ce368639b1e9a317aabe3b2e744}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+18\+\_\+\+Invalid\+Group\+\_\+\+Only\+One\+Non\+Joker)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_adfe77d0ae659cb11b7186a4f64aeea19}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+19\+\_\+\+Invalid\+Group\+\_\+\+Only\+Jokers)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_add90501c351ff3c8463e86dbc92b4ce0}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+20\+\_\+\+Calculate\+Set\+Points\+\_\+\+Simple\+Group)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a5f52d976b58bfce70288266a424657a0}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+21\+\_\+\+Calculate\+Set\+Points\+\_\+\+Joker\+Group)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_aaf8984d04e66b3641908bf8e4cc4c50e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+22\+\_\+\+Calculate\+Set\+Points\+\_\+\+Simple\+Run)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a4e53d3da895ec62b8589c318059b1d2d}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+23\+\_\+\+Calculate\+Set\+Points\+\_\+\+Long\+Run)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_ac1d86032e76de86ab4af1aaaac21087b}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+23\+E\+\_\+\+Calculate\+Set\+Points\+\_\+\+Run\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a99aa19388820a3471a46b480b0abf84f}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+24\+\_\+\+Calculate\+Set\+Points\+\_\+\+High\+Value\+Group)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a9dba5a72a8a65c02998b3deeb88edb93}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+25\+\_\+\+Min\+Meld\+Points\+\_\+\+Standard)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a390e01c60388409831be9dedee8044e1}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+26\+\_\+\+Min\+Meld\+Points\+\_\+\+Custom)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a8bb2516389fffa41363aaf4f3d3f35a2}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+27\+\_\+\+Extreme\+Mode\+\_\+\+Disabled)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a88403d65a6bbc2b9ab1cda2b59517549}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+28\+\_\+\+Extreme\+Mode\+\_\+\+Enabled)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a90219a39338d0ee565be62db053325d7}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+29\+\_\+\+Edge\+Case\+\_\+\+Minimum\+Run)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_ae546c5290bf26e71f874c8ab79e4f7a0}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+30\+\_\+\+Edge\+Case\+\_\+\+Maximum\+Run)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_a44179cd474b4121584854137751fd91e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+31\+\_\+\+Edge\+Case\+\_\+\+High\+Numbers)
+\item 
+\mbox{\hyperlink{gtest__ruleengine_8cpp_abbf23b7df80b945e1f926a8eaead2e23}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}, S\+T\+\_\+32\+\_\+\+Edge\+Case\+\_\+\+Empty\+Set)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_ad1ac36c538711cab5e900b409c458221}\label{gtest__ruleengine_8cpp_ad1ac36c538711cab5e900b409c458221}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [1/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+02\+\_\+\+Valid\+Run\+\_\+\+Three\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a9d576151293dc7fae38d5c605369a823}\label{gtest__ruleengine_8cpp_a9d576151293dc7fae38d5c605369a823}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [2/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+03\+\_\+\+Valid\+Run\+\_\+\+Long\+Sequence}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_afadbf7d2e0a164ecfcd2e95264032bb8}\label{gtest__ruleengine_8cpp_afadbf7d2e0a164ecfcd2e95264032bb8}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [3/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+04\+\_\+\+Valid\+Run\+\_\+\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a1d873ab93c04d10ba22528fd19264767}\label{gtest__ruleengine_8cpp_a1d873ab93c04d10ba22528fd19264767}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [4/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+05\+\_\+\+Valid\+Run\+\_\+\+Multiple\+Jokers}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a2a83a237e9a6d4f5b46ed084f1c40af9}\label{gtest__ruleengine_8cpp_a2a83a237e9a6d4f5b46ed084f1c40af9}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [5/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+06\+\_\+\+Invalid\+Run\+\_\+\+Too\+Few\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a2c2a66022f8a42861100874a8fded4ae}\label{gtest__ruleengine_8cpp_a2c2a66022f8a42861100874a8fded4ae}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [6/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+07\+\_\+\+Invalid\+Run\+\_\+\+Too\+Many\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a5c1fc906e969b3e148fac4f8df5a80ec}\label{gtest__ruleengine_8cpp_a5c1fc906e969b3e148fac4f8df5a80ec}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [7/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+08\+\_\+\+Invalid\+Run\+\_\+\+Not\+Consecutive}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_ad6a528e3dd1c332ef1d16e18b7463003}\label{gtest__ruleengine_8cpp_ad6a528e3dd1c332ef1d16e18b7463003}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [8/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+09\+\_\+\+Invalid\+Run\+\_\+\+Mixed\+Colors}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_aa701ea68d6329f278910eadd0a20cadc}\label{gtest__ruleengine_8cpp_aa701ea68d6329f278910eadd0a20cadc}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [9/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+10\+\_\+\+Invalid\+Run\+\_\+\+Only\+Jokers}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_aa9882c01dc6f6e702c6184f9795ff6ad}\label{gtest__ruleengine_8cpp_aa9882c01dc6f6e702c6184f9795ff6ad}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [10/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+11\+\_\+\+Valid\+Group\+\_\+\+Three\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a516dbe6d9ecf3fd7105a9c6ffd624568}\label{gtest__ruleengine_8cpp_a516dbe6d9ecf3fd7105a9c6ffd624568}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [11/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+12\+\_\+\+Valid\+Group\+\_\+\+Four\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a6ee30b34feaed8f6595c78bae1338cb6}\label{gtest__ruleengine_8cpp_a6ee30b34feaed8f6595c78bae1338cb6}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [12/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+13\+\_\+\+Valid\+Group\+\_\+\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a1d35e398a4bdaa6e3e28c9ab291de918}\label{gtest__ruleengine_8cpp_a1d35e398a4bdaa6e3e28c9ab291de918}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [13/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+14\+\_\+\+Invalid\+Group\+\_\+\+Too\+Few\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a538565b64f71019ff5a10ded4b0edb04}\label{gtest__ruleengine_8cpp_a538565b64f71019ff5a10ded4b0edb04}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [14/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+15\+\_\+\+Invalid\+Group\+\_\+\+Too\+Many\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_ab0184f88b624c57495145f6f4fc3fa86}\label{gtest__ruleengine_8cpp_ab0184f88b624c57495145f6f4fc3fa86}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [15/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+16\+\_\+\+Invalid\+Group\+\_\+\+Different\+Numbers}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a31f79de743d8543b371bf939127d7a12}\label{gtest__ruleengine_8cpp_a31f79de743d8543b371bf939127d7a12}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [16/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+17\+\_\+\+Invalid\+Group\+\_\+\+Duplicate\+Color}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a293f9ce368639b1e9a317aabe3b2e744}\label{gtest__ruleengine_8cpp_a293f9ce368639b1e9a317aabe3b2e744}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [17/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+18\+\_\+\+Invalid\+Group\+\_\+\+Only\+One\+Non\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_adfe77d0ae659cb11b7186a4f64aeea19}\label{gtest__ruleengine_8cpp_adfe77d0ae659cb11b7186a4f64aeea19}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [18/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+19\+\_\+\+Invalid\+Group\+\_\+\+Only\+Jokers}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_add90501c351ff3c8463e86dbc92b4ce0}\label{gtest__ruleengine_8cpp_add90501c351ff3c8463e86dbc92b4ce0}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [19/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+20\+\_\+\+Calculate\+Set\+Points\+\_\+\+Simple\+Group}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a5f52d976b58bfce70288266a424657a0}\label{gtest__ruleengine_8cpp_a5f52d976b58bfce70288266a424657a0}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [20/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+21\+\_\+\+Calculate\+Set\+Points\+\_\+\+Joker\+Group}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_aaf8984d04e66b3641908bf8e4cc4c50e}\label{gtest__ruleengine_8cpp_aaf8984d04e66b3641908bf8e4cc4c50e}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [21/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+22\+\_\+\+Calculate\+Set\+Points\+\_\+\+Simple\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a4e53d3da895ec62b8589c318059b1d2d}\label{gtest__ruleengine_8cpp_a4e53d3da895ec62b8589c318059b1d2d}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [22/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+23\+\_\+\+Calculate\+Set\+Points\+\_\+\+Long\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_ac1d86032e76de86ab4af1aaaac21087b}\label{gtest__ruleengine_8cpp_ac1d86032e76de86ab4af1aaaac21087b}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [23/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+23\+E\+\_\+\+Calculate\+Set\+Points\+\_\+\+Run\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a99aa19388820a3471a46b480b0abf84f}\label{gtest__ruleengine_8cpp_a99aa19388820a3471a46b480b0abf84f}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [24/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+24\+\_\+\+Calculate\+Set\+Points\+\_\+\+High\+Value\+Group}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a9dba5a72a8a65c02998b3deeb88edb93}\label{gtest__ruleengine_8cpp_a9dba5a72a8a65c02998b3deeb88edb93}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [25/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+25\+\_\+\+Min\+Meld\+Points\+\_\+\+Standard}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a390e01c60388409831be9dedee8044e1}\label{gtest__ruleengine_8cpp_a390e01c60388409831be9dedee8044e1}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [26/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+26\+\_\+\+Min\+Meld\+Points\+\_\+\+Custom}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a8bb2516389fffa41363aaf4f3d3f35a2}\label{gtest__ruleengine_8cpp_a8bb2516389fffa41363aaf4f3d3f35a2}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [27/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+27\+\_\+\+Extreme\+Mode\+\_\+\+Disabled}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a88403d65a6bbc2b9ab1cda2b59517549}\label{gtest__ruleengine_8cpp_a88403d65a6bbc2b9ab1cda2b59517549}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [28/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+28\+\_\+\+Extreme\+Mode\+\_\+\+Enabled}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a90219a39338d0ee565be62db053325d7}\label{gtest__ruleengine_8cpp_a90219a39338d0ee565be62db053325d7}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [29/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+29\+\_\+\+Edge\+Case\+\_\+\+Minimum\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_ae546c5290bf26e71f874c8ab79e4f7a0}\label{gtest__ruleengine_8cpp_ae546c5290bf26e71f874c8ab79e4f7a0}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [30/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+30\+\_\+\+Edge\+Case\+\_\+\+Maximum\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_a44179cd474b4121584854137751fd91e}\label{gtest__ruleengine_8cpp_a44179cd474b4121584854137751fd91e}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [31/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+31\+\_\+\+Edge\+Case\+\_\+\+High\+Numbers}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__ruleengine_8cpp_abbf23b7df80b945e1f926a8eaead2e23}\label{gtest__ruleengine_8cpp_abbf23b7df80b945e1f926a8eaead2e23}} 
+\index{gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_ruleengine.cpp@{gtest\_ruleengine.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [32/32]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classRuleEngineTest}{Rule\+Engine\+Test}}}]{,  }\item[{S\+T\+\_\+32\+\_\+\+Edge\+Case\+\_\+\+Empty\+Set}]{ }\end{DoxyParamCaption})}
+

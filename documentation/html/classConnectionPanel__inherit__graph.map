@@ -1,0 +1,4 @@
+<map id="ConnectionPanel" name="ConnectionPanel">
+<area shape="rect" id="node1" title="Declares the ConnectionPanel class for hosting or joining lobbies. Defines the connection panel which..." alt="" coords="5,80,136,107"/>
+<area shape="rect" id="node2" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="42,5,99,32"/>
+</map>

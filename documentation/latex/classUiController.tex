@@ -1,0 +1,546 @@
+\hypertarget{classUiController}{}\doxysection{Ui\+Controller Class Reference}
+\label{classUiController}\index{UiController@{UiController}}
+
+
+Manages the user interface, including panels, notifications, and interactions with the network client.  
+
+
+
+
+{\ttfamily \#include $<$ui\+Controller.\+h$>$}
+
+
+
+Collaboration diagram for Ui\+Controller\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classUiController__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUiController_a2e8e3dafcafd3864e2fa544a087a16c7}{Ui\+Controller}} (const std\+::filesystem\+::path \&asset\+Path, \mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$app)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classUiController}{Ui\+Controller}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classUiController_ac337c35f73823508e93a765eda203848}{$\sim$\+Ui\+Controller}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \mbox{\hyperlink{classUiController}{Ui\+Controller}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_aed1e07c18babf0389b722538fdbd7ede}{loop}} ()
+\begin{DoxyCompactList}\small\item\em Main UI loop that runs until the window is closed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a3c09b597c6de838c8bec54ee85d2ab32}{set\+Network\+Client}} (\mbox{\hyperlink{classNetworkClient}{Network\+Client}} $\ast$client)
+\begin{DoxyCompactList}\small\item\em Sets the network client for the UI controller. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a93b2619e54dcd98332e8d6078aaee9fc}{update\+From\+Game\+State}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&gs)
+\begin{DoxyCompactList}\small\item\em Updates the UI controller based on the current game state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a202fae51d69cb4e8fefe4656dcc4d8b0}{update\+From\+Private\+State}} (const nlohmann\+::json \&ps)
+\begin{DoxyCompactList}\small\item\em Updates the UI controller based on the private state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_aaf5d9933b4dce86e64f16fb1fc11eb99}{display\+Notification}} (const std\+::string \&text)
+\begin{DoxyCompactList}\small\item\em Displays a notification on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a434cdab95586a7e74e9ed7ec249e90ed}{switch\+To\+Panel}} (const std\+::string \&panel\+Name)
+\begin{DoxyCompactList}\small\item\em Switches to the specified panel. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPanel}{Panel}} $\ast$ \mbox{\hyperlink{classUiController_ad40725fdb561e95cfd7663539a329c4f}{get\+Panel}} (const std\+::string \&panel\+Name)
+\begin{DoxyCompactList}\small\item\em Retrieves a panel by its name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classNetworkClient}{Network\+Client}} $\ast$ \mbox{\hyperlink{classUiController_a7ef298449cc7cf167384d374aae71174}{get\+Network\+Client}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the network client. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$ \mbox{\hyperlink{classUiController_a169160c3f4004957ac337512ffbaeccf}{get\+Client\+App}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the client application. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a42fb8ae191804f8a7e9ca39b0cb1401a}{set\+Notification\+Color}} (sf\+::\+Color color)
+\begin{DoxyCompactList}\small\item\em Sets the color of the notification text. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classUiController_aa755b6d153f796e99006d2cbd5863a11}{are\+Assets\+Loaded}} () const
+\begin{DoxyCompactList}\small\item\em Checks if all assets have been loaded. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}} \& \mbox{\hyperlink{classUiController_a50d5469c3bda3c914a7d11dbdb37460c}{get\+Chat\+Overlay}} ()
+\begin{DoxyCompactList}\small\item\em Checks if all managers have been loaded. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classPanel}{Panel}} $\ast$ \mbox{\hyperlink{classUiController_ae7136056578dbff0ec7f0761a54fc211}{get\+Current\+Panel}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the current active panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a2b03352868c46fdef53a82507e53c3d0}{request\+Quit}} ()
+\begin{DoxyCompactList}\small\item\em Requests the UI controller to quit. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSoundManager}{Sound\+Manager}} \mbox{\hyperlink{classUiController_a293cd8a7bfd53f03f1b57564b9821073}{sound\+Manager}}
+\item 
+\mbox{\hyperlink{classImageManager}{Image\+Manager}} \mbox{\hyperlink{classUiController_a6528dc8fd5ceb1aca9b9f8ed69ae1b43}{image\+Manager}}
+\item 
+\mbox{\hyperlink{classFontManager}{Font\+Manager}} \mbox{\hyperlink{classUiController_ad12cc1183a3ec89e89ffee3e7ba6fd66}{font\+Manager}}
+\item 
+bool \mbox{\hyperlink{classUiController_a61f2b696d48992019d09d8184bcb2a87}{in\+Settings}} = false
+\item 
+bool \mbox{\hyperlink{classUiController_a72a5594323f27e7f2f1a329d55096bf1}{in\+Lobby}} = false
+\item 
+bool \mbox{\hyperlink{classUiController_a4d530dbcbf443f73b36517fd6b4dd6c5}{in\+Game}} = false
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classUiController_af5edd9cd92d31101de46d6f5abccc6e4}{process\+Messages}} () const
+\begin{DoxyCompactList}\small\item\em Processes incoming messages from the network client. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a700f0899a5095ba9ea855b0a5dbfa798}{draw\+Notification}} (sf\+::\+Render\+Window \&\mbox{\hyperlink{classUiController_aa605b75c208b8c394908205cfae58ac9}{window}})
+\begin{DoxyCompactList}\small\item\em Draws the notification on the screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classUiController_a19d92a152a8f23992a4424e037132c64}{init\+Custom\+Cursor}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the custom cursor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+sf\+::\+Render\+Window \mbox{\hyperlink{classUiController_aa605b75c208b8c394908205cfae58ac9}{window}}
+\item 
+std\+::map$<$ std\+::string, \mbox{\hyperlink{classPanel}{Panel}} $\ast$ $>$ \mbox{\hyperlink{classUiController_a3e6bf6b0127c52f25fd687f8caf263c2}{panels}}
+\item 
+\mbox{\hyperlink{classPanel}{Panel}} $\ast$ \mbox{\hyperlink{classUiController_a20637915788662046496edd076bb0d68}{current\+Panel}} = nullptr
+\item 
+\mbox{\hyperlink{classPanel}{Panel}} $\ast$ \mbox{\hyperlink{classUiController_af57990c33443d4b4a6099df32c3c5b21}{next\+Panel}} = nullptr
+\item 
+\mbox{\hyperlink{classNetworkClient}{Network\+Client}} $\ast$ \mbox{\hyperlink{classUiController_a7899ce00d6ea3f28ac42c40682530467}{network\+Client}} = nullptr
+\item 
+\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$ \mbox{\hyperlink{classUiController_a5e677accd10ef3d0b06b573e38904ced}{client\+App}} = nullptr
+\item 
+std\+::filesystem\+::path \mbox{\hyperlink{classUiController_a08fb465e57335b15a333f16a45ca31d4}{assets\+Path}}
+\item 
+std\+::string \mbox{\hyperlink{classUiController_a8efb8bbd5bf54ee4c7170c739719660c}{notification\+Text}}
+\item 
+sf\+::\+Clock \mbox{\hyperlink{classUiController_a4452b6515c23a6679ddebbb14e76e54d}{clock}}
+\item 
+bool \mbox{\hyperlink{classUiController_a07358532278d339d1286774c02fe5f0d}{notification\+Shown}} = false
+\item 
+float \mbox{\hyperlink{classUiController_a06bae4222f4faf6dce758288f08ea018}{notification\+Duration}} = 4.f
+\item 
+sf\+::\+Color \mbox{\hyperlink{classUiController_a9e54eacac73512326810e205f6902785}{notification\+Color}} = sf\+::\+Color\+::\+White
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classUiController_acc7523edff64907bc94521efa7b29c3f}{assets\+Loaded}} \{false\}
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classUiController_a836d23ba7ae446d9143465d16049e080}{managers\+Loaded}} \{false\}
+\item 
+bool \mbox{\hyperlink{classUiController_a9a2dfc4b96cafb6f35b2e1ede140e234}{panels\+Initialized}} = false
+\item 
+std\+::optional$<$ sf\+::\+Cursor $>$ \mbox{\hyperlink{classUiController_ad13179a4c72e425a170974fa66e19e16}{custom\+Cursor}}
+\item 
+bool \mbox{\hyperlink{classUiController_a405f2a96b1e378dd4c0fbe538a6275d6}{custom\+Cursor\+Initialized}} = false
+\item 
+\mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}} \mbox{\hyperlink{classUiController_a110483bcac92028c5a2cb5dd3d9838cb}{chat\+Overlay}}
+\item 
+bool \mbox{\hyperlink{classUiController_a94f1dad58f5fc2db56ccff7dc774ae24}{should\+Quit}} = false
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages the user interface, including panels, notifications, and interactions with the network client. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classUiController_a2e8e3dafcafd3864e2fa544a087a16c7}\label{classUiController_a2e8e3dafcafd3864e2fa544a087a16c7}} 
+\index{UiController@{UiController}!UiController@{UiController}}
+\index{UiController@{UiController}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{UiController()}{UiController()}}
+{\footnotesize\ttfamily Ui\+Controller\+::\+Ui\+Controller (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{asset\+Path,  }\item[{\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$}]{app }\end{DoxyParamCaption})}
+
+
+
+Constructor for \mbox{\hyperlink{classUiController}{Ui\+Controller}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em asset\+Path} & The path to the assets directory. \\
+\hline
+{\em app} & Pointer to the \mbox{\hyperlink{classClientApp}{Client\+App}} instance. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_ac337c35f73823508e93a765eda203848}\label{classUiController_ac337c35f73823508e93a765eda203848}} 
+\index{UiController@{UiController}!````~UiController@{$\sim$UiController}}
+\index{````~UiController@{$\sim$UiController}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{$\sim$UiController()}{~UiController()}}
+{\footnotesize\ttfamily Ui\+Controller\+::$\sim$\+Ui\+Controller (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for \mbox{\hyperlink{classUiController}{Ui\+Controller}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classUiController_aa755b6d153f796e99006d2cbd5863a11}\label{classUiController_aa755b6d153f796e99006d2cbd5863a11}} 
+\index{UiController@{UiController}!areAssetsLoaded@{areAssetsLoaded}}
+\index{areAssetsLoaded@{areAssetsLoaded}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{areAssetsLoaded()}{areAssetsLoaded()}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::are\+Assets\+Loaded (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if all assets have been loaded. 
+
+\begin{DoxyReturn}{Returns}
+True if all assets are loaded, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_aaf5d9933b4dce86e64f16fb1fc11eb99}\label{classUiController_aaf5d9933b4dce86e64f16fb1fc11eb99}} 
+\index{UiController@{UiController}!displayNotification@{displayNotification}}
+\index{displayNotification@{displayNotification}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{displayNotification()}{displayNotification()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::display\+Notification (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Displays a notification on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The notification text to display. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a700f0899a5095ba9ea855b0a5dbfa798}\label{classUiController_a700f0899a5095ba9ea855b0a5dbfa798}} 
+\index{UiController@{UiController}!drawNotification@{drawNotification}}
+\index{drawNotification@{drawNotification}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{drawNotification()}{drawNotification()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::draw\+Notification (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draws the notification on the screen. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a50d5469c3bda3c914a7d11dbdb37460c}\label{classUiController_a50d5469c3bda3c914a7d11dbdb37460c}} 
+\index{UiController@{UiController}!getChatOverlay@{getChatOverlay}}
+\index{getChatOverlay@{getChatOverlay}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{getChatOverlay()}{getChatOverlay()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}}\& Ui\+Controller\+::get\+Chat\+Overlay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if all managers have been loaded. 
+
+\begin{DoxyReturn}{Returns}
+True if all managers are loaded, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_a169160c3f4004957ac337512ffbaeccf}\label{classUiController_a169160c3f4004957ac337512ffbaeccf}} 
+\index{UiController@{UiController}!getClientApp@{getClientApp}}
+\index{getClientApp@{getClientApp}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{getClientApp()}{getClientApp()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classClientApp}{Client\+App}}$\ast$ Ui\+Controller\+::get\+Client\+App (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the client application. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \mbox{\hyperlink{classClientApp}{Client\+App}} instance. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_ae7136056578dbff0ec7f0761a54fc211}\label{classUiController_ae7136056578dbff0ec7f0761a54fc211}} 
+\index{UiController@{UiController}!getCurrentPanel@{getCurrentPanel}}
+\index{getCurrentPanel@{getCurrentPanel}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{getCurrentPanel()}{getCurrentPanel()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPanel}{Panel}}$\ast$ Ui\+Controller\+::get\+Current\+Panel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the current active panel. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the current active \mbox{\hyperlink{classPanel}{Panel}}. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_a7ef298449cc7cf167384d374aae71174}\label{classUiController_a7ef298449cc7cf167384d374aae71174}} 
+\index{UiController@{UiController}!getNetworkClient@{getNetworkClient}}
+\index{getNetworkClient@{getNetworkClient}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{getNetworkClient()}{getNetworkClient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classNetworkClient}{Network\+Client}}$\ast$ Ui\+Controller\+::get\+Network\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Retrieves the network client. 
+
+\begin{DoxyReturn}{Returns}
+Pointer to the \mbox{\hyperlink{classNetworkClient}{Network\+Client}} instance. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_ad40725fdb561e95cfd7663539a329c4f}\label{classUiController_ad40725fdb561e95cfd7663539a329c4f}} 
+\index{UiController@{UiController}!getPanel@{getPanel}}
+\index{getPanel@{getPanel}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{getPanel()}{getPanel()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPanel}{Panel}} $\ast$ Ui\+Controller\+::get\+Panel (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{panel\+Name }\end{DoxyParamCaption})}
+
+
+
+Retrieves a panel by its name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em panel\+Name} & The name of the panel to retrieve. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the requested panel, or nullptr if not found. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classUiController_a19d92a152a8f23992a4424e037132c64}\label{classUiController_a19d92a152a8f23992a4424e037132c64}} 
+\index{UiController@{UiController}!initCustomCursor@{initCustomCursor}}
+\index{initCustomCursor@{initCustomCursor}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{initCustomCursor()}{initCustomCursor()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::init\+Custom\+Cursor (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Initializes the custom cursor. 
+
+Initializes the custom mouse cursor. \mbox{\Hypertarget{classUiController_aed1e07c18babf0389b722538fdbd7ede}\label{classUiController_aed1e07c18babf0389b722538fdbd7ede}} 
+\index{UiController@{UiController}!loop@{loop}}
+\index{loop@{loop}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::loop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main UI loop that runs until the window is closed. 
+
+Main loop of the UI controller. This method runs the main loop of the UI controller. The main thread should handle event polling and window updates. =$>$ Call this method only with the main thread. \mbox{\Hypertarget{classUiController_af5edd9cd92d31101de46d6f5abccc6e4}\label{classUiController_af5edd9cd92d31101de46d6f5abccc6e4}} 
+\index{UiController@{UiController}!processMessages@{processMessages}}
+\index{processMessages@{processMessages}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{processMessages()}{processMessages()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::process\+Messages (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Processes incoming messages from the network client. 
+
+\mbox{\Hypertarget{classUiController_a2b03352868c46fdef53a82507e53c3d0}\label{classUiController_a2b03352868c46fdef53a82507e53c3d0}} 
+\index{UiController@{UiController}!requestQuit@{requestQuit}}
+\index{requestQuit@{requestQuit}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{requestQuit()}{requestQuit()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::request\+Quit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Requests the UI controller to quit. 
+
+\mbox{\Hypertarget{classUiController_a3c09b597c6de838c8bec54ee85d2ab32}\label{classUiController_a3c09b597c6de838c8bec54ee85d2ab32}} 
+\index{UiController@{UiController}!setNetworkClient@{setNetworkClient}}
+\index{setNetworkClient@{setNetworkClient}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{setNetworkClient()}{setNetworkClient()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::set\+Network\+Client (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classNetworkClient}{Network\+Client}} $\ast$}]{client }\end{DoxyParamCaption})}
+
+
+
+Sets the network client for the UI controller. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client} & Pointer to the \mbox{\hyperlink{classNetworkClient}{Network\+Client}} instance. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a42fb8ae191804f8a7e9ca39b0cb1401a}\label{classUiController_a42fb8ae191804f8a7e9ca39b0cb1401a}} 
+\index{UiController@{UiController}!setNotificationColor@{setNotificationColor}}
+\index{setNotificationColor@{setNotificationColor}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{setNotificationColor()}{setNotificationColor()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::set\+Notification\+Color (\begin{DoxyParamCaption}\item[{sf\+::\+Color}]{color }\end{DoxyParamCaption})}
+
+
+
+Sets the color of the notification text. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em color} & The color to set for the notification text. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a434cdab95586a7e74e9ed7ec249e90ed}\label{classUiController_a434cdab95586a7e74e9ed7ec249e90ed}} 
+\index{UiController@{UiController}!switchToPanel@{switchToPanel}}
+\index{switchToPanel@{switchToPanel}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{switchToPanel()}{switchToPanel()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::switch\+To\+Panel (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{panel\+Name }\end{DoxyParamCaption})}
+
+
+
+Switches to the specified panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em panel\+Name} & The name of the panel to switch to. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a93b2619e54dcd98332e8d6078aaee9fc}\label{classUiController_a93b2619e54dcd98332e8d6078aaee9fc}} 
+\index{UiController@{UiController}!updateFromGameState@{updateFromGameState}}
+\index{updateFromGameState@{updateFromGameState}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{updateFromGameState()}{updateFromGameState()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::update\+From\+Game\+State (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} \&}]{gs }\end{DoxyParamCaption})}
+
+
+
+Updates the UI controller based on the current game state. 
+
+Updates the UI controller based on the game state.
+
+
+\begin{DoxyParams}{Parameters}
+{\em gs} & The current game state. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classUiController_a202fae51d69cb4e8fefe4656dcc4d8b0}\label{classUiController_a202fae51d69cb4e8fefe4656dcc4d8b0}} 
+\index{UiController@{UiController}!updateFromPrivateState@{updateFromPrivateState}}
+\index{updateFromPrivateState@{updateFromPrivateState}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{updateFromPrivateState()}{updateFromPrivateState()}}
+{\footnotesize\ttfamily void Ui\+Controller\+::update\+From\+Private\+State (\begin{DoxyParamCaption}\item[{const nlohmann\+::json \&}]{ps }\end{DoxyParamCaption})}
+
+
+
+Updates the UI controller based on the private state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ps} & The private state in J\+S\+ON format. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classUiController_acc7523edff64907bc94521efa7b29c3f}\label{classUiController_acc7523edff64907bc94521efa7b29c3f}} 
+\index{UiController@{UiController}!assetsLoaded@{assetsLoaded}}
+\index{assetsLoaded@{assetsLoaded}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{assetsLoaded}{assetsLoaded}}
+{\footnotesize\ttfamily std\+::atomic$<$bool$>$ Ui\+Controller\+::assets\+Loaded \{false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a08fb465e57335b15a333f16a45ca31d4}\label{classUiController_a08fb465e57335b15a333f16a45ca31d4}} 
+\index{UiController@{UiController}!assetsPath@{assetsPath}}
+\index{assetsPath@{assetsPath}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{assetsPath}{assetsPath}}
+{\footnotesize\ttfamily std\+::filesystem\+::path Ui\+Controller\+::assets\+Path\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a110483bcac92028c5a2cb5dd3d9838cb}\label{classUiController_a110483bcac92028c5a2cb5dd3d9838cb}} 
+\index{UiController@{UiController}!chatOverlay@{chatOverlay}}
+\index{chatOverlay@{chatOverlay}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{chatOverlay}{chatOverlay}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}} Ui\+Controller\+::chat\+Overlay\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a5e677accd10ef3d0b06b573e38904ced}\label{classUiController_a5e677accd10ef3d0b06b573e38904ced}} 
+\index{UiController@{UiController}!clientApp@{clientApp}}
+\index{clientApp@{clientApp}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{clientApp}{clientApp}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classClientApp}{Client\+App}}$\ast$ Ui\+Controller\+::client\+App = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a4452b6515c23a6679ddebbb14e76e54d}\label{classUiController_a4452b6515c23a6679ddebbb14e76e54d}} 
+\index{UiController@{UiController}!clock@{clock}}
+\index{clock@{clock}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{clock}{clock}}
+{\footnotesize\ttfamily sf\+::\+Clock Ui\+Controller\+::clock\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a20637915788662046496edd076bb0d68}\label{classUiController_a20637915788662046496edd076bb0d68}} 
+\index{UiController@{UiController}!currentPanel@{currentPanel}}
+\index{currentPanel@{currentPanel}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{currentPanel}{currentPanel}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPanel}{Panel}}$\ast$ Ui\+Controller\+::current\+Panel = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_ad13179a4c72e425a170974fa66e19e16}\label{classUiController_ad13179a4c72e425a170974fa66e19e16}} 
+\index{UiController@{UiController}!customCursor@{customCursor}}
+\index{customCursor@{customCursor}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{customCursor}{customCursor}}
+{\footnotesize\ttfamily std\+::optional$<$sf\+::\+Cursor$>$ Ui\+Controller\+::custom\+Cursor\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a405f2a96b1e378dd4c0fbe538a6275d6}\label{classUiController_a405f2a96b1e378dd4c0fbe538a6275d6}} 
+\index{UiController@{UiController}!customCursorInitialized@{customCursorInitialized}}
+\index{customCursorInitialized@{customCursorInitialized}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{customCursorInitialized}{customCursorInitialized}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::custom\+Cursor\+Initialized = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_ad12cc1183a3ec89e89ffee3e7ba6fd66}\label{classUiController_ad12cc1183a3ec89e89ffee3e7ba6fd66}} 
+\index{UiController@{UiController}!fontManager@{fontManager}}
+\index{fontManager@{fontManager}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{fontManager}{fontManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classFontManager}{Font\+Manager}} Ui\+Controller\+::font\+Manager}
+
+\mbox{\Hypertarget{classUiController_a6528dc8fd5ceb1aca9b9f8ed69ae1b43}\label{classUiController_a6528dc8fd5ceb1aca9b9f8ed69ae1b43}} 
+\index{UiController@{UiController}!imageManager@{imageManager}}
+\index{imageManager@{imageManager}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{imageManager}{imageManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classImageManager}{Image\+Manager}} Ui\+Controller\+::image\+Manager}
+
+\mbox{\Hypertarget{classUiController_a4d530dbcbf443f73b36517fd6b4dd6c5}\label{classUiController_a4d530dbcbf443f73b36517fd6b4dd6c5}} 
+\index{UiController@{UiController}!inGame@{inGame}}
+\index{inGame@{inGame}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{inGame}{inGame}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::in\+Game = false}
+
+\mbox{\Hypertarget{classUiController_a72a5594323f27e7f2f1a329d55096bf1}\label{classUiController_a72a5594323f27e7f2f1a329d55096bf1}} 
+\index{UiController@{UiController}!inLobby@{inLobby}}
+\index{inLobby@{inLobby}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{inLobby}{inLobby}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::in\+Lobby = false}
+
+\mbox{\Hypertarget{classUiController_a61f2b696d48992019d09d8184bcb2a87}\label{classUiController_a61f2b696d48992019d09d8184bcb2a87}} 
+\index{UiController@{UiController}!inSettings@{inSettings}}
+\index{inSettings@{inSettings}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{inSettings}{inSettings}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::in\+Settings = false}
+
+\mbox{\Hypertarget{classUiController_a836d23ba7ae446d9143465d16049e080}\label{classUiController_a836d23ba7ae446d9143465d16049e080}} 
+\index{UiController@{UiController}!managersLoaded@{managersLoaded}}
+\index{managersLoaded@{managersLoaded}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{managersLoaded}{managersLoaded}}
+{\footnotesize\ttfamily std\+::atomic$<$bool$>$ Ui\+Controller\+::managers\+Loaded \{false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a7899ce00d6ea3f28ac42c40682530467}\label{classUiController_a7899ce00d6ea3f28ac42c40682530467}} 
+\index{UiController@{UiController}!networkClient@{networkClient}}
+\index{networkClient@{networkClient}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{networkClient}{networkClient}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classNetworkClient}{Network\+Client}}$\ast$ Ui\+Controller\+::network\+Client = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_af57990c33443d4b4a6099df32c3c5b21}\label{classUiController_af57990c33443d4b4a6099df32c3c5b21}} 
+\index{UiController@{UiController}!nextPanel@{nextPanel}}
+\index{nextPanel@{nextPanel}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{nextPanel}{nextPanel}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPanel}{Panel}}$\ast$ Ui\+Controller\+::next\+Panel = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a9e54eacac73512326810e205f6902785}\label{classUiController_a9e54eacac73512326810e205f6902785}} 
+\index{UiController@{UiController}!notificationColor@{notificationColor}}
+\index{notificationColor@{notificationColor}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{notificationColor}{notificationColor}}
+{\footnotesize\ttfamily sf\+::\+Color Ui\+Controller\+::notification\+Color = sf\+::\+Color\+::\+White\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a06bae4222f4faf6dce758288f08ea018}\label{classUiController_a06bae4222f4faf6dce758288f08ea018}} 
+\index{UiController@{UiController}!notificationDuration@{notificationDuration}}
+\index{notificationDuration@{notificationDuration}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{notificationDuration}{notificationDuration}}
+{\footnotesize\ttfamily float Ui\+Controller\+::notification\+Duration = 4.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a07358532278d339d1286774c02fe5f0d}\label{classUiController_a07358532278d339d1286774c02fe5f0d}} 
+\index{UiController@{UiController}!notificationShown@{notificationShown}}
+\index{notificationShown@{notificationShown}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{notificationShown}{notificationShown}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::notification\+Shown = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a8efb8bbd5bf54ee4c7170c739719660c}\label{classUiController_a8efb8bbd5bf54ee4c7170c739719660c}} 
+\index{UiController@{UiController}!notificationText@{notificationText}}
+\index{notificationText@{notificationText}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{notificationText}{notificationText}}
+{\footnotesize\ttfamily std\+::string Ui\+Controller\+::notification\+Text\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a3e6bf6b0127c52f25fd687f8caf263c2}\label{classUiController_a3e6bf6b0127c52f25fd687f8caf263c2}} 
+\index{UiController@{UiController}!panels@{panels}}
+\index{panels@{panels}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{panels}{panels}}
+{\footnotesize\ttfamily std\+::map$<$std\+::string, \mbox{\hyperlink{classPanel}{Panel}}$\ast$$>$ Ui\+Controller\+::panels\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a9a2dfc4b96cafb6f35b2e1ede140e234}\label{classUiController_a9a2dfc4b96cafb6f35b2e1ede140e234}} 
+\index{UiController@{UiController}!panelsInitialized@{panelsInitialized}}
+\index{panelsInitialized@{panelsInitialized}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{panelsInitialized}{panelsInitialized}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::panels\+Initialized = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a94f1dad58f5fc2db56ccff7dc774ae24}\label{classUiController_a94f1dad58f5fc2db56ccff7dc774ae24}} 
+\index{UiController@{UiController}!shouldQuit@{shouldQuit}}
+\index{shouldQuit@{shouldQuit}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{shouldQuit}{shouldQuit}}
+{\footnotesize\ttfamily bool Ui\+Controller\+::should\+Quit = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classUiController_a293cd8a7bfd53f03f1b57564b9821073}\label{classUiController_a293cd8a7bfd53f03f1b57564b9821073}} 
+\index{UiController@{UiController}!soundManager@{soundManager}}
+\index{soundManager@{soundManager}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{soundManager}{soundManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classSoundManager}{Sound\+Manager}} Ui\+Controller\+::sound\+Manager}
+
+\mbox{\Hypertarget{classUiController_aa605b75c208b8c394908205cfae58ac9}\label{classUiController_aa605b75c208b8c394908205cfae58ac9}} 
+\index{UiController@{UiController}!window@{window}}
+\index{window@{window}!UiController@{UiController}}
+\doxysubsubsection{\texorpdfstring{window}{window}}
+{\footnotesize\ttfamily sf\+::\+Render\+Window Ui\+Controller\+::window\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{uiController_8h}{ui\+Controller.\+h}}\item 
+src/client/\mbox{\hyperlink{uiController_8cpp}{ui\+Controller.\+cpp}}\end{DoxyCompactItemize}

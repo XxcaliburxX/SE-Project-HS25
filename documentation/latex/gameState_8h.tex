@@ -1,0 +1,52 @@
+\hypertarget{gameState_8h}{}\doxysection{src/common/game\+State.h File Reference}
+\label{gameState_8h}\index{src/common/gameState.h@{src/common/gameState.h}}
+
+
+Defines the Game\+State object that contains information about the current state of the game in order to apply the flow of the game. Also contains J\+S\+ON helpers.  
+
+
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}custom\+Types.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}tile.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}table\+Set.\+h\char`\"{}}\newline
+Include dependency graph for game\+State.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gameState_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gameState_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{rummikub\+::common\+::\+Game\+State}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub}{rummikub}}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common}{rummikub\+::common}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab9bfc811bc22dbffe4ec49be73d04507}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Game\+State \&gs)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_ab0454d1fdebb2c5527e6555b8c05e023}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Game\+State \&gs)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1GameState}{Game\+State}} object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the Game\+State object that contains information about the current state of the game in order to apply the flow of the game. Also contains J\+S\+ON helpers. 
+

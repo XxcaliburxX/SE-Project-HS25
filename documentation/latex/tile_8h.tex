@@ -1,0 +1,55 @@
+\hypertarget{tile_8h}{}\doxysection{src/common/tile.h File Reference}
+\label{tile_8h}\index{src/common/tile.h@{src/common/tile.h}}
+
+
+Defines the Tile object that contains information about the tile to be able to apply the game rules. Also contains J\+S\+ON helpers.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}custom\+Types.\+h\char`\"{}}\newline
+Include dependency graph for tile.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{tile_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{tile_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}
+\begin{DoxyCompactList}\small\item\em Represents a tile in the Rummikub game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub}{rummikub}}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common}{rummikub\+::common}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a375c0a7773844f4ac9b57a3a9f32eefd}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Tile \&t)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object to J\+S\+ON format. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_aa6ed726b1373b9942f61b5621d1ea7a7}{rummikub\+::common\+::from\+\_\+json}} (const nlohmann\+::json \&j, Tile \&t)
+\begin{DoxyCompactList}\small\item\em Converts J\+S\+ON format to a \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_ad12fb3169274139f2eb39a59fa3a8227}{rummikub\+::common\+::operator$<$}} (Tile const \&a, Tile const \&b)
+\begin{DoxyCompactList}\small\item\em Comparison operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{namespacerummikub_1_1common_ad22a1d07f62ec658f92cd1f2d2a79ce7}{rummikub\+::common\+::operator==}} (Tile const \&a, Tile const \&b)
+\begin{DoxyCompactList}\small\item\em Equality operator to compare two \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} objects based on their I\+Ds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the Tile object that contains information about the tile to be able to apply the game rules. Also contains J\+S\+ON helpers. 
+

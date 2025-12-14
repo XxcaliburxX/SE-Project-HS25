@@ -1,0 +1,102 @@
+\hypertarget{gtest__systemtests_8cpp}{}\doxysection{src/test/gtest\+\_\+systemtests.cpp File Reference}
+\label{gtest__systemtests_8cpp}\index{src/test/gtest\_systemtests.cpp@{src/test/gtest\_systemtests.cpp}}
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}server/game.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/lobby.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/rule\+Engine.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/player\+Server\+Info.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+Include dependency graph for gtest\+\_\+systemtests.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gtest__systemtests_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classSystemTest}{System\+Test}}
+\begin{DoxyCompactList}\small\item\em System Test Suite for Rummikub \mbox{\hyperlink{classGame}{Game}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{gtest__systemtests_8cpp_ab6dceb9adbdb1564400973123d1bd1d5}{are\+All\+Players\+Ready}} (const \mbox{\hyperlink{classLobby}{Lobby}} \&lobby)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_afcddc7be441c1aa22226370c38fac390}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+33\+\_\+\+Ready\+Up\+Enforcement\+\_\+\+Starts\+Game)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_aca28a6c95d5a2062bb15daad9f0572ba}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+34\+\_\+\+Turn\+Pipeline\+\_\+\+Valid\+Play\+And\+Turn\+Change)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_a9ceb6d6149ad4a93a78ae0a273b6a89b}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+35\+\_\+\+Game\+End\+\_\+\+Points\+Calculation)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_a378db9452518f56c75b0aad7b6e800d1}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+\+A1\+\_\+\+Complete\+Game\+Flow\+\_\+\+From\+Lobby\+To\+Game\+End)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_a9eb427f75fc64ffcf4a2fce2ae8268ee}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+\+A2\+\_\+\+Invalid\+Move\+Recovery\+\_\+\+With\+Undo\+Functionality)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_a61b10c6b23d1d610790bd79842d95a5e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+\+A3\+\_\+\+Multi\+Player\+Concurrency\+\_\+\+State\+Synchronization)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_a6654234bbf7f6b587f53bbd573a512f2}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+\+A4\+\_\+\+Initial\+Meld\+Validation\+\_\+\+First\+Turn\+Rules)
+\item 
+\mbox{\hyperlink{gtest__systemtests_8cpp_ae800678f766e7792bba98cd535dcf64f}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classSystemTest}{System\+Test}}, S\+T\+\_\+\+A5\+\_\+\+Joker\+Substitution\+\_\+\+System\+Behavior)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gtest__systemtests_8cpp_ab6dceb9adbdb1564400973123d1bd1d5}\label{gtest__systemtests_8cpp_ab6dceb9adbdb1564400973123d1bd1d5}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!areAllPlayersReady@{areAllPlayersReady}}
+\index{areAllPlayersReady@{areAllPlayersReady}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{areAllPlayersReady()}{areAllPlayersReady()}}
+{\footnotesize\ttfamily bool are\+All\+Players\+Ready (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classLobby}{Lobby}} \&}]{lobby }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_afcddc7be441c1aa22226370c38fac390}\label{gtest__systemtests_8cpp_afcddc7be441c1aa22226370c38fac390}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [1/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+33\+\_\+\+Ready\+Up\+Enforcement\+\_\+\+Starts\+Game}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_aca28a6c95d5a2062bb15daad9f0572ba}\label{gtest__systemtests_8cpp_aca28a6c95d5a2062bb15daad9f0572ba}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [2/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+34\+\_\+\+Turn\+Pipeline\+\_\+\+Valid\+Play\+And\+Turn\+Change}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_a9ceb6d6149ad4a93a78ae0a273b6a89b}\label{gtest__systemtests_8cpp_a9ceb6d6149ad4a93a78ae0a273b6a89b}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [3/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+35\+\_\+\+Game\+End\+\_\+\+Points\+Calculation}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_a378db9452518f56c75b0aad7b6e800d1}\label{gtest__systemtests_8cpp_a378db9452518f56c75b0aad7b6e800d1}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [4/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+\+A1\+\_\+\+Complete\+Game\+Flow\+\_\+\+From\+Lobby\+To\+Game\+End}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_a9eb427f75fc64ffcf4a2fce2ae8268ee}\label{gtest__systemtests_8cpp_a9eb427f75fc64ffcf4a2fce2ae8268ee}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [5/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+\+A2\+\_\+\+Invalid\+Move\+Recovery\+\_\+\+With\+Undo\+Functionality}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_a61b10c6b23d1d610790bd79842d95a5e}\label{gtest__systemtests_8cpp_a61b10c6b23d1d610790bd79842d95a5e}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [6/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+\+A3\+\_\+\+Multi\+Player\+Concurrency\+\_\+\+State\+Synchronization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_a6654234bbf7f6b587f53bbd573a512f2}\label{gtest__systemtests_8cpp_a6654234bbf7f6b587f53bbd573a512f2}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [7/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+\+A4\+\_\+\+Initial\+Meld\+Validation\+\_\+\+First\+Turn\+Rules}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__systemtests_8cpp_ae800678f766e7792bba98cd535dcf64f}\label{gtest__systemtests_8cpp_ae800678f766e7792bba98cd535dcf64f}} 
+\index{gtest\_systemtests.cpp@{gtest\_systemtests.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_systemtests.cpp@{gtest\_systemtests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [8/8]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classSystemTest}{System\+Test}}}]{,  }\item[{S\+T\+\_\+\+A5\+\_\+\+Joker\+Substitution\+\_\+\+System\+Behavior}]{ }\end{DoxyParamCaption})}
+

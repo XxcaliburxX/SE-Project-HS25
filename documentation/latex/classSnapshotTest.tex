@@ -1,0 +1,59 @@
+\hypertarget{classSnapshotTest}{}\doxysection{Snapshot\+Test Class Reference}
+\label{classSnapshotTest}\index{SnapshotTest@{SnapshotTest}}
+
+
+Test fixture for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} and table resetting functionality.  
+
+
+
+
+Inheritance diagram for Snapshot\+Test\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=161pt]{classSnapshotTest__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Snapshot\+Test\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=161pt]{classSnapshotTest__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \mbox{\hyperlink{classSnapshotTest_a54df7370d2c5ba1542180e0d61b886ba}{create\+Tile}} (const std\+::string \&id, int number, \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} color, bool is\+Joker=false)
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \mbox{\hyperlink{classSnapshotTest_aed3ad33295105a2a177e771f01edb40b}{create\+Set}} (const std\+::string \&id, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \&tiles, \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} type=Table\+Set\+Type\+::\+G\+R\+O\+UP)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Test fixture for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} and table resetting functionality. 
+
+These tests verify that game state snapshots correctly capture and restore the table state and player racks, which is critical for the undo/reset functionality during gameplay. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSnapshotTest_aed3ad33295105a2a177e771f01edb40b}\label{classSnapshotTest_aed3ad33295105a2a177e771f01edb40b}} 
+\index{SnapshotTest@{SnapshotTest}!createSet@{createSet}}
+\index{createSet@{createSet}!SnapshotTest@{SnapshotTest}}
+\doxysubsubsection{\texorpdfstring{createSet()}{createSet()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} Snapshot\+Test\+::create\+Set (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \&}]{tiles,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}}}]{type = {\ttfamily TableSetType\+:\+:GROUP} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classSnapshotTest_a54df7370d2c5ba1542180e0d61b886ba}\label{classSnapshotTest_a54df7370d2c5ba1542180e0d61b886ba}} 
+\index{SnapshotTest@{SnapshotTest}!createTile@{createTile}}
+\index{createTile@{createTile}!SnapshotTest@{SnapshotTest}}
+\doxysubsubsection{\texorpdfstring{createTile()}{createTile()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} Snapshot\+Test\+::create\+Tile (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id,  }\item[{int}]{number,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}}}]{color,  }\item[{bool}]{is\+Joker = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/test/\mbox{\hyperlink{gtest__snapshot_8cpp}{gtest\+\_\+snapshot.\+cpp}}\end{DoxyCompactItemize}

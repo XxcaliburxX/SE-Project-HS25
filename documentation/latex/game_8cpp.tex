@@ -1,0 +1,139 @@
+\hypertarget{game_8cpp}{}\doxysection{src/server/game.cpp File Reference}
+\label{game_8cpp}\index{src/server/game.cpp@{src/server/game.cpp}}
+
+
+Implements the \mbox{\hyperlink{classGame}{Game}} class for managing game state and logic.  
+
+
+{\ttfamily \#include \char`\"{}game.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/ai\+Player.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/message\+Handler.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/connection\+Manager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/player\+Server\+Info.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/turn\+Snapshot.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}server/lobby.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$set$>$}\newline
+{\ttfamily \#include $<$iterator$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include \char`\"{}server/ai\+Manager.\+h\char`\"{}}\newline
+Include dependency graph for game.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{game_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \mbox{\hyperlink{game_8cpp_a9294e4f1698d0dba562279bf61f165f7}{build\+Tile\+Pool}} (std\+::size\+\_\+t num\+Players)
+\begin{DoxyCompactList}\small\item\em Builds and returns a shuffled tile pool for the game. \end{DoxyCompactList}\item 
+static std\+::set$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \mbox{\hyperlink{game_8cpp_ad21a49ab7087c04c9f2695df768a7535}{to\+Tile\+Set}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&v)
+\begin{DoxyCompactList}\small\item\em Converts a vector of Tiles to a set of Tiles. \end{DoxyCompactList}\item 
+static std\+::set$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \mbox{\hyperlink{game_8cpp_a3193b1e8b76c2210979ac6331e36111e}{get\+Table\+As\+Tiles}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&table)
+\begin{DoxyCompactList}\small\item\em Converts the table sets to a set of tiles. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{game_8cpp_a844c43638e6dd110bafb1088ba4e4c93}{same\+Table\+Structure}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&a, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&b)
+\begin{DoxyCompactList}\small\item\em Checks if two table structures are the same. \end{DoxyCompactList}\item 
+static std\+::set$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \mbox{\hyperlink{game_8cpp_a13b4e834d957ded12f91f52f1ff1a4f1}{tiles\+Played\+From\+Rack}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&old\+Rack, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&new\+Rack)
+\begin{DoxyCompactList}\small\item\em Determines which tiles were played from a player\textquotesingle{}s rack. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \mbox{\hyperlink{classGame}{Game}} class for managing game state and logic. 
+
+This source file contains the implementation of the \mbox{\hyperlink{classGame}{Game}} class, which is responsible for managing the state of a Rummikub game instance on the server side. 
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{game_8cpp_a9294e4f1698d0dba562279bf61f165f7}\label{game_8cpp_a9294e4f1698d0dba562279bf61f165f7}} 
+\index{game.cpp@{game.cpp}!buildTilePool@{buildTilePool}}
+\index{buildTilePool@{buildTilePool}!game.cpp@{game.cpp}}
+\doxysubsubsection{\texorpdfstring{buildTilePool()}{buildTilePool()}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ build\+Tile\+Pool (\begin{DoxyParamCaption}\item[{std\+::size\+\_\+t}]{num\+Players }\end{DoxyParamCaption})}
+
+
+
+Builds and returns a shuffled tile pool for the game. 
+
+\begin{DoxyReturn}{Returns}
+A vector containing the shuffled tile pool
+\end{DoxyReturn}
+This function creates a standard Rummikub tile pool consisting of 106 tiles (extended to 160), including two (extended to four) jokers. The tiles are then shuffled randomly before being returned. \mbox{\Hypertarget{game_8cpp_a3193b1e8b76c2210979ac6331e36111e}\label{game_8cpp_a3193b1e8b76c2210979ac6331e36111e}} 
+\index{game.cpp@{game.cpp}!getTableAsTiles@{getTableAsTiles}}
+\index{getTableAsTiles@{getTableAsTiles}!game.cpp@{game.cpp}}
+\doxysubsubsection{\texorpdfstring{getTableAsTiles()}{getTableAsTiles()}}
+{\footnotesize\ttfamily static std\+::set$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ get\+Table\+As\+Tiles (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{table }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Converts the table sets to a set of tiles. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & The vector of Table\+Set objects representing the table. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A set containing all the tiles on the table. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{game_8cpp_a844c43638e6dd110bafb1088ba4e4c93}\label{game_8cpp_a844c43638e6dd110bafb1088ba4e4c93}} 
+\index{game.cpp@{game.cpp}!sameTableStructure@{sameTableStructure}}
+\index{sameTableStructure@{sameTableStructure}!game.cpp@{game.cpp}}
+\doxysubsubsection{\texorpdfstring{sameTableStructure()}{sameTableStructure()}}
+{\footnotesize\ttfamily static bool same\+Table\+Structure (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{a,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{b }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Checks if two table structures are the same. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & The first vector of Table\+Set objects. \\
+\hline
+{\em b} & The second vector of Table\+Set objects. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the table structures are the same, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{game_8cpp_a13b4e834d957ded12f91f52f1ff1a4f1}\label{game_8cpp_a13b4e834d957ded12f91f52f1ff1a4f1}} 
+\index{game.cpp@{game.cpp}!tilesPlayedFromRack@{tilesPlayedFromRack}}
+\index{tilesPlayedFromRack@{tilesPlayedFromRack}!game.cpp@{game.cpp}}
+\doxysubsubsection{\texorpdfstring{tilesPlayedFromRack()}{tilesPlayedFromRack()}}
+{\footnotesize\ttfamily static std\+::set$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ tiles\+Played\+From\+Rack (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&}]{old\+Rack,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&}]{new\+Rack }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Determines which tiles were played from a player\textquotesingle{}s rack. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em old\+Rack} & The player\textquotesingle{}s rack before the turn. \\
+\hline
+{\em new\+Rack} & The player\textquotesingle{}s rack after the turn. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A set of Tiles that were played from the rack. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{game_8cpp_ad21a49ab7087c04c9f2695df768a7535}\label{game_8cpp_ad21a49ab7087c04c9f2695df768a7535}} 
+\index{game.cpp@{game.cpp}!toTileSet@{toTileSet}}
+\index{toTileSet@{toTileSet}!game.cpp@{game.cpp}}
+\doxysubsubsection{\texorpdfstring{toTileSet()}{toTileSet()}}
+{\footnotesize\ttfamily static std\+::set$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ to\+Tile\+Set (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Converts a vector of Tiles to a set of Tiles. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & The vector of Tiles to convert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A set containing the Tiles from the vector. 
+\end{DoxyReturn}

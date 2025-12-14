@@ -1,0 +1,41 @@
+\hypertarget{networkClient_8h}{}\doxysection{src/client/network\+Client.h File Reference}
+\label{networkClient_8h}\index{src/client/networkClient.h@{src/client/networkClient.h}}
+
+
+Header file for the \mbox{\hyperlink{classNetworkClient}{Network\+Client}} class This class defines the network client responsible for maintaining the connection between client and server as well as managing all sent and received messages with heartbeat support. It runs a listener thread for incoming messages.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$atomic$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include $<$sockpp/tcp\+\_\+connector.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}message\+Handler.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+Include dependency graph for network\+Client.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{networkClient_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{networkClient_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classNetworkClient}{Network\+Client}}
+\begin{DoxyCompactList}\small\item\em Represents the network client responsible for communication with the server. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Header file for the \mbox{\hyperlink{classNetworkClient}{Network\+Client}} class This class defines the network client responsible for maintaining the connection between client and server as well as managing all sent and received messages with heartbeat support. It runs a listener thread for incoming messages. 
+

@@ -1,0 +1,202 @@
+\hypertarget{gamePanel_8cpp}{}\doxysection{src/client/panels/game\+Panel.cpp File Reference}
+\label{gamePanel_8cpp}\index{src/client/panels/gamePanel.cpp@{src/client/panels/gamePanel.cpp}}
+
+
+Implements the \mbox{\hyperlink{classGamePanel}{Game\+Panel}} class for the game UI This source file contains the implementation of the \mbox{\hyperlink{classGamePanel}{Game\+Panel}} class, which manages the main game interface, including tile rendering, player interactions, and game state updates.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$iomanip$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$cstdlib$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$S\+F\+M\+L/\+Graphics.\+hpp$>$}\newline
+{\ttfamily \#include \char`\"{}client/panels/game\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/client\+App.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/button.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/soundmanager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/ui\+Controller.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/network\+Client.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/message.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for game\+Panel.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gamePanel_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \mbox{\hyperlink{gamePanel_8cpp_ab7fe125532d5333021f84267457e7936}{rack\+Key}} (int row, int col)
+\begin{DoxyCompactList}\small\item\em Generates a unique key for a tile\textquotesingle{}s rack position. \end{DoxyCompactList}\item 
+static float \mbox{\hyperlink{gamePanel_8cpp_a71913b1f14a4782ef084fe2f225db8ac}{lerp}} (float a, float b, float t)
+\begin{DoxyCompactList}\small\item\em Linear interpolation between two float values. \end{DoxyCompactList}\item 
+static float \mbox{\hyperlink{gamePanel_8cpp_a4e4a9298985eea7cd1438705d98b4f1c}{clamp01}} (float t)
+\begin{DoxyCompactList}\small\item\em Clamps a float value between 0 and 1. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{gamePanel_8cpp_a2be15df85b99d401190107a22d076b92}{sort\+Table\+Sets}} (std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&sets)
+\begin{DoxyCompactList}\small\item\em Sorts the table sets based on their position. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{gamePanel_8cpp_a2dcedb0a50ed2d3939de539ddb4d244b}{adjust\+Rows\+Based\+On\+Cols}} (int curr\+Cols)
+\begin{DoxyCompactList}\small\item\em Adjusts the number of rows based on the current number of columns. \end{DoxyCompactList}\item 
+static int \mbox{\hyperlink{gamePanel_8cpp_a81183e64c267d63b1ad543f346b0c3e3}{color\+Ordering}} (\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}} c)
+\begin{DoxyCompactList}\small\item\em Determines the ordering of tile colors for sorting. \end{DoxyCompactList}\item 
+static sf\+::\+Color \mbox{\hyperlink{gamePanel_8cpp_a58c08dfbcbae3cbfd5bad72629d8e8a9}{tile\+To\+Shockwave\+Color}} (\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}} \&c)
+\begin{DoxyCompactList}\small\item\em Converts a tile color to a corresponding shockwave color. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr int \mbox{\hyperlink{gamePanel_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}{P\+O\+S\+\_\+\+M\+U\+LT}} = 100000
+\item 
+static constexpr float \mbox{\hyperlink{gamePanel_8cpp_a66711ff62fd44d9f0711845e80b41817}{R\+O\+W\+\_\+\+D\+I\+ST}} = 8.f
+\item 
+static constexpr int \mbox{\hyperlink{gamePanel_8cpp_a6ecca79b05c3cae94dd7180396e26dc5}{B\+A\+S\+E\+\_\+\+C\+O\+LS}} = 16
+\item 
+static constexpr int \mbox{\hyperlink{gamePanel_8cpp_a3275e32625eb3893a1250bdcf1066155}{B\+A\+S\+E\+\_\+\+R\+O\+WS}} = 6
+\item 
+static constexpr std\+::size\+\_\+t \mbox{\hyperlink{gamePanel_8cpp_a2e3dc2f2a6962fe84fef7fe1a5b924b9}{M\+A\+X\+\_\+\+A\+V\+A\+T\+A\+RS}} = 5
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \mbox{\hyperlink{classGamePanel}{Game\+Panel}} class for the game UI This source file contains the implementation of the \mbox{\hyperlink{classGamePanel}{Game\+Panel}} class, which manages the main game interface, including tile rendering, player interactions, and game state updates. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gamePanel_8cpp_a2dcedb0a50ed2d3939de539ddb4d244b}\label{gamePanel_8cpp_a2dcedb0a50ed2d3939de539ddb4d244b}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!adjustRowsBasedOnCols@{adjustRowsBasedOnCols}}
+\index{adjustRowsBasedOnCols@{adjustRowsBasedOnCols}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{adjustRowsBasedOnCols()}{adjustRowsBasedOnCols()}}
+{\footnotesize\ttfamily static int adjust\+Rows\+Based\+On\+Cols (\begin{DoxyParamCaption}\item[{int}]{curr\+Cols }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Adjusts the number of rows based on the current number of columns. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em curr\+Cols} & The current number of columns \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The adjusted number of rows 
+\end{DoxyReturn}
+\mbox{\Hypertarget{gamePanel_8cpp_a4e4a9298985eea7cd1438705d98b4f1c}\label{gamePanel_8cpp_a4e4a9298985eea7cd1438705d98b4f1c}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!clamp01@{clamp01}}
+\index{clamp01@{clamp01}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{clamp01()}{clamp01()}}
+{\footnotesize\ttfamily static float clamp01 (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Clamps a float value between 0 and 1. 
+
+\mbox{\Hypertarget{gamePanel_8cpp_a81183e64c267d63b1ad543f346b0c3e3}\label{gamePanel_8cpp_a81183e64c267d63b1ad543f346b0c3e3}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!colorOrdering@{colorOrdering}}
+\index{colorOrdering@{colorOrdering}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{colorOrdering()}{colorOrdering()}}
+{\footnotesize\ttfamily static int color\+Ordering (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}}}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Determines the ordering of tile colors for sorting. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & The tile color to evaluate \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An integer representing the order of the color 
+\end{DoxyReturn}
+\mbox{\Hypertarget{gamePanel_8cpp_a71913b1f14a4782ef084fe2f225db8ac}\label{gamePanel_8cpp_a71913b1f14a4782ef084fe2f225db8ac}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!lerp@{lerp}}
+\index{lerp@{lerp}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{lerp()}{lerp()}}
+{\footnotesize\ttfamily static float lerp (\begin{DoxyParamCaption}\item[{float}]{a,  }\item[{float}]{b,  }\item[{float}]{t }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Linear interpolation between two float values. 
+
+\mbox{\Hypertarget{gamePanel_8cpp_ab7fe125532d5333021f84267457e7936}\label{gamePanel_8cpp_ab7fe125532d5333021f84267457e7936}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!rackKey@{rackKey}}
+\index{rackKey@{rackKey}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{rackKey()}{rackKey()}}
+{\footnotesize\ttfamily static int rack\+Key (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Generates a unique key for a tile\textquotesingle{}s rack position. 
+
+\mbox{\Hypertarget{gamePanel_8cpp_a2be15df85b99d401190107a22d076b92}\label{gamePanel_8cpp_a2be15df85b99d401190107a22d076b92}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!sortTableSets@{sortTableSets}}
+\index{sortTableSets@{sortTableSets}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{sortTableSets()}{sortTableSets()}}
+{\footnotesize\ttfamily static void sort\+Table\+Sets (\begin{DoxyParamCaption}\item[{std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{sets }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Sorts the table sets based on their position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sets} & A vector of Table\+Set structures to be sorted \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{gamePanel_8cpp_a58c08dfbcbae3cbfd5bad72629d8e8a9}\label{gamePanel_8cpp_a58c08dfbcbae3cbfd5bad72629d8e8a9}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!tileToShockwaveColor@{tileToShockwaveColor}}
+\index{tileToShockwaveColor@{tileToShockwaveColor}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{tileToShockwaveColor()}{tileToShockwaveColor()}}
+{\footnotesize\ttfamily static sf\+::\+Color tile\+To\+Shockwave\+Color (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{rummikub\+::common\+::\+Tile\+Color}} \&}]{c }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Converts a tile color to a corresponding shockwave color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em c} & The tile color to convert \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The corresponding shockwave color as an sf\+::\+Color 
+\end{DoxyReturn}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{gamePanel_8cpp_a6ecca79b05c3cae94dd7180396e26dc5}\label{gamePanel_8cpp_a6ecca79b05c3cae94dd7180396e26dc5}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!BASE\_COLS@{BASE\_COLS}}
+\index{BASE\_COLS@{BASE\_COLS}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{BASE\_COLS}{BASE\_COLS}}
+{\footnotesize\ttfamily constexpr int B\+A\+S\+E\+\_\+\+C\+O\+LS = 16\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\mbox{\Hypertarget{gamePanel_8cpp_a3275e32625eb3893a1250bdcf1066155}\label{gamePanel_8cpp_a3275e32625eb3893a1250bdcf1066155}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!BASE\_ROWS@{BASE\_ROWS}}
+\index{BASE\_ROWS@{BASE\_ROWS}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{BASE\_ROWS}{BASE\_ROWS}}
+{\footnotesize\ttfamily constexpr int B\+A\+S\+E\+\_\+\+R\+O\+WS = 6\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\mbox{\Hypertarget{gamePanel_8cpp_a2e3dc2f2a6962fe84fef7fe1a5b924b9}\label{gamePanel_8cpp_a2e3dc2f2a6962fe84fef7fe1a5b924b9}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!MAX\_AVATARS@{MAX\_AVATARS}}
+\index{MAX\_AVATARS@{MAX\_AVATARS}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{MAX\_AVATARS}{MAX\_AVATARS}}
+{\footnotesize\ttfamily constexpr std\+::size\+\_\+t M\+A\+X\+\_\+\+A\+V\+A\+T\+A\+RS = 5\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\mbox{\Hypertarget{gamePanel_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}\label{gamePanel_8cpp_af3e676d458ebaa6bb7b623d7f83fbaaa}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!POS\_MULT@{POS\_MULT}}
+\index{POS\_MULT@{POS\_MULT}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{POS\_MULT}{POS\_MULT}}
+{\footnotesize\ttfamily constexpr int P\+O\+S\+\_\+\+M\+U\+LT = 100000\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\mbox{\Hypertarget{gamePanel_8cpp_a66711ff62fd44d9f0711845e80b41817}\label{gamePanel_8cpp_a66711ff62fd44d9f0711845e80b41817}} 
+\index{gamePanel.cpp@{gamePanel.cpp}!ROW\_DIST@{ROW\_DIST}}
+\index{ROW\_DIST@{ROW\_DIST}!gamePanel.cpp@{gamePanel.cpp}}
+\doxysubsubsection{\texorpdfstring{ROW\_DIST}{ROW\_DIST}}
+{\footnotesize\ttfamily constexpr float R\+O\+W\+\_\+\+D\+I\+ST = 8.f\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+

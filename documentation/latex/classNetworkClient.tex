@@ -1,0 +1,244 @@
+\hypertarget{classNetworkClient}{}\doxysection{Network\+Client Class Reference}
+\label{classNetworkClient}\index{NetworkClient@{NetworkClient}}
+
+
+Represents the network client responsible for communication with the server.  
+
+
+
+
+{\ttfamily \#include $<$network\+Client.\+h$>$}
+
+
+
+Collaboration diagram for Network\+Client\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classNetworkClient__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classNetworkClient_a714a5d82a1be6398c7f6ef9cf0042de4}{Network\+Client}} (\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$app=nullptr)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classNetworkClient}{Network\+Client}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classNetworkClient_ab82fb597494c89b4a7ba9fd0d4b659c4}{$\sim$\+Network\+Client}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for \mbox{\hyperlink{classNetworkClient}{Network\+Client}}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classNetworkClient_a7bf91ba67e0a3e3117a0b7a8d309244f}{connect\+Server}} (const std\+::string \&address, uint16\+\_\+t port)
+\begin{DoxyCompactList}\small\item\em Connects to the server at the specified address and port. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classNetworkClient_a01c1a97533d3a321bbe332c43c058c92}{disconnect\+Server}} ()
+\begin{DoxyCompactList}\small\item\em Disconnects from the server and stops the listener thread. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classNetworkClient_aa4e27ad07fc908cb5152734641ce1d0d}{send\+Message}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg)
+\begin{DoxyCompactList}\small\item\em Sends a message to the server. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classNetworkClient_a1de7660eb12d5bc71dfba14e1511a364}{send\+Heartbeat}} ()
+\begin{DoxyCompactList}\small\item\em Sends a heartbeat message to the server to maintain the connection. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classNetworkClient_a08e45bde82ce1fbc60128fd538b58078}{is\+Connected}} () const
+\begin{DoxyCompactList}\small\item\em Checks if the client is currently connected to the server. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \& \mbox{\hyperlink{classNetworkClient_a5e54cd1739f10e07f317d3eb4e823b61}{get\+Message\+Handler}} ()
+\begin{DoxyCompactList}\small\item\em Gets the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classNetworkClient_a11a177ed97d3ed44b344e64525ffe61d}{message\+Listener}} ()
+\begin{DoxyCompactList}\small\item\em Listener thread for incoming messages. Runs until disconnect\+Server is called. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+sockpp\+::tcp\+\_\+connector \mbox{\hyperlink{classNetworkClient_a1bc55d5961916344bc1762953930c753}{connector}}
+\item 
+uint64\+\_\+t \mbox{\hyperlink{classNetworkClient_a908ce104efcd34e6cc4404d59d2bde89}{heartbeat\+Interval\+Ms}} = 0
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classNetworkClient_a6ded97acca7f15ea035996d69ab59df1}{active}}
+\item 
+\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \mbox{\hyperlink{classNetworkClient_af0b7520078bea2f52001da986fb103b5}{message\+Handler}}
+\item 
+std\+::mutex \mbox{\hyperlink{classNetworkClient_a532f94cb072524144fba248f4ec9f4b7}{connection\+Mutex}}
+\item 
+std\+::thread \mbox{\hyperlink{classNetworkClient_a4ad619610e5ca4628c6f82861b743d67}{message\+Listener\+Thread}}
+\item 
+std\+::string \mbox{\hyperlink{classNetworkClient_a83557e8439c56b484a6f71a28ddb00e0}{read\+Buffer}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the network client responsible for communication with the server. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classNetworkClient_a714a5d82a1be6398c7f6ef9cf0042de4}\label{classNetworkClient_a714a5d82a1be6398c7f6ef9cf0042de4}} 
+\index{NetworkClient@{NetworkClient}!NetworkClient@{NetworkClient}}
+\index{NetworkClient@{NetworkClient}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{NetworkClient()}{NetworkClient()}}
+{\footnotesize\ttfamily Network\+Client\+::\+Network\+Client (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$}]{app = {\ttfamily nullptr} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructor for \mbox{\hyperlink{classNetworkClient}{Network\+Client}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em app} & Pointer to the \mbox{\hyperlink{classClientApp}{Client\+App}} instance. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classNetworkClient_ab82fb597494c89b4a7ba9fd0d4b659c4}\label{classNetworkClient_ab82fb597494c89b4a7ba9fd0d4b659c4}} 
+\index{NetworkClient@{NetworkClient}!````~NetworkClient@{$\sim$NetworkClient}}
+\index{````~NetworkClient@{$\sim$NetworkClient}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{$\sim$NetworkClient()}{~NetworkClient()}}
+{\footnotesize\ttfamily Network\+Client\+::$\sim$\+Network\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for \mbox{\hyperlink{classNetworkClient}{Network\+Client}}. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classNetworkClient_a7bf91ba67e0a3e3117a0b7a8d309244f}\label{classNetworkClient_a7bf91ba67e0a3e3117a0b7a8d309244f}} 
+\index{NetworkClient@{NetworkClient}!connectServer@{connectServer}}
+\index{connectServer@{connectServer}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{connectServer()}{connectServer()}}
+{\footnotesize\ttfamily bool Network\+Client\+::connect\+Server (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address,  }\item[{uint16\+\_\+t}]{port }\end{DoxyParamCaption})}
+
+
+
+Connects to the server at the specified address and port. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & The server address. \\
+\hline
+{\em port} & The server port. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the connection was successful, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classNetworkClient_a01c1a97533d3a321bbe332c43c058c92}\label{classNetworkClient_a01c1a97533d3a321bbe332c43c058c92}} 
+\index{NetworkClient@{NetworkClient}!disconnectServer@{disconnectServer}}
+\index{disconnectServer@{disconnectServer}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{disconnectServer()}{disconnectServer()}}
+{\footnotesize\ttfamily void Network\+Client\+::disconnect\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Disconnects from the server and stops the listener thread. 
+
+\mbox{\Hypertarget{classNetworkClient_a5e54cd1739f10e07f317d3eb4e823b61}\label{classNetworkClient_a5e54cd1739f10e07f317d3eb4e823b61}} 
+\index{NetworkClient@{NetworkClient}!getMessageHandler@{getMessageHandler}}
+\index{getMessageHandler@{getMessageHandler}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{getMessageHandler()}{getMessageHandler()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} \& Network\+Client\+::get\+Message\+Handler (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Gets the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} instance. 
+
+\begin{DoxyReturn}{Returns}
+Reference to the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classNetworkClient_a08e45bde82ce1fbc60128fd538b58078}\label{classNetworkClient_a08e45bde82ce1fbc60128fd538b58078}} 
+\index{NetworkClient@{NetworkClient}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily bool Network\+Client\+::is\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if the client is currently connected to the server. 
+
+\begin{DoxyReturn}{Returns}
+True if connected, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classNetworkClient_a11a177ed97d3ed44b344e64525ffe61d}\label{classNetworkClient_a11a177ed97d3ed44b344e64525ffe61d}} 
+\index{NetworkClient@{NetworkClient}!messageListener@{messageListener}}
+\index{messageListener@{messageListener}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{messageListener()}{messageListener()}}
+{\footnotesize\ttfamily void Network\+Client\+::message\+Listener (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Listener thread for incoming messages. Runs until disconnect\+Server is called. 
+
+\mbox{\Hypertarget{classNetworkClient_a1de7660eb12d5bc71dfba14e1511a364}\label{classNetworkClient_a1de7660eb12d5bc71dfba14e1511a364}} 
+\index{NetworkClient@{NetworkClient}!sendHeartbeat@{sendHeartbeat}}
+\index{sendHeartbeat@{sendHeartbeat}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{sendHeartbeat()}{sendHeartbeat()}}
+{\footnotesize\ttfamily bool Network\+Client\+::send\+Heartbeat (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sends a heartbeat message to the server to maintain the connection. 
+
+\begin{DoxyReturn}{Returns}
+True if the heartbeat message was sent successfully, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classNetworkClient_aa4e27ad07fc908cb5152734641ce1d0d}\label{classNetworkClient_aa4e27ad07fc908cb5152734641ce1d0d}} 
+\index{NetworkClient@{NetworkClient}!sendMessage@{sendMessage}}
+\index{sendMessage@{sendMessage}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{sendMessage()}{sendMessage()}}
+{\footnotesize\ttfamily bool Network\+Client\+::send\+Message (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{msg }\end{DoxyParamCaption})}
+
+
+
+Sends a message to the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to be sent. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the message was sent successfully, false otherwise. 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classNetworkClient_a6ded97acca7f15ea035996d69ab59df1}\label{classNetworkClient_a6ded97acca7f15ea035996d69ab59df1}} 
+\index{NetworkClient@{NetworkClient}!active@{active}}
+\index{active@{active}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{active}{active}}
+{\footnotesize\ttfamily std\+::atomic$<$bool$>$ Network\+Client\+::active\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_a532f94cb072524144fba248f4ec9f4b7}\label{classNetworkClient_a532f94cb072524144fba248f4ec9f4b7}} 
+\index{NetworkClient@{NetworkClient}!connectionMutex@{connectionMutex}}
+\index{connectionMutex@{connectionMutex}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{connectionMutex}{connectionMutex}}
+{\footnotesize\ttfamily std\+::mutex Network\+Client\+::connection\+Mutex\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_a1bc55d5961916344bc1762953930c753}\label{classNetworkClient_a1bc55d5961916344bc1762953930c753}} 
+\index{NetworkClient@{NetworkClient}!connector@{connector}}
+\index{connector@{connector}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{connector}{connector}}
+{\footnotesize\ttfamily sockpp\+::tcp\+\_\+connector Network\+Client\+::connector\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_a908ce104efcd34e6cc4404d59d2bde89}\label{classNetworkClient_a908ce104efcd34e6cc4404d59d2bde89}} 
+\index{NetworkClient@{NetworkClient}!heartbeatIntervalMs@{heartbeatIntervalMs}}
+\index{heartbeatIntervalMs@{heartbeatIntervalMs}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{heartbeatIntervalMs}{heartbeatIntervalMs}}
+{\footnotesize\ttfamily uint64\+\_\+t Network\+Client\+::heartbeat\+Interval\+Ms = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_af0b7520078bea2f52001da986fb103b5}\label{classNetworkClient_af0b7520078bea2f52001da986fb103b5}} 
+\index{NetworkClient@{NetworkClient}!messageHandler@{messageHandler}}
+\index{messageHandler@{messageHandler}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{messageHandler}{messageHandler}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} Network\+Client\+::message\+Handler\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_a4ad619610e5ca4628c6f82861b743d67}\label{classNetworkClient_a4ad619610e5ca4628c6f82861b743d67}} 
+\index{NetworkClient@{NetworkClient}!messageListenerThread@{messageListenerThread}}
+\index{messageListenerThread@{messageListenerThread}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{messageListenerThread}{messageListenerThread}}
+{\footnotesize\ttfamily std\+::thread Network\+Client\+::message\+Listener\+Thread\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classNetworkClient_a83557e8439c56b484a6f71a28ddb00e0}\label{classNetworkClient_a83557e8439c56b484a6f71a28ddb00e0}} 
+\index{NetworkClient@{NetworkClient}!readBuffer@{readBuffer}}
+\index{readBuffer@{readBuffer}!NetworkClient@{NetworkClient}}
+\doxysubsubsection{\texorpdfstring{readBuffer}{readBuffer}}
+{\footnotesize\ttfamily std\+::string Network\+Client\+::read\+Buffer\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{networkClient_8h}{network\+Client.\+h}}\item 
+src/client/\mbox{\hyperlink{networkClient_8cpp}{network\+Client.\+cpp}}\end{DoxyCompactItemize}

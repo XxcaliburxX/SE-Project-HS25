@@ -1,0 +1,129 @@
+\hypertarget{gtest__tableset_8cpp}{}\doxysection{src/test/gtest\+\_\+tableset.cpp File Reference}
+\label{gtest__tableset_8cpp}\index{src/test/gtest\_tableset.cpp@{src/test/gtest\_tableset.cpp}}
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for gtest\+\_\+tableset.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gtest__tableset_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a5e266e86bc89cfdacb3f2f3dcab1887c}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+16\+\_\+\+Default\+Constructor)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a03d6c538d416cf09150ee0e15b99327e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+17\+\_\+\+Parameterized\+Constructor)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a9b3e20ea17509dbf31e2ffeaba90aa2e}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+18\+\_\+\+Valid\+Group)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a626de7b475a832be6093ed07b5533184}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+19\+\_\+\+Valid\+Run)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a0331d333907453b3bdecbfe3df6865e2}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+20\+\_\+\+Group\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a3ed86fc61bf7a8eac06e470d63be8aaa}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+21\+\_\+\+Run\+With\+Joker)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_ad5cf6ea68b04e4c1c53b03cf16fb50ba}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+22\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_aba5048c97427ff9959c725f2ff91ced2}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+23\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a9b0a54f45c07e03f7024242a01864667}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+24\+\_\+\+Has\+Same\+Tiles)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a5f3e1f6286a1865e38eee2ce2506fe6c}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+25\+\_\+\+Special\+Effects)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_adcfa9dbbe2dc2e7a27a2cbefda0591b5}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+26\+\_\+\+Empty\+Set)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a6450ba4cceddf3df81522d5d299a3c8d}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+27\+\_\+\+Large\+Run)
+\item 
+\mbox{\hyperlink{gtest__tableset_8cpp_a1076853e1a6bb3684cc0da39907f8133}{T\+E\+S\+T\+\_\+F}} (\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}, M\+T\+\_\+28\+\_\+\+Json\+Round\+Trip)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gtest__tableset_8cpp_a5e266e86bc89cfdacb3f2f3dcab1887c}\label{gtest__tableset_8cpp_a5e266e86bc89cfdacb3f2f3dcab1887c}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [1/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+16\+\_\+\+Default\+Constructor}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a03d6c538d416cf09150ee0e15b99327e}\label{gtest__tableset_8cpp_a03d6c538d416cf09150ee0e15b99327e}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [2/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+17\+\_\+\+Parameterized\+Constructor}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a9b3e20ea17509dbf31e2ffeaba90aa2e}\label{gtest__tableset_8cpp_a9b3e20ea17509dbf31e2ffeaba90aa2e}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [3/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+18\+\_\+\+Valid\+Group}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a626de7b475a832be6093ed07b5533184}\label{gtest__tableset_8cpp_a626de7b475a832be6093ed07b5533184}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [4/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+19\+\_\+\+Valid\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a0331d333907453b3bdecbfe3df6865e2}\label{gtest__tableset_8cpp_a0331d333907453b3bdecbfe3df6865e2}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [5/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+20\+\_\+\+Group\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a3ed86fc61bf7a8eac06e470d63be8aaa}\label{gtest__tableset_8cpp_a3ed86fc61bf7a8eac06e470d63be8aaa}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [6/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+21\+\_\+\+Run\+With\+Joker}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_ad5cf6ea68b04e4c1c53b03cf16fb50ba}\label{gtest__tableset_8cpp_ad5cf6ea68b04e4c1c53b03cf16fb50ba}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [7/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+22\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_aba5048c97427ff9959c725f2ff91ced2}\label{gtest__tableset_8cpp_aba5048c97427ff9959c725f2ff91ced2}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [8/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+23\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a9b0a54f45c07e03f7024242a01864667}\label{gtest__tableset_8cpp_a9b0a54f45c07e03f7024242a01864667}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [9/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+24\+\_\+\+Has\+Same\+Tiles}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a5f3e1f6286a1865e38eee2ce2506fe6c}\label{gtest__tableset_8cpp_a5f3e1f6286a1865e38eee2ce2506fe6c}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [10/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+25\+\_\+\+Special\+Effects}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_adcfa9dbbe2dc2e7a27a2cbefda0591b5}\label{gtest__tableset_8cpp_adcfa9dbbe2dc2e7a27a2cbefda0591b5}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [11/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+26\+\_\+\+Empty\+Set}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a6450ba4cceddf3df81522d5d299a3c8d}\label{gtest__tableset_8cpp_a6450ba4cceddf3df81522d5d299a3c8d}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [12/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+27\+\_\+\+Large\+Run}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__tableset_8cpp_a1076853e1a6bb3684cc0da39907f8133}\label{gtest__tableset_8cpp_a1076853e1a6bb3684cc0da39907f8133}} 
+\index{gtest\_tableset.cpp@{gtest\_tableset.cpp}!TEST\_F@{TEST\_F}}
+\index{TEST\_F@{TEST\_F}!gtest\_tableset.cpp@{gtest\_tableset.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_F()}{TEST\_F()}\hspace{0.1cm}{\footnotesize\ttfamily [13/13]}}
+{\footnotesize\ttfamily T\+E\+S\+T\+\_\+F (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTableSetTest}{Table\+Set\+Test}}}]{,  }\item[{M\+T\+\_\+28\+\_\+\+Json\+Round\+Trip}]{ }\end{DoxyParamCaption})}
+

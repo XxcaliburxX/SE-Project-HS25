@@ -1,0 +1,168 @@
+\hypertarget{structrummikub_1_1common_1_1PlayerInfo}{}\doxysection{rummikub\+::common\+::Player\+Info Struct Reference}
+\label{structrummikub_1_1common_1_1PlayerInfo}\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+
+
+Represents information about a player.  
+
+
+
+
+{\ttfamily \#include $<$player\+Info.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_a10b627e96f40ebc771728315e44eb949}{Player\+Info}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_a9271851c8aaf252ddec961dc8510ffd1}{Player\+Info}} (int id0, std\+::string name0, int rack\+Count0=0, bool is\+Connected0=false, bool is\+Ready0=false, bool is\+Host0=false, bool is\+A\+I0=false)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_a1678365ae81431f32cbe596f087f8b19}{id}} = -\/1
+\begin{DoxyCompactList}\small\item\em Unique player identifier. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_abb4b5149f10934e4da5bebeaaee3eeb4}{name}}
+\begin{DoxyCompactList}\small\item\em Player username. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_a87b2b1de132b8e08f18eb004b310cfe8}{rack\+Count}} = 0
+\begin{DoxyCompactList}\small\item\em Number of tiles on player\textquotesingle{}s rack. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_acfa11870be36d9daca62eb8aa3f3d669}{is\+Connected}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if the player is connected. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_adaf541980822a06f52398871bb6e4aa2}{is\+Ready}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if the player is ready. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_a2c5a93ea0744d08b6d655c1e72dfc3cd}{is\+Host}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if the player is the host. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_ae9418bceddafc37f2bd9c3af5a07f23f}{is\+AI}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if the player is an AI. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo_aae2621b798c4ba3ad15edadec6b7f4c1}{avatar}}
+\begin{DoxyCompactList}\small\item\em string of the avatar image filename \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents information about a player. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_a10b627e96f40ebc771728315e44eb949}\label{structrummikub_1_1common_1_1PlayerInfo_a10b627e96f40ebc771728315e44eb949}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!PlayerInfo@{PlayerInfo}}
+\index{PlayerInfo@{PlayerInfo}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{PlayerInfo()}{PlayerInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Player\+Info\+::\+Player\+Info (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_a9271851c8aaf252ddec961dc8510ffd1}\label{structrummikub_1_1common_1_1PlayerInfo_a9271851c8aaf252ddec961dc8510ffd1}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!PlayerInfo@{PlayerInfo}}
+\index{PlayerInfo@{PlayerInfo}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{PlayerInfo()}{PlayerInfo()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Player\+Info\+::\+Player\+Info (\begin{DoxyParamCaption}\item[{int}]{id0,  }\item[{std\+::string}]{name0,  }\item[{int}]{rack\+Count0 = {\ttfamily 0},  }\item[{bool}]{is\+Connected0 = {\ttfamily false},  }\item[{bool}]{is\+Ready0 = {\ttfamily false},  }\item[{bool}]{is\+Host0 = {\ttfamily false},  }\item[{bool}]{is\+A\+I0 = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parameterized constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id0} & Unique player identifier \\
+\hline
+{\em name0} & Player username \\
+\hline
+{\em rack\+Count0} & Number of tiles on player\textquotesingle{}s rack (default\+: 0) \\
+\hline
+{\em is\+Connected0} & Flag indicating if the player is connected (default\+: false) \\
+\hline
+{\em is\+Ready0} & Flag indicating if the player is ready (default\+: false) \\
+\hline
+{\em is\+Host0} & Flag indicating if the player is the host (default\+: false) \\
+\hline
+{\em is\+A\+I0} & Flag indicating if the player is an AI (default\+: false \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_aae2621b798c4ba3ad15edadec6b7f4c1}\label{structrummikub_1_1common_1_1PlayerInfo_aae2621b798c4ba3ad15edadec6b7f4c1}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!avatar@{avatar}}
+\index{avatar@{avatar}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{avatar}{avatar}}
+{\footnotesize\ttfamily std\+::string rummikub\+::common\+::\+Player\+Info\+::avatar}
+
+
+
+string of the avatar image filename 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_a1678365ae81431f32cbe596f087f8b19}\label{structrummikub_1_1common_1_1PlayerInfo_a1678365ae81431f32cbe596f087f8b19}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!id@{id}}
+\index{id@{id}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Player\+Info\+::id = -\/1}
+
+
+
+Unique player identifier. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_ae9418bceddafc37f2bd9c3af5a07f23f}\label{structrummikub_1_1common_1_1PlayerInfo_ae9418bceddafc37f2bd9c3af5a07f23f}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!isAI@{isAI}}
+\index{isAI@{isAI}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{isAI}{isAI}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Player\+Info\+::is\+AI = false}
+
+
+
+Flag indicating if the player is an AI. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_acfa11870be36d9daca62eb8aa3f3d669}\label{structrummikub_1_1common_1_1PlayerInfo_acfa11870be36d9daca62eb8aa3f3d669}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{isConnected}{isConnected}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Player\+Info\+::is\+Connected = false}
+
+
+
+Flag indicating if the player is connected. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_a2c5a93ea0744d08b6d655c1e72dfc3cd}\label{structrummikub_1_1common_1_1PlayerInfo_a2c5a93ea0744d08b6d655c1e72dfc3cd}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!isHost@{isHost}}
+\index{isHost@{isHost}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{isHost}{isHost}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Player\+Info\+::is\+Host = false}
+
+
+
+Flag indicating if the player is the host. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_adaf541980822a06f52398871bb6e4aa2}\label{structrummikub_1_1common_1_1PlayerInfo_adaf541980822a06f52398871bb6e4aa2}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!isReady@{isReady}}
+\index{isReady@{isReady}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{isReady}{isReady}}
+{\footnotesize\ttfamily bool rummikub\+::common\+::\+Player\+Info\+::is\+Ready = false}
+
+
+
+Flag indicating if the player is ready. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_abb4b5149f10934e4da5bebeaaee3eeb4}\label{structrummikub_1_1common_1_1PlayerInfo_abb4b5149f10934e4da5bebeaaee3eeb4}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!name@{name}}
+\index{name@{name}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily std\+::string rummikub\+::common\+::\+Player\+Info\+::name}
+
+
+
+Player username. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1PlayerInfo_a87b2b1de132b8e08f18eb004b310cfe8}\label{structrummikub_1_1common_1_1PlayerInfo_a87b2b1de132b8e08f18eb004b310cfe8}} 
+\index{rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}!rackCount@{rackCount}}
+\index{rackCount@{rackCount}!rummikub::common::PlayerInfo@{rummikub::common::PlayerInfo}}
+\doxysubsubsection{\texorpdfstring{rackCount}{rackCount}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Player\+Info\+::rack\+Count = 0}
+
+
+
+Number of tiles on player\textquotesingle{}s rack. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/common/\mbox{\hyperlink{playerInfo_8h}{player\+Info.\+h}}\end{DoxyCompactItemize}

@@ -1,0 +1,5 @@
+<map id="src/client/panels/videoPanel.h" name="src/client/panels/videoPanel.h">
+<area shape="rect" id="node1" title="Header file for the VideoPanel class." alt="" coords="129,5,344,32"/>
+<area shape="rect" id="node2" href="$videoPanel_8cpp.html" title="Implementation of the VideoPanel class." alt="" coords="5,80,236,107"/>
+<area shape="rect" id="node3" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="261,80,447,107"/>
+</map>

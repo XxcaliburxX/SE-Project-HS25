@@ -1,0 +1,583 @@
+\hypertarget{classGame}{}\doxysection{Game Class Reference}
+\label{classGame}\index{Game@{Game}}
+
+
+{\ttfamily \#include $<$game.\+h$>$}
+
+
+
+Collaboration diagram for Game\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classGame__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGame_a8f1369d02244d7abc13854f59af1fba3}{Game}} (\mbox{\hyperlink{classLobby}{Lobby}} $\ast$\mbox{\hyperlink{classGame_afa6284845088827a79ff743b947192d9}{lobby}}, std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \mbox{\hyperlink{classGame_aacf7758e4e569d4bed05e088386a7159}{player\+Orders}}, \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$\mbox{\hyperlink{classGame_a7675d1743f8f50eec16ed064d6b9845d}{connection\+Manager}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classGame}{Game}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classGame_ae3d112ca6e0e55150d2fdbc704474530}{$\sim$\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Destructor for the \mbox{\hyperlink{classGame}{Game}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a3d9b98f7c4a96ecf578f75b96c9f0e90}{start}} ()
+\begin{DoxyCompactList}\small\item\em Starts a new game by initializing the table, history, and player racks. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a186b84c5b8444409f60fff17987646e8}{end\+Turn}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Handles a player\textquotesingle{}s request to end their turn. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a5c6e267fbdbd02736fb3e8d98668a218}{draw\+Tile}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Handles a player\textquotesingle{}s request to draw a tile from the tile pool. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \mbox{\hyperlink{classGame_a37947fd23a16ea3eefaa9bb0efbf8fbe}{snapshot}} ()
+\begin{DoxyCompactList}\small\item\em Takes a snapshot of the current game state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a3719ba7de8354e21633d6d0e0e0d478f}{reset\+Table}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Resets the game state to a previous turn snapshot. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \mbox{\hyperlink{classGame_a030ab4bcb9c370d1189fb9dd3be2e942}{create\+\_\+gamestate\+\_\+message}} ()
+\begin{DoxyCompactList}\small\item\em Creates a message representing the current game state for all players. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \mbox{\hyperlink{classGame_a5ed0a6b96d05c0eb28d6c3b16495121f}{create\+\_\+private\+\_\+gamestate\+\_\+message}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Creates a private message representing the game state for a specific player. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGame_a3af606cff81be2b35304bf567de1115d}{apply\+Client\+State}} (int sender\+Id, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&new\+Table, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&new\+Rack, std\+::string \&error\+Txt)
+\begin{DoxyCompactList}\small\item\em Applies a client\textquotesingle{}s proposed game state changes. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGame_a0dab5dd775625783b4d7d40953488dfb}{remove\+Player}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Removes a player from the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_ade74fd89dd6c8e670ccc79244a7fb729}{broadcast\+State\+\_\+to\+\_\+all\+\_\+players}} ()
+\begin{DoxyCompactList}\small\item\em Broadcasts the current game state to all players in the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a26de40f4bea8d18e9e680f5be67a1477}{pause\+Game}} (int disconnect\+Id, int timeout\+Seconds)
+\begin{DoxyCompactList}\small\item\em Pauses the game. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a5ec2daf2a7fe95ee03dea84b4f5d6883}{resume\+Game}} ()
+\begin{DoxyCompactList}\small\item\em Resumes the game after it has been paused. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGame_a483bb7f6b84cfada1b725ab40102856e}{is\+Paused}} () const
+\begin{DoxyCompactList}\small\item\em getter of flag paused \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a23db5898719d46d05e35f9e003bc52f6}{check\+A\+I\+Players}} ()
+\item 
+void \mbox{\hyperlink{classGame_a6290c0f143c2bf5ea7d858923cda9a8d}{set\+Table}} (const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&new\+Table)
+\item 
+const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \& \mbox{\hyperlink{classGame_afb59072c6c237ab61855ea8f3fb620ff}{get\+Table}} () const
+\item 
+void \mbox{\hyperlink{classGame_adf1634a2d0c22f30f7c57e72fd2831bc}{tick}} ()
+\begin{DoxyCompactList}\small\item\em periodic tick function for game management tasks \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$ \mbox{\hyperlink{classGame_aacf7758e4e569d4bed05e088386a7159}{player\+Orders}}
+\begin{DoxyCompactList}\small\item\em Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the order of players in the game. \end{DoxyCompactList}\item 
+std\+::unordered\+\_\+map$<$ int, bool $>$ \mbox{\hyperlink{classGame_a3bcb38a27af2037c06c2cf1d3f65fcbd}{first\+\_\+meld\+\_\+done}}
+\begin{DoxyCompactList}\small\item\em Map tracking whether each player has completed their first meld. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \mbox{\hyperlink{classGame_a5e735b14ac2097ef3f53dc7538b4f322}{tile\+Pool}}
+\begin{DoxyCompactList}\small\item\em Pool of tiles available for drawing. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \mbox{\hyperlink{classGame_aa16e095dd9c99b3b4af9d8aefe7e4c3f}{table}}
+\begin{DoxyCompactList}\small\item\em Vector of Table\+Set objects representing the current state of the table. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classGame_a319682955cd4a200dda870f3156bfbde}{current\+Player\+Id}}
+\begin{DoxyCompactList}\small\item\em ID of the current player. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} $>$ \mbox{\hyperlink{classGame_a863d5ed0e286a359dd746c0a2e199132}{history}}
+\begin{DoxyCompactList}\small\item\em History of turns. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classGame_a2ebc35f13f3ed9df445f3d2380dea03f}{reset\+\_\+game\+\_\+to}} (\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} turnsnapshot)
+\begin{DoxyCompactList}\small\item\em Resets the game to the previous snapshot. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classGame_a585bb55640add5faadef8a3187282cef}{advance\+\_\+to\+\_\+next\+\_\+player}} ()
+\begin{DoxyCompactList}\small\item\em Advances the game to the next player\textquotesingle{}s turn. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLobby}{Lobby}} $\ast$ \mbox{\hyperlink{classGame_afa6284845088827a79ff743b947192d9}{lobby}}
+\begin{DoxyCompactList}\small\item\em Pointer to the \mbox{\hyperlink{classLobby}{Lobby}} managing this game. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$ \mbox{\hyperlink{classGame_a7675d1743f8f50eec16ed064d6b9845d}{connection\+Manager}}
+\begin{DoxyCompactList}\small\item\em Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for managing player connections. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classGame_a05b65cad55a48f8aa9de08e5ef12da8c}{turn\+Number}}
+\begin{DoxyCompactList}\small\item\em Current turn number. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{classGame_a09f24cbe7a8c657986a32468994d8566}{timer\+Ends}}
+\begin{DoxyCompactList}\small\item\em Timestamp when the current turn\textquotesingle{}s timer ends. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} $\ast$ \mbox{\hyperlink{classGame_a5e800df8a590dfe967d4bde85342c164}{rule\+Engine}}
+\begin{DoxyCompactList}\small\item\em Pointer to the rule engine. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAIManager}{A\+I\+Manager}} $\ast$ \mbox{\hyperlink{classGame_a711605d8dbbbb78ffc8bdda365bdb87a}{ai\+Manager}}
+\begin{DoxyCompactList}\small\item\em Pointer to the AI manager. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{classGame_a3c03d79c04b08fdea3094a3855168327}{started\+At}}
+\begin{DoxyCompactList}\small\item\em Timestamp when the game started. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{classGame_a78fc21688def2d0c93e0cdf148d34f8b}{ended\+At}}
+\begin{DoxyCompactList}\small\item\em Timestamp when the game ended. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classGame_a255049de8fb46a9f00946631e3121c03}{paused}} = false
+\begin{DoxyCompactList}\small\item\em flag set to true if the game is currently paused \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classGame_a82065d549dc8fddd448e00218998e4a7}{paused\+Remaining\+Seconds}} = 0
+\begin{DoxyCompactList}\small\item\em remaining seconds of timer of current turn when paused \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classGame_a8f1369d02244d7abc13854f59af1fba3}\label{classGame_a8f1369d02244d7abc13854f59af1fba3}} 
+\index{Game@{Game}!Game@{Game}}
+\index{Game@{Game}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{Game()}{Game()}}
+{\footnotesize\ttfamily Game\+::\+Game (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classLobby}{Lobby}} $\ast$}]{lobby,  }\item[{std\+::vector$<$ \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} $>$}]{player\+Orders,  }\item[{\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$}]{connection\+Manager }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classGame}{Game}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lobby} & Pointer to the \mbox{\hyperlink{classLobby}{Lobby}} managing this game \\
+\hline
+{\em player\+Orders} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the players in the game \\
+\hline
+{\em connection\+Manager} & Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for managing player connections This constructor initializes the game state, including the tile pool, player orders, and game settings based on the lobby configuration.\\
+\hline
+{\em lobby} & Pointer to the \mbox{\hyperlink{classLobby}{Lobby}} managing this game \\
+\hline
+{\em player\+Orders} & Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the players in the game \\
+\hline
+{\em ai\+Manager} & Pointer to the \mbox{\hyperlink{classAIManager}{A\+I\+Manager}} for handling AI players \\
+\hline
+{\em connection\+Manager} & Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for managing player connections\\
+\hline
+\end{DoxyParams}
+This constructor initializes the game state, including the tile pool, player orders, and game settings based on the lobby configuration. \mbox{\Hypertarget{classGame_ae3d112ca6e0e55150d2fdbc704474530}\label{classGame_ae3d112ca6e0e55150d2fdbc704474530}} 
+\index{Game@{Game}!````~Game@{$\sim$Game}}
+\index{````~Game@{$\sim$Game}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{$\sim$Game()}{~Game()}}
+{\footnotesize\ttfamily Game\+::$\sim$\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor for the \mbox{\hyperlink{classGame}{Game}} class. 
+
+This destructor cleans up resources used by the \mbox{\hyperlink{classGame}{Game}} instance. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGame_a585bb55640add5faadef8a3187282cef}\label{classGame_a585bb55640add5faadef8a3187282cef}} 
+\index{Game@{Game}!advance\_to\_next\_player@{advance\_to\_next\_player}}
+\index{advance\_to\_next\_player@{advance\_to\_next\_player}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{advance\_to\_next\_player()}{advance\_to\_next\_player()}}
+{\footnotesize\ttfamily void Game\+::advance\+\_\+to\+\_\+next\+\_\+player (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Advances the game to the next player\textquotesingle{}s turn. 
+
+\mbox{\Hypertarget{classGame_a3af606cff81be2b35304bf567de1115d}\label{classGame_a3af606cff81be2b35304bf567de1115d}} 
+\index{Game@{Game}!applyClientState@{applyClientState}}
+\index{applyClientState@{applyClientState}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{applyClientState()}{applyClientState()}}
+{\footnotesize\ttfamily bool Game\+::apply\+Client\+State (\begin{DoxyParamCaption}\item[{int}]{sender\+Id,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{new\+Table,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ \&}]{new\+Rack,  }\item[{std\+::string \&}]{error\+Txt }\end{DoxyParamCaption})}
+
+
+
+Applies a client\textquotesingle{}s proposed game state changes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender\+Id} & The ID of the player sending the new state. \\
+\hline
+{\em new\+Table} & The new table state proposed by the client. \\
+\hline
+{\em new\+Rack} & The new rack state proposed by the client. \\
+\hline
+{\em error\+Txt} & A string to hold any error messages. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the state changes were applied successfully, false otherwise. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGame_ade74fd89dd6c8e670ccc79244a7fb729}\label{classGame_ade74fd89dd6c8e670ccc79244a7fb729}} 
+\index{Game@{Game}!broadcastState\_to\_all\_players@{broadcastState\_to\_all\_players}}
+\index{broadcastState\_to\_all\_players@{broadcastState\_to\_all\_players}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{broadcastState\_to\_all\_players()}{broadcastState\_to\_all\_players()}}
+{\footnotesize\ttfamily void Game\+::broadcast\+State\+\_\+to\+\_\+all\+\_\+players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Broadcasts the current game state to all players in the game. 
+
+\mbox{\Hypertarget{classGame_a23db5898719d46d05e35f9e003bc52f6}\label{classGame_a23db5898719d46d05e35f9e003bc52f6}} 
+\index{Game@{Game}!checkAIPlayers@{checkAIPlayers}}
+\index{checkAIPlayers@{checkAIPlayers}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{checkAIPlayers()}{checkAIPlayers()}}
+{\footnotesize\ttfamily void Game\+::check\+A\+I\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classGame_a030ab4bcb9c370d1189fb9dd3be2e942}\label{classGame_a030ab4bcb9c370d1189fb9dd3be2e942}} 
+\index{Game@{Game}!create\_gamestate\_message@{create\_gamestate\_message}}
+\index{create\_gamestate\_message@{create\_gamestate\_message}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{create\_gamestate\_message()}{create\_gamestate\_message()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} Game\+::create\+\_\+gamestate\+\_\+message (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Creates a message representing the current game state for all players. 
+
+Creates a gamestate message for broadcasting to all players.
+
+\begin{DoxyReturn}{Returns}
+A Message object containing the game state.
+
+A Message object containing the gamestate information. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGame_a5ed0a6b96d05c0eb28d6c3b16495121f}\label{classGame_a5ed0a6b96d05c0eb28d6c3b16495121f}} 
+\index{Game@{Game}!create\_private\_gamestate\_message@{create\_private\_gamestate\_message}}
+\index{create\_private\_gamestate\_message@{create\_private\_gamestate\_message}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{create\_private\_gamestate\_message()}{create\_private\_gamestate\_message()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} Game\+::create\+\_\+private\+\_\+gamestate\+\_\+message (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Creates a private message representing the game state for a specific player. 
+
+Creates a private gamestate message for a specific player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player for whom the message is created. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A Message object containing the private game state.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player for whom the message is created. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A Message object containing the private gamestate information. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGame_a5c6e267fbdbd02736fb3e8d98668a218}\label{classGame_a5c6e267fbdbd02736fb3e8d98668a218}} 
+\index{Game@{Game}!drawTile@{drawTile}}
+\index{drawTile@{drawTile}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{drawTile()}{drawTile()}}
+{\footnotesize\ttfamily void Game\+::draw\+Tile (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Handles a player\textquotesingle{}s request to draw a tile from the tile pool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player requesting to draw a tile. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGame_a186b84c5b8444409f60fff17987646e8}\label{classGame_a186b84c5b8444409f60fff17987646e8}} 
+\index{Game@{Game}!endTurn@{endTurn}}
+\index{endTurn@{endTurn}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{endTurn()}{endTurn()}}
+{\footnotesize\ttfamily void Game\+::end\+Turn (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Handles a player\textquotesingle{}s request to end their turn. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player requesting to end their turn. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGame_afb59072c6c237ab61855ea8f3fb620ff}\label{classGame_afb59072c6c237ab61855ea8f3fb620ff}} 
+\index{Game@{Game}!getTable@{getTable}}
+\index{getTable@{getTable}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{getTable()}{getTable()}}
+{\footnotesize\ttfamily const std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}}$>$\& Game\+::get\+Table (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classGame_a483bb7f6b84cfada1b725ab40102856e}\label{classGame_a483bb7f6b84cfada1b725ab40102856e}} 
+\index{Game@{Game}!isPaused@{isPaused}}
+\index{isPaused@{isPaused}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{isPaused()}{isPaused()}}
+{\footnotesize\ttfamily bool Game\+::is\+Paused (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+getter of flag paused 
+
+\mbox{\Hypertarget{classGame_a26de40f4bea8d18e9e680f5be67a1477}\label{classGame_a26de40f4bea8d18e9e680f5be67a1477}} 
+\index{Game@{Game}!pauseGame@{pauseGame}}
+\index{pauseGame@{pauseGame}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{pauseGame()}{pauseGame()}}
+{\footnotesize\ttfamily void Game\+::pause\+Game (\begin{DoxyParamCaption}\item[{int}]{disconnect\+Id,  }\item[{int}]{timeout\+Seconds }\end{DoxyParamCaption})}
+
+
+
+Pauses the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em disconnect\+Id} & ID of the disconnected player \\
+\hline
+{\em timeout\+Seconds} & duration of the pause window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGame_a0dab5dd775625783b4d7d40953488dfb}\label{classGame_a0dab5dd775625783b4d7d40953488dfb}} 
+\index{Game@{Game}!removePlayer@{removePlayer}}
+\index{removePlayer@{removePlayer}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{removePlayer()}{removePlayer()}}
+{\footnotesize\ttfamily bool Game\+::remove\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Removes a player from the game. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the game should end (less than 2 players remain), false otherwise.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the game should end (less than 2 players remain), false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGame_a2ebc35f13f3ed9df445f3d2380dea03f}\label{classGame_a2ebc35f13f3ed9df445f3d2380dea03f}} 
+\index{Game@{Game}!reset\_game\_to@{reset\_game\_to}}
+\index{reset\_game\_to@{reset\_game\_to}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{reset\_game\_to()}{reset\_game\_to()}}
+{\footnotesize\ttfamily void Game\+::reset\+\_\+game\+\_\+to (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}}]{turnsnapshot }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Resets the game to the previous snapshot. 
+
+Resets the game state to a previous turn snapshot.
+
+
+\begin{DoxyParams}{Parameters}
+{\em turnsnapshot} & The \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object representing the state to reset to. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGame_a3719ba7de8354e21633d6d0e0e0d478f}\label{classGame_a3719ba7de8354e21633d6d0e0e0d478f}} 
+\index{Game@{Game}!resetTable@{resetTable}}
+\index{resetTable@{resetTable}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{resetTable()}{resetTable()}}
+{\footnotesize\ttfamily void Game\+::reset\+Table (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Resets the game state to a previous turn snapshot. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player requesting the reset. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classGame_a5ec2daf2a7fe95ee03dea84b4f5d6883}\label{classGame_a5ec2daf2a7fe95ee03dea84b4f5d6883}} 
+\index{Game@{Game}!resumeGame@{resumeGame}}
+\index{resumeGame@{resumeGame}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{resumeGame()}{resumeGame()}}
+{\footnotesize\ttfamily void Game\+::resume\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Resumes the game after it has been paused. 
+
+\mbox{\Hypertarget{classGame_a6290c0f143c2bf5ea7d858923cda9a8d}\label{classGame_a6290c0f143c2bf5ea7d858923cda9a8d}} 
+\index{Game@{Game}!setTable@{setTable}}
+\index{setTable@{setTable}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setTable()}{setTable()}}
+{\footnotesize\ttfamily void Game\+::set\+Table (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{new\+Table }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classGame_a37947fd23a16ea3eefaa9bb0efbf8fbe}\label{classGame_a37947fd23a16ea3eefaa9bb0efbf8fbe}} 
+\index{Game@{Game}!snapshot@{snapshot}}
+\index{snapshot@{snapshot}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{snapshot()}{snapshot()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} Game\+::snapshot (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Takes a snapshot of the current game state. 
+
+Creates a snapshot of the current game state.
+
+\begin{DoxyReturn}{Returns}
+A \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object representing the current game state.
+
+A \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object representing the current game state 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classGame_a3d9b98f7c4a96ecf578f75b96c9f0e90}\label{classGame_a3d9b98f7c4a96ecf578f75b96c9f0e90}} 
+\index{Game@{Game}!start@{start}}
+\index{start@{start}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}}
+{\footnotesize\ttfamily void Game\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Starts a new game by initializing the table, history, and player racks. 
+
+\mbox{\Hypertarget{classGame_adf1634a2d0c22f30f7c57e72fd2831bc}\label{classGame_adf1634a2d0c22f30f7c57e72fd2831bc}} 
+\index{Game@{Game}!tick@{tick}}
+\index{tick@{tick}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Game\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+periodic tick function for game management tasks 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classGame_a711605d8dbbbb78ffc8bdda365bdb87a}\label{classGame_a711605d8dbbbb78ffc8bdda365bdb87a}} 
+\index{Game@{Game}!aiManager@{aiManager}}
+\index{aiManager@{aiManager}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{aiManager}{aiManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAIManager}{A\+I\+Manager}}$\ast$ Game\+::ai\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the AI manager. 
+
+\mbox{\Hypertarget{classGame_a7675d1743f8f50eec16ed064d6b9845d}\label{classGame_a7675d1743f8f50eec16ed064d6b9845d}} 
+\index{Game@{Game}!connectionManager@{connectionManager}}
+\index{connectionManager@{connectionManager}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{connectionManager}{connectionManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}}$\ast$ Game\+::connection\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for managing player connections. 
+
+\mbox{\Hypertarget{classGame_a319682955cd4a200dda870f3156bfbde}\label{classGame_a319682955cd4a200dda870f3156bfbde}} 
+\index{Game@{Game}!currentPlayerId@{currentPlayerId}}
+\index{currentPlayerId@{currentPlayerId}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{currentPlayerId}{currentPlayerId}}
+{\footnotesize\ttfamily int Game\+::current\+Player\+Id}
+
+
+
+ID of the current player. 
+
+\mbox{\Hypertarget{classGame_a78fc21688def2d0c93e0cdf148d34f8b}\label{classGame_a78fc21688def2d0c93e0cdf148d34f8b}} 
+\index{Game@{Game}!endedAt@{endedAt}}
+\index{endedAt@{endedAt}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{endedAt}{endedAt}}
+{\footnotesize\ttfamily long Game\+::ended\+At\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timestamp when the game ended. 
+
+\mbox{\Hypertarget{classGame_a3bcb38a27af2037c06c2cf1d3f65fcbd}\label{classGame_a3bcb38a27af2037c06c2cf1d3f65fcbd}} 
+\index{Game@{Game}!first\_meld\_done@{first\_meld\_done}}
+\index{first\_meld\_done@{first\_meld\_done}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{first\_meld\_done}{first\_meld\_done}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$int, bool$>$ Game\+::first\+\_\+meld\+\_\+done}
+
+
+
+Map tracking whether each player has completed their first meld. 
+
+\mbox{\Hypertarget{classGame_a863d5ed0e286a359dd746c0a2e199132}\label{classGame_a863d5ed0e286a359dd746c0a2e199132}} 
+\index{Game@{Game}!history@{history}}
+\index{history@{history}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{history}{history}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}$>$ Game\+::history}
+
+
+
+History of turns. 
+
+\mbox{\Hypertarget{classGame_afa6284845088827a79ff743b947192d9}\label{classGame_afa6284845088827a79ff743b947192d9}} 
+\index{Game@{Game}!lobby@{lobby}}
+\index{lobby@{lobby}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{lobby}{lobby}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobby}{Lobby}}$\ast$ Game\+::lobby\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the \mbox{\hyperlink{classLobby}{Lobby}} managing this game. 
+
+\mbox{\Hypertarget{classGame_a255049de8fb46a9f00946631e3121c03}\label{classGame_a255049de8fb46a9f00946631e3121c03}} 
+\index{Game@{Game}!paused@{paused}}
+\index{paused@{paused}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{paused}{paused}}
+{\footnotesize\ttfamily bool Game\+::paused = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+flag set to true if the game is currently paused 
+
+\mbox{\Hypertarget{classGame_a82065d549dc8fddd448e00218998e4a7}\label{classGame_a82065d549dc8fddd448e00218998e4a7}} 
+\index{Game@{Game}!pausedRemainingSeconds@{pausedRemainingSeconds}}
+\index{pausedRemainingSeconds@{pausedRemainingSeconds}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{pausedRemainingSeconds}{pausedRemainingSeconds}}
+{\footnotesize\ttfamily int Game\+::paused\+Remaining\+Seconds = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+remaining seconds of timer of current turn when paused 
+
+\mbox{\Hypertarget{classGame_aacf7758e4e569d4bed05e088386a7159}\label{classGame_aacf7758e4e569d4bed05e088386a7159}} 
+\index{Game@{Game}!playerOrders@{playerOrders}}
+\index{playerOrders@{playerOrders}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{playerOrders}{playerOrders}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}}$>$ Game\+::player\+Orders}
+
+
+
+Vector of \mbox{\hyperlink{classPlayerServerInfo}{Player\+Server\+Info}} representing the order of players in the game. 
+
+\mbox{\Hypertarget{classGame_a5e800df8a590dfe967d4bde85342c164}\label{classGame_a5e800df8a590dfe967d4bde85342c164}} 
+\index{Game@{Game}!ruleEngine@{ruleEngine}}
+\index{ruleEngine@{ruleEngine}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{ruleEngine}{ruleEngine}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}$\ast$ Game\+::rule\+Engine\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the rule engine. 
+
+\mbox{\Hypertarget{classGame_a3c03d79c04b08fdea3094a3855168327}\label{classGame_a3c03d79c04b08fdea3094a3855168327}} 
+\index{Game@{Game}!startedAt@{startedAt}}
+\index{startedAt@{startedAt}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{startedAt}{startedAt}}
+{\footnotesize\ttfamily long Game\+::started\+At\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timestamp when the game started. 
+
+\mbox{\Hypertarget{classGame_aa16e095dd9c99b3b4af9d8aefe7e4c3f}\label{classGame_aa16e095dd9c99b3b4af9d8aefe7e4c3f}} 
+\index{Game@{Game}!table@{table}}
+\index{table@{table}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{table}{table}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}}$>$ Game\+::table}
+
+
+
+Vector of Table\+Set objects representing the current state of the table. 
+
+\mbox{\Hypertarget{classGame_a5e735b14ac2097ef3f53dc7538b4f322}\label{classGame_a5e735b14ac2097ef3f53dc7538b4f322}} 
+\index{Game@{Game}!tilePool@{tilePool}}
+\index{tilePool@{tilePool}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{tilePool}{tilePool}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}}$>$ Game\+::tile\+Pool}
+
+
+
+Pool of tiles available for drawing. 
+
+\mbox{\Hypertarget{classGame_a09f24cbe7a8c657986a32468994d8566}\label{classGame_a09f24cbe7a8c657986a32468994d8566}} 
+\index{Game@{Game}!timerEnds@{timerEnds}}
+\index{timerEnds@{timerEnds}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{timerEnds}{timerEnds}}
+{\footnotesize\ttfamily long Game\+::timer\+Ends\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timestamp when the current turn\textquotesingle{}s timer ends. 
+
+\mbox{\Hypertarget{classGame_a05b65cad55a48f8aa9de08e5ef12da8c}\label{classGame_a05b65cad55a48f8aa9de08e5ef12da8c}} 
+\index{Game@{Game}!turnNumber@{turnNumber}}
+\index{turnNumber@{turnNumber}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{turnNumber}{turnNumber}}
+{\footnotesize\ttfamily int Game\+::turn\+Number\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current turn number. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{game_8h}{game.\+h}}\item 
+src/server/\mbox{\hyperlink{game_8cpp}{game.\+cpp}}\end{DoxyCompactItemize}

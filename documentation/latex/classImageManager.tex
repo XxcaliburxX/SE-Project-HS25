@@ -1,0 +1,131 @@
+\hypertarget{classImageManager}{}\doxysection{Image\+Manager Class Reference}
+\label{classImageManager}\index{ImageManager@{ImageManager}}
+
+
+Manages loading and retrieval of images/textures.  
+
+
+
+
+{\ttfamily \#include $<$imagemanager.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classImageManager_a8c856af0e3f0d23da7c765b0e33e585e}{Image\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Constructs an \mbox{\hyperlink{classImageManager}{Image\+Manager}} object. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classImageManager_ad98b0e852c5e4fc4af70b35864d494f9}{init}} (const std\+::filesystem\+::path \&assets\+Dir)
+\begin{DoxyCompactList}\small\item\em Initializes the \mbox{\hyperlink{classImageManager}{Image\+Manager}} by loading images from the specified assets directory. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classImageManager_a7afab257df14a04bf008c5e03e2c97e9}{get\+Id\+From\+Filename}} (const std\+::string \&filename) const
+\begin{DoxyCompactList}\small\item\em Gets the ID of an image from its filename. \end{DoxyCompactList}\item 
+const sf\+::\+Texture $\ast$ \mbox{\hyperlink{classImageManager_af148dd07757f1076bcc857bc472d2454}{get\+Texture}} (int id) const
+\begin{DoxyCompactList}\small\item\em Gets the texture for a given image ID. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ sf\+::\+Texture $>$ \mbox{\hyperlink{classImageManager_a7738232fba5304d024b316b3cbf9b866}{textures}}
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classImageManager_a4ae2eab7f2b78c1f556192277b5288b1}{names}}
+\item 
+std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \mbox{\hyperlink{classImageManager_aedd060c4c5300c762a60ad987a6128e1}{name\+To\+Id}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages loading and retrieval of images/textures. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classImageManager_a8c856af0e3f0d23da7c765b0e33e585e}\label{classImageManager_a8c856af0e3f0d23da7c765b0e33e585e}} 
+\index{ImageManager@{ImageManager}!ImageManager@{ImageManager}}
+\index{ImageManager@{ImageManager}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{ImageManager()}{ImageManager()}}
+{\footnotesize\ttfamily Image\+Manager\+::\+Image\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructs an \mbox{\hyperlink{classImageManager}{Image\+Manager}} object. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classImageManager_a7afab257df14a04bf008c5e03e2c97e9}\label{classImageManager_a7afab257df14a04bf008c5e03e2c97e9}} 
+\index{ImageManager@{ImageManager}!getIdFromFilename@{getIdFromFilename}}
+\index{getIdFromFilename@{getIdFromFilename}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{getIdFromFilename()}{getIdFromFilename()}}
+{\footnotesize\ttfamily int Image\+Manager\+::get\+Id\+From\+Filename (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename }\end{DoxyParamCaption}) const}
+
+
+
+Gets the ID of an image from its filename. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The filename of the image \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The ID of the image, or -\/1 if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classImageManager_af148dd07757f1076bcc857bc472d2454}\label{classImageManager_af148dd07757f1076bcc857bc472d2454}} 
+\index{ImageManager@{ImageManager}!getTexture@{getTexture}}
+\index{getTexture@{getTexture}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{getTexture()}{getTexture()}}
+{\footnotesize\ttfamily const sf\+::\+Texture $\ast$ Image\+Manager\+::get\+Texture (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption}) const}
+
+
+
+Gets the texture for a given image ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The ID of the image \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the texture, or nullptr if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classImageManager_ad98b0e852c5e4fc4af70b35864d494f9}\label{classImageManager_ad98b0e852c5e4fc4af70b35864d494f9}} 
+\index{ImageManager@{ImageManager}!init@{init}}
+\index{init@{init}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily bool Image\+Manager\+::init (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{assets\+Dir }\end{DoxyParamCaption})}
+
+
+
+Initializes the \mbox{\hyperlink{classImageManager}{Image\+Manager}} by loading images from the specified assets directory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Dir} & The path to the assets directory \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if initialization was successful, false otherwise 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classImageManager_a4ae2eab7f2b78c1f556192277b5288b1}\label{classImageManager_a4ae2eab7f2b78c1f556192277b5288b1}} 
+\index{ImageManager@{ImageManager}!names@{names}}
+\index{names@{names}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{names}{names}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ Image\+Manager\+::names\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classImageManager_aedd060c4c5300c762a60ad987a6128e1}\label{classImageManager_aedd060c4c5300c762a60ad987a6128e1}} 
+\index{ImageManager@{ImageManager}!nameToId@{nameToId}}
+\index{nameToId@{nameToId}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{nameToId}{nameToId}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string,int$>$ Image\+Manager\+::name\+To\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classImageManager_a7738232fba5304d024b316b3cbf9b866}\label{classImageManager_a7738232fba5304d024b316b3cbf9b866}} 
+\index{ImageManager@{ImageManager}!textures@{textures}}
+\index{textures@{textures}!ImageManager@{ImageManager}}
+\doxysubsubsection{\texorpdfstring{textures}{textures}}
+{\footnotesize\ttfamily std\+::vector$<$sf\+::\+Texture$>$ Image\+Manager\+::textures\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{imagemanager_8h}{imagemanager.\+h}}\item 
+src/client/\mbox{\hyperlink{imagemanager_8cpp}{imagemanager.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,164 @@
+\hypertarget{structTurnSnapshot}{}\doxysection{Turn\+Snapshot Struct Reference}
+\label{structTurnSnapshot}\index{TurnSnapshot@{TurnSnapshot}}
+
+
+Declaration of the \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct representing a snapshot of the game state at a specific turn. The \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct captures the state of the game table, player racks, and other relevant information at a particular turn, allowing for features such as undoing moves or reviewing game history.  
+
+
+
+
+{\ttfamily \#include $<$turn\+Snapshot.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structTurnSnapshot_adf15d093a5459c0994cb1f7c7c44429d}{Turn\+Snapshot}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structTurnSnapshot_a0df3c6353e30d1f36fc4118f7a8d7c23}{Turn\+Snapshot}} (const std\+::string \&id, long time, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&table, const std\+::map$<$ int, std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$$>$ \&racks, int current\+Id, int turn\+Num, int round\+Num, const std\+::unordered\+\_\+map$<$ int, bool $>$ \&first\+Meld\+Done)
+\begin{DoxyCompactList}\small\item\em Parameterized constructor for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{structTurnSnapshot_aa3c2b81649c1be609c9a3707d1fc66ff}{snapshot\+Id}}
+\begin{DoxyCompactList}\small\item\em Unique identifier for the snapshot. \end{DoxyCompactList}\item 
+long \mbox{\hyperlink{structTurnSnapshot_aa94623fcde0cc851a2f5d14eca9a5d0a}{timestamp}}
+\begin{DoxyCompactList}\small\item\em Timestamp of when the snapshot was taken. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \mbox{\hyperlink{structTurnSnapshot_a8b7d98bc5120bbb9cfbe6e2aa39f2e3d}{table\+Copy}}
+\begin{DoxyCompactList}\small\item\em Copy of the game table at the time of the snapshot. \end{DoxyCompactList}\item 
+std\+::map$<$ int, std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$ $>$ \mbox{\hyperlink{structTurnSnapshot_a47e387dd173b3db051b0a566d15252e8}{player\+Racks\+Copy}}
+\begin{DoxyCompactList}\small\item\em Copy of the player racks at the time of the snapshot. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structTurnSnapshot_afb3d9a47c71f70e67765b5cc6adea18d}{current\+Player\+Id}}
+\begin{DoxyCompactList}\small\item\em ID of the current player at the time of the snapshot. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structTurnSnapshot_aec6b90958b61d12f3446c0a025cc9c5d}{turn\+Number}}
+\begin{DoxyCompactList}\small\item\em Turn number at the time of the snapshot. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structTurnSnapshot_a199f9de471ddb8888edef2ae09ed3d12}{round\+Number}}
+\begin{DoxyCompactList}\small\item\em Round number at the time of the snapshot. \end{DoxyCompactList}\item 
+std\+::unordered\+\_\+map$<$ int, bool $>$ \mbox{\hyperlink{structTurnSnapshot_a56ce342cd5cf11bb77b3e7b810bd6512}{first\+\_\+meld\+\_\+done}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct representing a snapshot of the game state at a specific turn. The \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct captures the state of the game table, player racks, and other relevant information at a particular turn, allowing for features such as undoing moves or reviewing game history. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structTurnSnapshot_adf15d093a5459c0994cb1f7c7c44429d}\label{structTurnSnapshot_adf15d093a5459c0994cb1f7c7c44429d}} 
+\index{TurnSnapshot@{TurnSnapshot}!TurnSnapshot@{TurnSnapshot}}
+\index{TurnSnapshot@{TurnSnapshot}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{TurnSnapshot()}{TurnSnapshot()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Turn\+Snapshot\+::\+Turn\+Snapshot (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}. 
+
+\mbox{\Hypertarget{structTurnSnapshot_a0df3c6353e30d1f36fc4118f7a8d7c23}\label{structTurnSnapshot_a0df3c6353e30d1f36fc4118f7a8d7c23}} 
+\index{TurnSnapshot@{TurnSnapshot}!TurnSnapshot@{TurnSnapshot}}
+\index{TurnSnapshot@{TurnSnapshot}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{TurnSnapshot()}{TurnSnapshot()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Turn\+Snapshot\+::\+Turn\+Snapshot (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id,  }\item[{long}]{time,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}} $>$ \&}]{table,  }\item[{const std\+::map$<$ int, std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}} $>$$>$ \&}]{racks,  }\item[{int}]{current\+Id,  }\item[{int}]{turn\+Num,  }\item[{int}]{round\+Num,  }\item[{const std\+::unordered\+\_\+map$<$ int, bool $>$ \&}]{first\+Meld\+Done }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Parameterized constructor for \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier for the snapshot. \\
+\hline
+{\em time} & Timestamp of when the snapshot was taken. \\
+\hline
+{\em table} & Copy of the game table at the time of the snapshot. \\
+\hline
+{\em racks} & Copy of the player racks at the time of the snapshot. \\
+\hline
+{\em current\+Id} & ID of the current player at the time of the snapshot. \\
+\hline
+{\em turn\+Num} & Turn number at the time of the snapshot. \\
+\hline
+{\em round\+Num} & Round number at the time of the snapshot. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structTurnSnapshot_afb3d9a47c71f70e67765b5cc6adea18d}\label{structTurnSnapshot_afb3d9a47c71f70e67765b5cc6adea18d}} 
+\index{TurnSnapshot@{TurnSnapshot}!currentPlayerId@{currentPlayerId}}
+\index{currentPlayerId@{currentPlayerId}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{currentPlayerId}{currentPlayerId}}
+{\footnotesize\ttfamily int Turn\+Snapshot\+::current\+Player\+Id}
+
+
+
+ID of the current player at the time of the snapshot. 
+
+\mbox{\Hypertarget{structTurnSnapshot_a56ce342cd5cf11bb77b3e7b810bd6512}\label{structTurnSnapshot_a56ce342cd5cf11bb77b3e7b810bd6512}} 
+\index{TurnSnapshot@{TurnSnapshot}!first\_meld\_done@{first\_meld\_done}}
+\index{first\_meld\_done@{first\_meld\_done}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{first\_meld\_done}{first\_meld\_done}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$int, bool$>$ Turn\+Snapshot\+::first\+\_\+meld\+\_\+done}
+
+\mbox{\Hypertarget{structTurnSnapshot_a47e387dd173b3db051b0a566d15252e8}\label{structTurnSnapshot_a47e387dd173b3db051b0a566d15252e8}} 
+\index{TurnSnapshot@{TurnSnapshot}!playerRacksCopy@{playerRacksCopy}}
+\index{playerRacksCopy@{playerRacksCopy}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{playerRacksCopy}{playerRacksCopy}}
+{\footnotesize\ttfamily std\+::map$<$int, std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{rummikub\+::common\+::\+Tile}}$>$ $>$ Turn\+Snapshot\+::player\+Racks\+Copy}
+
+
+
+Copy of the player racks at the time of the snapshot. 
+
+\mbox{\Hypertarget{structTurnSnapshot_a199f9de471ddb8888edef2ae09ed3d12}\label{structTurnSnapshot_a199f9de471ddb8888edef2ae09ed3d12}} 
+\index{TurnSnapshot@{TurnSnapshot}!roundNumber@{roundNumber}}
+\index{roundNumber@{roundNumber}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{roundNumber}{roundNumber}}
+{\footnotesize\ttfamily int Turn\+Snapshot\+::round\+Number}
+
+
+
+Round number at the time of the snapshot. 
+
+\mbox{\Hypertarget{structTurnSnapshot_aa3c2b81649c1be609c9a3707d1fc66ff}\label{structTurnSnapshot_aa3c2b81649c1be609c9a3707d1fc66ff}} 
+\index{TurnSnapshot@{TurnSnapshot}!snapshotId@{snapshotId}}
+\index{snapshotId@{snapshotId}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{snapshotId}{snapshotId}}
+{\footnotesize\ttfamily std\+::string Turn\+Snapshot\+::snapshot\+Id}
+
+
+
+Unique identifier for the snapshot. 
+
+\mbox{\Hypertarget{structTurnSnapshot_a8b7d98bc5120bbb9cfbe6e2aa39f2e3d}\label{structTurnSnapshot_a8b7d98bc5120bbb9cfbe6e2aa39f2e3d}} 
+\index{TurnSnapshot@{TurnSnapshot}!tableCopy@{tableCopy}}
+\index{tableCopy@{tableCopy}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{tableCopy}{tableCopy}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{rummikub\+::common\+::\+Table\+Set}}$>$ Turn\+Snapshot\+::table\+Copy}
+
+
+
+Copy of the game table at the time of the snapshot. 
+
+\mbox{\Hypertarget{structTurnSnapshot_aa94623fcde0cc851a2f5d14eca9a5d0a}\label{structTurnSnapshot_aa94623fcde0cc851a2f5d14eca9a5d0a}} 
+\index{TurnSnapshot@{TurnSnapshot}!timestamp@{timestamp}}
+\index{timestamp@{timestamp}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{timestamp}{timestamp}}
+{\footnotesize\ttfamily long Turn\+Snapshot\+::timestamp}
+
+
+
+Timestamp of when the snapshot was taken. 
+
+\mbox{\Hypertarget{structTurnSnapshot_aec6b90958b61d12f3446c0a025cc9c5d}\label{structTurnSnapshot_aec6b90958b61d12f3446c0a025cc9c5d}} 
+\index{TurnSnapshot@{TurnSnapshot}!turnNumber@{turnNumber}}
+\index{turnNumber@{turnNumber}!TurnSnapshot@{TurnSnapshot}}
+\doxysubsubsection{\texorpdfstring{turnNumber}{turnNumber}}
+{\footnotesize\ttfamily int Turn\+Snapshot\+::turn\+Number}
+
+
+
+Turn number at the time of the snapshot. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{turnSnapshot_8h}{turn\+Snapshot.\+h}}\end{DoxyCompactItemize}

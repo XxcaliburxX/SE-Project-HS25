@@ -1,0 +1,385 @@
+\hypertarget{creditsPanel_8cpp}{}\doxysection{src/client/panels/credits\+Panel.cpp File Reference}
+\label{creditsPanel_8cpp}\index{src/client/panels/creditsPanel.cpp@{src/client/panels/creditsPanel.cpp}}
+
+
+Implements the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class for displaying game credits.  
+
+
+{\ttfamily \#include \char`\"{}client/panels/credits\+Panel.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}S\+F\+M\+L/\+Graphics/\+Color.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}S\+F\+M\+L/\+System/\+Angle.\+hpp\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/panels/button.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/soundmanager.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}client/ui\+Controller.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+Include dependency graph for credits\+Panel.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{creditsPanel_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}}
+\begin{DoxyCompactList}\small\item\em Represents the state of an animation at a given time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_adfa0e8dc33046b8561c87d638d76bee0}{static\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a166976f6dd16424c7c4e05bf569f1315}{rotation\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_af9e9b54255a77d4ca80673e7190517f8}{sine\+\_\+wave\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a3868f4dc5228ac671b63343ef52ae620}{pulsing\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a1a8424e7eaf7fbef3e421acfdad352de}{circular\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Circle moving in a circular path. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a5d579776d12a3291edde82bcef92726e}{bouncing\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Bouncing up and down animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a992577ed4929db752da8376162c19c2d}{color\+\_\+rotation\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Rotating in place with color cycling animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a18885f65c96ea7aef6a91ca40ec17a63}{zigzag\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Zig-\/zag left to right animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a6586f4db5f45ef29e976142ba10e84c7}{pulse\+\_\+rotate\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Shrinking and growing with rotation animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_ae80eac80d413e080b5ebf5d2aea28170}{spiral\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Spiral moving out from center animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_af4afcbbfc0975e9b6b25dd59a9474af5}{wiggly\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Random wiggly movement animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a08b7cdf4a49fa9f3f03cce101275023c}{parabola\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Parabolic jump from left to right animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a926c1b8dfd94330d8de11d8b5d0c952f}{parabola\+\_\+rotate\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Parabolic jump with rotation animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a22c3a6883b0aca4d594629fed418fb61}{parabola\+\_\+pulse\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Parabolic jump with pulsing size animation. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} \mbox{\hyperlink{creditsPanel_8cpp_a01f1fc6662b250b0fc34edca7d573580}{parabola\+\_\+color\+\_\+animation}} (float t)
+\begin{DoxyCompactList}\small\item\em Parabolic jump with color cycling animation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const std\+::string \mbox{\hyperlink{creditsPanel_8cpp_a4727cc739e5c355b7881f4d9c2d8b2fe}{names}} \mbox{[}$\,$\mbox{]} = \{\char`\"{}Filip Cvijanovic\char`\"{}, \char`\"{}Lina De Windt\char`\"{}, \char`\"{}Ian Ganz\char`\"{}, \char`\"{}Samuel Gomes Lopes\char`\"{}, \char`\"{}Lea Meissner\char`\"{}, \char`\"{}Ricardo Monteiro Bastos\char`\"{}\}
+\item 
+static const std\+::string \mbox{\hyperlink{creditsPanel_8cpp_ad61ce471155e2619dac66e0c680077ff}{roles}} \mbox{[}$\,$\mbox{]} = \{\char`\"{}Project Manager\char`\"{}, \char`\"{}Lead Developer\char`\"{}, \char`\"{}\mbox{\hyperlink{classGame}{Game}} Designer\char`\"{}, \char`\"{}Backend Developer\char`\"{}, \char`\"{}Artist\char`\"{}, \char`\"{}QA Tester\char`\"{}\}
+\item 
+static const std\+::string \mbox{\hyperlink{creditsPanel_8cpp_a40e93de436e73910bb4b535c53f67223}{startmessages}} \mbox{[}$\,$\mbox{]}
+\item 
+static const std\+::string \mbox{\hyperlink{creditsPanel_8cpp_aea05bd13336fcc308f5c4eaf6eeb9fc5}{images}} \mbox{[}$\,$\mbox{]}
+\item 
+static const size\+\_\+t \mbox{\hyperlink{creditsPanel_8cpp_aa1d4058286e863271af2f98e924ea0ff}{num\+Images}} = std\+::size(\mbox{\hyperlink{creditsPanel_8cpp_aea05bd13336fcc308f5c4eaf6eeb9fc5}{images}})
+\item 
+static const std\+::function$<$ \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}}(float)$>$ \mbox{\hyperlink{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}{animations}} \mbox{[}$\,$\mbox{]} = \{ \mbox{\hyperlink{creditsPanel_8cpp_adfa0e8dc33046b8561c87d638d76bee0}{static\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a166976f6dd16424c7c4e05bf569f1315}{rotation\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_af9e9b54255a77d4ca80673e7190517f8}{sine\+\_\+wave\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a3868f4dc5228ac671b63343ef52ae620}{pulsing\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a1a8424e7eaf7fbef3e421acfdad352de}{circular\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a5d579776d12a3291edde82bcef92726e}{bouncing\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a992577ed4929db752da8376162c19c2d}{color\+\_\+rotation\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a18885f65c96ea7aef6a91ca40ec17a63}{zigzag\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a6586f4db5f45ef29e976142ba10e84c7}{pulse\+\_\+rotate\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_ae80eac80d413e080b5ebf5d2aea28170}{spiral\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_af4afcbbfc0975e9b6b25dd59a9474af5}{wiggly\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a08b7cdf4a49fa9f3f03cce101275023c}{parabola\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a926c1b8dfd94330d8de11d8b5d0c952f}{parabola\+\_\+rotate\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a22c3a6883b0aca4d594629fed418fb61}{parabola\+\_\+pulse\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a01f1fc6662b250b0fc34edca7d573580}{parabola\+\_\+color\+\_\+animation}} \}
+\begin{DoxyCompactList}\small\item\em Array of animation functions. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{creditsPanel_8cpp_ab7370f8467b803980cc245be97a41fac}{num\+\_\+animations}} = sizeof(\mbox{\hyperlink{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}{animations}}) / sizeof(\mbox{\hyperlink{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}{animations}}\mbox{[}0\mbox{]})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implements the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class for displaying game credits. 
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{creditsPanel_8cpp_a5d579776d12a3291edde82bcef92726e}\label{creditsPanel_8cpp_a5d579776d12a3291edde82bcef92726e}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!bouncing\_animation@{bouncing\_animation}}
+\index{bouncing\_animation@{bouncing\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{bouncing\_animation()}{bouncing\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} bouncing\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Bouncing up and down animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a1a8424e7eaf7fbef3e421acfdad352de}\label{creditsPanel_8cpp_a1a8424e7eaf7fbef3e421acfdad352de}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!circular\_animation@{circular\_animation}}
+\index{circular\_animation@{circular\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{circular\_animation()}{circular\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} circular\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Circle moving in a circular path. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a992577ed4929db752da8376162c19c2d}\label{creditsPanel_8cpp_a992577ed4929db752da8376162c19c2d}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!color\_rotation\_animation@{color\_rotation\_animation}}
+\index{color\_rotation\_animation@{color\_rotation\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{color\_rotation\_animation()}{color\_rotation\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} color\+\_\+rotation\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Rotating in place with color cycling animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a08b7cdf4a49fa9f3f03cce101275023c}\label{creditsPanel_8cpp_a08b7cdf4a49fa9f3f03cce101275023c}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!parabola\_animation@{parabola\_animation}}
+\index{parabola\_animation@{parabola\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{parabola\_animation()}{parabola\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} parabola\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Parabolic jump from left to right animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a01f1fc6662b250b0fc34edca7d573580}\label{creditsPanel_8cpp_a01f1fc6662b250b0fc34edca7d573580}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!parabola\_color\_animation@{parabola\_color\_animation}}
+\index{parabola\_color\_animation@{parabola\_color\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{parabola\_color\_animation()}{parabola\_color\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} parabola\+\_\+color\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Parabolic jump with color cycling animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a22c3a6883b0aca4d594629fed418fb61}\label{creditsPanel_8cpp_a22c3a6883b0aca4d594629fed418fb61}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!parabola\_pulse\_animation@{parabola\_pulse\_animation}}
+\index{parabola\_pulse\_animation@{parabola\_pulse\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{parabola\_pulse\_animation()}{parabola\_pulse\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} parabola\+\_\+pulse\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Parabolic jump with pulsing size animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a926c1b8dfd94330d8de11d8b5d0c952f}\label{creditsPanel_8cpp_a926c1b8dfd94330d8de11d8b5d0c952f}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!parabola\_rotate\_animation@{parabola\_rotate\_animation}}
+\index{parabola\_rotate\_animation@{parabola\_rotate\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{parabola\_rotate\_animation()}{parabola\_rotate\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} parabola\+\_\+rotate\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Parabolic jump with rotation animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a6586f4db5f45ef29e976142ba10e84c7}\label{creditsPanel_8cpp_a6586f4db5f45ef29e976142ba10e84c7}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!pulse\_rotate\_animation@{pulse\_rotate\_animation}}
+\index{pulse\_rotate\_animation@{pulse\_rotate\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{pulse\_rotate\_animation()}{pulse\_rotate\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} pulse\+\_\+rotate\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Shrinking and growing with rotation animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a3868f4dc5228ac671b63343ef52ae620}\label{creditsPanel_8cpp_a3868f4dc5228ac671b63343ef52ae620}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!pulsing\_animation@{pulsing\_animation}}
+\index{pulsing\_animation@{pulsing\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{pulsing\_animation()}{pulsing\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} pulsing\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a166976f6dd16424c7c4e05bf569f1315}\label{creditsPanel_8cpp_a166976f6dd16424c7c4e05bf569f1315}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!rotation\_animation@{rotation\_animation}}
+\index{rotation\_animation@{rotation\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{rotation\_animation()}{rotation\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} rotation\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_af9e9b54255a77d4ca80673e7190517f8}\label{creditsPanel_8cpp_af9e9b54255a77d4ca80673e7190517f8}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!sine\_wave\_animation@{sine\_wave\_animation}}
+\index{sine\_wave\_animation@{sine\_wave\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{sine\_wave\_animation()}{sine\_wave\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} sine\+\_\+wave\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_ae80eac80d413e080b5ebf5d2aea28170}\label{creditsPanel_8cpp_ae80eac80d413e080b5ebf5d2aea28170}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!spiral\_animation@{spiral\_animation}}
+\index{spiral\_animation@{spiral\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{spiral\_animation()}{spiral\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} spiral\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Spiral moving out from center animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_adfa0e8dc33046b8561c87d638d76bee0}\label{creditsPanel_8cpp_adfa0e8dc33046b8561c87d638d76bee0}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!static\_animation@{static\_animation}}
+\index{static\_animation@{static\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{static\_animation()}{static\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} static\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Various animation functions returning \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} based on time t. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_af4afcbbfc0975e9b6b25dd59a9474af5}\label{creditsPanel_8cpp_af4afcbbfc0975e9b6b25dd59a9474af5}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!wiggly\_animation@{wiggly\_animation}}
+\index{wiggly\_animation@{wiggly\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{wiggly\_animation()}{wiggly\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} wiggly\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Random wiggly movement animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{creditsPanel_8cpp_a18885f65c96ea7aef6a91ca40ec17a63}\label{creditsPanel_8cpp_a18885f65c96ea7aef6a91ca40ec17a63}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!zigzag\_animation@{zigzag\_animation}}
+\index{zigzag\_animation@{zigzag\_animation}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{zigzag\_animation()}{zigzag\_animation()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}} zigzag\+\_\+animation (\begin{DoxyParamCaption}\item[{float}]{t }\end{DoxyParamCaption})}
+
+
+
+Zig-\/zag left to right animation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & Normalized time parameter (0.\+0 to 1.\+0). \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}\label{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!animations@{animations}}
+\index{animations@{animations}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{animations}{animations}}
+{\footnotesize\ttfamily const std\+::function$<$\mbox{\hyperlink{structAnimation__state}{Animation\+\_\+state}}(float)$>$ animations\mbox{[}$\,$\mbox{]} = \{ \mbox{\hyperlink{creditsPanel_8cpp_adfa0e8dc33046b8561c87d638d76bee0}{static\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a166976f6dd16424c7c4e05bf569f1315}{rotation\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_af9e9b54255a77d4ca80673e7190517f8}{sine\+\_\+wave\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a3868f4dc5228ac671b63343ef52ae620}{pulsing\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a1a8424e7eaf7fbef3e421acfdad352de}{circular\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a5d579776d12a3291edde82bcef92726e}{bouncing\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a992577ed4929db752da8376162c19c2d}{color\+\_\+rotation\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a18885f65c96ea7aef6a91ca40ec17a63}{zigzag\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a6586f4db5f45ef29e976142ba10e84c7}{pulse\+\_\+rotate\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_ae80eac80d413e080b5ebf5d2aea28170}{spiral\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_af4afcbbfc0975e9b6b25dd59a9474af5}{wiggly\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a08b7cdf4a49fa9f3f03cce101275023c}{parabola\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a926c1b8dfd94330d8de11d8b5d0c952f}{parabola\+\_\+rotate\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a22c3a6883b0aca4d594629fed418fb61}{parabola\+\_\+pulse\+\_\+animation}}, \mbox{\hyperlink{creditsPanel_8cpp_a01f1fc6662b250b0fc34edca7d573580}{parabola\+\_\+color\+\_\+animation}} \}\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Array of animation functions. 
+
+\mbox{\Hypertarget{creditsPanel_8cpp_aea05bd13336fcc308f5c4eaf6eeb9fc5}\label{creditsPanel_8cpp_aea05bd13336fcc308f5c4eaf6eeb9fc5}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!images@{images}}
+\index{images@{images}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{images}{images}}
+{\footnotesize\ttfamily const std\+::string images\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{creditsPanel_8cpp_a4727cc739e5c355b7881f4d9c2d8b2fe}\label{creditsPanel_8cpp_a4727cc739e5c355b7881f4d9c2d8b2fe}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!names@{names}}
+\index{names@{names}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{names}{names}}
+{\footnotesize\ttfamily const std\+::string names\mbox{[}$\,$\mbox{]} = \{\char`\"{}Filip Cvijanovic\char`\"{}, \char`\"{}Lina De Windt\char`\"{}, \char`\"{}Ian Ganz\char`\"{}, \char`\"{}Samuel Gomes Lopes\char`\"{}, \char`\"{}Lea Meissner\char`\"{}, \char`\"{}Ricardo Monteiro Bastos\char`\"{}\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{creditsPanel_8cpp_ab7370f8467b803980cc245be97a41fac}\label{creditsPanel_8cpp_ab7370f8467b803980cc245be97a41fac}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!num\_animations@{num\_animations}}
+\index{num\_animations@{num\_animations}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{num\_animations}{num\_animations}}
+{\footnotesize\ttfamily size\+\_\+t num\+\_\+animations = sizeof(\mbox{\hyperlink{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}{animations}}) / sizeof(\mbox{\hyperlink{creditsPanel_8cpp_a6682e81e1c58824650f9cb9bdce1594a}{animations}}\mbox{[}0\mbox{]})}
+
+\mbox{\Hypertarget{creditsPanel_8cpp_aa1d4058286e863271af2f98e924ea0ff}\label{creditsPanel_8cpp_aa1d4058286e863271af2f98e924ea0ff}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!numImages@{numImages}}
+\index{numImages@{numImages}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{numImages}{numImages}}
+{\footnotesize\ttfamily const size\+\_\+t num\+Images = std\+::size(\mbox{\hyperlink{creditsPanel_8cpp_aea05bd13336fcc308f5c4eaf6eeb9fc5}{images}})\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{creditsPanel_8cpp_ad61ce471155e2619dac66e0c680077ff}\label{creditsPanel_8cpp_ad61ce471155e2619dac66e0c680077ff}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!roles@{roles}}
+\index{roles@{roles}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{roles}{roles}}
+{\footnotesize\ttfamily const std\+::string roles\mbox{[}$\,$\mbox{]} = \{\char`\"{}Project Manager\char`\"{}, \char`\"{}Lead Developer\char`\"{}, \char`\"{}\mbox{\hyperlink{classGame}{Game}} Designer\char`\"{}, \char`\"{}Backend Developer\char`\"{}, \char`\"{}Artist\char`\"{}, \char`\"{}QA Tester\char`\"{}\}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{creditsPanel_8cpp_a40e93de436e73910bb4b535c53f67223}\label{creditsPanel_8cpp_a40e93de436e73910bb4b535c53f67223}} 
+\index{creditsPanel.cpp@{creditsPanel.cpp}!startmessages@{startmessages}}
+\index{startmessages@{startmessages}!creditsPanel.cpp@{creditsPanel.cpp}}
+\doxysubsubsection{\texorpdfstring{startmessages}{startmessages}}
+{\footnotesize\ttfamily const std\+::string startmessages\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{= \{\textcolor{stringliteral}{"Thank you for playing our game!"}, \textcolor{stringliteral}{"We hope you enjoyed it!"},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Hear it from the experts:"}, \textcolor{stringliteral}{"PixelPulse, 9 out of 10: \(\backslash\)n A dazzling achievement in \(\backslash\)n tile design and atmosphere."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"GameBeacon, 95 out of 100: \(\backslash\)n An unforgettable journey that \(\backslash\)n raises the bar for \(\backslash\)n tile-\/based games."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"PlayScope, 5 out of 5: \(\backslash\)n Utterly immersive; \(\backslash\)n every tile feels handcrafted."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"NextLevel Reviews, 10 out of 10: \(\backslash\)n A modern classic that \(\backslash\)n will be remembered for years."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Arcadia Herald, A+: \(\backslash\)n Stunning tile visuals \(\backslash\)n and near-\/perfect pacing."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Controller Chronicle, 4.5 out of 5: \(\backslash\)n Sharp, clever, and \(\backslash\)n exceptionally polished tiles."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"IndieForge, 9.5 out of 10: \(\backslash\)n Ambitious, heartfelt, and \(\backslash\)n remarkably original tiles."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Questline Quarterly, 92 out of 100: \(\backslash\)n A masterclass in \(\backslash\)n player-\/driven tile storytelling."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"RetroGrid, 8.8 out of 10: \(\backslash\)n Bold tile design choices \(\backslash\)n that pay off beautifully."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"FrameRate Faculty, 4 out of 4: \(\backslash\)n An artistic triumph \(\backslash\)n from tile to tile."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Binary Bazaar, 94 out of 100: \(\backslash\)n A technical and emotional \(\backslash\)n high point for the tile community."},}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Lantern Play, Editors Choice: \(\backslash\)n A luminous, essential experience \(\backslash\)n for any tile lovers."},}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{    \textcolor{stringliteral}{"Credits to all involved!"}\}}
+
+\end{DoxyCode}

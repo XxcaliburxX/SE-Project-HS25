@@ -1,0 +1,13 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="node1" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="5,233,63,260"/>
+<area shape="rect" id="node2" href="$classConnectionPanel.html" title="Declares the ConnectionPanel class for hosting or joining lobbies. Defines the connection panel which..." alt="" coords="115,5,245,32"/>
+<area shape="rect" id="node3" href="$classCreditsPanel.html" title="Declaration of the CreditsPanel class for displaying game credits." alt="" coords="129,56,231,83"/>
+<area shape="rect" id="node4" href="$classDebugGamePanel.html" title="A panel for debugging the game, allowing tile movement and grid testing." alt="" coords="111,107,249,133"/>
+<area shape="rect" id="node5" href="$classGamePanel.html" title="Manages the main game panel UI This class handles rendering the game state, player interactions,..." alt="" coords="132,157,228,184"/>
+<area shape="rect" id="node6" href="$classLobbylistPanel.html" title="Represents the lobby list panel in the UI." alt="" coords="122,208,238,235"/>
+<area shape="rect" id="node7" href="$classLobbyPanel.html" title="Represents the lobby panel in the UI." alt="" coords="132,259,228,285"/>
+<area shape="rect" id="node8" href="$classPanel2.html" title="Represents Panel2 in the UI." alt="" coords="147,309,213,336"/>
+<area shape="rect" id="node9" href="$classSettingsPanel.html" title="Represents the settings panel in the UI." alt="" coords="125,360,235,387"/>
+<area shape="rect" id="node10" href="$classTitlePanel.html" title="Represents the title panel in the UI." alt="" coords="137,411,223,437"/>
+<area shape="rect" id="node11" href="$classVideoPanel.html" title="Represents the video playback panel in the UI." alt="" coords="133,461,227,488"/>
+</map>

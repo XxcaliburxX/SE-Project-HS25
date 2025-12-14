@@ -1,0 +1,297 @@
+\hypertarget{classCreditsPanel}{}\doxysection{Credits\+Panel Class Reference}
+\label{classCreditsPanel}\index{CreditsPanel@{CreditsPanel}}
+
+
+Declaration of the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class for displaying game credits.  
+
+
+
+
+{\ttfamily \#include $<$credits\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Credits\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=157pt]{classCreditsPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Credits\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classCreditsPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCreditsPanel_ad9e1a1fd451357cd84ab328bddfb6211}{Credits\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructor for the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCreditsPanel_afcd5b064bea7b1b9fdc85c2441c08a27}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the credits panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCreditsPanel_a6fc2903a7e687d3347e9a7e8d1ec9e74}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Renders the credits panel on the given window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCreditsPanel_ac037a91beb1f24e6bf109321cc94180b}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles S\+F\+ML events for the credits panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCreditsPanel_a574756cb944f7af619c70ab3e3a6bb79}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the credits panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classCreditsPanel_a1a1a2be9296c29c533fbe46c184f64e6}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the credits panel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classCreditsPanel_a564bd971855e9e1495175134520d8129}{return\+Button}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classButton}{Button}} to return to the main menu. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classCreditsPanel_a3f35a3033f1891c815ea83cc97c78bfb}{test\+Button}}
+\begin{DoxyCompactList}\small\item\em Test button for additional functionality (if needed). \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCreditsPanel_a9b74276bbec1fc16f81a30a1f5b66a5f}{intro\+\_\+text}} = 0
+\begin{DoxyCompactList}\small\item\em intro text counter. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classCreditsPanel_aa6d2eb309966f7defe0c8e181efee360}{text}}
+\begin{DoxyCompactList}\small\item\em Text content for the credits. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCreditsPanel_ab62846973ffb24df120dadb1903e7999}{animation}} = 0
+\begin{DoxyCompactList}\small\item\em Current animation state. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classCreditsPanel_a7dfa79033ad1dddbbb0d7e9572219798}{animation\+\_\+timer}} = 0
+\begin{DoxyCompactList}\small\item\em Timer for managing animation progress. \end{DoxyCompactList}\item 
+unsigned long \mbox{\hyperlink{classCreditsPanel_aa5eb5a6825251f10c4b2188fba88c764}{start\+\_\+time\+\_\+animation}} = 0
+\begin{DoxyCompactList}\small\item\em Start time for the current animation. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classCreditsPanel_a32683620db0e6e7e46072411d213db30}{animation\+\_\+duration}} = 4000
+\begin{DoxyCompactList}\small\item\em Duration of the animation in milliseconds. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classCreditsPanel_aa5ed0a7245f174237a2098d896a02f2d}{showing\+Image}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if an image is currently being shown. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classCreditsPanel_a727c69be0559110aa88ab70282cbdf10}{curr\+Image}}
+\begin{DoxyCompactList}\small\item\em Current image being displayed. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classCreditsPanel_ace7d40ae5260efa9f2d03c9b444303fd}{image\+Animation}} = 0
+\begin{DoxyCompactList}\small\item\em Animation state for the image. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class for displaying game credits. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classCreditsPanel_ad9e1a1fd451357cd84ab328bddfb6211}\label{classCreditsPanel_ad9e1a1fd451357cd84ab328bddfb6211}} 
+\index{CreditsPanel@{CreditsPanel}!CreditsPanel@{CreditsPanel}}
+\index{CreditsPanel@{CreditsPanel}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{CreditsPanel()}{CreditsPanel()}}
+{\footnotesize\ttfamily Credits\+Panel\+::\+Credits\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructor for the \mbox{\hyperlink{classCreditsPanel}{Credits\+Panel}} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the UI controller for resource management. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classCreditsPanel_a6fc2903a7e687d3347e9a7e8d1ec9e74}\label{classCreditsPanel_a6fc2903a7e687d3347e9a7e8d1ec9e74}} 
+\index{CreditsPanel@{CreditsPanel}!draw@{draw}}
+\index{draw@{draw}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Credits\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Renders the credits panel on the given window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the S\+F\+ML render window. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classCreditsPanel_ac037a91beb1f24e6bf109321cc94180b}\label{classCreditsPanel_ac037a91beb1f24e6bf109321cc94180b}} 
+\index{CreditsPanel@{CreditsPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Credits\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles S\+F\+ML events for the credits panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle. \\
+\hline
+{\em window} & Reference to the S\+F\+ML render window for coordinate mapping. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classCreditsPanel_a574756cb944f7af619c70ab3e3a6bb79}\label{classCreditsPanel_a574756cb944f7af619c70ab3e3a6bb79}} 
+\index{CreditsPanel@{CreditsPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Credits\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the credits panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classCreditsPanel_a1a1a2be9296c29c533fbe46c184f64e6}\label{classCreditsPanel_a1a1a2be9296c29c533fbe46c184f64e6}} 
+\index{CreditsPanel@{CreditsPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Credits\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the credits panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classCreditsPanel_afcd5b064bea7b1b9fdc85c2441c08a27}\label{classCreditsPanel_afcd5b064bea7b1b9fdc85c2441c08a27}} 
+\index{CreditsPanel@{CreditsPanel}!tick@{tick}}
+\index{tick@{tick}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Credits\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the credits panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classCreditsPanel_ab62846973ffb24df120dadb1903e7999}\label{classCreditsPanel_ab62846973ffb24df120dadb1903e7999}} 
+\index{CreditsPanel@{CreditsPanel}!animation@{animation}}
+\index{animation@{animation}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{animation}{animation}}
+{\footnotesize\ttfamily int Credits\+Panel\+::animation = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current animation state. 
+
+\mbox{\Hypertarget{classCreditsPanel_a32683620db0e6e7e46072411d213db30}\label{classCreditsPanel_a32683620db0e6e7e46072411d213db30}} 
+\index{CreditsPanel@{CreditsPanel}!animation\_duration@{animation\_duration}}
+\index{animation\_duration@{animation\_duration}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{animation\_duration}{animation\_duration}}
+{\footnotesize\ttfamily int Credits\+Panel\+::animation\+\_\+duration = 4000\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Duration of the animation in milliseconds. 
+
+\mbox{\Hypertarget{classCreditsPanel_a7dfa79033ad1dddbbb0d7e9572219798}\label{classCreditsPanel_a7dfa79033ad1dddbbb0d7e9572219798}} 
+\index{CreditsPanel@{CreditsPanel}!animation\_timer@{animation\_timer}}
+\index{animation\_timer@{animation\_timer}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{animation\_timer}{animation\_timer}}
+{\footnotesize\ttfamily float Credits\+Panel\+::animation\+\_\+timer = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Timer for managing animation progress. 
+
+\mbox{\Hypertarget{classCreditsPanel_a727c69be0559110aa88ab70282cbdf10}\label{classCreditsPanel_a727c69be0559110aa88ab70282cbdf10}} 
+\index{CreditsPanel@{CreditsPanel}!currImage@{currImage}}
+\index{currImage@{currImage}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{currImage}{currImage}}
+{\footnotesize\ttfamily std\+::string Credits\+Panel\+::curr\+Image\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current image being displayed. 
+
+\mbox{\Hypertarget{classCreditsPanel_ace7d40ae5260efa9f2d03c9b444303fd}\label{classCreditsPanel_ace7d40ae5260efa9f2d03c9b444303fd}} 
+\index{CreditsPanel@{CreditsPanel}!imageAnimation@{imageAnimation}}
+\index{imageAnimation@{imageAnimation}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{imageAnimation}{imageAnimation}}
+{\footnotesize\ttfamily size\+\_\+t Credits\+Panel\+::image\+Animation = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Animation state for the image. 
+
+\mbox{\Hypertarget{classCreditsPanel_a9b74276bbec1fc16f81a30a1f5b66a5f}\label{classCreditsPanel_a9b74276bbec1fc16f81a30a1f5b66a5f}} 
+\index{CreditsPanel@{CreditsPanel}!intro\_text@{intro\_text}}
+\index{intro\_text@{intro\_text}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{intro\_text}{intro\_text}}
+{\footnotesize\ttfamily int Credits\+Panel\+::intro\+\_\+text = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+intro text counter. 
+
+\mbox{\Hypertarget{classCreditsPanel_a564bd971855e9e1495175134520d8129}\label{classCreditsPanel_a564bd971855e9e1495175134520d8129}} 
+\index{CreditsPanel@{CreditsPanel}!returnButton@{returnButton}}
+\index{returnButton@{returnButton}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{returnButton}{returnButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Credits\+Panel\+::return\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classButton}{Button}} to return to the main menu. 
+
+\mbox{\Hypertarget{classCreditsPanel_aa5ed0a7245f174237a2098d896a02f2d}\label{classCreditsPanel_aa5ed0a7245f174237a2098d896a02f2d}} 
+\index{CreditsPanel@{CreditsPanel}!showingImage@{showingImage}}
+\index{showingImage@{showingImage}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{showingImage}{showingImage}}
+{\footnotesize\ttfamily bool Credits\+Panel\+::showing\+Image = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Flag indicating if an image is currently being shown. 
+
+\mbox{\Hypertarget{classCreditsPanel_aa5eb5a6825251f10c4b2188fba88c764}\label{classCreditsPanel_aa5eb5a6825251f10c4b2188fba88c764}} 
+\index{CreditsPanel@{CreditsPanel}!start\_time\_animation@{start\_time\_animation}}
+\index{start\_time\_animation@{start\_time\_animation}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{start\_time\_animation}{start\_time\_animation}}
+{\footnotesize\ttfamily unsigned long Credits\+Panel\+::start\+\_\+time\+\_\+animation = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Start time for the current animation. 
+
+\mbox{\Hypertarget{classCreditsPanel_a3f35a3033f1891c815ea83cc97c78bfb}\label{classCreditsPanel_a3f35a3033f1891c815ea83cc97c78bfb}} 
+\index{CreditsPanel@{CreditsPanel}!testButton@{testButton}}
+\index{testButton@{testButton}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{testButton}{testButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Credits\+Panel\+::test\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Test button for additional functionality (if needed). 
+
+\mbox{\Hypertarget{classCreditsPanel_aa6d2eb309966f7defe0c8e181efee360}\label{classCreditsPanel_aa6d2eb309966f7defe0c8e181efee360}} 
+\index{CreditsPanel@{CreditsPanel}!text@{text}}
+\index{text@{text}!CreditsPanel@{CreditsPanel}}
+\doxysubsubsection{\texorpdfstring{text}{text}}
+{\footnotesize\ttfamily std\+::string Credits\+Panel\+::text\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Text content for the credits. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{creditsPanel_8h}{credits\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{creditsPanel_8cpp}{credits\+Panel.\+cpp}}\end{DoxyCompactItemize}

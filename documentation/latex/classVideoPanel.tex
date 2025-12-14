@@ -1,0 +1,358 @@
+\hypertarget{classVideoPanel}{}\doxysection{Video\+Panel Class Reference}
+\label{classVideoPanel}\index{VideoPanel@{VideoPanel}}
+
+
+Represents the video playback panel in the UI.  
+
+
+
+
+{\ttfamily \#include $<$video\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Video\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=151pt]{classVideoPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Video\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classVideoPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classVideoPanel_aac0947f9ad342e5bc52eae4acf73b5be}{Video\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classVideoPanel_a621223dc940e479bbd76c3b4ead1919f}{ui}}, const std\+::string \&\mbox{\hyperlink{classVideoPanel_a2ddeff0b32272fc99b13bb0b03faf5a9}{frames\+Folder}}, const std\+::string \&\mbox{\hyperlink{classVideoPanel_ac822b12934dc0b45ec3528352055b5ca}{audio\+Path}}, float \mbox{\hyperlink{classVideoPanel_af7da7e350b4961d3b5d521c78d8d231f}{fps}}=30.f, bool \mbox{\hyperlink{classVideoPanel_aa320a1978f436c1aac384e1a321a918d}{preload\+Frames}}=false)
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classVideoPanel}{Video\+Panel}} object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVideoPanel_a1f7bf3c2fa4c548d615e066944f606c4}{$\sim$\+Video\+Panel}} () override
+\begin{DoxyCompactList}\small\item\em Destructs the \mbox{\hyperlink{classVideoPanel}{Video\+Panel}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVideoPanel_acb4f8ae931168d2962017c17d595f751}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the video panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVideoPanel_a0951145fccd7f6790f81486d4bf93b83}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the video panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVideoPanel_a9ec16c8060dcd5ed19482b1a749bc447}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the video panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVideoPanel_a67bfb2af247e8cd145cb1fd6bc2299d0}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the video panel on the given render window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classVideoPanel_a5dd45cd5be854b6ee6cb06351913ff08}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the video panel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classVideoPanel_a41657d2c87335e7461feac50c74f3c0a}{load\+Frame\+List}} ()
+\begin{DoxyCompactList}\small\item\em Loads the list of frame files from the frames folder. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classVideoPanel_a4d8147d0e10c44df11a9ae204197a815}{preload\+Textures}} ()
+\begin{DoxyCompactList}\small\item\em Preloads all frame textures into memory. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classVideoPanel_a2b428a5e9484a0b8a5d60adad52d5882}{load\+Frame\+Into\+Texture}} (std\+::size\+\_\+t idx)
+\begin{DoxyCompactList}\small\item\em Loads a single frame into the streaming texture. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classVideoPanel_a621223dc940e479bbd76c3b4ead1919f}{ui}}
+\item 
+std\+::string \mbox{\hyperlink{classVideoPanel_a2ddeff0b32272fc99b13bb0b03faf5a9}{frames\+Folder}}
+\item 
+std\+::string \mbox{\hyperlink{classVideoPanel_ac822b12934dc0b45ec3528352055b5ca}{audio\+Path}}
+\item 
+float \mbox{\hyperlink{classVideoPanel_af7da7e350b4961d3b5d521c78d8d231f}{fps}}
+\item 
+bool \mbox{\hyperlink{classVideoPanel_aa320a1978f436c1aac384e1a321a918d}{preload\+Frames}}
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classVideoPanel_a85b8bf46a983201c2f46320b30f0235e}{frame\+Files}}
+\item 
+std\+::vector$<$ std\+::unique\+\_\+ptr$<$ sf\+::\+Texture $>$ $>$ \mbox{\hyperlink{classVideoPanel_a6294087fa1230b5bfce0f55a5ddafa4b}{textures}}
+\item 
+sf\+::\+Texture \mbox{\hyperlink{classVideoPanel_ad25aa65d33854837f5e7bfcb00e923b4}{stream\+Texture}}
+\item 
+std\+::unique\+\_\+ptr$<$ sf\+::\+Sprite $>$ \mbox{\hyperlink{classVideoPanel_ae6bdd85f88cf3882ba5c369655aa181d}{sprite}}
+\item 
+std\+::size\+\_\+t \mbox{\hyperlink{classVideoPanel_a6468cc5436e9437b014c756c0195935d}{curr\+Frame\+Idx}} = 0
+\item 
+float \mbox{\hyperlink{classVideoPanel_a3299b7bd9f9c23d2199384205425bc53}{frame\+Duration}} = 1.f / 30.f
+\item 
+sf\+::\+Clock \mbox{\hyperlink{classVideoPanel_ab6d24444ce32124bb471eb7276bedb64}{clock}}
+\item 
+bool \mbox{\hyperlink{classVideoPanel_ae79b99754779559e84b0571d0ce11a01}{playing}} = false
+\item 
+bool \mbox{\hyperlink{classVideoPanel_a03aa1e5d5b768ac44e28962662262714}{reached\+End}} = false
+\item 
+sf\+::\+Music \mbox{\hyperlink{classVideoPanel_a8f1434c5cf23b6195cb2e630ff34dbba}{music}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Represents the video playback panel in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classVideoPanel_aac0947f9ad342e5bc52eae4acf73b5be}\label{classVideoPanel_aac0947f9ad342e5bc52eae4acf73b5be}} 
+\index{VideoPanel@{VideoPanel}!VideoPanel@{VideoPanel}}
+\index{VideoPanel@{VideoPanel}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{VideoPanel()}{VideoPanel()}}
+{\footnotesize\ttfamily Video\+Panel\+::\+Video\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui,  }\item[{const std\+::string \&}]{frames\+Folder,  }\item[{const std\+::string \&}]{audio\+Path,  }\item[{float}]{fps = {\ttfamily 30.f},  }\item[{bool}]{preload\+Frames = {\ttfamily false} }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classVideoPanel}{Video\+Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui} & Reference to the UI controller \\
+\hline
+{\em frames\+Folder} & Path to the folder containing video frames \\
+\hline
+{\em audio\+Path} & Path to the audio file to play alongside the video \\
+\hline
+{\em fps} & Frames per second for video playback \\
+\hline
+{\em preload\+Frames} & Boolean indicating whether to preload all frames into memory \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classVideoPanel_a1f7bf3c2fa4c548d615e066944f606c4}\label{classVideoPanel_a1f7bf3c2fa4c548d615e066944f606c4}} 
+\index{VideoPanel@{VideoPanel}!````~VideoPanel@{$\sim$VideoPanel}}
+\index{````~VideoPanel@{$\sim$VideoPanel}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{$\sim$VideoPanel()}{~VideoPanel()}}
+{\footnotesize\ttfamily Video\+Panel\+::$\sim$\+Video\+Panel (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [default]}}
+
+
+
+Destructs the \mbox{\hyperlink{classVideoPanel}{Video\+Panel}} object. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classVideoPanel_a67bfb2af247e8cd145cb1fd6bc2299d0}\label{classVideoPanel_a67bfb2af247e8cd145cb1fd6bc2299d0}} 
+\index{VideoPanel@{VideoPanel}!draw@{draw}}
+\index{draw@{draw}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Video\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the video panel on the given render window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classVideoPanel_a5dd45cd5be854b6ee6cb06351913ff08}\label{classVideoPanel_a5dd45cd5be854b6ee6cb06351913ff08}} 
+\index{VideoPanel@{VideoPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Video\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the video panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classVideoPanel_a2b428a5e9484a0b8a5d60adad52d5882}\label{classVideoPanel_a2b428a5e9484a0b8a5d60adad52d5882}} 
+\index{VideoPanel@{VideoPanel}!loadFrameIntoTexture@{loadFrameIntoTexture}}
+\index{loadFrameIntoTexture@{loadFrameIntoTexture}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{loadFrameIntoTexture()}{loadFrameIntoTexture()}}
+{\footnotesize\ttfamily bool Video\+Panel\+::load\+Frame\+Into\+Texture (\begin{DoxyParamCaption}\item[{std\+::size\+\_\+t}]{idx }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Loads a single frame into the streaming texture. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em idx} & The index of the frame to load \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the frame was loaded successfully, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classVideoPanel_a41657d2c87335e7461feac50c74f3c0a}\label{classVideoPanel_a41657d2c87335e7461feac50c74f3c0a}} 
+\index{VideoPanel@{VideoPanel}!loadFrameList@{loadFrameList}}
+\index{loadFrameList@{loadFrameList}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{loadFrameList()}{loadFrameList()}}
+{\footnotesize\ttfamily bool Video\+Panel\+::load\+Frame\+List (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Loads the list of frame files from the frames folder. 
+
+\begin{DoxyReturn}{Returns}
+True if the frame list was loaded successfully, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classVideoPanel_acb4f8ae931168d2962017c17d595f751}\label{classVideoPanel_acb4f8ae931168d2962017c17d595f751}} 
+\index{VideoPanel@{VideoPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Video\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the video panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classVideoPanel_a0951145fccd7f6790f81486d4bf93b83}\label{classVideoPanel_a0951145fccd7f6790f81486d4bf93b83}} 
+\index{VideoPanel@{VideoPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Video\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the video panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classVideoPanel_a4d8147d0e10c44df11a9ae204197a815}\label{classVideoPanel_a4d8147d0e10c44df11a9ae204197a815}} 
+\index{VideoPanel@{VideoPanel}!preloadTextures@{preloadTextures}}
+\index{preloadTextures@{preloadTextures}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{preloadTextures()}{preloadTextures()}}
+{\footnotesize\ttfamily bool Video\+Panel\+::preload\+Textures (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Preloads all frame textures into memory. 
+
+\begin{DoxyReturn}{Returns}
+True if all textures were preloaded successfully, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classVideoPanel_a9ec16c8060dcd5ed19482b1a749bc447}\label{classVideoPanel_a9ec16c8060dcd5ed19482b1a749bc447}} 
+\index{VideoPanel@{VideoPanel}!tick@{tick}}
+\index{tick@{tick}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Video\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the video panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classVideoPanel_ac822b12934dc0b45ec3528352055b5ca}\label{classVideoPanel_ac822b12934dc0b45ec3528352055b5ca}} 
+\index{VideoPanel@{VideoPanel}!audioPath@{audioPath}}
+\index{audioPath@{audioPath}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{audioPath}{audioPath}}
+{\footnotesize\ttfamily std\+::string Video\+Panel\+::audio\+Path\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_ab6d24444ce32124bb471eb7276bedb64}\label{classVideoPanel_ab6d24444ce32124bb471eb7276bedb64}} 
+\index{VideoPanel@{VideoPanel}!clock@{clock}}
+\index{clock@{clock}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{clock}{clock}}
+{\footnotesize\ttfamily sf\+::\+Clock Video\+Panel\+::clock\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a6468cc5436e9437b014c756c0195935d}\label{classVideoPanel_a6468cc5436e9437b014c756c0195935d}} 
+\index{VideoPanel@{VideoPanel}!currFrameIdx@{currFrameIdx}}
+\index{currFrameIdx@{currFrameIdx}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{currFrameIdx}{currFrameIdx}}
+{\footnotesize\ttfamily std\+::size\+\_\+t Video\+Panel\+::curr\+Frame\+Idx = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_af7da7e350b4961d3b5d521c78d8d231f}\label{classVideoPanel_af7da7e350b4961d3b5d521c78d8d231f}} 
+\index{VideoPanel@{VideoPanel}!fps@{fps}}
+\index{fps@{fps}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{fps}{fps}}
+{\footnotesize\ttfamily float Video\+Panel\+::fps\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a3299b7bd9f9c23d2199384205425bc53}\label{classVideoPanel_a3299b7bd9f9c23d2199384205425bc53}} 
+\index{VideoPanel@{VideoPanel}!frameDuration@{frameDuration}}
+\index{frameDuration@{frameDuration}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{frameDuration}{frameDuration}}
+{\footnotesize\ttfamily float Video\+Panel\+::frame\+Duration = 1.f / 30.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a85b8bf46a983201c2f46320b30f0235e}\label{classVideoPanel_a85b8bf46a983201c2f46320b30f0235e}} 
+\index{VideoPanel@{VideoPanel}!frameFiles@{frameFiles}}
+\index{frameFiles@{frameFiles}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{frameFiles}{frameFiles}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ Video\+Panel\+::frame\+Files\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a2ddeff0b32272fc99b13bb0b03faf5a9}\label{classVideoPanel_a2ddeff0b32272fc99b13bb0b03faf5a9}} 
+\index{VideoPanel@{VideoPanel}!framesFolder@{framesFolder}}
+\index{framesFolder@{framesFolder}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{framesFolder}{framesFolder}}
+{\footnotesize\ttfamily std\+::string Video\+Panel\+::frames\+Folder\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a8f1434c5cf23b6195cb2e630ff34dbba}\label{classVideoPanel_a8f1434c5cf23b6195cb2e630ff34dbba}} 
+\index{VideoPanel@{VideoPanel}!music@{music}}
+\index{music@{music}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{music}{music}}
+{\footnotesize\ttfamily sf\+::\+Music Video\+Panel\+::music\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_ae79b99754779559e84b0571d0ce11a01}\label{classVideoPanel_ae79b99754779559e84b0571d0ce11a01}} 
+\index{VideoPanel@{VideoPanel}!playing@{playing}}
+\index{playing@{playing}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{playing}{playing}}
+{\footnotesize\ttfamily bool Video\+Panel\+::playing = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_aa320a1978f436c1aac384e1a321a918d}\label{classVideoPanel_aa320a1978f436c1aac384e1a321a918d}} 
+\index{VideoPanel@{VideoPanel}!preloadFrames@{preloadFrames}}
+\index{preloadFrames@{preloadFrames}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{preloadFrames}{preloadFrames}}
+{\footnotesize\ttfamily bool Video\+Panel\+::preload\+Frames\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a03aa1e5d5b768ac44e28962662262714}\label{classVideoPanel_a03aa1e5d5b768ac44e28962662262714}} 
+\index{VideoPanel@{VideoPanel}!reachedEnd@{reachedEnd}}
+\index{reachedEnd@{reachedEnd}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{reachedEnd}{reachedEnd}}
+{\footnotesize\ttfamily bool Video\+Panel\+::reached\+End = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_ae6bdd85f88cf3882ba5c369655aa181d}\label{classVideoPanel_ae6bdd85f88cf3882ba5c369655aa181d}} 
+\index{VideoPanel@{VideoPanel}!sprite@{sprite}}
+\index{sprite@{sprite}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{sprite}{sprite}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$sf\+::\+Sprite$>$ Video\+Panel\+::sprite\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_ad25aa65d33854837f5e7bfcb00e923b4}\label{classVideoPanel_ad25aa65d33854837f5e7bfcb00e923b4}} 
+\index{VideoPanel@{VideoPanel}!streamTexture@{streamTexture}}
+\index{streamTexture@{streamTexture}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{streamTexture}{streamTexture}}
+{\footnotesize\ttfamily sf\+::\+Texture Video\+Panel\+::stream\+Texture\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a6294087fa1230b5bfce0f55a5ddafa4b}\label{classVideoPanel_a6294087fa1230b5bfce0f55a5ddafa4b}} 
+\index{VideoPanel@{VideoPanel}!textures@{textures}}
+\index{textures@{textures}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{textures}{textures}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::unique\+\_\+ptr$<$sf\+::\+Texture$>$ $>$ Video\+Panel\+::textures\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classVideoPanel_a621223dc940e479bbd76c3b4ead1919f}\label{classVideoPanel_a621223dc940e479bbd76c3b4ead1919f}} 
+\index{VideoPanel@{VideoPanel}!ui@{ui}}
+\index{ui@{ui}!VideoPanel@{VideoPanel}}
+\doxysubsubsection{\texorpdfstring{ui}{ui}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Video\+Panel\+::ui\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{videoPanel_8h}{video\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{videoPanel_8cpp}{video\+Panel.\+cpp}}\end{DoxyCompactItemize}

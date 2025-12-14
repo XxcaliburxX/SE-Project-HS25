@@ -1,0 +1,205 @@
+\hypertarget{classSettingsPanel}{}\doxysection{Settings\+Panel Class Reference}
+\label{classSettingsPanel}\index{SettingsPanel@{SettingsPanel}}
+
+
+Represents the settings panel in the UI.  
+
+
+
+
+{\ttfamily \#include $<$settings\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Settings\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=163pt]{classSettingsPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Settings\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classSettingsPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSettingsPanel_a3833fb892e7793bb572482b81d370e83}{Settings\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSettingsPanel_abb8387f6bafc4492371e3e35d686e454}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Ticks the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}} state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSettingsPanel_a48fd624b18a5fbdaddcbc2df60e0f41f}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSettingsPanel_aaed7ef1689696f6c57532349c0cd9866}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSettingsPanel_ad209978526d117d2f1023a6da4780348}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classSettingsPanel_a6ced58f24d800fbce1bf3622e5d1473d}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classSettingsPanel_aa12e37d0becb11cbda1a48df7d5e4029}{color\+Value}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classSettingsPanel_a9e304fdf43cc7806f70e755d05a72b11}{return\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classSwitch}{Switch}} $>$ \mbox{\hyperlink{classSettingsPanel_a008496a2b6710f8a85b5ce40fad9e406}{music\+Switch}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classSwitch}{Switch}} $>$ \mbox{\hyperlink{classSettingsPanel_a0ad3832b1df3918b9bdcd1c411a55ffc}{sound\+Switch}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classSlider}{Slider}} $>$ \mbox{\hyperlink{classSettingsPanel_a75a386e50fb1aecc06463a2a0ce749d2}{volume\+Slider}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Represents the settings panel in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classSettingsPanel_a3833fb892e7793bb572482b81d370e83}\label{classSettingsPanel_a3833fb892e7793bb572482b81d370e83}} 
+\index{SettingsPanel@{SettingsPanel}!SettingsPanel@{SettingsPanel}}
+\index{SettingsPanel@{SettingsPanel}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{SettingsPanel()}{SettingsPanel()}}
+{\footnotesize\ttfamily Settings\+Panel\+::\+Settings\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the \mbox{\hyperlink{classUiController}{Ui\+Controller}} managing the UI \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSettingsPanel_a48fd624b18a5fbdaddcbc2df60e0f41f}\label{classSettingsPanel_a48fd624b18a5fbdaddcbc2df60e0f41f}} 
+\index{SettingsPanel@{SettingsPanel}!draw@{draw}}
+\index{draw@{draw}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Settings\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classSettingsPanel_aaed7ef1689696f6c57532349c0cd9866}\label{classSettingsPanel_aaed7ef1689696f6c57532349c0cd9866}} 
+\index{SettingsPanel@{SettingsPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Settings\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classSettingsPanel_ad209978526d117d2f1023a6da4780348}\label{classSettingsPanel_ad209978526d117d2f1023a6da4780348}} 
+\index{SettingsPanel@{SettingsPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Settings\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classSettingsPanel_a6ced58f24d800fbce1bf3622e5d1473d}\label{classSettingsPanel_a6ced58f24d800fbce1bf3622e5d1473d}} 
+\index{SettingsPanel@{SettingsPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Settings\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}}. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classSettingsPanel_abb8387f6bafc4492371e3e35d686e454}\label{classSettingsPanel_abb8387f6bafc4492371e3e35d686e454}} 
+\index{SettingsPanel@{SettingsPanel}!tick@{tick}}
+\index{tick@{tick}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Settings\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Ticks the \mbox{\hyperlink{classSettingsPanel}{Settings\+Panel}} state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classSettingsPanel_aa12e37d0becb11cbda1a48df7d5e4029}\label{classSettingsPanel_aa12e37d0becb11cbda1a48df7d5e4029}} 
+\index{SettingsPanel@{SettingsPanel}!colorValue@{colorValue}}
+\index{colorValue@{colorValue}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{colorValue}{colorValue}}
+{\footnotesize\ttfamily int Settings\+Panel\+::color\+Value\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSettingsPanel_a008496a2b6710f8a85b5ce40fad9e406}\label{classSettingsPanel_a008496a2b6710f8a85b5ce40fad9e406}} 
+\index{SettingsPanel@{SettingsPanel}!musicSwitch@{musicSwitch}}
+\index{musicSwitch@{musicSwitch}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{musicSwitch}{musicSwitch}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classSwitch}{Switch}}$>$ Settings\+Panel\+::music\+Switch\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSettingsPanel_a9e304fdf43cc7806f70e755d05a72b11}\label{classSettingsPanel_a9e304fdf43cc7806f70e755d05a72b11}} 
+\index{SettingsPanel@{SettingsPanel}!returnButton@{returnButton}}
+\index{returnButton@{returnButton}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{returnButton}{returnButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Settings\+Panel\+::return\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSettingsPanel_a0ad3832b1df3918b9bdcd1c411a55ffc}\label{classSettingsPanel_a0ad3832b1df3918b9bdcd1c411a55ffc}} 
+\index{SettingsPanel@{SettingsPanel}!soundSwitch@{soundSwitch}}
+\index{soundSwitch@{soundSwitch}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{soundSwitch}{soundSwitch}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classSwitch}{Switch}}$>$ Settings\+Panel\+::sound\+Switch\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classSettingsPanel_a75a386e50fb1aecc06463a2a0ce749d2}\label{classSettingsPanel_a75a386e50fb1aecc06463a2a0ce749d2}} 
+\index{SettingsPanel@{SettingsPanel}!volumeSlider@{volumeSlider}}
+\index{volumeSlider@{volumeSlider}!SettingsPanel@{SettingsPanel}}
+\doxysubsubsection{\texorpdfstring{volumeSlider}{volumeSlider}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classSlider}{Slider}}$>$ Settings\+Panel\+::volume\+Slider\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{settingsPanel_8h}{settings\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{settingsPanel_8cpp}{settings\+Panel.\+cpp}}\end{DoxyCompactItemize}

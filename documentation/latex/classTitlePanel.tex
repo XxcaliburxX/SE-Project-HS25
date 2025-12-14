@@ -1,0 +1,271 @@
+\hypertarget{classTitlePanel}{}\doxysection{Title\+Panel Class Reference}
+\label{classTitlePanel}\index{TitlePanel@{TitlePanel}}
+
+
+Represents the title panel in the UI.  
+
+
+
+
+{\ttfamily \#include $<$title\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Title\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=145pt]{classTitlePanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Title\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classTitlePanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTitlePanel_a7b7227f3544d0e3d8eff06d5c12e4c8a}{Title\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classTitlePanel}{Title\+Panel}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTitlePanel_aeaaeb0d3984715e034d091c3d7ba5d41}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Ticks the title panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTitlePanel_ac75d8540ec5f1f9908cc543811a27fd6}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Draws the title panel on the given render window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTitlePanel_ab92a7db603a0fbc187cd75b11644757c}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles input events for the title panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTitlePanel_ac87258565f6b8f386eef568a1d4c7b96}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the title panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classTitlePanel_ab51664e81f2022c1079bee7ce30fae91}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the title panel. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classTitlePanel_ae99334c7bd5d026280a67d669e774478}{host\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classTitlePanel_a0d03ff25c3fb983c479604aa493de270}{join\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classTitlePanel_a99a9ec21cec4dc422ed9841dd554f3fa}{settings\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classTitlePanel_a248d983041b99e8c8d5b873a8ec61f16}{credits\+Button}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classTitlePanel_ac34f889a2e4169d3c93a898d253800ba}{quit\+Button}}
+\item 
+sf\+::\+Clock \mbox{\hyperlink{classTitlePanel_adb8469a869b88e46854da3bcd3bc092b}{logo\+Clock}}
+\item 
+float \mbox{\hyperlink{classTitlePanel_a1147e7c33f30e682acd68b78499798f9}{logo\+Base\+Scale}} = 0.\+9f
+\item 
+float \mbox{\hyperlink{classTitlePanel_a0dac4910fd942f2fa2651c770187f24c}{logo\+Scale\+Amp}} = 0.\+03f
+\item 
+float \mbox{\hyperlink{classTitlePanel_a5af3d752b00eea445ea3bbdf0bf7aab4}{logo\+Scale\+Freq}} = 0.\+4f
+\item 
+float \mbox{\hyperlink{classTitlePanel_ad04384bab436b214ec63d40b861c404d}{logo\+Rot\+Amp}} = 4.\+0f
+\item 
+float \mbox{\hyperlink{classTitlePanel_a34d063050521179d9946f4183e78ad26}{logo\+Rot\+Freq}} = 0.\+4f
+\item 
+long \mbox{\hyperlink{classTitlePanel_afcdbf3fc29ad58fe88cfe340ebdf9ca2}{filip\+Time}}
+\item 
+bool \mbox{\hyperlink{classTitlePanel_ab9f72d3ecc075df94b682f2b97d36748}{laughed}} = true
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Represents the title panel in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classTitlePanel_a7b7227f3544d0e3d8eff06d5c12e4c8a}\label{classTitlePanel_a7b7227f3544d0e3d8eff06d5c12e4c8a}} 
+\index{TitlePanel@{TitlePanel}!TitlePanel@{TitlePanel}}
+\index{TitlePanel@{TitlePanel}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{TitlePanel()}{TitlePanel()}}
+{\footnotesize\ttfamily Title\+Panel\+::\+Title\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classTitlePanel}{Title\+Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the UI controller Constructs the title panel with buttons for hosting, joining, settings, credits, and debug\\
+\hline
+{\em ui\+Controller} & Reference to the UI controller Constructs the title panel with buttons for hosting, joining, settings, credits, and debug game. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classTitlePanel_ac75d8540ec5f1f9908cc543811a27fd6}\label{classTitlePanel_ac75d8540ec5f1f9908cc543811a27fd6}} 
+\index{TitlePanel@{TitlePanel}!draw@{draw}}
+\index{draw@{draw}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Title\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Draws the title panel on the given render window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classTitlePanel_ab92a7db603a0fbc187cd75b11644757c}\label{classTitlePanel_ab92a7db603a0fbc187cd75b11644757c}} 
+\index{TitlePanel@{TitlePanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Title\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles input events for the title panel. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classTitlePanel_ac87258565f6b8f386eef568a1d4c7b96}\label{classTitlePanel_ac87258565f6b8f386eef568a1d4c7b96}} 
+\index{TitlePanel@{TitlePanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Title\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the title panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classTitlePanel_ab51664e81f2022c1079bee7ce30fae91}\label{classTitlePanel_ab51664e81f2022c1079bee7ce30fae91}} 
+\index{TitlePanel@{TitlePanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Title\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the title panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classTitlePanel_aeaaeb0d3984715e034d091c3d7ba5d41}\label{classTitlePanel_aeaaeb0d3984715e034d091c3d7ba5d41}} 
+\index{TitlePanel@{TitlePanel}!tick@{tick}}
+\index{tick@{tick}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Title\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Ticks the title panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classTitlePanel_a248d983041b99e8c8d5b873a8ec61f16}\label{classTitlePanel_a248d983041b99e8c8d5b873a8ec61f16}} 
+\index{TitlePanel@{TitlePanel}!creditsButton@{creditsButton}}
+\index{creditsButton@{creditsButton}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{creditsButton}{creditsButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Title\+Panel\+::credits\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_afcdbf3fc29ad58fe88cfe340ebdf9ca2}\label{classTitlePanel_afcdbf3fc29ad58fe88cfe340ebdf9ca2}} 
+\index{TitlePanel@{TitlePanel}!filipTime@{filipTime}}
+\index{filipTime@{filipTime}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{filipTime}{filipTime}}
+{\footnotesize\ttfamily long Title\+Panel\+::filip\+Time\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_ae99334c7bd5d026280a67d669e774478}\label{classTitlePanel_ae99334c7bd5d026280a67d669e774478}} 
+\index{TitlePanel@{TitlePanel}!hostButton@{hostButton}}
+\index{hostButton@{hostButton}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{hostButton}{hostButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Title\+Panel\+::host\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a0d03ff25c3fb983c479604aa493de270}\label{classTitlePanel_a0d03ff25c3fb983c479604aa493de270}} 
+\index{TitlePanel@{TitlePanel}!joinButton@{joinButton}}
+\index{joinButton@{joinButton}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{joinButton}{joinButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Title\+Panel\+::join\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_ab9f72d3ecc075df94b682f2b97d36748}\label{classTitlePanel_ab9f72d3ecc075df94b682f2b97d36748}} 
+\index{TitlePanel@{TitlePanel}!laughed@{laughed}}
+\index{laughed@{laughed}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{laughed}{laughed}}
+{\footnotesize\ttfamily bool Title\+Panel\+::laughed = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a1147e7c33f30e682acd68b78499798f9}\label{classTitlePanel_a1147e7c33f30e682acd68b78499798f9}} 
+\index{TitlePanel@{TitlePanel}!logoBaseScale@{logoBaseScale}}
+\index{logoBaseScale@{logoBaseScale}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoBaseScale}{logoBaseScale}}
+{\footnotesize\ttfamily float Title\+Panel\+::logo\+Base\+Scale = 0.\+9f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_adb8469a869b88e46854da3bcd3bc092b}\label{classTitlePanel_adb8469a869b88e46854da3bcd3bc092b}} 
+\index{TitlePanel@{TitlePanel}!logoClock@{logoClock}}
+\index{logoClock@{logoClock}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoClock}{logoClock}}
+{\footnotesize\ttfamily sf\+::\+Clock Title\+Panel\+::logo\+Clock\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_ad04384bab436b214ec63d40b861c404d}\label{classTitlePanel_ad04384bab436b214ec63d40b861c404d}} 
+\index{TitlePanel@{TitlePanel}!logoRotAmp@{logoRotAmp}}
+\index{logoRotAmp@{logoRotAmp}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoRotAmp}{logoRotAmp}}
+{\footnotesize\ttfamily float Title\+Panel\+::logo\+Rot\+Amp = 4.\+0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a34d063050521179d9946f4183e78ad26}\label{classTitlePanel_a34d063050521179d9946f4183e78ad26}} 
+\index{TitlePanel@{TitlePanel}!logoRotFreq@{logoRotFreq}}
+\index{logoRotFreq@{logoRotFreq}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoRotFreq}{logoRotFreq}}
+{\footnotesize\ttfamily float Title\+Panel\+::logo\+Rot\+Freq = 0.\+4f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a0dac4910fd942f2fa2651c770187f24c}\label{classTitlePanel_a0dac4910fd942f2fa2651c770187f24c}} 
+\index{TitlePanel@{TitlePanel}!logoScaleAmp@{logoScaleAmp}}
+\index{logoScaleAmp@{logoScaleAmp}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoScaleAmp}{logoScaleAmp}}
+{\footnotesize\ttfamily float Title\+Panel\+::logo\+Scale\+Amp = 0.\+03f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a5af3d752b00eea445ea3bbdf0bf7aab4}\label{classTitlePanel_a5af3d752b00eea445ea3bbdf0bf7aab4}} 
+\index{TitlePanel@{TitlePanel}!logoScaleFreq@{logoScaleFreq}}
+\index{logoScaleFreq@{logoScaleFreq}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{logoScaleFreq}{logoScaleFreq}}
+{\footnotesize\ttfamily float Title\+Panel\+::logo\+Scale\+Freq = 0.\+4f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_ac34f889a2e4169d3c93a898d253800ba}\label{classTitlePanel_ac34f889a2e4169d3c93a898d253800ba}} 
+\index{TitlePanel@{TitlePanel}!quitButton@{quitButton}}
+\index{quitButton@{quitButton}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{quitButton}{quitButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Title\+Panel\+::quit\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classTitlePanel_a99a9ec21cec4dc422ed9841dd554f3fa}\label{classTitlePanel_a99a9ec21cec4dc422ed9841dd554f3fa}} 
+\index{TitlePanel@{TitlePanel}!settingsButton@{settingsButton}}
+\index{settingsButton@{settingsButton}!TitlePanel@{TitlePanel}}
+\doxysubsubsection{\texorpdfstring{settingsButton}{settingsButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Title\+Panel\+::settings\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{titlePanel_8h}{title\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{titlePanel_8cpp}{title\+Panel.\+cpp}}\end{DoxyCompactItemize}

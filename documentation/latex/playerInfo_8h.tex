@@ -1,0 +1,49 @@
+\hypertarget{playerInfo_8h}{}\doxysection{src/common/player\+Info.h File Reference}
+\label{playerInfo_8h}\index{src/common/playerInfo.h@{src/common/playerInfo.h}}
+
+
+Defines the Player\+Info object that contains information about the player to be able to identify and assign properties to them. Also contains J\+S\+ON helpers.  
+
+
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+Include dependency graph for player\+Info.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=252pt]{playerInfo_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{playerInfo_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{rummikub\+::common\+::\+Player\+Info}}
+\begin{DoxyCompactList}\small\item\em Represents information about a player. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespacerummikub}{rummikub}}
+\item 
+ \mbox{\hyperlink{namespacerummikub_1_1common}{rummikub\+::common}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a96c1af7b2c5c1a6d6b7f458be38a194a}{rummikub\+::common\+::to\+\_\+json}} (nlohmann\+::json \&j, const Player\+Info \&p)
+\begin{DoxyCompactList}\small\item\em Converts a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object to J\+S\+ON. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{namespacerummikub_1_1common_a912a0389c999d8653580e950f83588e9}{rummikub\+::common\+::from\+\_\+json}} (nlohmann\+::json \&j, Player\+Info \&p)
+\begin{DoxyCompactList}\small\item\em Converts a J\+S\+ON object to a \mbox{\hyperlink{structrummikub_1_1common_1_1PlayerInfo}{Player\+Info}} object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the Player\+Info object that contains information about the player to be able to identify and assign properties to them. Also contains J\+S\+ON helpers. 
+

@@ -1,0 +1,5 @@
+<map id="src/client/panels/panel2.h" name="src/client/panels/panel2.h">
+<area shape="rect" id="node1" title="Header file for the Panel2 class." alt="" coords="122,5,310,32"/>
+<area shape="rect" id="node2" href="$panel2_8cpp.html" title="Implementation of the Panel2 class." alt="" coords="5,80,208,107"/>
+<area shape="rect" id="node3" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="232,80,419,107"/>
+</map>

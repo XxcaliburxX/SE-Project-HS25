@@ -1,0 +1,398 @@
+\hypertarget{classMessageHandler}{}\doxysection{Message\+Handler Class Reference}
+\label{classMessageHandler}\index{MessageHandler@{MessageHandler}}
+
+
+Responsible for handling incoming messages from the server.  
+
+
+
+
+{\ttfamily \#include $<$message\+Handler.\+h$>$}
+
+
+
+Collaboration diagram for Message\+Handler\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classMessageHandler__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Broadcaster\+Fn}} = std\+::function$<$ void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg, const std\+::vector$<$ int $>$ \&broadcast\+List)$>$
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMessageHandler_a3a0f467b1ee5852d04ac99f1f9c917e9}{Message\+Handler}} (\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$app)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}{add\+Message}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg)
+\begin{DoxyCompactList}\small\item\em Adds a message to the processing queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}{handle\+Messages}} ()
+\begin{DoxyCompactList}\small\item\em Processes all messages in the queue. Handles all messages received from the server and updates the client state accordingly. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler_a4f6165a34fa3a4de7021e7e5cd7fd4f6}{Message\+Handler}} ()
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler_ae80c8fc5c8f0ac0eed6d4420d327e6e5}{$\sim$\+Message\+Handler}} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}{add\+Message}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg)
+\begin{DoxyCompactList}\small\item\em Adds a message to the processing queue. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_a211230b3a2af909123525a4eb9f6e479}{send\+Server\+Msg\+To}} (int player\+Id, const std\+::string \&text)
+\begin{DoxyCompactList}\small\item\em Sends a message to specified clients. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}{handle\+Messages}} ()
+\begin{DoxyCompactList}\small\item\em Handles incoming messages and player disconnections. This function processes all messages in the queue and handles player disconnections by interacting with the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} as necessary. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_ad14eecb92df8653243bc33ea6dada5c7}{set\+Broadcast\+Function}} (\mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Broadcaster\+Fn}} fn)
+\begin{DoxyCompactList}\small\item\em Sets the broadcaster function used to send messages to clients. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_a0d5498173c74fea0b30b5a000fcc7856}{set\+Connection\+Manager}} (\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$cm)
+\begin{DoxyCompactList}\small\item\em Sets the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_aa05011ffbe3e3ae6a1b670b6539ee81a}{set\+Lobby\+Manager}} (\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$lm)
+\begin{DoxyCompactList}\small\item\em Sets the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_ae68f97ba7334f7bff06847f95209170c}{set\+Reconnect\+Manager}} (\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $\ast$rm)
+\begin{DoxyCompactList}\small\item\em Sets the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classMessageHandler_ab286e53b66c315a2e7ce011281259986}{notify\+Disconnect}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Notifies the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} of a player disconnection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classMessageHandler_a8f7b1902dd1a0f77c12eecaf39cfd895}{send\+To\+Clients}} (const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg, const std\+::vector$<$ int $>$ \&broadcast\+List)
+\begin{DoxyCompactList}\small\item\em Sends a message to specified clients. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$ \mbox{\hyperlink{classMessageHandler_aa03c2c53f161d50d7e199b6ad6e865f0}{client\+App}} = nullptr
+\item 
+std\+::queue$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} $>$ \mbox{\hyperlink{classMessageHandler_a3aca090f1702b66a6fa76a6df0975283}{queue}}
+\begin{DoxyCompactList}\small\item\em Message queue and its mutex. \end{DoxyCompactList}\item 
+std\+::mutex \mbox{\hyperlink{classMessageHandler_ab83b811b818d3125b88071ca1248c727}{queue\+Mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex for the message queue. \end{DoxyCompactList}\item 
+std\+::mutex \mbox{\hyperlink{classMessageHandler_a9cabaa8755e70be7c355c2be9fd9b194}{disconnect\+Mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex for the disconnect queue. \end{DoxyCompactList}\item 
+std\+::queue$<$ int $>$ \mbox{\hyperlink{classMessageHandler_a3e065ae245f377bbe70a223d90ea2fde}{disconnect\+Queue}}
+\begin{DoxyCompactList}\small\item\em Queue for disconnected player I\+Ds. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Broadcaster\+Fn}} \mbox{\hyperlink{classMessageHandler_a442f9c8a45fbfc2c5969fd45ae8bce57}{broadcaster}}
+\begin{DoxyCompactList}\small\item\em Broadcaster function for sending messages. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$ \mbox{\hyperlink{classMessageHandler_a2f7f2eb3710f4e435c0d0f438f3dd2d1}{connection\+Manager}} = nullptr
+\begin{DoxyCompactList}\small\item\em Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$ \mbox{\hyperlink{classMessageHandler_a0a1799e1d4bf5556243df7708da9c200}{lobby\+Manager}} = nullptr
+\begin{DoxyCompactList}\small\item\em Pointer to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $\ast$ \mbox{\hyperlink{classMessageHandler_a8ebf4ab8e02e492f1f83c7b6ef6336ae}{reconnect\+Manager}} = nullptr
+\begin{DoxyCompactList}\small\item\em Pointer to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Responsible for handling incoming messages from the server. 
+
+Declaration of the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} class for handling server messages. This class defines the message handler responsible for invoking other operations based on the type of message received. Messages are received from the connection manager and pushed into the queue. It goes through the queue and dispatches operations. 
+
+\doxysubsection{Member Typedef Documentation}
+\mbox{\Hypertarget{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}\label{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}} 
+\index{MessageHandler@{MessageHandler}!BroadcasterFn@{BroadcasterFn}}
+\index{BroadcasterFn@{BroadcasterFn}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{BroadcasterFn}{BroadcasterFn}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Message\+Handler\+::\+Broadcaster\+Fn}} =  std\+::function$<$void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}}\& msg, const std\+::vector$<$int$>$\& broadcast\+List)$>$}
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMessageHandler_a3a0f467b1ee5852d04ac99f1f9c917e9}\label{classMessageHandler_a3a0f467b1ee5852d04ac99f1f9c917e9}} 
+\index{MessageHandler@{MessageHandler}!MessageHandler@{MessageHandler}}
+\index{MessageHandler@{MessageHandler}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{MessageHandler()}{MessageHandler()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Message\+Handler\+::\+Message\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classClientApp}{Client\+App}} $\ast$}]{app }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructor for \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em app} & Pointer to the \mbox{\hyperlink{classClientApp}{Client\+App}} instance. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_a4f6165a34fa3a4de7021e7e5cd7fd4f6}\label{classMessageHandler_a4f6165a34fa3a4de7021e7e5cd7fd4f6}} 
+\index{MessageHandler@{MessageHandler}!MessageHandler@{MessageHandler}}
+\index{MessageHandler@{MessageHandler}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{MessageHandler()}{MessageHandler()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Message\+Handler\+::\+Message\+Handler (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Constructor. 
+
+\mbox{\Hypertarget{classMessageHandler_ae80c8fc5c8f0ac0eed6d4420d327e6e5}\label{classMessageHandler_ae80c8fc5c8f0ac0eed6d4420d327e6e5}} 
+\index{MessageHandler@{MessageHandler}!````~MessageHandler@{$\sim$MessageHandler}}
+\index{````~MessageHandler@{$\sim$MessageHandler}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{$\sim$MessageHandler()}{~MessageHandler()}}
+{\footnotesize\ttfamily Message\+Handler\+::$\sim$\+Message\+Handler (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Destructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}\label{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}} 
+\index{MessageHandler@{MessageHandler}!addMessage@{addMessage}}
+\index{addMessage@{addMessage}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{addMessage()}{addMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Message\+Handler\+::add\+Message (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{msg }\end{DoxyParamCaption})}
+
+
+
+Adds a message to the processing queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to be added.\\
+\hline
+{\em msg} & The message to add. This function adds the message to a thread-\/safe queue for processing. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}\label{classMessageHandler_aa72f1280026b1aab988e7115d93c4af9}} 
+\index{MessageHandler@{MessageHandler}!addMessage@{addMessage}}
+\index{addMessage@{addMessage}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{addMessage()}{addMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Message\+Handler\+::add\+Message (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{msg }\end{DoxyParamCaption})}
+
+
+
+Adds a message to the processing queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to add. This function adds the message to a thread-\/safe queue for processing. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}\label{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}} 
+\index{MessageHandler@{MessageHandler}!handleMessages@{handleMessages}}
+\index{handleMessages@{handleMessages}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{handleMessages()}{handleMessages()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Message\+Handler\+::handle\+Messages (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Processes all messages in the queue. Handles all messages received from the server and updates the client state accordingly. 
+
+Handles incoming messages and player disconnections. This function processes all messages in the queue and handles player disconnections by interacting with the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} as necessary. \mbox{\Hypertarget{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}\label{classMessageHandler_ab2a3dfd235c237e77b94e53a30357d28}} 
+\index{MessageHandler@{MessageHandler}!handleMessages@{handleMessages}}
+\index{handleMessages@{handleMessages}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{handleMessages()}{handleMessages()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Message\+Handler\+::handle\+Messages (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Handles incoming messages and player disconnections. This function processes all messages in the queue and handles player disconnections by interacting with the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} as necessary. 
+
+\mbox{\Hypertarget{classMessageHandler_ab286e53b66c315a2e7ce011281259986}\label{classMessageHandler_ab286e53b66c315a2e7ce011281259986}} 
+\index{MessageHandler@{MessageHandler}!notifyDisconnect@{notifyDisconnect}}
+\index{notifyDisconnect@{notifyDisconnect}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{notifyDisconnect()}{notifyDisconnect()}}
+{\footnotesize\ttfamily void Message\+Handler\+::notify\+Disconnect (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Notifies the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} of a player disconnection. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the disconnected player. This function adds the player ID to a thread-\/safe queue for processing. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_a211230b3a2af909123525a4eb9f6e479}\label{classMessageHandler_a211230b3a2af909123525a4eb9f6e479}} 
+\index{MessageHandler@{MessageHandler}!sendServerMsgTo@{sendServerMsgTo}}
+\index{sendServerMsgTo@{sendServerMsgTo}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{sendServerMsgTo()}{sendServerMsgTo()}}
+{\footnotesize\ttfamily void Message\+Handler\+::send\+Server\+Msg\+To (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const std\+::string \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Sends a message to specified clients. 
+
+Sends a server message to a specific player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to send. \\
+\hline
+{\em broadcast\+List} & List of client I\+Ds to send the message to. This function uses the stored broadcaster function to send messages.\\
+\hline
+{\em player\+Id} & The ID of the player to send the message to. \\
+\hline
+{\em text} & The text of the server message. This function constructs a S\+E\+R\+V\+E\+R\+M\+E\+S\+S\+A\+GE and sends it to the specified player. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_a8f7b1902dd1a0f77c12eecaf39cfd895}\label{classMessageHandler_a8f7b1902dd1a0f77c12eecaf39cfd895}} 
+\index{MessageHandler@{MessageHandler}!sendToClients@{sendToClients}}
+\index{sendToClients@{sendToClients}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{sendToClients()}{sendToClients()}}
+{\footnotesize\ttfamily void Message\+Handler\+::send\+To\+Clients (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&}]{msg,  }\item[{const std\+::vector$<$ int $>$ \&}]{broadcast\+List }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Sends a message to specified clients. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em msg} & The message to send. \\
+\hline
+{\em broadcast\+List} & List of client I\+Ds to send the message to. This function uses the stored broadcaster function to send messages. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_ad14eecb92df8653243bc33ea6dada5c7}\label{classMessageHandler_ad14eecb92df8653243bc33ea6dada5c7}} 
+\index{MessageHandler@{MessageHandler}!setBroadcastFunction@{setBroadcastFunction}}
+\index{setBroadcastFunction@{setBroadcastFunction}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{setBroadcastFunction()}{setBroadcastFunction()}}
+{\footnotesize\ttfamily void Message\+Handler\+::set\+Broadcast\+Function (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Broadcaster\+Fn}}}]{fn }\end{DoxyParamCaption})}
+
+
+
+Sets the broadcaster function used to send messages to clients. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fn} & The broadcaster function to be used. This function is stored and also passed to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} if it exists. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_a0d5498173c74fea0b30b5a000fcc7856}\label{classMessageHandler_a0d5498173c74fea0b30b5a000fcc7856}} 
+\index{MessageHandler@{MessageHandler}!setConnectionManager@{setConnectionManager}}
+\index{setConnectionManager@{setConnectionManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{setConnectionManager()}{setConnectionManager()}}
+{\footnotesize\ttfamily void Message\+Handler\+::set\+Connection\+Manager (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} $\ast$}]{cm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cm} & Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. This function stores the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_aa05011ffbe3e3ae6a1b670b6539ee81a}\label{classMessageHandler_aa05011ffbe3e3ae6a1b670b6539ee81a}} 
+\index{MessageHandler@{MessageHandler}!setLobbyManager@{setLobbyManager}}
+\index{setLobbyManager@{setLobbyManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{setLobbyManager()}{setLobbyManager()}}
+{\footnotesize\ttfamily void Message\+Handler\+::set\+Lobby\+Manager (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$}]{lm }\end{DoxyParamCaption})}
+
+
+
+Sets the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lm} & Pointer to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} instance. This function stores the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} and also sets the broadcaster function in the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} if both exist. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classMessageHandler_ae68f97ba7334f7bff06847f95209170c}\label{classMessageHandler_ae68f97ba7334f7bff06847f95209170c}} 
+\index{MessageHandler@{MessageHandler}!setReconnectManager@{setReconnectManager}}
+\index{setReconnectManager@{setReconnectManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{setReconnectManager()}{setReconnectManager()}}
+{\footnotesize\ttfamily void Message\+Handler\+::set\+Reconnect\+Manager (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} $\ast$}]{rm }\end{DoxyParamCaption})}
+
+
+
+Sets the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} for the \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rm} & Pointer to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. This function stores the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} and also sets the broadcaster function in the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} if both exist. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classMessageHandler_a442f9c8a45fbfc2c5969fd45ae8bce57}\label{classMessageHandler_a442f9c8a45fbfc2c5969fd45ae8bce57}} 
+\index{MessageHandler@{MessageHandler}!broadcaster@{broadcaster}}
+\index{broadcaster@{broadcaster}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{broadcaster}{broadcaster}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler_a0234bb96345b4ca5e5d588a2b3fd919d}{Broadcaster\+Fn}} Message\+Handler\+::broadcaster\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Broadcaster function for sending messages. 
+
+\mbox{\Hypertarget{classMessageHandler_aa03c2c53f161d50d7e199b6ad6e865f0}\label{classMessageHandler_aa03c2c53f161d50d7e199b6ad6e865f0}} 
+\index{MessageHandler@{MessageHandler}!clientApp@{clientApp}}
+\index{clientApp@{clientApp}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{clientApp}{clientApp}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classClientApp}{Client\+App}}$\ast$ Message\+Handler\+::client\+App = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMessageHandler_a2f7f2eb3710f4e435c0d0f438f3dd2d1}\label{classMessageHandler_a2f7f2eb3710f4e435c0d0f438f3dd2d1}} 
+\index{MessageHandler@{MessageHandler}!connectionManager@{connectionManager}}
+\index{connectionManager@{connectionManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{connectionManager}{connectionManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}}$\ast$ Message\+Handler\+::connection\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the \mbox{\hyperlink{classConnectionManager}{Connection\+Manager}} instance. 
+
+\mbox{\Hypertarget{classMessageHandler_a9cabaa8755e70be7c355c2be9fd9b194}\label{classMessageHandler_a9cabaa8755e70be7c355c2be9fd9b194}} 
+\index{MessageHandler@{MessageHandler}!disconnectMutex@{disconnectMutex}}
+\index{disconnectMutex@{disconnectMutex}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{disconnectMutex}{disconnectMutex}}
+{\footnotesize\ttfamily std\+::mutex Message\+Handler\+::disconnect\+Mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mutex for the disconnect queue. 
+
+\mbox{\Hypertarget{classMessageHandler_a3e065ae245f377bbe70a223d90ea2fde}\label{classMessageHandler_a3e065ae245f377bbe70a223d90ea2fde}} 
+\index{MessageHandler@{MessageHandler}!disconnectQueue@{disconnectQueue}}
+\index{disconnectQueue@{disconnectQueue}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{disconnectQueue}{disconnectQueue}}
+{\footnotesize\ttfamily std\+::queue$<$int$>$ Message\+Handler\+::disconnect\+Queue\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Queue for disconnected player I\+Ds. 
+
+\mbox{\Hypertarget{classMessageHandler_a0a1799e1d4bf5556243df7708da9c200}\label{classMessageHandler_a0a1799e1d4bf5556243df7708da9c200}} 
+\index{MessageHandler@{MessageHandler}!lobbyManager@{lobbyManager}}
+\index{lobbyManager@{lobbyManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{lobbyManager}{lobbyManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}}$\ast$ Message\+Handler\+::lobby\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} instance. 
+
+\mbox{\Hypertarget{classMessageHandler_a3aca090f1702b66a6fa76a6df0975283}\label{classMessageHandler_a3aca090f1702b66a6fa76a6df0975283}} 
+\index{MessageHandler@{MessageHandler}!queue@{queue}}
+\index{queue@{queue}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{queue}{queue}}
+{\footnotesize\ttfamily std\+::queue$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} $>$ Message\+Handler\+::queue\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Message queue and its mutex. 
+
+\mbox{\Hypertarget{classMessageHandler_ab83b811b818d3125b88071ca1248c727}\label{classMessageHandler_ab83b811b818d3125b88071ca1248c727}} 
+\index{MessageHandler@{MessageHandler}!queueMutex@{queueMutex}}
+\index{queueMutex@{queueMutex}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{queueMutex}{queueMutex}}
+{\footnotesize\ttfamily std\+::mutex Message\+Handler\+::queue\+Mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mutex for the message queue. 
+
+\mbox{\Hypertarget{classMessageHandler_a8ebf4ab8e02e492f1f83c7b6ef6336ae}\label{classMessageHandler_a8ebf4ab8e02e492f1f83c7b6ef6336ae}} 
+\index{MessageHandler@{MessageHandler}!reconnectManager@{reconnectManager}}
+\index{reconnectManager@{reconnectManager}!MessageHandler@{MessageHandler}}
+\doxysubsubsection{\texorpdfstring{reconnectManager}{reconnectManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}$\ast$ Message\+Handler\+::reconnect\+Manager = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Pointer to the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} instance. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{client_2messageHandler_8h}{message\+Handler.\+h}}\item 
+src/client/\mbox{\hyperlink{client_2messageHandler_8cpp}{message\+Handler.\+cpp}}\end{DoxyCompactItemize}

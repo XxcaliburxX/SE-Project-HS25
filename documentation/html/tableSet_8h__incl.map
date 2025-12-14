@@ -1,0 +1,11 @@
+<map id="src/common/tableSet.h" name="src/common/tableSet.h">
+<area shape="rect" id="node1" title="Defines the TableSet object that contains information about the group/run to be able to apply the gam..." alt="" coords="221,5,393,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,229,64,256"/>
+<area shape="rect" id="node3" title=" " alt="" coords="422,80,485,107"/>
+<area shape="rect" id="node4" title=" " alt="" coords="184,229,331,256"/>
+<area shape="rect" id="node5" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="73,155,191,181"/>
+<area shape="rect" id="node7" href="$tile_8h.html" title="Defines the Tile object that contains information about the tile to be able to apply the game rules...." alt="" coords="202,80,257,107"/>
+<area shape="rect" id="node9" title=" " alt="" coords="509,80,552,107"/>
+<area shape="rect" id="node6" title=" " alt="" coords="93,229,160,256"/>
+<area shape="rect" id="node8" title=" " alt="" coords="267,155,347,181"/>
+</map>

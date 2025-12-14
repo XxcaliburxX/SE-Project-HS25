@@ -1,0 +1,8 @@
+<map id="src/common/playerInfo.h" name="src/common/playerInfo.h">
+<area shape="rect" id="node1" title="Defines the PlayerInfo object that contains information about the player to be able to identify and a..." alt="" coords="253,5,437,32"/>
+<area shape="rect" id="node2" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="5,155,236,181"/>
+<area shape="rect" id="node3" href="$lobbyPanel_8h.html" title="Header file for the LobbyPanel class." alt="" coords="237,80,452,107"/>
+<area shape="rect" id="node6" href="$test__message_8cpp.html" title=" " alt="" coords="477,80,669,107"/>
+<area shape="rect" id="node4" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="261,155,482,181"/>
+<area shape="rect" id="node5" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="506,155,693,181"/>
+</map>

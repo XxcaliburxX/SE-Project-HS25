@@ -1,0 +1,131 @@
+\hypertarget{structrummikub_1_1common_1_1GameState}{}\doxysection{rummikub\+::common\+::Game\+State Struct Reference}
+\label{structrummikub_1_1common_1_1GameState}\index{rummikub::common::GameState@{rummikub::common::GameState}}
+
+
+{\ttfamily \#include $<$game\+State.\+h$>$}
+
+
+
+Collaboration diagram for rummikub\+::common\+::Game\+State\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=256pt]{structrummikub_1_1common_1_1GameState__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1GameState_a57a5815aa55913e2d8f5ff846d717ce4}{Game\+State}} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} $>$ \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_a2a3f6e9ee520c46ae4547bdd8039a8f8}{table}}
+\begin{DoxyCompactList}\small\item\em Groups/runs on the table. \end{DoxyCompactList}\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_af85b4a83cea0503098920c1873c00c34}{tile\+Pool}}
+\begin{DoxyCompactList}\small\item\em Tiles remaining in the pool ~\newline
+ \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_aaa0a18876831926a7ded9924341b280d}{current\+Player\+Id}} = -\/1
+\begin{DoxyCompactList}\small\item\em Current player\textquotesingle{}s turn. \end{DoxyCompactList}\item 
+std\+::int64\+\_\+t \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_a67296fc06ada9ffb6414e3198bd15cc5}{timer\+Ends}} = 0
+\begin{DoxyCompactList}\small\item\em Timestamp when the timer ends. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_afd916ed964c15b467c5fcb0c5bb7a453}{turn\+Number}} = 0
+\begin{DoxyCompactList}\small\item\em Current turn number. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_a587d5adb8dda681139be0c62cb059db9}{round\+Number}} = 0
+\begin{DoxyCompactList}\small\item\em Current round number. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} \mbox{\hyperlink{structrummikub_1_1common_1_1GameState_a738fd28922add337e50481c9ceefb8be}{state}} = \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{Game\+State\+Phase\+::\+L\+O\+B\+BY}}
+\begin{DoxyCompactList}\small\item\em Current state of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_a57a5815aa55913e2d8f5ff846d717ce4}\label{structrummikub_1_1common_1_1GameState_a57a5815aa55913e2d8f5ff846d717ce4}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!GameState@{GameState}}
+\index{GameState@{GameState}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{GameState()}{GameState()}}
+{\footnotesize\ttfamily rummikub\+::common\+::\+Game\+State\+::\+Game\+State (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default constructor. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_aaa0a18876831926a7ded9924341b280d}\label{structrummikub_1_1common_1_1GameState_aaa0a18876831926a7ded9924341b280d}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!currentPlayerId@{currentPlayerId}}
+\index{currentPlayerId@{currentPlayerId}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{currentPlayerId}{currentPlayerId}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Game\+State\+::current\+Player\+Id = -\/1}
+
+
+
+Current player\textquotesingle{}s turn. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_a587d5adb8dda681139be0c62cb059db9}\label{structrummikub_1_1common_1_1GameState_a587d5adb8dda681139be0c62cb059db9}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!roundNumber@{roundNumber}}
+\index{roundNumber@{roundNumber}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{roundNumber}{roundNumber}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Game\+State\+::round\+Number = 0}
+
+
+
+Current round number. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_a738fd28922add337e50481c9ceefb8be}\label{structrummikub_1_1common_1_1GameState_a738fd28922add337e50481c9ceefb8be}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!state@{state}}
+\index{state@{state}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9}{Game\+State\+Phase}} rummikub\+::common\+::\+Game\+State\+::state = \mbox{\hyperlink{namespacerummikub_1_1common_ac738039ba0eee1927d90287a66073cc9a531109fbee70c7b3d1196aff910e52a2}{Game\+State\+Phase\+::\+L\+O\+B\+BY}}}
+
+
+
+Current state of the game. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_a2a3f6e9ee520c46ae4547bdd8039a8f8}\label{structrummikub_1_1common_1_1GameState_a2a3f6e9ee520c46ae4547bdd8039a8f8}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!table@{table}}
+\index{table@{table}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{table}{table}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}}$>$ rummikub\+::common\+::\+Game\+State\+::table}
+
+
+
+Groups/runs on the table. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_af85b4a83cea0503098920c1873c00c34}\label{structrummikub_1_1common_1_1GameState_af85b4a83cea0503098920c1873c00c34}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!tilePool@{tilePool}}
+\index{tilePool@{tilePool}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{tilePool}{tilePool}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}}$>$ rummikub\+::common\+::\+Game\+State\+::tile\+Pool}
+
+
+
+Tiles remaining in the pool ~\newline
+ 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_a67296fc06ada9ffb6414e3198bd15cc5}\label{structrummikub_1_1common_1_1GameState_a67296fc06ada9ffb6414e3198bd15cc5}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!timerEnds@{timerEnds}}
+\index{timerEnds@{timerEnds}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{timerEnds}{timerEnds}}
+{\footnotesize\ttfamily std\+::int64\+\_\+t rummikub\+::common\+::\+Game\+State\+::timer\+Ends = 0}
+
+
+
+Timestamp when the timer ends. 
+
+\mbox{\Hypertarget{structrummikub_1_1common_1_1GameState_afd916ed964c15b467c5fcb0c5bb7a453}\label{structrummikub_1_1common_1_1GameState_afd916ed964c15b467c5fcb0c5bb7a453}} 
+\index{rummikub::common::GameState@{rummikub::common::GameState}!turnNumber@{turnNumber}}
+\index{turnNumber@{turnNumber}!rummikub::common::GameState@{rummikub::common::GameState}}
+\doxysubsubsection{\texorpdfstring{turnNumber}{turnNumber}}
+{\footnotesize\ttfamily int rummikub\+::common\+::\+Game\+State\+::turn\+Number = 0}
+
+
+
+Current turn number. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/common/\mbox{\hyperlink{gameState_8h}{game\+State.\+h}}\end{DoxyCompactItemize}

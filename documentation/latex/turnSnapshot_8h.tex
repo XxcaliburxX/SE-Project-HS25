@@ -1,0 +1,55 @@
+\hypertarget{turnSnapshot_8h}{}\doxysection{src/server/turn\+Snapshot.h File Reference}
+\label{turnSnapshot_8h}\index{src/server/turnSnapshot.h@{src/server/turnSnapshot.h}}
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include \char`\"{}common/table\+Set.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}common/tile.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$map$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+Include dependency graph for turn\+Snapshot.\+h\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{turnSnapshot_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{turnSnapshot_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}}
+\begin{DoxyCompactList}\small\item\em Declaration of the \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct representing a snapshot of the game state at a specific turn. The \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} struct captures the state of the game table, player racks, and other relevant information at a particular turn, allowing for features such as undoing moves or reviewing game history. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{turnSnapshot_8h_a256cca6203864a739d73c0479dee5b5f}{to\+\_\+json}} (nlohmann\+::json \&j, const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&ts)
+\begin{DoxyCompactList}\small\item\em Serializes a \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object to J\+S\+ON. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{turnSnapshot_8h_a256cca6203864a739d73c0479dee5b5f}\label{turnSnapshot_8h_a256cca6203864a739d73c0479dee5b5f}} 
+\index{turnSnapshot.h@{turnSnapshot.h}!to\_json@{to\_json}}
+\index{to\_json@{to\_json}!turnSnapshot.h@{turnSnapshot.h}}
+\doxysubsubsection{\texorpdfstring{to\_json()}{to\_json()}}
+{\footnotesize\ttfamily void to\+\_\+json (\begin{DoxyParamCaption}\item[{nlohmann\+::json \&}]{j,  }\item[{const \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} \&}]{ts }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Serializes a \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object to J\+S\+ON. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em j} & J\+S\+ON object to serialize into. \\
+\hline
+{\em ts} & \mbox{\hyperlink{structTurnSnapshot}{Turn\+Snapshot}} object to be serialized. \\
+\hline
+\end{DoxyParams}

@@ -1,0 +1,494 @@
+\hypertarget{classConnectionPanel}{}\doxysection{Connection\+Panel Class Reference}
+\label{classConnectionPanel}\index{ConnectionPanel@{ConnectionPanel}}
+
+
+Declares the \mbox{\hyperlink{classConnectionPanel}{Connection\+Panel}} class for hosting or joining lobbies. Defines the connection panel which is displayed when either attempting to host or join a lobby. Contains all necessary input fields to create a lobby or request the current active lobby list.  
+
+
+
+
+{\ttfamily \#include $<$connection\+Panel.\+h$>$}
+
+
+
+Inheritance diagram for Connection\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=178pt]{classConnectionPanel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Connection\+Panel\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classConnectionPanel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}{Mode}} \{ \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42ab9361011891280a44d85b967739cc6a5}{Mode\+::\+H\+O\+ST}}, 
+\mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42aa6fa1cdf9c1a71978751b35b88763f8f}{Mode\+::\+J\+O\+IN}}
+ \}
+\begin{DoxyCompactList}\small\item\em Enum representing the current mode of the connection panel. H\+O\+ST\+: Hosting a lobby, J\+O\+IN\+: Joining a lobby. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classConnectionPanel_a41213ebe31ef351b968f9c1b8e5e1ea3}{Connection\+Panel}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&\mbox{\hyperlink{classPanel_a37d2b6e5131ae82b6ffda5fc59228d64}{ui\+Controller}})
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classConnectionPanel}{Connection\+Panel}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_aacf147eab687da1056494ce84b0cd279}{tick}} () override
+\begin{DoxyCompactList}\small\item\em Updates the connection panel state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_a448e9f01d7804f6292b981551ae44fa4}{draw}} (sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Renders the connection panel on the given window. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_ad9500875e68584b0197d16cdc1f10876}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window) override
+\begin{DoxyCompactList}\small\item\em Handles events for the connection panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_aa896ed5d374e3ee94414314c392a9f57}{on\+\_\+enter}} () override
+\begin{DoxyCompactList}\small\item\em Called when entering the connection panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_a4c69cc1a38b30109249512ce855d865d}{on\+\_\+exit}} () override
+\begin{DoxyCompactList}\small\item\em Called when exiting the connection panel. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_a984593887daa3740b6bfa6cb14b64465}{toggle\+Host}} ()
+\begin{DoxyCompactList}\small\item\em Switches the panel to host mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classConnectionPanel_a9c5c042bca1eca4a7cb364a579b8e598}{toggle\+Join}} ()
+\begin{DoxyCompactList}\small\item\em Switches the panel to join mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classConnectionPanel_adf250dfabd2a8621e3ca9618efd59055}{handle\+Connect}} ()
+\begin{DoxyCompactList}\small\item\em Summarised field validation and connection handling here. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}{Mode}} \mbox{\hyperlink{classConnectionPanel_a75b8e9461cb1518a85677a1f2a158e7b}{mode}} = \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42ab9361011891280a44d85b967739cc6a5}{Mode\+::\+H\+O\+ST}}
+\begin{DoxyCompactList}\small\item\em Current mode of the connection panel (host or join). Defaults to host. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classConnectionPanel_a93626a207934315437b361e3dcd1bf9d}{address\+Field}} = \char`\"{}127.\+0.\+0.\+1\char`\"{}
+\begin{DoxyCompactList}\small\item\em Input fields for server address. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classConnectionPanel_abc28e40387304e6249cf3a3249e0229d}{port\+Field}} = \char`\"{}12345\char`\"{}
+\begin{DoxyCompactList}\small\item\em Input fields for server port. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classConnectionPanel_a6c95fd7e38dc9d71bb3b1c07250eccd1}{lobby\+Field}} = \char`\"{}Basic \mbox{\hyperlink{classLobby}{Lobby}}\char`\"{}
+\begin{DoxyCompactList}\small\item\em Input field for lobby name. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classConnectionPanel_a01bd9984971b09ac046f55518a5ddb83}{lobby\+Password\+Field}} = \char`\"{}1234\char`\"{}
+\begin{DoxyCompactList}\small\item\em Input field for lobby password. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classConnectionPanel_a9b8f802fbb7294b03d5425a5a4046be7}{name\+Field}} = \char`\"{}Player 1\char`\"{}
+\begin{DoxyCompactList}\small\item\em Input field for player name. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classConnectionPanel_afd829012bcdac25ef1e24dfb8fe87d28}{is\+Connecting}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if a connection attempt is in progress. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classConnectionPanel_a816d1d6c1ddfb4fc54de39ae496961cf}{focus\+Field}} = -\/1
+\begin{DoxyCompactList}\small\item\em Currently focused input field (-\/1 if none), 0-\/4 based on order above. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classConnectionPanel_a2e5b3f12258fe5fba69c46ff6d0f4e8c}{show\+Cursor}} = true
+\begin{DoxyCompactList}\small\item\em Cursor visibility and timing for blinking effect. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classConnectionPanel_a36317cba0331d013a40e95a48cc82490}{time\+Cursor}} = 0.\+0f
+\begin{DoxyCompactList}\small\item\em Time accumulator for cursor blinking. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classConnectionPanel_a965443a2ba743c6eb8f519e7b06565d9}{connect\+Button}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classButton}{Button}} to initiate connection. \end{DoxyCompactList}\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classButton}{Button}} $>$ \mbox{\hyperlink{classConnectionPanel_a6bea914075df6c13d0eadec5b6042a56}{back\+Button}}
+\begin{DoxyCompactList}\small\item\em \mbox{\hyperlink{classButton}{Button}} to go back to the previous panel. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classConnectionPanel_a6b6111902a5fb39345f37f72c9810cb3}{address\+Field\+Square}}
+\begin{DoxyCompactList}\small\item\em Input field for server address. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classConnectionPanel_a4666f13feab4ff7a137a8b41bd1309d9}{port\+Field\+Square}}
+\begin{DoxyCompactList}\small\item\em Input field for server port. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classConnectionPanel_a8dfe99db14fc8b67bbb867765a161088}{lobby\+Field\+Square}}
+\begin{DoxyCompactList}\small\item\em Input field for lobby name. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classConnectionPanel_a9f5dc219fba66fae874cd0020edf7643}{lobby\+Password\+Field\+Square}}
+\begin{DoxyCompactList}\small\item\em Input field for lobby password. \end{DoxyCompactList}\item 
+sf\+::\+Float\+Rect \mbox{\hyperlink{classConnectionPanel_a9ff4d6c9a26170eb6a0d828a296bec9d}{name\+Field\+Square}}
+\begin{DoxyCompactList}\small\item\em Input field for player name. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classConnectionPanel_ac8356783ed524d3092fd4e2bd43537a0}{avatar\+Files}}
+\begin{DoxyCompactList}\small\item\em Avatar selection fields. \end{DoxyCompactList}\item 
+std\+::array$<$ sf\+::\+Float\+Rect, 8 $>$ \mbox{\hyperlink{classConnectionPanel_a3717f35a01e04a724f339d49bca687dc}{avatar\+Rects}} \{\}
+\item 
+int \mbox{\hyperlink{classConnectionPanel_a9ed5dd5511660d5aba78b96c1edf280d}{selected\+Avatar\+Index}} = 0
+\end{DoxyCompactItemize}
+\doxysubsection*{Additional Inherited Members}
+
+
+\doxysubsection{Detailed Description}
+Declares the \mbox{\hyperlink{classConnectionPanel}{Connection\+Panel}} class for hosting or joining lobbies. Defines the connection panel which is displayed when either attempting to host or join a lobby. Contains all necessary input fields to create a lobby or request the current active lobby list. 
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}\label{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}} 
+\index{ConnectionPanel@{ConnectionPanel}!Mode@{Mode}}
+\index{Mode@{Mode}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{Mode}{Mode}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}{Connection\+Panel\+::\+Mode}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+Enum representing the current mode of the connection panel. H\+O\+ST\+: Hosting a lobby, J\+O\+IN\+: Joining a lobby. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HOST@{HOST}!ConnectionPanel@{ConnectionPanel}}\index{ConnectionPanel@{ConnectionPanel}!HOST@{HOST}}}\mbox{\Hypertarget{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42ab9361011891280a44d85b967739cc6a5}\label{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42ab9361011891280a44d85b967739cc6a5}} 
+H\+O\+ST&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{JOIN@{JOIN}!ConnectionPanel@{ConnectionPanel}}\index{ConnectionPanel@{ConnectionPanel}!JOIN@{JOIN}}}\mbox{\Hypertarget{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42aa6fa1cdf9c1a71978751b35b88763f8f}\label{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42aa6fa1cdf9c1a71978751b35b88763f8f}} 
+J\+O\+IN&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classConnectionPanel_a41213ebe31ef351b968f9c1b8e5e1ea3}\label{classConnectionPanel_a41213ebe31ef351b968f9c1b8e5e1ea3}} 
+\index{ConnectionPanel@{ConnectionPanel}!ConnectionPanel@{ConnectionPanel}}
+\index{ConnectionPanel@{ConnectionPanel}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{ConnectionPanel()}{ConnectionPanel()}}
+{\footnotesize\ttfamily Connection\+Panel\+::\+Connection\+Panel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui\+Controller }\end{DoxyParamCaption})}
+
+
+
+Constructs a \mbox{\hyperlink{classConnectionPanel}{Connection\+Panel}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui\+Controller} & Reference to the UI controller for resource management. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classConnectionPanel_a448e9f01d7804f6292b981551ae44fa4}\label{classConnectionPanel_a448e9f01d7804f6292b981551ae44fa4}} 
+\index{ConnectionPanel@{ConnectionPanel}!draw@{draw}}
+\index{draw@{draw}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Renders the connection panel on the given window. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & Reference to the S\+F\+ML Render\+Window to draw on.\\
+\hline
+{\em window} & Reference to the S\+F\+ML render window. \\
+\hline
+\end{DoxyParams}
+Draws a rounded rectangle with the specified fill color and focus state. 
+\begin{DoxyParams}{Parameters}
+{\em rec} & The rectangle bounds. \\
+\hline
+{\em fill\+Color} & The fill color of the rectangle. \\
+\hline
+{\em focused} & Whether the rectangle is focused (affects outline thickness).\\
+\hline
+\end{DoxyParams}
+Draws an input field with label and value, handling focus state. 
+\begin{DoxyParams}{Parameters}
+{\em rec} & The rectangle bounds for the input field. \\
+\hline
+{\em label} & The label text for the input field. \\
+\hline
+{\em value} & The current value of the input field. \\
+\hline
+{\em focused} & Whether the input field is focused. Adapted draw\+Field with nested calls\\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab11696b3987bedfc8e40ef28680e2486}{Panel}}.
+
+\mbox{\Hypertarget{classConnectionPanel_ad9500875e68584b0197d16cdc1f10876}\label{classConnectionPanel_ad9500875e68584b0197d16cdc1f10876}} 
+\index{ConnectionPanel@{ConnectionPanel}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Handles events for the connection panel. 
+
+Handles S\+F\+ML events for the connection panel.
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & Reference to the S\+F\+ML Event to handle. \\
+\hline
+{\em window} & Reference to the S\+F\+ML Render\+Window for coordinate mapping.\\
+\hline
+{\em event} & The S\+F\+ML event to handle. \\
+\hline
+{\em window} & Reference to the S\+F\+ML render window for coordinate mapping. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_ab941c2b7a721942ab2bc725542f1ed7d}{Panel}}.
+
+\mbox{\Hypertarget{classConnectionPanel_adf250dfabd2a8621e3ca9618efd59055}\label{classConnectionPanel_adf250dfabd2a8621e3ca9618efd59055}} 
+\index{ConnectionPanel@{ConnectionPanel}!handleConnect@{handleConnect}}
+\index{handleConnect@{handleConnect}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{handleConnect()}{handleConnect()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::handle\+Connect (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Summarised field validation and connection handling here. 
+
+Handles the connection logic when the connect button is pressed. \mbox{\Hypertarget{classConnectionPanel_aa896ed5d374e3ee94414314c392a9f57}\label{classConnectionPanel_aa896ed5d374e3ee94414314c392a9f57}} 
+\index{ConnectionPanel@{ConnectionPanel}!on\_enter@{on\_enter}}
+\index{on\_enter@{on\_enter}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{on\_enter()}{on\_enter()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::on\+\_\+enter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when entering the connection panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a9b39ba24b4b96fe7e62227ad74acea66}{Panel}}.
+
+\mbox{\Hypertarget{classConnectionPanel_a4c69cc1a38b30109249512ce855d865d}\label{classConnectionPanel_a4c69cc1a38b30109249512ce855d865d}} 
+\index{ConnectionPanel@{ConnectionPanel}!on\_exit@{on\_exit}}
+\index{on\_exit@{on\_exit}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{on\_exit()}{on\_exit()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::on\+\_\+exit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Called when exiting the connection panel. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_a095d78006524c9adc684f9e6be3214eb}{Panel}}.
+
+\mbox{\Hypertarget{classConnectionPanel_aacf147eab687da1056494ce84b0cd279}\label{classConnectionPanel_aacf147eab687da1056494ce84b0cd279}} 
+\index{ConnectionPanel@{ConnectionPanel}!tick@{tick}}
+\index{tick@{tick}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Updates the connection panel state. 
+
+
+
+Reimplemented from \mbox{\hyperlink{classPanel_afb0498dd0351f5bf469ce0a9e74acfd8}{Panel}}.
+
+\mbox{\Hypertarget{classConnectionPanel_a984593887daa3740b6bfa6cb14b64465}\label{classConnectionPanel_a984593887daa3740b6bfa6cb14b64465}} 
+\index{ConnectionPanel@{ConnectionPanel}!toggleHost@{toggleHost}}
+\index{toggleHost@{toggleHost}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{toggleHost()}{toggleHost()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::toggle\+Host (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Switches the panel to host mode. 
+
+Handles the connection logic when the connect button is pressed. \mbox{\Hypertarget{classConnectionPanel_a9c5c042bca1eca4a7cb364a579b8e598}\label{classConnectionPanel_a9c5c042bca1eca4a7cb364a579b8e598}} 
+\index{ConnectionPanel@{ConnectionPanel}!toggleJoin@{toggleJoin}}
+\index{toggleJoin@{toggleJoin}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{toggleJoin()}{toggleJoin()}}
+{\footnotesize\ttfamily void Connection\+Panel\+::toggle\+Join (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Switches the panel to join mode. 
+
+Sets the mode to join. 
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classConnectionPanel_a93626a207934315437b361e3dcd1bf9d}\label{classConnectionPanel_a93626a207934315437b361e3dcd1bf9d}} 
+\index{ConnectionPanel@{ConnectionPanel}!addressField@{addressField}}
+\index{addressField@{addressField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{addressField}{addressField}}
+{\footnotesize\ttfamily std\+::string Connection\+Panel\+::address\+Field = \char`\"{}127.\+0.\+0.\+1\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input fields for server address. 
+
+\mbox{\Hypertarget{classConnectionPanel_a6b6111902a5fb39345f37f72c9810cb3}\label{classConnectionPanel_a6b6111902a5fb39345f37f72c9810cb3}} 
+\index{ConnectionPanel@{ConnectionPanel}!addressFieldSquare@{addressFieldSquare}}
+\index{addressFieldSquare@{addressFieldSquare}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{addressFieldSquare}{addressFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Connection\+Panel\+::address\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for server address. 
+
+\mbox{\Hypertarget{classConnectionPanel_ac8356783ed524d3092fd4e2bd43537a0}\label{classConnectionPanel_ac8356783ed524d3092fd4e2bd43537a0}} 
+\index{ConnectionPanel@{ConnectionPanel}!avatarFiles@{avatarFiles}}
+\index{avatarFiles@{avatarFiles}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{avatarFiles}{avatarFiles}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ Connection\+Panel\+::avatar\+Files\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Avatar selection fields. 
+
+\mbox{\Hypertarget{classConnectionPanel_a3717f35a01e04a724f339d49bca687dc}\label{classConnectionPanel_a3717f35a01e04a724f339d49bca687dc}} 
+\index{ConnectionPanel@{ConnectionPanel}!avatarRects@{avatarRects}}
+\index{avatarRects@{avatarRects}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{avatarRects}{avatarRects}}
+{\footnotesize\ttfamily std\+::array$<$sf\+::\+Float\+Rect, 8$>$ Connection\+Panel\+::avatar\+Rects \{\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classConnectionPanel_a6bea914075df6c13d0eadec5b6042a56}\label{classConnectionPanel_a6bea914075df6c13d0eadec5b6042a56}} 
+\index{ConnectionPanel@{ConnectionPanel}!backButton@{backButton}}
+\index{backButton@{backButton}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{backButton}{backButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Connection\+Panel\+::back\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classButton}{Button}} to go back to the previous panel. 
+
+\mbox{\Hypertarget{classConnectionPanel_a965443a2ba743c6eb8f519e7b06565d9}\label{classConnectionPanel_a965443a2ba743c6eb8f519e7b06565d9}} 
+\index{ConnectionPanel@{ConnectionPanel}!connectButton@{connectButton}}
+\index{connectButton@{connectButton}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{connectButton}{connectButton}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classButton}{Button}}$>$ Connection\+Panel\+::connect\+Button\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\mbox{\hyperlink{classButton}{Button}} to initiate connection. 
+
+\mbox{\Hypertarget{classConnectionPanel_a816d1d6c1ddfb4fc54de39ae496961cf}\label{classConnectionPanel_a816d1d6c1ddfb4fc54de39ae496961cf}} 
+\index{ConnectionPanel@{ConnectionPanel}!focusField@{focusField}}
+\index{focusField@{focusField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{focusField}{focusField}}
+{\footnotesize\ttfamily int Connection\+Panel\+::focus\+Field = -\/1\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Currently focused input field (-\/1 if none), 0-\/4 based on order above. 
+
+\mbox{\Hypertarget{classConnectionPanel_afd829012bcdac25ef1e24dfb8fe87d28}\label{classConnectionPanel_afd829012bcdac25ef1e24dfb8fe87d28}} 
+\index{ConnectionPanel@{ConnectionPanel}!isConnecting@{isConnecting}}
+\index{isConnecting@{isConnecting}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{isConnecting}{isConnecting}}
+{\footnotesize\ttfamily bool Connection\+Panel\+::is\+Connecting = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Flag indicating if a connection attempt is in progress. 
+
+\mbox{\Hypertarget{classConnectionPanel_a6c95fd7e38dc9d71bb3b1c07250eccd1}\label{classConnectionPanel_a6c95fd7e38dc9d71bb3b1c07250eccd1}} 
+\index{ConnectionPanel@{ConnectionPanel}!lobbyField@{lobbyField}}
+\index{lobbyField@{lobbyField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyField}{lobbyField}}
+{\footnotesize\ttfamily std\+::string Connection\+Panel\+::lobby\+Field = \char`\"{}Basic \mbox{\hyperlink{classLobby}{Lobby}}\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for lobby name. 
+
+\mbox{\Hypertarget{classConnectionPanel_a8dfe99db14fc8b67bbb867765a161088}\label{classConnectionPanel_a8dfe99db14fc8b67bbb867765a161088}} 
+\index{ConnectionPanel@{ConnectionPanel}!lobbyFieldSquare@{lobbyFieldSquare}}
+\index{lobbyFieldSquare@{lobbyFieldSquare}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyFieldSquare}{lobbyFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Connection\+Panel\+::lobby\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for lobby name. 
+
+\mbox{\Hypertarget{classConnectionPanel_a01bd9984971b09ac046f55518a5ddb83}\label{classConnectionPanel_a01bd9984971b09ac046f55518a5ddb83}} 
+\index{ConnectionPanel@{ConnectionPanel}!lobbyPasswordField@{lobbyPasswordField}}
+\index{lobbyPasswordField@{lobbyPasswordField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordField}{lobbyPasswordField}}
+{\footnotesize\ttfamily std\+::string Connection\+Panel\+::lobby\+Password\+Field = \char`\"{}1234\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for lobby password. 
+
+\mbox{\Hypertarget{classConnectionPanel_a9f5dc219fba66fae874cd0020edf7643}\label{classConnectionPanel_a9f5dc219fba66fae874cd0020edf7643}} 
+\index{ConnectionPanel@{ConnectionPanel}!lobbyPasswordFieldSquare@{lobbyPasswordFieldSquare}}
+\index{lobbyPasswordFieldSquare@{lobbyPasswordFieldSquare}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{lobbyPasswordFieldSquare}{lobbyPasswordFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Connection\+Panel\+::lobby\+Password\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for lobby password. 
+
+\mbox{\Hypertarget{classConnectionPanel_a75b8e9461cb1518a85677a1f2a158e7b}\label{classConnectionPanel_a75b8e9461cb1518a85677a1f2a158e7b}} 
+\index{ConnectionPanel@{ConnectionPanel}!mode@{mode}}
+\index{mode@{mode}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{mode}{mode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42}{Mode}} Connection\+Panel\+::mode = \mbox{\hyperlink{classConnectionPanel_af6df31408cc07b388de45e0e315fbd42ab9361011891280a44d85b967739cc6a5}{Mode\+::\+H\+O\+ST}}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Current mode of the connection panel (host or join). Defaults to host. 
+
+\mbox{\Hypertarget{classConnectionPanel_a9b8f802fbb7294b03d5425a5a4046be7}\label{classConnectionPanel_a9b8f802fbb7294b03d5425a5a4046be7}} 
+\index{ConnectionPanel@{ConnectionPanel}!nameField@{nameField}}
+\index{nameField@{nameField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{nameField}{nameField}}
+{\footnotesize\ttfamily std\+::string Connection\+Panel\+::name\+Field = \char`\"{}Player 1\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for player name. 
+
+\mbox{\Hypertarget{classConnectionPanel_a9ff4d6c9a26170eb6a0d828a296bec9d}\label{classConnectionPanel_a9ff4d6c9a26170eb6a0d828a296bec9d}} 
+\index{ConnectionPanel@{ConnectionPanel}!nameFieldSquare@{nameFieldSquare}}
+\index{nameFieldSquare@{nameFieldSquare}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{nameFieldSquare}{nameFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Connection\+Panel\+::name\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for player name. 
+
+\mbox{\Hypertarget{classConnectionPanel_abc28e40387304e6249cf3a3249e0229d}\label{classConnectionPanel_abc28e40387304e6249cf3a3249e0229d}} 
+\index{ConnectionPanel@{ConnectionPanel}!portField@{portField}}
+\index{portField@{portField}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{portField}{portField}}
+{\footnotesize\ttfamily std\+::string Connection\+Panel\+::port\+Field = \char`\"{}12345\char`\"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input fields for server port. 
+
+\mbox{\Hypertarget{classConnectionPanel_a4666f13feab4ff7a137a8b41bd1309d9}\label{classConnectionPanel_a4666f13feab4ff7a137a8b41bd1309d9}} 
+\index{ConnectionPanel@{ConnectionPanel}!portFieldSquare@{portFieldSquare}}
+\index{portFieldSquare@{portFieldSquare}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{portFieldSquare}{portFieldSquare}}
+{\footnotesize\ttfamily sf\+::\+Float\+Rect Connection\+Panel\+::port\+Field\+Square\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Input field for server port. 
+
+\mbox{\Hypertarget{classConnectionPanel_a9ed5dd5511660d5aba78b96c1edf280d}\label{classConnectionPanel_a9ed5dd5511660d5aba78b96c1edf280d}} 
+\index{ConnectionPanel@{ConnectionPanel}!selectedAvatarIndex@{selectedAvatarIndex}}
+\index{selectedAvatarIndex@{selectedAvatarIndex}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{selectedAvatarIndex}{selectedAvatarIndex}}
+{\footnotesize\ttfamily int Connection\+Panel\+::selected\+Avatar\+Index = 0\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classConnectionPanel_a2e5b3f12258fe5fba69c46ff6d0f4e8c}\label{classConnectionPanel_a2e5b3f12258fe5fba69c46ff6d0f4e8c}} 
+\index{ConnectionPanel@{ConnectionPanel}!showCursor@{showCursor}}
+\index{showCursor@{showCursor}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{showCursor}{showCursor}}
+{\footnotesize\ttfamily bool Connection\+Panel\+::show\+Cursor = true\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Cursor visibility and timing for blinking effect. 
+
+\mbox{\Hypertarget{classConnectionPanel_a36317cba0331d013a40e95a48cc82490}\label{classConnectionPanel_a36317cba0331d013a40e95a48cc82490}} 
+\index{ConnectionPanel@{ConnectionPanel}!timeCursor@{timeCursor}}
+\index{timeCursor@{timeCursor}!ConnectionPanel@{ConnectionPanel}}
+\doxysubsubsection{\texorpdfstring{timeCursor}{timeCursor}}
+{\footnotesize\ttfamily float Connection\+Panel\+::time\+Cursor = 0.\+0f\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Time accumulator for cursor blinking. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/panels/\mbox{\hyperlink{connectionPanel_8h}{connection\+Panel.\+h}}\item 
+src/client/panels/\mbox{\hyperlink{connectionPanel_8cpp}{connection\+Panel.\+cpp}}\end{DoxyCompactItemize}

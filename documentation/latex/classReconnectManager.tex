@@ -1,0 +1,304 @@
+\hypertarget{classReconnectManager}{}\doxysection{Reconnect\+Manager Class Reference}
+\label{classReconnectManager}\index{ReconnectManager@{ReconnectManager}}
+
+
+Declaration of the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} class for handling player reconnections. This class manages player reconnections by tracking pending reconnects with deadlines and lobby associations. It provides methods to register disconnections, apply reconnections, and handle missed reconnections.  
+
+
+
+
+{\ttfamily \#include $<$reconnect\+Manager.\+h$>$}
+
+
+
+Collaboration diagram for Reconnect\+Manager\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classReconnectManager__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}}
+\begin{DoxyCompactList}\small\item\em Struct representing a pending player reconnection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+using \mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Broadcaster\+Fn}} = std\+::function$<$ void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}} \&msg, const std\+::vector$<$ int $>$ \&broadcast\+List)$>$
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classReconnectManager_a9176ae8a0fb4687388f686f5e8d6a4be}{Reconnect\+Manager}} (long timeout\+Ms, \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$lM, \mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $\ast$mH)
+\begin{DoxyCompactList}\small\item\em Constructor for \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classReconnectManager_a9139ae3246d0f83a08bb9f708f6f5cf1}{$\sim$\+Reconnect\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Destructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classReconnectManager_a8fd4db947d260c2eec69399328afc869}{on\+Player\+Disconnected}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Called when a player disconnects. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classReconnectManager_a6f74aaf30de0a305daefb4b71625c692}{tick}} ()
+\begin{DoxyCompactList}\small\item\em Tick function to check for expired reconnect windows. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classReconnectManager_a2177ca099c9eb186eb74bd80a0c325f6}{has\+Pending\+Lobby}} (const std\+::string \&lobby\+Id)
+\begin{DoxyCompactList}\small\item\em Checks if there is a pending reconnect for a given lobby. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classReconnectManager_a507c746ffbf8223871d1b8d5cc74f570}{clear\+Pending}} (int player\+Id)
+\begin{DoxyCompactList}\small\item\em Clears the pending reconnect for a player. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classReconnectManager_ae13911b95978be84ce5e419597ee8da5}{can\+Rejoin\+Player}} (int player\+Id, const std\+::string \&lobby\+Id)
+\begin{DoxyCompactList}\small\item\em Checks if a player can rejoin a lobby. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classReconnectManager_abc100ce8e0eba6560510e9d3c15abc0e}{apply\+Reconnect}} (int player\+Id, const std\+::string \&lobby\+Id)
+\begin{DoxyCompactList}\small\item\em Applies the logic upon a succesful reconnect. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classReconnectManager_ae78d6bcc8df13063648fa66e2637e1ea}{set\+Broadcaster}} (\mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Broadcaster\+Fn}} fn)
+\begin{DoxyCompactList}\small\item\em Sets the broadcaster function for sending messages to players. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classReconnectManager_a66312a60790f60c96e5678e971c22a66}{handle\+Expired}} (const \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}} \&e)
+\begin{DoxyCompactList}\small\item\em Tick function to check for expired reconnect windows. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+long \mbox{\hyperlink{classReconnectManager_a254e1f2e00d01c0e2d25737c8a13be84}{reconnect\+Timeout\+Ms}}
+\item 
+\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$ \mbox{\hyperlink{classReconnectManager_a1f9a9f3e298276d345b5e18cdb62f92f}{lobby\+Manager}}
+\item 
+\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $\ast$ \mbox{\hyperlink{classReconnectManager_a0366eb4ab0f6f05c1cb48bd25247c6ad}{message\+Handler}}
+\item 
+std\+::mutex \mbox{\hyperlink{classReconnectManager_a0aff0ec0ed881f09a2549ac82dd1c4e5}{reconnect\+Mutex}}
+\item 
+std\+::map$<$ int, \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}} $>$ \mbox{\hyperlink{classReconnectManager_a06ced0bdcf7fe49d536be6d4676e2abc}{pending}}
+\item 
+\mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Broadcaster\+Fn}} \mbox{\hyperlink{classReconnectManager_a0a811ef20f017dd6892bb2a0d549b8ca}{broadcaster}}
+\begin{DoxyCompactList}\small\item\em Function for broadcasting messages to players. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Declaration of the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} class for handling player reconnections. This class manages player reconnections by tracking pending reconnects with deadlines and lobby associations. It provides methods to register disconnections, apply reconnections, and handle missed reconnections. 
+
+\doxysubsection{Member Typedef Documentation}
+\mbox{\Hypertarget{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}\label{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}} 
+\index{ReconnectManager@{ReconnectManager}!BroadcasterFn@{BroadcasterFn}}
+\index{BroadcasterFn@{BroadcasterFn}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{BroadcasterFn}{BroadcasterFn}}
+{\footnotesize\ttfamily using \mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Reconnect\+Manager\+::\+Broadcaster\+Fn}} =  std\+::function$<$void(const \mbox{\hyperlink{structrummikub_1_1common_1_1Message}{Message}}\& msg, const std\+::vector$<$int$>$\& broadcast\+List)$>$}
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classReconnectManager_a9176ae8a0fb4687388f686f5e8d6a4be}\label{classReconnectManager_a9176ae8a0fb4687388f686f5e8d6a4be}} 
+\index{ReconnectManager@{ReconnectManager}!ReconnectManager@{ReconnectManager}}
+\index{ReconnectManager@{ReconnectManager}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{ReconnectManager()}{ReconnectManager()}}
+{\footnotesize\ttfamily Reconnect\+Manager\+::\+Reconnect\+Manager (\begin{DoxyParamCaption}\item[{long}]{timeout\+Ms,  }\item[{\mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}} $\ast$}]{lM,  }\item[{\mbox{\hyperlink{classMessageHandler}{Message\+Handler}} $\ast$}]{mH }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor for \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em timeout\+Ms} & The timeout duration for reconnections in milliseconds. \\
+\hline
+{\em lM} & Reference to the lobby manager object \\
+\hline
+{\em mH} & Reference to the message handler object This constructor initializes the \mbox{\hyperlink{classReconnectManager}{Reconnect\+Manager}} with the provided object references and timeout duration. \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classReconnectManager_a9139ae3246d0f83a08bb9f708f6f5cf1}\label{classReconnectManager_a9139ae3246d0f83a08bb9f708f6f5cf1}} 
+\index{ReconnectManager@{ReconnectManager}!````~ReconnectManager@{$\sim$ReconnectManager}}
+\index{````~ReconnectManager@{$\sim$ReconnectManager}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{$\sim$ReconnectManager()}{~ReconnectManager()}}
+{\footnotesize\ttfamily Reconnect\+Manager\+::$\sim$\+Reconnect\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Destructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classReconnectManager_abc100ce8e0eba6560510e9d3c15abc0e}\label{classReconnectManager_abc100ce8e0eba6560510e9d3c15abc0e}} 
+\index{ReconnectManager@{ReconnectManager}!applyReconnect@{applyReconnect}}
+\index{applyReconnect@{applyReconnect}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{applyReconnect()}{applyReconnect()}}
+{\footnotesize\ttfamily bool Reconnect\+Manager\+::apply\+Reconnect (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const std\+::string \&}]{lobby\+Id }\end{DoxyParamCaption})}
+
+
+
+Applies the logic upon a succesful reconnect. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player \\
+\hline
+{\em lobby\+Id} & The ID of the lobby \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if executed successfully 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classReconnectManager_ae13911b95978be84ce5e419597ee8da5}\label{classReconnectManager_ae13911b95978be84ce5e419597ee8da5}} 
+\index{ReconnectManager@{ReconnectManager}!canRejoinPlayer@{canRejoinPlayer}}
+\index{canRejoinPlayer@{canRejoinPlayer}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{canRejoinPlayer()}{canRejoinPlayer()}}
+{\footnotesize\ttfamily bool Reconnect\+Manager\+::can\+Rejoin\+Player (\begin{DoxyParamCaption}\item[{int}]{player\+Id,  }\item[{const std\+::string \&}]{lobby\+Id }\end{DoxyParamCaption})}
+
+
+
+Checks if a player can rejoin a lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player \\
+\hline
+{\em lobby\+Id} & The ID of the lobby \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the player can rejoin the lobby, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classReconnectManager_a507c746ffbf8223871d1b8d5cc74f570}\label{classReconnectManager_a507c746ffbf8223871d1b8d5cc74f570}} 
+\index{ReconnectManager@{ReconnectManager}!clearPending@{clearPending}}
+\index{clearPending@{clearPending}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{clearPending()}{clearPending()}}
+{\footnotesize\ttfamily void Reconnect\+Manager\+::clear\+Pending (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Clears the pending reconnect for a player. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the player whose pending reconnect should be cleared \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classReconnectManager_a66312a60790f60c96e5678e971c22a66}\label{classReconnectManager_a66312a60790f60c96e5678e971c22a66}} 
+\index{ReconnectManager@{ReconnectManager}!handleExpired@{handleExpired}}
+\index{handleExpired@{handleExpired}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{handleExpired()}{handleExpired()}}
+{\footnotesize\ttfamily void Reconnect\+Manager\+::handle\+Expired (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}} \&}]{p }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Tick function to check for expired reconnect windows. 
+
+Handles expired reconnection windows for a player.
+
+
+\begin{DoxyParams}{Parameters}
+{\em e} & The \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}} whose reconnection window has expired\\
+\hline
+{\em p} & The \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}} whose reconnection window has expired \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classReconnectManager_a2177ca099c9eb186eb74bd80a0c325f6}\label{classReconnectManager_a2177ca099c9eb186eb74bd80a0c325f6}} 
+\index{ReconnectManager@{ReconnectManager}!hasPendingLobby@{hasPendingLobby}}
+\index{hasPendingLobby@{hasPendingLobby}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{hasPendingLobby()}{hasPendingLobby()}}
+{\footnotesize\ttfamily bool Reconnect\+Manager\+::has\+Pending\+Lobby (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{lobby\+Id }\end{DoxyParamCaption})}
+
+
+
+Checks if there is a pending reconnect for a given lobby. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em lobby\+Id} & The ID of the lobby to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if there is a pending reconnect for the lobby, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classReconnectManager_a8fd4db947d260c2eec69399328afc869}\label{classReconnectManager_a8fd4db947d260c2eec69399328afc869}} 
+\index{ReconnectManager@{ReconnectManager}!onPlayerDisconnected@{onPlayerDisconnected}}
+\index{onPlayerDisconnected@{onPlayerDisconnected}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{onPlayerDisconnected()}{onPlayerDisconnected()}}
+{\footnotesize\ttfamily void Reconnect\+Manager\+::on\+Player\+Disconnected (\begin{DoxyParamCaption}\item[{int}]{player\+Id }\end{DoxyParamCaption})}
+
+
+
+Called when a player disconnects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em player\+Id} & The ID of the disconnected player \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classReconnectManager_ae78d6bcc8df13063648fa66e2637e1ea}\label{classReconnectManager_ae78d6bcc8df13063648fa66e2637e1ea}} 
+\index{ReconnectManager@{ReconnectManager}!setBroadcaster@{setBroadcaster}}
+\index{setBroadcaster@{setBroadcaster}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{setBroadcaster()}{setBroadcaster()}}
+{\footnotesize\ttfamily void Reconnect\+Manager\+::set\+Broadcaster (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Broadcaster\+Fn}}}]{fn }\end{DoxyParamCaption})}
+
+
+
+Sets the broadcaster function for sending messages to players. 
+
+Sets the Broadcaster function.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fn} & The broadcaster function to set.\\
+\hline
+{\em fn} & The broadcaster function to set \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classReconnectManager_a6f74aaf30de0a305daefb4b71625c692}\label{classReconnectManager_a6f74aaf30de0a305daefb4b71625c692}} 
+\index{ReconnectManager@{ReconnectManager}!tick@{tick}}
+\index{tick@{tick}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Reconnect\+Manager\+::tick (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Tick function to check for expired reconnect windows. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classReconnectManager_a0a811ef20f017dd6892bb2a0d549b8ca}\label{classReconnectManager_a0a811ef20f017dd6892bb2a0d549b8ca}} 
+\index{ReconnectManager@{ReconnectManager}!broadcaster@{broadcaster}}
+\index{broadcaster@{broadcaster}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{broadcaster}{broadcaster}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classReconnectManager_a33db4b131974feca326fe5a4a3c78aaa}{Broadcaster\+Fn}} Reconnect\+Manager\+::broadcaster\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Function for broadcasting messages to players. 
+
+\mbox{\Hypertarget{classReconnectManager_a1f9a9f3e298276d345b5e18cdb62f92f}\label{classReconnectManager_a1f9a9f3e298276d345b5e18cdb62f92f}} 
+\index{ReconnectManager@{ReconnectManager}!lobbyManager@{lobbyManager}}
+\index{lobbyManager@{lobbyManager}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{lobbyManager}{lobbyManager}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classLobbyManager}{Lobby\+Manager}}$\ast$ Reconnect\+Manager\+::lobby\+Manager\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classReconnectManager_a0366eb4ab0f6f05c1cb48bd25247c6ad}\label{classReconnectManager_a0366eb4ab0f6f05c1cb48bd25247c6ad}} 
+\index{ReconnectManager@{ReconnectManager}!messageHandler@{messageHandler}}
+\index{messageHandler@{messageHandler}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{messageHandler}{messageHandler}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMessageHandler}{Message\+Handler}}$\ast$ Reconnect\+Manager\+::message\+Handler\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classReconnectManager_a06ced0bdcf7fe49d536be6d4676e2abc}\label{classReconnectManager_a06ced0bdcf7fe49d536be6d4676e2abc}} 
+\index{ReconnectManager@{ReconnectManager}!pending@{pending}}
+\index{pending@{pending}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{pending}{pending}}
+{\footnotesize\ttfamily std\+::map$<$int, \mbox{\hyperlink{structReconnectManager_1_1PendingPlayer}{Pending\+Player}}$>$ Reconnect\+Manager\+::pending\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classReconnectManager_a0aff0ec0ed881f09a2549ac82dd1c4e5}\label{classReconnectManager_a0aff0ec0ed881f09a2549ac82dd1c4e5}} 
+\index{ReconnectManager@{ReconnectManager}!reconnectMutex@{reconnectMutex}}
+\index{reconnectMutex@{reconnectMutex}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{reconnectMutex}{reconnectMutex}}
+{\footnotesize\ttfamily std\+::mutex Reconnect\+Manager\+::reconnect\+Mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classReconnectManager_a254e1f2e00d01c0e2d25737c8a13be84}\label{classReconnectManager_a254e1f2e00d01c0e2d25737c8a13be84}} 
+\index{ReconnectManager@{ReconnectManager}!reconnectTimeoutMs@{reconnectTimeoutMs}}
+\index{reconnectTimeoutMs@{reconnectTimeoutMs}!ReconnectManager@{ReconnectManager}}
+\doxysubsubsection{\texorpdfstring{reconnectTimeoutMs}{reconnectTimeoutMs}}
+{\footnotesize\ttfamily long Reconnect\+Manager\+::reconnect\+Timeout\+Ms\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/server/\mbox{\hyperlink{reconnectManager_8h}{reconnect\+Manager.\+h}}\item 
+src/server/\mbox{\hyperlink{reconnectManager_8cpp}{reconnect\+Manager.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,97 @@
+\hypertarget{classSystemTest}{}\doxysection{System\+Test Class Reference}
+\label{classSystemTest}\index{SystemTest@{SystemTest}}
+
+
+System Test Suite for Rummikub \mbox{\hyperlink{classGame}{Game}}.  
+
+
+
+
+Inheritance diagram for System\+Test\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=156pt]{classSystemTest__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for System\+Test\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=156pt]{classSystemTest__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classSystemTest_aa7da89a16c9a3e961e147a21bd975b00}{Set\+Up}} () override
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} \mbox{\hyperlink{classSystemTest_ab40f44a652f0906f608dbbc45a149b14}{create\+Tile}} (const std\+::string \&id, int number, \mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}} color, bool is\+Joker=false)
+\item 
+\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} \mbox{\hyperlink{classSystemTest_a6e43f95c89ad494ed6d9b4fdd1b80e48}{create\+Set}} (const std\+::string \&id, const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \&tiles, \mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}} type=Table\+Set\+Type\+::\+G\+R\+O\+UP)
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} $>$ \mbox{\hyperlink{classSystemTest_a16b2b52920f75bab0b83d41c62b53d49}{create\+Valid\+Initial\+Meld}} ()
+\item 
+std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} $>$ \mbox{\hyperlink{classSystemTest_a3aa7607272e526e9907ed2700a1198f6}{create\+Invalid\+Meld}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classRuleEngine}{Rule\+Engine}} $>$ \mbox{\hyperlink{classSystemTest_a9b1325b4f739d4c8ed09fdc224405bd4}{rule\+Engine}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+System Test Suite for Rummikub \mbox{\hyperlink{classGame}{Game}}. 
+
+These tests verify end-\/to-\/end scenarios involving multiple components working together, simulating real game flows without actual network connections. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classSystemTest_a3aa7607272e526e9907ed2700a1198f6}\label{classSystemTest_a3aa7607272e526e9907ed2700a1198f6}} 
+\index{SystemTest@{SystemTest}!createInvalidMeld@{createInvalidMeld}}
+\index{createInvalidMeld@{createInvalidMeld}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{createInvalidMeld()}{createInvalidMeld()}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}}$>$ System\+Test\+::create\+Invalid\+Meld (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classSystemTest_a6e43f95c89ad494ed6d9b4fdd1b80e48}\label{classSystemTest_a6e43f95c89ad494ed6d9b4fdd1b80e48}} 
+\index{SystemTest@{SystemTest}!createSet@{createSet}}
+\index{createSet@{createSet}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{createSet()}{createSet()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}} System\+Test\+::create\+Set (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id,  }\item[{const std\+::vector$<$ \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} $>$ \&}]{tiles,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_a65ac9e8001af3f439e9c3a51a04003f9}{Table\+Set\+Type}}}]{type = {\ttfamily TableSetType\+:\+:GROUP} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classSystemTest_ab40f44a652f0906f608dbbc45a149b14}\label{classSystemTest_ab40f44a652f0906f608dbbc45a149b14}} 
+\index{SystemTest@{SystemTest}!createTile@{createTile}}
+\index{createTile@{createTile}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{createTile()}{createTile()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structrummikub_1_1common_1_1Tile}{Tile}} System\+Test\+::create\+Tile (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{id,  }\item[{int}]{number,  }\item[{\mbox{\hyperlink{namespacerummikub_1_1common_ab501287bc9c8d154285261e1631298c7}{Tile\+Color}}}]{color,  }\item[{bool}]{is\+Joker = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classSystemTest_a16b2b52920f75bab0b83d41c62b53d49}\label{classSystemTest_a16b2b52920f75bab0b83d41c62b53d49}} 
+\index{SystemTest@{SystemTest}!createValidInitialMeld@{createValidInitialMeld}}
+\index{createValidInitialMeld@{createValidInitialMeld}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{createValidInitialMeld()}{createValidInitialMeld()}}
+{\footnotesize\ttfamily std\+::vector$<$\mbox{\hyperlink{structrummikub_1_1common_1_1TableSet}{Table\+Set}}$>$ System\+Test\+::create\+Valid\+Initial\+Meld (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classSystemTest_aa7da89a16c9a3e961e147a21bd975b00}\label{classSystemTest_aa7da89a16c9a3e961e147a21bd975b00}} 
+\index{SystemTest@{SystemTest}!SetUp@{SetUp}}
+\index{SetUp@{SetUp}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{SetUp()}{SetUp()}}
+{\footnotesize\ttfamily void System\+Test\+::\+Set\+Up (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classSystemTest_a9b1325b4f739d4c8ed09fdc224405bd4}\label{classSystemTest_a9b1325b4f739d4c8ed09fdc224405bd4}} 
+\index{SystemTest@{SystemTest}!ruleEngine@{ruleEngine}}
+\index{ruleEngine@{ruleEngine}!SystemTest@{SystemTest}}
+\doxysubsubsection{\texorpdfstring{ruleEngine}{ruleEngine}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$\mbox{\hyperlink{classRuleEngine}{Rule\+Engine}}$>$ System\+Test\+::rule\+Engine\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/test/\mbox{\hyperlink{gtest__systemtests_8cpp}{gtest\+\_\+systemtests.\+cpp}}\end{DoxyCompactItemize}

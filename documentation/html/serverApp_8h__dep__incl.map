@@ -1,0 +1,7 @@
+<map id="src/server/serverApp.h" name="src/server/serverApp.h">
+<area shape="rect" id="node1" title=" " alt="" coords="337,5,505,32"/>
+<area shape="rect" id="node2" href="$lobbyManager_8cpp.html" title=" " alt="" coords="5,80,215,107"/>
+<area shape="rect" id="node3" href="$server_2main_8cpp.html" title="Entry point for the Rummikub server application." alt="" coords="239,80,389,107"/>
+<area shape="rect" id="node4" href="$server_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class for handling server messages. This class processes incomin..." alt="" coords="414,80,641,107"/>
+<area shape="rect" id="node5" href="$serverApp_8cpp.html" title=" " alt="" coords="665,80,848,107"/>
+</map>

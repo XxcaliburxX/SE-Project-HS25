@@ -1,0 +1,149 @@
+\hypertarget{gtest__customtypes_8cpp}{}\doxysection{src/test/gtest\+\_\+customtypes.cpp File Reference}
+\label{gtest__customtypes_8cpp}\index{src/test/gtest\_customtypes.cpp@{src/test/gtest\_customtypes.cpp}}
+{\ttfamily \#include $<$gtest/gtest.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}common/custom\+Types.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$nlohmann/json.\+hpp$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+Include dependency graph for gtest\+\_\+customtypes.\+cpp\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{gtest__customtypes_8cpp__incl}
+\end{center}
+\end{figure}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a972e1b25ef989ae054a3d4371b19a87e}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+01\+\_\+\+Tile\+Color\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a29f8d2fc787693fd3d9d6a6e868c2926}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+02\+\_\+\+Tile\+Color\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_abdd8470cd18c2a315be9d89b19ada317}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+03\+\_\+\+Tile\+Color\+\_\+\+Invalid\+String)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_ab63171cfd5a899d4c67e5530902598de}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+04\+\_\+\+Table\+Set\+Type\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_af02983515c759a8916f80f4aeecd100c}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+05\+\_\+\+Table\+Set\+Type\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a95a799a2f0686878125af3929ffcc949}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+06\+\_\+\+Table\+Set\+Effect\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_ac4b9ebc6633bc16a0583412d21daeffc}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+07\+\_\+\+Table\+Set\+Effect\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_ae342c48e9c2f4667425ee99f89b6986d}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+08\+\_\+\+Special\+Type\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_af8ebf9d29704e2d1ac37f344dd493e87}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+09\+\_\+\+Special\+Type\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a1f49c9e03591a4ad26054096b7128d37}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+10\+\_\+\+Game\+State\+Phase\+\_\+\+Json\+Serialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a0e8ef9a6fc8c5592a5deed6da667a768}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+11\+\_\+\+Game\+State\+Phase\+\_\+\+Json\+Deserialization)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_afffe90ecab251e247b6ec7582cd5dd82}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+12\+\_\+\+Unix\+Timestamp\+\_\+\+Returns\+Value)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a64c97fdeea1084abd969490afd0c4ca8}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+51\+\_\+\+Unix\+Timestamp\+\_\+\+Increasing)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a918ac4923a36102f6a3129cc330d0c10}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+13\+\_\+\+Round\+Trip\+\_\+\+All\+Tile\+Colors)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a242ebf8cadbb2f78274ccd870da04855}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+14\+\_\+\+Round\+Trip\+\_\+\+All\+Special\+Types)
+\item 
+\mbox{\hyperlink{gtest__customtypes_8cpp_a151d9e14d9e672577d23e4e41df7462d}{T\+E\+ST}} (Custom\+Types\+Test, M\+T\+\_\+15\+\_\+\+Round\+Trip\+\_\+\+All\+Table\+Set\+Effects)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a972e1b25ef989ae054a3d4371b19a87e}\label{gtest__customtypes_8cpp_a972e1b25ef989ae054a3d4371b19a87e}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [1/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+01\+\_\+\+Tile\+Color\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a29f8d2fc787693fd3d9d6a6e868c2926}\label{gtest__customtypes_8cpp_a29f8d2fc787693fd3d9d6a6e868c2926}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [2/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+02\+\_\+\+Tile\+Color\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_abdd8470cd18c2a315be9d89b19ada317}\label{gtest__customtypes_8cpp_abdd8470cd18c2a315be9d89b19ada317}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [3/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+03\+\_\+\+Tile\+Color\+\_\+\+Invalid\+String}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_ab63171cfd5a899d4c67e5530902598de}\label{gtest__customtypes_8cpp_ab63171cfd5a899d4c67e5530902598de}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [4/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+04\+\_\+\+Table\+Set\+Type\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_af02983515c759a8916f80f4aeecd100c}\label{gtest__customtypes_8cpp_af02983515c759a8916f80f4aeecd100c}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [5/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+05\+\_\+\+Table\+Set\+Type\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a95a799a2f0686878125af3929ffcc949}\label{gtest__customtypes_8cpp_a95a799a2f0686878125af3929ffcc949}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [6/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+06\+\_\+\+Table\+Set\+Effect\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_ac4b9ebc6633bc16a0583412d21daeffc}\label{gtest__customtypes_8cpp_ac4b9ebc6633bc16a0583412d21daeffc}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [7/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+07\+\_\+\+Table\+Set\+Effect\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_ae342c48e9c2f4667425ee99f89b6986d}\label{gtest__customtypes_8cpp_ae342c48e9c2f4667425ee99f89b6986d}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [8/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+08\+\_\+\+Special\+Type\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_af8ebf9d29704e2d1ac37f344dd493e87}\label{gtest__customtypes_8cpp_af8ebf9d29704e2d1ac37f344dd493e87}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [9/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+09\+\_\+\+Special\+Type\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a1f49c9e03591a4ad26054096b7128d37}\label{gtest__customtypes_8cpp_a1f49c9e03591a4ad26054096b7128d37}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [10/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+10\+\_\+\+Game\+State\+Phase\+\_\+\+Json\+Serialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a0e8ef9a6fc8c5592a5deed6da667a768}\label{gtest__customtypes_8cpp_a0e8ef9a6fc8c5592a5deed6da667a768}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [11/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+11\+\_\+\+Game\+State\+Phase\+\_\+\+Json\+Deserialization}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_afffe90ecab251e247b6ec7582cd5dd82}\label{gtest__customtypes_8cpp_afffe90ecab251e247b6ec7582cd5dd82}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [12/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+12\+\_\+\+Unix\+Timestamp\+\_\+\+Returns\+Value}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a918ac4923a36102f6a3129cc330d0c10}\label{gtest__customtypes_8cpp_a918ac4923a36102f6a3129cc330d0c10}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [13/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+13\+\_\+\+Round\+Trip\+\_\+\+All\+Tile\+Colors}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a242ebf8cadbb2f78274ccd870da04855}\label{gtest__customtypes_8cpp_a242ebf8cadbb2f78274ccd870da04855}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [14/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+14\+\_\+\+Round\+Trip\+\_\+\+All\+Special\+Types}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a151d9e14d9e672577d23e4e41df7462d}\label{gtest__customtypes_8cpp_a151d9e14d9e672577d23e4e41df7462d}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [15/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+15\+\_\+\+Round\+Trip\+\_\+\+All\+Table\+Set\+Effects}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{gtest__customtypes_8cpp_a64c97fdeea1084abd969490afd0c4ca8}\label{gtest__customtypes_8cpp_a64c97fdeea1084abd969490afd0c4ca8}} 
+\index{gtest\_customtypes.cpp@{gtest\_customtypes.cpp}!TEST@{TEST}}
+\index{TEST@{TEST}!gtest\_customtypes.cpp@{gtest\_customtypes.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST()}{TEST()}\hspace{0.1cm}{\footnotesize\ttfamily [16/16]}}
+{\footnotesize\ttfamily T\+E\+ST (\begin{DoxyParamCaption}\item[{Custom\+Types\+Test}]{,  }\item[{M\+T\+\_\+51\+\_\+\+Unix\+Timestamp\+\_\+\+Increasing}]{ }\end{DoxyParamCaption})}
+

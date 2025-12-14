@@ -1,0 +1,131 @@
+\hypertarget{classFontManager}{}\doxysection{Font\+Manager Class Reference}
+\label{classFontManager}\index{FontManager@{FontManager}}
+
+
+Manages loading and accessing fonts from the assets directory.  
+
+
+
+
+{\ttfamily \#include $<$fontmanager.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classFontManager_a2f89acd28b5bd24e747aacd3208131ef}{Font\+Manager}} ()
+\begin{DoxyCompactList}\small\item\em Constructs an object of \mbox{\hyperlink{classFontManager}{Font\+Manager}}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classFontManager_a06fd44a4280fea3a46cd003ab662e877}{init}} (const std\+::filesystem\+::path \&assets\+Dir)
+\begin{DoxyCompactList}\small\item\em Initializes the \mbox{\hyperlink{classFontManager}{Font\+Manager}} by loading fonts from the assets directory. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{classFontManager_ae39eb28502c28ada182bd8ce0103bf70}{get\+Id\+From\+Filename}} (const std\+::string \&filename) const
+\begin{DoxyCompactList}\small\item\em Gets the font ID corresponding to a given filename. \end{DoxyCompactList}\item 
+const sf\+::\+Font $\ast$ \mbox{\hyperlink{classFontManager_a86f1453e481c58810733966448db5051}{get\+Font}} (int id) const
+\begin{DoxyCompactList}\small\item\em Gets the font corresponding to a given ID. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ sf\+::\+Font $>$ \mbox{\hyperlink{classFontManager_a0c8451c024047a85f8c07193f2811f19}{fonts}}
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classFontManager_a35e042fd59eb409a6ab2841aee5602f5}{names}}
+\item 
+std\+::unordered\+\_\+map$<$ std\+::string, int $>$ \mbox{\hyperlink{classFontManager_a6bf4e3fe2bbdd8ca117664f850569b85}{name\+To\+Id}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Manages loading and accessing fonts from the assets directory. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classFontManager_a2f89acd28b5bd24e747aacd3208131ef}\label{classFontManager_a2f89acd28b5bd24e747aacd3208131ef}} 
+\index{FontManager@{FontManager}!FontManager@{FontManager}}
+\index{FontManager@{FontManager}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{FontManager()}{FontManager()}}
+{\footnotesize\ttfamily Font\+Manager\+::\+Font\+Manager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructs an object of \mbox{\hyperlink{classFontManager}{Font\+Manager}}. 
+
+Constructs a \mbox{\hyperlink{classFontManager}{Font\+Manager}} object. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classFontManager_a86f1453e481c58810733966448db5051}\label{classFontManager_a86f1453e481c58810733966448db5051}} 
+\index{FontManager@{FontManager}!getFont@{getFont}}
+\index{getFont@{getFont}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{getFont()}{getFont()}}
+{\footnotesize\ttfamily const sf\+::\+Font $\ast$ Font\+Manager\+::get\+Font (\begin{DoxyParamCaption}\item[{int}]{id }\end{DoxyParamCaption}) const}
+
+
+
+Gets the font corresponding to a given ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & The font ID \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the sf\+::\+Font object, or nullptr if ID is invalid 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classFontManager_ae39eb28502c28ada182bd8ce0103bf70}\label{classFontManager_ae39eb28502c28ada182bd8ce0103bf70}} 
+\index{FontManager@{FontManager}!getIdFromFilename@{getIdFromFilename}}
+\index{getIdFromFilename@{getIdFromFilename}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{getIdFromFilename()}{getIdFromFilename()}}
+{\footnotesize\ttfamily int Font\+Manager\+::get\+Id\+From\+Filename (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{filename }\end{DoxyParamCaption}) const}
+
+
+
+Gets the font ID corresponding to a given filename. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em filename} & The filename of the font \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The font ID, or -\/1 if not found 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classFontManager_a06fd44a4280fea3a46cd003ab662e877}\label{classFontManager_a06fd44a4280fea3a46cd003ab662e877}} 
+\index{FontManager@{FontManager}!init@{init}}
+\index{init@{init}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily bool Font\+Manager\+::init (\begin{DoxyParamCaption}\item[{const std\+::filesystem\+::path \&}]{assets\+Dir }\end{DoxyParamCaption})}
+
+
+
+Initializes the \mbox{\hyperlink{classFontManager}{Font\+Manager}} by loading fonts from the assets directory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em assets\+Dir} & The path to the assets directory \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if fonts were loaded successfully, false otherwise 
+\end{DoxyReturn}
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classFontManager_a0c8451c024047a85f8c07193f2811f19}\label{classFontManager_a0c8451c024047a85f8c07193f2811f19}} 
+\index{FontManager@{FontManager}!fonts@{fonts}}
+\index{fonts@{fonts}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{fonts}{fonts}}
+{\footnotesize\ttfamily std\+::vector$<$sf\+::\+Font$>$ Font\+Manager\+::fonts\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classFontManager_a35e042fd59eb409a6ab2841aee5602f5}\label{classFontManager_a35e042fd59eb409a6ab2841aee5602f5}} 
+\index{FontManager@{FontManager}!names@{names}}
+\index{names@{names}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{names}{names}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ Font\+Manager\+::names\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classFontManager_a6bf4e3fe2bbdd8ca117664f850569b85}\label{classFontManager_a6bf4e3fe2bbdd8ca117664f850569b85}} 
+\index{FontManager@{FontManager}!nameToId@{nameToId}}
+\index{nameToId@{nameToId}!FontManager@{FontManager}}
+\doxysubsubsection{\texorpdfstring{nameToId}{nameToId}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string,int$>$ Font\+Manager\+::name\+To\+Id\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{fontmanager_8h}{fontmanager.\+h}}\item 
+src/client/\mbox{\hyperlink{fontmanager_8cpp}{fontmanager.\+cpp}}\end{DoxyCompactItemize}

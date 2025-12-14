@@ -1,0 +1,8 @@
+<map id="src/client/panels/lobbylistPanel.h" name="src/client/panels/lobbylistPanel.h">
+<area shape="rect" id="node1" title="Header file for the LobbylistPanel class." alt="" coords="478,5,666,47"/>
+<area shape="rect" id="node2" href="$client_2messageHandler_8cpp.html" title="Implementation of the MessageHandler class responsible for processing incoming messages." alt="" coords="5,102,227,129"/>
+<area shape="rect" id="node3" href="$connectionPanel_8cpp.html" title="Implements the ConnectionPanel class for hosting or joining lobbies." alt="" coords="251,95,453,136"/>
+<area shape="rect" id="node4" href="$lobbylistPanel_8cpp.html" title="Implementation file for the LobbylistPanel class." alt="" coords="478,95,666,136"/>
+<area shape="rect" id="node5" href="$lobbyPanel_8cpp.html" title="Implementation of the LobbyPanel class for the game lobby UI." alt="" coords="690,102,921,129"/>
+<area shape="rect" id="node6" href="$uiController_8cpp.html" title="Implementation of the UiController class responsible for managing the user interface." alt="" coords="945,102,1132,129"/>
+</map>

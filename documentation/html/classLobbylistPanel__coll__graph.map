@@ -1,0 +1,16 @@
+<map id="LobbylistPanel" name="LobbylistPanel">
+<area shape="rect" id="node1" title="Represents the lobby list panel in the UI." alt="" coords="5,377,121,404"/>
+<area shape="rect" id="node2" href="$classPanel.html" title="Base class for all UI panels." alt="" coords="79,273,136,300"/>
+<area shape="rect" id="node3" href="$classUiController.html" title="Manages the user interface, including panels, notifications, and interactions with the network client..." alt="" coords="417,377,517,404"/>
+<area shape="rect" id="node14" href="$classChatOverlay.html" title="Represents the chat overlay in the UI." alt="" coords="416,467,519,493"/>
+<area shape="rect" id="node4" href="$classImageManager.html" title="Manages loading and retrieval of images/textures." alt="" coords="545,273,665,300"/>
+<area shape="rect" id="node5" href="$classNetworkClient.html" title="Represents the network client responsible for communication with the server." alt="" coords="747,273,862,300"/>
+<area shape="rect" id="node6" href="$classMessageHandler.html" title="Responsible for handling incoming messages from the server." alt="" coords="1055,184,1186,211"/>
+<area shape="rect" id="node7" href="$classReconnectManager.html" title="Declaration of the ReconnectManager class for handling player reconnections. This class manages playe..." alt="" coords="1259,273,1406,300"/>
+<area shape="rect" id="node10" href="$classConnectionManager.html" title="Manages player connections." alt="" coords="1045,377,1197,404"/>
+<area shape="rect" id="node8" href="$classLobbyManager.html" title="Implementation of the LobbyManager class for managing multiple game lobbies This source file contains..." alt="" coords="1195,95,1313,121"/>
+<area shape="rect" id="node9" href="$classServerApp.html" title="Implementation of the ServerApp class responsible for managing the server application...." alt="" coords="1209,5,1299,32"/>
+<area shape="rect" id="node11" href="$classClientApp.html" title="Manages the client application state." alt="" coords="942,95,1027,121"/>
+<area shape="rect" id="node12" href="$classSoundManager.html" title="Manages sound effects and music playback using SFML." alt="" coords="271,273,389,300"/>
+<area shape="rect" id="node13" href="$classFontManager.html" title="Manages loading and accessing fonts from the assets directory." alt="" coords="414,273,521,300"/>
+</map>

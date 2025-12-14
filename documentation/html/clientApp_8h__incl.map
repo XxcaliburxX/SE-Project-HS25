@@ -1,0 +1,14 @@
+<map id="src/client/clientApp.h" name="src/client/clientApp.h">
+<area shape="rect" id="node1" title="Defines the ClientApp class that manages the client application state. This class defines the client ..." alt="" coords="90,5,249,32"/>
+<area shape="rect" id="node2" title=" " alt="" coords="166,379,224,405"/>
+<area shape="rect" id="node3" title=" " alt="" coords="124,80,215,107"/>
+<area shape="rect" id="node4" href="$gameState_8h.html" title="Defines the GameState object that contains information about the current state of the game in order t..." alt="" coords="281,80,448,107"/>
+<area shape="rect" id="node5" title=" " alt="" coords="561,229,624,256"/>
+<area shape="rect" id="node6" title=" " alt="" coords="332,379,479,405"/>
+<area shape="rect" id="node7" href="$customTypes_8h.html" title="Defines custom types and enumerations used in the Rummikub game. This header defines all the custom t..." alt="" coords="44,304,162,331"/>
+<area shape="rect" id="node9" href="$tile_8h.html" title="Defines the Tile object that contains information about the tile to be able to apply the game rules...." alt="" coords="262,229,317,256"/>
+<area shape="rect" id="node11" href="$tableSet_8h.html" title="Defines the TableSet object that contains information about the group/run to be able to apply the gam..." alt="" coords="362,155,450,181"/>
+<area shape="rect" id="node8" title=" " alt="" coords="70,379,136,405"/>
+<area shape="rect" id="node10" title=" " alt="" coords="238,304,318,331"/>
+<area shape="rect" id="node12" title=" " alt="" coords="494,229,536,256"/>
+</map>

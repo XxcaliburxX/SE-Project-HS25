@@ -1,0 +1,362 @@
+\hypertarget{classChatOverlay}{}\doxysection{Chat\+Overlay Class Reference}
+\label{classChatOverlay}\index{ChatOverlay@{ChatOverlay}}
+
+
+Represents the chat overlay in the UI.  
+
+
+
+
+{\ttfamily \#include $<$chat\+Overlay.\+h$>$}
+
+
+
+Collaboration diagram for Chat\+Overlay\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classChatOverlay__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structChatOverlay_1_1ChatMessage}{Chat\+Message}}
+\begin{DoxyCompactList}\small\item\em Represents a chat message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classChatOverlay_ae555b0f545a2dd11b663c9ef108db903}{Chat\+Overlay}} (\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&ui)
+\begin{DoxyCompactList}\small\item\em Constructs a \mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}} object. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a6082f208a97a08e3761c318a811f2ae0}{tick}} (float dt)
+\begin{DoxyCompactList}\small\item\em Ticks the chat overlay state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_aed76c834b620c3fe81933fc4a1f4ad48}{draw}} (sf\+::\+Render\+Window \&window, float notiX, float notiY)
+\begin{DoxyCompactList}\small\item\em Draws the chat overlay when open. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a111e05c1fa9cfdc2dd92efaa45f09671}{handle\+\_\+event}} (const sf\+::\+Event \&event, sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Handles an S\+F\+ML event for the chat overlay. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a4446f9cf75bc917f16bde0aa46e4189a}{append\+Message}} (const std\+::string \&sender, const std\+::string \&text, bool self)
+\begin{DoxyCompactList}\small\item\em Appends a chat message to the chat history. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_ad42d08bb069b09b53ca8d77004d4e727}{send\+Chat\+Message}} (const std\+::string \&text)
+\begin{DoxyCompactList}\small\item\em Sends a chat message to the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a3bee25986ba68790918cba67bdda620f}{toggle\+Open}} ()
+\begin{DoxyCompactList}\small\item\em Toggles the chat overlay open or closed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_aff1c7b65b625e4a67f8e99183467b3cb}{set\+Open}} (bool open)
+\begin{DoxyCompactList}\small\item\em Sets the chat overlay open or closed. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classChatOverlay_a749a6e5cbe023bfee8a4ccbbce33b600}{is\+Open}} () const
+\begin{DoxyCompactList}\small\item\em Checks if the chat overlay is open or has unread messages. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classChatOverlay_a72cee532b95661baca4941aace91a6c4}{has\+Unread}} () const
+\begin{DoxyCompactList}\small\item\em Checks if there are unread messages. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a2eca1230bf57eaf0d15f01dc877204f1}{clear\+Unread}} ()
+\begin{DoxyCompactList}\small\item\em Clears the unread message indicator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classChatOverlay_a42fc9b9b8e23d9ea1ef7e1e575200a25}{draw\+Chat}} (sf\+::\+Render\+Window \&window)
+\begin{DoxyCompactList}\small\item\em Draws the chat overlay when open. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classChatOverlay_a80ef4857604f9db7793c60cfbc1fb5d3}{draw\+Notification}} (sf\+::\+Render\+Window \&window, float notiX, float notiY)
+\begin{DoxyCompactList}\small\item\em Draws the chat notification icon. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classUiController}{Ui\+Controller}} \& \mbox{\hyperlink{classChatOverlay_ac6edc0b5312ca78d16b9b83dfb9372d0}{ui\+Controller}}
+\item 
+bool \mbox{\hyperlink{classChatOverlay_a34725e36c0c990bbbeb4622a6c57343b}{chat\+Open}} = false
+\item 
+bool \mbox{\hyperlink{classChatOverlay_a2b5a85cc2ed1b423eb1a6143534722ba}{chat\+Input\+Active}} = false
+\item 
+bool \mbox{\hyperlink{classChatOverlay_abaf1089a014d256807804c810dbba06a}{chat\+Has\+Unread}} = false
+\item 
+std\+::string \mbox{\hyperlink{classChatOverlay_acf4b574ca315177035e31846a608f85e}{chat\+Input\+Text}}
+\item 
+std\+::deque$<$ \mbox{\hyperlink{structChatOverlay_1_1ChatMessage}{Chat\+Message}} $>$ \mbox{\hyperlink{classChatOverlay_adcba85c4cec4e166e6b0052cb6dc4492}{chat\+Messages}}
+\item 
+std\+::size\+\_\+t \mbox{\hyperlink{classChatOverlay_aac6902fa0cd89f586714cab6e1dc1d3c}{max\+Chat\+Messages}} = 128
+\item 
+float \mbox{\hyperlink{classChatOverlay_afba98a5ffabdc20eb9765a605ceba4ae}{chat\+Time\+Cursor}} = 0.f
+\item 
+bool \mbox{\hyperlink{classChatOverlay_ab1654aca1ff84df6b777b9e29f959f27}{chat\+Show\+Cursor}} = true
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the chat overlay in the UI. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classChatOverlay_ae555b0f545a2dd11b663c9ef108db903}\label{classChatOverlay_ae555b0f545a2dd11b663c9ef108db903}} 
+\index{ChatOverlay@{ChatOverlay}!ChatOverlay@{ChatOverlay}}
+\index{ChatOverlay@{ChatOverlay}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{ChatOverlay()}{ChatOverlay()}}
+{\footnotesize\ttfamily Chat\+Overlay\+::\+Chat\+Overlay (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classUiController}{Ui\+Controller}} \&}]{ui }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a \mbox{\hyperlink{classChatOverlay}{Chat\+Overlay}} object. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ui} & Reference to the UI controller \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classChatOverlay_a4446f9cf75bc917f16bde0aa46e4189a}\label{classChatOverlay_a4446f9cf75bc917f16bde0aa46e4189a}} 
+\index{ChatOverlay@{ChatOverlay}!appendMessage@{appendMessage}}
+\index{appendMessage@{appendMessage}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{appendMessage()}{appendMessage()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::append\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{sender,  }\item[{const std\+::string \&}]{text,  }\item[{bool}]{self }\end{DoxyParamCaption})}
+
+
+
+Appends a chat message to the chat history. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sender} & The sender of the message \\
+\hline
+{\em text} & The text of the message \\
+\hline
+{\em self} & Whether the message was sent by the local user\\
+\hline
+{\em sender} & The sender of the message \\
+\hline
+{\em text} & The text of the message \\
+\hline
+{\em self} & Whether the message was sent by the local user Sends messages to the chat history and handles notifications \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a2eca1230bf57eaf0d15f01dc877204f1}\label{classChatOverlay_a2eca1230bf57eaf0d15f01dc877204f1}} 
+\index{ChatOverlay@{ChatOverlay}!clearUnread@{clearUnread}}
+\index{clearUnread@{clearUnread}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{clearUnread()}{clearUnread()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::clear\+Unread (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Clears the unread message indicator. 
+
+\mbox{\Hypertarget{classChatOverlay_aed76c834b620c3fe81933fc4a1f4ad48}\label{classChatOverlay_aed76c834b620c3fe81933fc4a1f4ad48}} 
+\index{ChatOverlay@{ChatOverlay}!draw@{draw}}
+\index{draw@{draw}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::draw (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window,  }\item[{float}]{notiX,  }\item[{float}]{notiY }\end{DoxyParamCaption})}
+
+
+
+Draws the chat overlay when open. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+{\em notiX} & The x position to draw the notification \\
+\hline
+{\em notiY} & The y position to draw the notification \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a42fc9b9b8e23d9ea1ef7e1e575200a25}\label{classChatOverlay_a42fc9b9b8e23d9ea1ef7e1e575200a25}} 
+\index{ChatOverlay@{ChatOverlay}!drawChat@{drawChat}}
+\index{drawChat@{drawChat}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{drawChat()}{drawChat()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::draw\+Chat (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draws the chat overlay when open. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a80ef4857604f9db7793c60cfbc1fb5d3}\label{classChatOverlay_a80ef4857604f9db7793c60cfbc1fb5d3}} 
+\index{ChatOverlay@{ChatOverlay}!drawNotification@{drawNotification}}
+\index{drawNotification@{drawNotification}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{drawNotification()}{drawNotification()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::draw\+Notification (\begin{DoxyParamCaption}\item[{sf\+::\+Render\+Window \&}]{window,  }\item[{float}]{notiX,  }\item[{float}]{notiY }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Draws the chat notification icon. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em window} & The S\+F\+ML render window \\
+\hline
+{\em notiX} & The x position to draw the notification \\
+\hline
+{\em notiY} & The y position to draw the notification\\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+{\em notiX} & The x position to draw the notification \\
+\hline
+{\em notiY} & The y position to draw the notification Adds a marker for unread messages \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a111e05c1fa9cfdc2dd92efaa45f09671}\label{classChatOverlay_a111e05c1fa9cfdc2dd92efaa45f09671}} 
+\index{ChatOverlay@{ChatOverlay}!handle\_event@{handle\_event}}
+\index{handle\_event@{handle\_event}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{handle\_event()}{handle\_event()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::handle\+\_\+event (\begin{DoxyParamCaption}\item[{const sf\+::\+Event \&}]{event,  }\item[{sf\+::\+Render\+Window \&}]{window }\end{DoxyParamCaption})}
+
+
+
+Handles an S\+F\+ML event for the chat overlay. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The S\+F\+ML event to handle \\
+\hline
+{\em window} & The S\+F\+ML render window \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a72cee532b95661baca4941aace91a6c4}\label{classChatOverlay_a72cee532b95661baca4941aace91a6c4}} 
+\index{ChatOverlay@{ChatOverlay}!hasUnread@{hasUnread}}
+\index{hasUnread@{hasUnread}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{hasUnread()}{hasUnread()}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::has\+Unread (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if there are unread messages. 
+
+\begin{DoxyReturn}{Returns}
+True if there are unread messages, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classChatOverlay_a749a6e5cbe023bfee8a4ccbbce33b600}\label{classChatOverlay_a749a6e5cbe023bfee8a4ccbbce33b600}} 
+\index{ChatOverlay@{ChatOverlay}!isOpen@{isOpen}}
+\index{isOpen@{isOpen}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{isOpen()}{isOpen()}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::is\+Open (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks if the chat overlay is open or has unread messages. 
+
+\begin{DoxyReturn}{Returns}
+True if the chat overlay is open, false otherwise 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classChatOverlay_ad42d08bb069b09b53ca8d77004d4e727}\label{classChatOverlay_ad42d08bb069b09b53ca8d77004d4e727}} 
+\index{ChatOverlay@{ChatOverlay}!sendChatMessage@{sendChatMessage}}
+\index{sendChatMessage@{sendChatMessage}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{sendChatMessage()}{sendChatMessage()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::send\+Chat\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Sends a chat message to the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em text} & The text of the message to send\\
+\hline
+{\em text} & The text of the message to send Sends a chat message to the server and handles notifications \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_aff1c7b65b625e4a67f8e99183467b3cb}\label{classChatOverlay_aff1c7b65b625e4a67f8e99183467b3cb}} 
+\index{ChatOverlay@{ChatOverlay}!setOpen@{setOpen}}
+\index{setOpen@{setOpen}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{setOpen()}{setOpen()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::set\+Open (\begin{DoxyParamCaption}\item[{bool}]{open }\end{DoxyParamCaption})}
+
+
+
+Sets the chat overlay open or closed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em open} & True to open the chat overlay, false to close it \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a6082f208a97a08e3761c318a811f2ae0}\label{classChatOverlay_a6082f208a97a08e3761c318a811f2ae0}} 
+\index{ChatOverlay@{ChatOverlay}!tick@{tick}}
+\index{tick@{tick}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::tick (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption})}
+
+
+
+Ticks the chat overlay state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & Delta time since last tick\\
+\hline
+{\em dt} & Delta time since last tick Handles cursor blinking \\
+\hline
+\end{DoxyParams}
+\mbox{\Hypertarget{classChatOverlay_a3bee25986ba68790918cba67bdda620f}\label{classChatOverlay_a3bee25986ba68790918cba67bdda620f}} 
+\index{ChatOverlay@{ChatOverlay}!toggleOpen@{toggleOpen}}
+\index{toggleOpen@{toggleOpen}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{toggleOpen()}{toggleOpen()}}
+{\footnotesize\ttfamily void Chat\+Overlay\+::toggle\+Open (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Toggles the chat overlay open or closed. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classChatOverlay_abaf1089a014d256807804c810dbba06a}\label{classChatOverlay_abaf1089a014d256807804c810dbba06a}} 
+\index{ChatOverlay@{ChatOverlay}!chatHasUnread@{chatHasUnread}}
+\index{chatHasUnread@{chatHasUnread}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatHasUnread}{chatHasUnread}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::chat\+Has\+Unread = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_a2b5a85cc2ed1b423eb1a6143534722ba}\label{classChatOverlay_a2b5a85cc2ed1b423eb1a6143534722ba}} 
+\index{ChatOverlay@{ChatOverlay}!chatInputActive@{chatInputActive}}
+\index{chatInputActive@{chatInputActive}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatInputActive}{chatInputActive}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::chat\+Input\+Active = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_acf4b574ca315177035e31846a608f85e}\label{classChatOverlay_acf4b574ca315177035e31846a608f85e}} 
+\index{ChatOverlay@{ChatOverlay}!chatInputText@{chatInputText}}
+\index{chatInputText@{chatInputText}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatInputText}{chatInputText}}
+{\footnotesize\ttfamily std\+::string Chat\+Overlay\+::chat\+Input\+Text\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_adcba85c4cec4e166e6b0052cb6dc4492}\label{classChatOverlay_adcba85c4cec4e166e6b0052cb6dc4492}} 
+\index{ChatOverlay@{ChatOverlay}!chatMessages@{chatMessages}}
+\index{chatMessages@{chatMessages}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatMessages}{chatMessages}}
+{\footnotesize\ttfamily std\+::deque$<$\mbox{\hyperlink{structChatOverlay_1_1ChatMessage}{Chat\+Message}}$>$ Chat\+Overlay\+::chat\+Messages\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_a34725e36c0c990bbbeb4622a6c57343b}\label{classChatOverlay_a34725e36c0c990bbbeb4622a6c57343b}} 
+\index{ChatOverlay@{ChatOverlay}!chatOpen@{chatOpen}}
+\index{chatOpen@{chatOpen}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatOpen}{chatOpen}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::chat\+Open = false\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_ab1654aca1ff84df6b777b9e29f959f27}\label{classChatOverlay_ab1654aca1ff84df6b777b9e29f959f27}} 
+\index{ChatOverlay@{ChatOverlay}!chatShowCursor@{chatShowCursor}}
+\index{chatShowCursor@{chatShowCursor}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatShowCursor}{chatShowCursor}}
+{\footnotesize\ttfamily bool Chat\+Overlay\+::chat\+Show\+Cursor = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_afba98a5ffabdc20eb9765a605ceba4ae}\label{classChatOverlay_afba98a5ffabdc20eb9765a605ceba4ae}} 
+\index{ChatOverlay@{ChatOverlay}!chatTimeCursor@{chatTimeCursor}}
+\index{chatTimeCursor@{chatTimeCursor}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{chatTimeCursor}{chatTimeCursor}}
+{\footnotesize\ttfamily float Chat\+Overlay\+::chat\+Time\+Cursor = 0.f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_aac6902fa0cd89f586714cab6e1dc1d3c}\label{classChatOverlay_aac6902fa0cd89f586714cab6e1dc1d3c}} 
+\index{ChatOverlay@{ChatOverlay}!maxChatMessages@{maxChatMessages}}
+\index{maxChatMessages@{maxChatMessages}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{maxChatMessages}{maxChatMessages}}
+{\footnotesize\ttfamily std\+::size\+\_\+t Chat\+Overlay\+::max\+Chat\+Messages = 128\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classChatOverlay_ac6edc0b5312ca78d16b9b83dfb9372d0}\label{classChatOverlay_ac6edc0b5312ca78d16b9b83dfb9372d0}} 
+\index{ChatOverlay@{ChatOverlay}!uiController@{uiController}}
+\index{uiController@{uiController}!ChatOverlay@{ChatOverlay}}
+\doxysubsubsection{\texorpdfstring{uiController}{uiController}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classUiController}{Ui\+Controller}}\& Chat\+Overlay\+::ui\+Controller\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/client/\mbox{\hyperlink{chatOverlay_8h}{chat\+Overlay.\+h}}\item 
+src/client/\mbox{\hyperlink{chatOverlay_8cpp}{chat\+Overlay.\+cpp}}\end{DoxyCompactItemize}
