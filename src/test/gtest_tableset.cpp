@@ -15,7 +15,7 @@ protected:
 // ============================================================================
 // MT16 - TableSet Default Constructor
 // ============================================================================
-TEST_F(TableSetTest, DefaultConstructor) {
+TEST_F(TableSetTest, MT_16_DefaultConstructor) {
     TableSet set;
     
     EXPECT_EQ(set.id, "");
@@ -29,7 +29,7 @@ TEST_F(TableSetTest, DefaultConstructor) {
 // ============================================================================
 // MT17 - TableSet Parameterized Constructor
 // ============================================================================
-TEST_F(TableSetTest, ParameterizedConstructor) {
+TEST_F(TableSetTest, MT_17_ParameterizedConstructor) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("B5", 5, TileColor::BLUE),
@@ -49,7 +49,7 @@ TEST_F(TableSetTest, ParameterizedConstructor) {
 // ============================================================================
 // MT18 - Valid Group Structure
 // ============================================================================
-TEST_F(TableSetTest, ValidGroup) {
+TEST_F(TableSetTest, MT_18_ValidGroup) {
     std::vector<Tile> tiles = {
         createTile("R7", 7, TileColor::RED),
         createTile("B7", 7, TileColor::BLUE),
@@ -70,7 +70,7 @@ TEST_F(TableSetTest, ValidGroup) {
 // ============================================================================
 // MT19 - Valid Run Structure
 // ============================================================================
-TEST_F(TableSetTest, ValidRun) {
+TEST_F(TableSetTest, MT_19_ValidRun) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("R6", 6, TileColor::RED),
@@ -93,7 +93,7 @@ TEST_F(TableSetTest, ValidRun) {
 // ============================================================================
 // MT20 - Group with Joker
 // ============================================================================
-TEST_F(TableSetTest, GroupWithJoker) {
+TEST_F(TableSetTest, MT_20_GroupWithJoker) {
     std::vector<Tile> tiles = {
         createTile("R10", 10, TileColor::RED),
         createTile("B10", 10, TileColor::BLUE),
@@ -109,7 +109,7 @@ TEST_F(TableSetTest, GroupWithJoker) {
 // ============================================================================
 // MT21 - Run with Joker
 // ============================================================================
-TEST_F(TableSetTest, RunWithJoker) {
+TEST_F(TableSetTest, MT_21_RunWithJoker) {
     std::vector<Tile> tiles = {
         createTile("B3", 3, TileColor::BLUE),
         createTile("joker_red", 0, TileColor::RED, true),
@@ -125,7 +125,7 @@ TEST_F(TableSetTest, RunWithJoker) {
 // ============================================================================
 // MT22 - TableSet JSON Serialization
 // ============================================================================
-TEST_F(TableSetTest, JsonSerialization) {
+TEST_F(TableSetTest, MT_22_JsonSerialization) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("R6", 6, TileColor::RED),
@@ -146,7 +146,7 @@ TEST_F(TableSetTest, JsonSerialization) {
 // ============================================================================
 // MT23 - TableSet JSON Deserialization
 // ============================================================================
-TEST_F(TableSetTest, JsonDeserialization) {
+TEST_F(TableSetTest, MT_23_JsonDeserialization) {
     nlohmann::json j = {
         {"id", "GROUP456"},
         {"tiles", nlohmann::json::array({
@@ -174,7 +174,7 @@ TEST_F(TableSetTest, JsonDeserialization) {
 // ============================================================================
 // MT24 - has_same_tiles Comparison
 // ============================================================================
-TEST_F(TableSetTest, HasSameTiles) {
+TEST_F(TableSetTest, MT_24_HasSameTiles) {
     std::vector<Tile> tiles1 = {
         createTile("R5", 5, TileColor::RED),
         createTile("B5", 5, TileColor::BLUE),
@@ -204,7 +204,7 @@ TEST_F(TableSetTest, HasSameTiles) {
 // ============================================================================
 // MT25 - TableSet Special Effects
 // ============================================================================
-TEST_F(TableSetTest, SpecialEffects) {
+TEST_F(TableSetTest, MT_25_SpecialEffects) {
     std::vector<Tile> tiles = {
         createTile("R1", 1, TileColor::RED),
         createTile("R2", 2, TileColor::RED),
@@ -223,7 +223,7 @@ TEST_F(TableSetTest, SpecialEffects) {
 // ============================================================================
 // MT26 - Empty TableSet
 // ============================================================================
-TEST_F(TableSetTest, EmptySet) {
+TEST_F(TableSetTest, MT_26_EmptySet) {
     std::vector<Tile> tiles;
     TableSet empty("EMPTY", tiles, 0, TableSetType::GROUP, TableSetEffect::NONE);
     
@@ -234,7 +234,7 @@ TEST_F(TableSetTest, EmptySet) {
 // ============================================================================
 // MT27 - Large Run TableSet
 // ============================================================================
-TEST_F(TableSetTest, LargeRun) {
+TEST_F(TableSetTest, MT_27_LargeRun) {
     std::vector<Tile> tiles;
     for (int i = 1; i <= 13; ++i) {
         tiles.push_back(createTile("R" + std::to_string(i), i, TileColor::RED));
@@ -250,7 +250,7 @@ TEST_F(TableSetTest, LargeRun) {
 // ============================================================================
 // MT28 - TableSet JSON Round-Trip
 // ============================================================================
-TEST_F(TableSetTest, JsonRoundTrip) {
+TEST_F(TableSetTest, MT_28_JsonRoundTrip) {
     std::vector<Tile> tiles = {
         createTile("K11", 11, TileColor::BLACK),
         createTile("K12", 12, TileColor::BLACK),

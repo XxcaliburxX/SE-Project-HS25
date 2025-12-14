@@ -13,7 +13,7 @@ using namespace rummikub::common;
 // ============================================================================
 // MT01 - TileColor JSON Serialization
 // ============================================================================
-TEST(CustomTypesTest, TileColor_JsonSerialization) {
+TEST(CustomTypesTest, MT_01_TileColor_JsonSerialization) {
     nlohmann::json j;
     
     j = TileColor::RED;
@@ -35,7 +35,7 @@ TEST(CustomTypesTest, TileColor_JsonSerialization) {
 // ============================================================================
 // MT02 - TileColor JSON Deserialization
 // ============================================================================
-TEST(CustomTypesTest, TileColor_JsonDeserialization) {
+TEST(CustomTypesTest, MT_02_TileColor_JsonDeserialization) {
     TileColor color;
     
     nlohmann::json j = "RED";
@@ -62,7 +62,7 @@ TEST(CustomTypesTest, TileColor_JsonDeserialization) {
 // ============================================================================
 // MT03 - TileColor JSON Deserialization with Invalid String
 // ============================================================================
-TEST(CustomTypesTest, TileColor_InvalidString) {
+TEST(CustomTypesTest, MT_03_TileColor_InvalidString) {
     TileColor color;
     nlohmann::json j = "INVALID";
     j.get_to(color);
@@ -76,7 +76,7 @@ TEST(CustomTypesTest, TileColor_InvalidString) {
 // ============================================================================
 // MT04 - TableSetType JSON Serialization
 // ============================================================================
-TEST(CustomTypesTest, TableSetType_JsonSerialization) {
+TEST(CustomTypesTest, MT_04_TableSetType_JsonSerialization) {
     nlohmann::json j;
     
     j = TableSetType::GROUP;
@@ -89,7 +89,7 @@ TEST(CustomTypesTest, TableSetType_JsonSerialization) {
 // ============================================================================
 // MT05 - TableSetType JSON Deserialization
 // ============================================================================
-TEST(CustomTypesTest, TableSetType_JsonDeserialization) {
+TEST(CustomTypesTest, MT_05_TableSetType_JsonDeserialization) {
     TableSetType type;
     
     nlohmann::json j = "GROUP";
@@ -108,7 +108,7 @@ TEST(CustomTypesTest, TableSetType_JsonDeserialization) {
 // ============================================================================
 // MT06 - TableSetEffect JSON Serialization
 // ============================================================================
-TEST(CustomTypesTest, TableSetEffect_JsonSerialization) {
+TEST(CustomTypesTest, MT_06_TableSetEffect_JsonSerialization) {
     nlohmann::json j;
     
     j = TableSetEffect::LOCKED;
@@ -124,7 +124,7 @@ TEST(CustomTypesTest, TableSetEffect_JsonSerialization) {
 // ============================================================================
 // MT07 - TableSetEffect JSON Deserialization
 // ============================================================================
-TEST(CustomTypesTest, TableSetEffect_JsonDeserialization) {
+TEST(CustomTypesTest, MT_07_TableSetEffect_JsonDeserialization) {
     TableSetEffect effect;
     
     nlohmann::json j = "LOCKED";
@@ -147,7 +147,7 @@ TEST(CustomTypesTest, TableSetEffect_JsonDeserialization) {
 // ============================================================================
 // MT08 - SpecialType JSON Serialization
 // ============================================================================
-TEST(CustomTypesTest, SpecialType_JsonSerialization) {
+TEST(CustomTypesTest, MT_08_SpecialType_JsonSerialization) {
     nlohmann::json j;
     
     j = SpecialType::SUBJOKER;
@@ -175,7 +175,7 @@ TEST(CustomTypesTest, SpecialType_JsonSerialization) {
 // ============================================================================
 // MT09 - SpecialType JSON Deserialization
 // ============================================================================
-TEST(CustomTypesTest, SpecialType_JsonDeserialization) {
+TEST(CustomTypesTest, MT_09_SpecialType_JsonDeserialization) {
     SpecialType type;
     
     nlohmann::json j = "SUBJOKER";
@@ -214,7 +214,7 @@ TEST(CustomTypesTest, SpecialType_JsonDeserialization) {
 // ============================================================================
 // MT10 - GameStatePhase JSON Serialization
 // ============================================================================
-TEST(CustomTypesTest, GameStatePhase_JsonSerialization) {
+TEST(CustomTypesTest, MT_10_GameStatePhase_JsonSerialization) {
     nlohmann::json j;
     
     j = GameStatePhase::LOBBY;
@@ -233,7 +233,7 @@ TEST(CustomTypesTest, GameStatePhase_JsonSerialization) {
 // ============================================================================
 // MT11 - GameStatePhase JSON Deserialization
 // ============================================================================
-TEST(CustomTypesTest, GameStatePhase_JsonDeserialization) {
+TEST(CustomTypesTest, MT_11_GameStatePhase_JsonDeserialization) {
     GameStatePhase phase;
     
     nlohmann::json j = "LOBBY";
@@ -260,7 +260,7 @@ TEST(CustomTypesTest, GameStatePhase_JsonDeserialization) {
 // ============================================================================
 // MT12 - Unix timestamp returns positive value
 // ============================================================================
-TEST(CustomTypesTest, UnixTimestamp_ReturnsValue) {
+TEST(CustomTypesTest, MT_12_UnixTimestamp_ReturnsValue) {
     std::int64_t ts = unixTimestamp();
     EXPECT_GT(ts, 0);
 }
@@ -268,7 +268,7 @@ TEST(CustomTypesTest, UnixTimestamp_ReturnsValue) {
 // ============================================================================
 // MT51 - Unix timestamp is monotonically increasing
 // ============================================================================
-TEST(CustomTypesTest, UnixTimestamp_Increasing) {
+TEST(CustomTypesTest, MT_51_UnixTimestamp_Increasing) {
     std::int64_t ts1 = unixTimestamp();
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
     std::int64_t ts2 = unixTimestamp();
@@ -282,7 +282,7 @@ TEST(CustomTypesTest, UnixTimestamp_Increasing) {
 // ============================================================================
 // MT13 - Round-trip conversion of all TileColor values
 // ============================================================================
-TEST(CustomTypesTest, RoundTrip_AllTileColors) {
+TEST(CustomTypesTest, MT_13_RoundTrip_AllTileColors) {
     std::vector<TileColor> colors = {
         TileColor::RED, TileColor::BLUE, TileColor::YELLOW, 
         TileColor::BLACK, TileColor::NONE
@@ -298,7 +298,7 @@ TEST(CustomTypesTest, RoundTrip_AllTileColors) {
 // ============================================================================
 // MT14 - Round-trip conversion of all SpecialType values
 // ============================================================================
-TEST(CustomTypesTest, RoundTrip_AllSpecialTypes) {
+TEST(CustomTypesTest, MT_14_RoundTrip_AllSpecialTypes) {
     std::vector<SpecialType> types = {
         SpecialType::SUBJOKER, SpecialType::LOCK, SpecialType::LOOP,
         SpecialType::GOLD, SpecialType::BOMB, SpecialType::POISON,
@@ -315,7 +315,7 @@ TEST(CustomTypesTest, RoundTrip_AllSpecialTypes) {
 // ============================================================================
 // MT15 - Round-trip conversion of all TableSetEffect values
 // ============================================================================
-TEST(CustomTypesTest, RoundTrip_AllTableSetEffects) {
+TEST(CustomTypesTest, MT_15_RoundTrip_AllTableSetEffects) {
     std::vector<TableSetEffect> effects = {
         TableSetEffect::LOCKED, TableSetEffect::POISONED, TableSetEffect::NONE
     };

@@ -10,7 +10,7 @@ using namespace rummikub::common;
 // ============================================================================
 
 int main() {
-  std::cout << "Testing basic message serialization and parsing:" << std::endl;
+  std::cout << "ST 01: Testing basic message serialization and parsing:" << std::endl;
 
   // create basic message
   PlayerInfo p(42, "Flipi", 14);

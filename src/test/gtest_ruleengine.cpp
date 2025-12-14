@@ -34,7 +34,7 @@ protected:
 // ============================================================================
 // ST02 - Valid run of three tiles
 // ============================================================================
-TEST_F(RuleEngineTest, ValidRun_ThreeTiles) {
+TEST_F(RuleEngineTest, ST_02_ValidRun_ThreeTiles) {
     std::vector<Tile> tiles = {
         createTile("R3", 3, TileColor::RED),
         createTile("R4", 4, TileColor::RED),
@@ -48,7 +48,7 @@ TEST_F(RuleEngineTest, ValidRun_ThreeTiles) {
 // ============================================================================
 // ST03 - Long valid run
 // ============================================================================
-TEST_F(RuleEngineTest, ValidRun_LongSequence) {
+TEST_F(RuleEngineTest, ST_03_ValidRun_LongSequence) {
     std::vector<Tile> tiles = {
         createTile("B7", 7, TileColor::BLUE),
         createTile("B8", 8, TileColor::BLUE),
@@ -64,7 +64,7 @@ TEST_F(RuleEngineTest, ValidRun_LongSequence) {
 // ============================================================================
 // ST04 - Run with a joker
 // ============================================================================
-TEST_F(RuleEngineTest, ValidRun_WithJoker) {
+TEST_F(RuleEngineTest, ST_04_ValidRun_WithJoker) {
     std::vector<Tile> tiles = {
         createTile("Y5", 5, TileColor::YELLOW),
         createTile("joker", 0, TileColor::BLACK, false, true), // represents 6
@@ -78,7 +78,7 @@ TEST_F(RuleEngineTest, ValidRun_WithJoker) {
 // ============================================================================
 // ST05 - Run with multiple jokers
 // ============================================================================
-TEST_F(RuleEngineTest, ValidRun_MultipleJokers) {
+TEST_F(RuleEngineTest, ST_05_ValidRun_MultipleJokers) {
     std::vector<Tile> tiles = {
         createTile("K1", 1, TileColor::BLACK),
         createTile("joker1", 0, TileColor::BLACK, false, true), // represents 2
@@ -93,7 +93,7 @@ TEST_F(RuleEngineTest, ValidRun_MultipleJokers) {
 // ============================================================================
 // ST06 - Run with too few tiles
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidRun_TooFewTiles) {
+TEST_F(RuleEngineTest, ST_06_InvalidRun_TooFewTiles) {
     std::vector<Tile> tiles = {
         createTile("R1", 1, TileColor::RED),
         createTile("R2", 2, TileColor::RED)
@@ -106,7 +106,7 @@ TEST_F(RuleEngineTest, InvalidRun_TooFewTiles) {
 // ============================================================================
 // ST07 - Run with too many tiles
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidRun_TooManyTiles) {
+TEST_F(RuleEngineTest, ST_07_InvalidRun_TooManyTiles) {
     std::vector<Tile> tiles;
     for (int i = 1; i <= 14; ++i) {
         tiles.push_back(createTile("R" + std::to_string(i), i, TileColor::RED));
@@ -119,7 +119,7 @@ TEST_F(RuleEngineTest, InvalidRun_TooManyTiles) {
 // ============================================================================
 // ST08 - Non-consecutive run
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidRun_NotConsecutive) {
+TEST_F(RuleEngineTest, ST_08_InvalidRun_NotConsecutive) {
     std::vector<Tile> tiles = {
         createTile("B5", 5, TileColor::BLUE),
         createTile("B6", 6, TileColor::BLUE),
@@ -133,7 +133,7 @@ TEST_F(RuleEngineTest, InvalidRun_NotConsecutive) {
 // ============================================================================
 // ST09 - Mixed-colour run
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidRun_MixedColors) {
+TEST_F(RuleEngineTest, ST_09_InvalidRun_MixedColors) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("B6", 6, TileColor::BLUE),
@@ -147,7 +147,7 @@ TEST_F(RuleEngineTest, InvalidRun_MixedColors) {
 // ============================================================================
 // ST10 - Run of only jokers
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidRun_OnlyJokers) {
+TEST_F(RuleEngineTest, ST_10_InvalidRun_OnlyJokers) {
     std::vector<Tile> tiles = {
         createTile("joker1", 0, TileColor::BLACK, false, true),
         createTile("joker2", 0, TileColor::RED, false, true),
@@ -165,7 +165,7 @@ TEST_F(RuleEngineTest, InvalidRun_OnlyJokers) {
 // ============================================================================
 // ST11 - Valid group of three tiles
 // ============================================================================
-TEST_F(RuleEngineTest, ValidGroup_ThreeTiles) {
+TEST_F(RuleEngineTest, ST_11_ValidGroup_ThreeTiles) {
     std::vector<Tile> tiles = {
         createTile("R7", 7, TileColor::RED),
         createTile("B7", 7, TileColor::BLUE),
@@ -179,7 +179,7 @@ TEST_F(RuleEngineTest, ValidGroup_ThreeTiles) {
 // ============================================================================
 // ST12 - Valid group of four tiles
 // ============================================================================
-TEST_F(RuleEngineTest, ValidGroup_FourTiles) {
+TEST_F(RuleEngineTest, ST_12_ValidGroup_FourTiles) {
     std::vector<Tile> tiles = {
         createTile("R10", 10, TileColor::RED),
         createTile("B10", 10, TileColor::BLUE),
@@ -194,7 +194,7 @@ TEST_F(RuleEngineTest, ValidGroup_FourTiles) {
 // ============================================================================
 // ST13 - Valid group with a joker
 // ============================================================================
-TEST_F(RuleEngineTest, ValidGroup_WithJoker) {
+TEST_F(RuleEngineTest, ST_13_ValidGroup_WithJoker) {
     std::vector<Tile> tiles = {
         createTile("R13", 13, TileColor::RED),
         createTile("B13", 13, TileColor::BLUE),
@@ -208,7 +208,7 @@ TEST_F(RuleEngineTest, ValidGroup_WithJoker) {
 // ============================================================================
 // ST14 - Group with too few tiles
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_TooFewTiles) {
+TEST_F(RuleEngineTest, ST_14_InvalidGroup_TooFewTiles) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("B5", 5, TileColor::BLUE)
@@ -221,7 +221,7 @@ TEST_F(RuleEngineTest, InvalidGroup_TooFewTiles) {
 // ============================================================================
 // ST15 - Group with too many tiles
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_TooManyTiles) {
+TEST_F(RuleEngineTest, ST_15_InvalidGroup_TooManyTiles) {
     std::vector<Tile> tiles = {
         createTile("R8", 8, TileColor::RED),
         createTile("B8", 8, TileColor::BLUE),
@@ -237,7 +237,7 @@ TEST_F(RuleEngineTest, InvalidGroup_TooManyTiles) {
 // ============================================================================
 // ST16 - Group with different numbers
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_DifferentNumbers) {
+TEST_F(RuleEngineTest, ST_16_InvalidGroup_DifferentNumbers) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("B6", 6, TileColor::BLUE),
@@ -251,7 +251,7 @@ TEST_F(RuleEngineTest, InvalidGroup_DifferentNumbers) {
 // ============================================================================
 // ST17 - Group with duplicate colour
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_DuplicateColor) {
+TEST_F(RuleEngineTest, ST_17_InvalidGroup_DuplicateColor) {
     std::vector<Tile> tiles = {
         createTile("R9_1", 9, TileColor::RED),
         createTile("R9_2", 9, TileColor::RED),
@@ -265,7 +265,7 @@ TEST_F(RuleEngineTest, InvalidGroup_DuplicateColor) {
 // ============================================================================
 // ST18 - Group with only one non-joker
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_OnlyOneNonJoker) {
+TEST_F(RuleEngineTest, ST_18_InvalidGroup_OnlyOneNonJoker) {
     std::vector<Tile> tiles = {
         createTile("R11", 11, TileColor::RED),
         createTile("joker1", 0, TileColor::BLACK, false, true),
@@ -279,7 +279,7 @@ TEST_F(RuleEngineTest, InvalidGroup_OnlyOneNonJoker) {
 // ============================================================================
 // ST19 - Group of only jokers
 // ============================================================================
-TEST_F(RuleEngineTest, InvalidGroup_OnlyJokers) {
+TEST_F(RuleEngineTest, ST_19_InvalidGroup_OnlyJokers) {
     std::vector<Tile> tiles = {
         createTile("joker1", 0, TileColor::BLACK, false, true),
         createTile("joker2", 0, TileColor::RED, false, true),
@@ -297,7 +297,7 @@ TEST_F(RuleEngineTest, InvalidGroup_OnlyJokers) {
 // ============================================================================
 // ST20 - Points of simple group
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
+TEST_F(RuleEngineTest, ST_20_CalculateSetPoints_SimpleGroup) {
     std::vector<Tile> tiles = {
         createTile("R7", 7, TileColor::RED),
         createTile("B7", 7, TileColor::BLUE),
@@ -311,7 +311,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleGroup) {
 // ============================================================================
 // ST21 - Points of group with joker
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_JokerGroup){
+TEST_F(RuleEngineTest, ST_21_CalculateSetPoints_JokerGroup){
     std::vector<Tile> tiles = {
         createTile("R4", 4, TileColor::RED),
         createTile("B4", 4, TileColor::BLUE),
@@ -326,7 +326,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_JokerGroup){
 // ============================================================================
 // ST22 - Points of simple run
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
+TEST_F(RuleEngineTest, ST_22_CalculateSetPoints_SimpleRun) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
         createTile("R6", 6, TileColor::RED),
@@ -340,7 +340,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_SimpleRun) {
 // ============================================================================
 // ST23 - Points of long run
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
+TEST_F(RuleEngineTest, ST_23_CalculateSetPoints_LongRun) {
     std::vector<Tile> tiles = {
         createTile("B1", 1, TileColor::BLUE),
         createTile("B2", 2, TileColor::BLUE),
@@ -354,9 +354,9 @@ TEST_F(RuleEngineTest, CalculateSetPoints_LongRun) {
 }
 
 // ============================================================================
-// ST23.2 - Points of high-value Run
+// ST23E - Points of high-value Run (extra test case, not found in testing schedule)
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_RunWithJoker) {
+TEST_F(RuleEngineTest, ST_23E_CalculateSetPoints_RunWithJoker) {
     std::vector<Tile> tiles = {
         createTile("Y9", 9, TileColor::YELLOW),
         createTile("joker", 0, TileColor::BLACK, false, true), // represents 10
@@ -370,7 +370,7 @@ TEST_F(RuleEngineTest, CalculateSetPoints_RunWithJoker) {
 // ============================================================================
 // ST24 - Points of high-value Group
 // ============================================================================
-TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
+TEST_F(RuleEngineTest, ST_24_CalculateSetPoints_HighValueGroup) {
     std::vector<Tile> tiles = {
         createTile("R13", 13, TileColor::RED),
         createTile("B13", 13, TileColor::BLUE),
@@ -389,14 +389,14 @@ TEST_F(RuleEngineTest, CalculateSetPoints_HighValueGroup) {
 // ============================================================================
 // ST25 - Standard minimum meld points
 // ============================================================================
-TEST_F(RuleEngineTest, MinMeldPoints_Standard) {
+TEST_F(RuleEngineTest, ST_25_MinMeldPoints_Standard) {
     EXPECT_EQ(engine->getMinMeldPoints(), 30);
 }
 
 // ============================================================================
 // ST26 - Custom minimum meld points
 // ============================================================================
-TEST_F(RuleEngineTest, MinMeldPoints_Custom) {
+TEST_F(RuleEngineTest, ST_26_MinMeldPoints_Custom) {
     RuleEngine customEngine(50, false);
     EXPECT_EQ(customEngine.getMinMeldPoints(), 50);
 }
@@ -408,7 +408,7 @@ TEST_F(RuleEngineTest, MinMeldPoints_Custom) {
 // ============================================================================
 // ST27 - Extreme mode disabled
 // ============================================================================
-TEST_F(RuleEngineTest, ExtremeMode_Disabled) {
+TEST_F(RuleEngineTest, ST_27_ExtremeMode_Disabled) {
     RuleEngine normalEngine(30, false);
     // Extreme mode tests would go here once implemented
 }
@@ -416,7 +416,7 @@ TEST_F(RuleEngineTest, ExtremeMode_Disabled) {
 // ============================================================================
 // ST28 - Extreme mode enabled
 // ============================================================================
-TEST_F(RuleEngineTest, ExtremeMode_Enabled) {
+TEST_F(RuleEngineTest, ST_28_ExtremeMode_Enabled) {
     RuleEngine extremeEngine(30, true);
     // Extreme mode tests would go here once implemented
 }
@@ -428,7 +428,7 @@ TEST_F(RuleEngineTest, ExtremeMode_Enabled) {
 // ============================================================================
 // ST29 - Edge Case Minimum run
 // ============================================================================
-TEST_F(RuleEngineTest, EdgeCase_MinimumRun) {
+TEST_F(RuleEngineTest, ST_29_EdgeCase_MinimumRun) {
     std::vector<Tile> tiles = {
         createTile("R1", 1, TileColor::RED),
         createTile("R2", 2, TileColor::RED),
@@ -442,7 +442,7 @@ TEST_F(RuleEngineTest, EdgeCase_MinimumRun) {
 // ============================================================================
 // ST30 - Edge Case Maximum run
 // ============================================================================
-TEST_F(RuleEngineTest, EdgeCase_MaximumRun) {
+TEST_F(RuleEngineTest, ST_30_EdgeCase_MaximumRun) {
     std::vector<Tile> tiles;
     for (int i = 1; i <= 13; ++i) {
         tiles.push_back(createTile("Y" + std::to_string(i), i, TileColor::YELLOW));
@@ -455,7 +455,7 @@ TEST_F(RuleEngineTest, EdgeCase_MaximumRun) {
 // ============================================================================
 // ST31 - Edge Case High-number run
 // ============================================================================
-TEST_F(RuleEngineTest, EdgeCase_HighNumbers) {
+TEST_F(RuleEngineTest, ST_31_EdgeCase_HighNumbers) {
     std::vector<Tile> tiles = {
         createTile("K11", 11, TileColor::BLACK),
         createTile("K12", 12, TileColor::BLACK),
@@ -469,7 +469,7 @@ TEST_F(RuleEngineTest, EdgeCase_HighNumbers) {
 // ============================================================================
 // ST32 - Edge Case Empty set  
 // ============================================================================
-TEST_F(RuleEngineTest, EdgeCase_EmptySet) {
+TEST_F(RuleEngineTest, ST_32_EdgeCase_EmptySet) {
     std::vector<Tile> tiles;
     
     TableSet empty = createSet("EMPTY", tiles, TableSetType::GROUP);
