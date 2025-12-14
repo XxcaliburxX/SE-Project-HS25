@@ -608,6 +608,7 @@ void Game::resetTable(int playerId){
   }
   reset_game_to(history.back());
   broadcastState_to_all_players();
+  lobby->sendPrivateState(playerId);
 }
 
 /// @brief Applies a client's proposed game state changes.

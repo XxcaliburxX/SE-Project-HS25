@@ -195,45 +195,10 @@ void MessageHandler::handleMessages() {
                                 } else {
                                     std::cout << "MessageHandler: player " << msg.sender << " reconnected as existing player " << previousPlayerId << " in lobby " << lobbyId << std::endl;
 
-                                    l->markPlayerConnected(previousPlayerId, true);
-                                    reconnectManager->clearPending(previousPlayerId);
+                                    bool ok = reconnectManager->applyReconnect(previousPlayerId, lobbyId);
 
-                                    {
-                                        Message infoMsg;
-                                        infoMsg.type = rummikub::common::MessageType::SENDPLAYERINFO;
-                                        infoMsg.payload = nlohmann::json::object();
-                                        infoMsg.payload["playerId"]   = previousPlayerId;
-                                        infoMsg.payload["playerName"] = playerName;
-                                        infoMsg.payload["lobbyId"]    = lobbyId;
-
-                                        sendToClients(infoMsg, std::vector<int>{previousPlayerId});
-                                    }
-
-                                    if (l->getState() == Lobby::State::RUNNING) {
-                                        Game* g = l->getGame();
-                                        if (!g) {
-                                            sendServerMsgTo(previousPlayerId, "Server error: Game not found");
-                                        } else {
-                                            l->updateGameState(previousPlayerId);
-                                            l->sendPrivateState(previousPlayerId);
-
-                                            if (!reconnectManager->hasPendingLobby(lobbyId)) {
-                                                g->resumeGame();
-
-                                                Message resumeMsg;
-                                                resumeMsg.type = rummikub::common::MessageType::BROADCASTRESUMEGAME;
-                                                resumeMsg.payload["lobbyId"] = lobbyId;
-                                                sendToClients(resumeMsg, l->getPlayerIdsExcept(-1));
-                                            }
-                                        }
-                                    } else {
-                                        if (!reconnectManager->hasPendingLobby(lobbyId)) {
-                                            l->setReconnectWindowOpen(false, 0);
-                                            l->broadcastPlayers();
-                                            l->broadcastSettings();
-
-                                            sendServerMsgTo(previousPlayerId, "Rejoined lobby successfully");
-                                        }
+                                    if (!ok) {
+                                        sendServerMsgTo(previousPlayerId, "Reconnect failed (window expired or invalid)");
                                     }
                                 }
                             }

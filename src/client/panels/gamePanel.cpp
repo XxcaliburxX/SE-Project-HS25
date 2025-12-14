@@ -2039,6 +2039,21 @@ void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(8.f);
     window.draw(txt);
+
+    int secs = static_cast<int>(std::ceil(std::max(0.f, serverPauseCountdown)));
+
+    sf::Text cd(*font);
+    cd.setCharacterSize(60);
+    cd.setString("Waiting for reconnect... " + std::to_string(secs) + "s");
+
+    sf::FloatRect cdBounds = cd.getLocalBounds();
+    cd.setOrigin({cdBounds.position.x + cdBounds.size.x / 2.f,
+                  cdBounds.position.y + cdBounds.size.y / 2.f});
+    cd.setPosition({960.f, 630.f});
+    cd.setFillColor(sf::Color::Yellow);
+    cd.setOutlineColor(sf::Color::Black);
+    cd.setOutlineThickness(6.f);
+    window.draw(cd);
 }
 
 /**
