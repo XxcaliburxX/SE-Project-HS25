@@ -1490,6 +1490,3 @@ void LobbyPanel::drawRoundIndicator(sf::RenderWindow& window) {
     txt.setOutlineThickness(5.f);
     window.draw(txt);
 }
-
-
-
