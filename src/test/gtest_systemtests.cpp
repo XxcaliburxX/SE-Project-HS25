@@ -77,7 +77,7 @@ bool areAllPlayersReady(const Lobby& lobby) {
 // SYSTEM TEST ST33: Ready-Up Enforcement
 // ============================================================================
 
-TEST_F(SystemTest, ReadyUpEnforcement_StartsGame) {
+TEST_F(SystemTest, ST_33_ReadyUpEnforcement_StartsGame) {
     // Test Objective: Verify that the game starts only when all players are ready.
     // Related Requirements: FREQ-4
 
@@ -147,7 +147,7 @@ TEST_F(SystemTest, ReadyUpEnforcement_StartsGame) {
 // SYSTEM TEST ST34: Turn Pipeline
 // ============================================================================
 
-TEST_F(SystemTest, TurnPipeline_ValidPlayAndTurnChange) {    // Test Objective: Verify a correct flow of a player's turn and tile play.
+TEST_F(SystemTest, ST_34_TurnPipeline_ValidPlayAndTurnChange) {    // Test Objective: Verify a correct flow of a player's turn and tile play.
     // Phase 1: Test Setup - Create a lobby and two players, Alice and Bob.
     PlayerServerInfo aliceInfo(1, "Alice", true); // Alice is host
     PlayerServerInfo bobInfo(2, "Bob", false);
@@ -217,10 +217,11 @@ TEST_F(SystemTest, TurnPipeline_ValidPlayAndTurnChange) {    // Test Objective: 
 // SYSTEM TEST ST35: Game End & Points Calculation
 // ============================================================================
 
-TEST_F(SystemTest, GameEnd_PointsCalculation) {
+TEST_F(SystemTest, ST_35_GameEnd_PointsCalculation) {
     // Test Objective: Check that upon a game end, points are calculated and allocated correctly.
 
     // --- ARRANGE ---
+    //std::cout << "=== Starting ARRANGE phase ===" << std::endl;
     PlayerServerInfo aliceInfo(1, "Alice", true);
     PlayerServerInfo bobInfo(2, "Bob", false);
     Lobby lobby("LOBBY_ST35", "Points Test Lobby", "", aliceInfo.getPlayerId());
@@ -233,10 +234,20 @@ TEST_F(SystemTest, GameEnd_PointsCalculation) {
         }
     });
 
+    // Add players to lobby (needed for leaderboard entries)
+    std::string errorTxt;
+    lobby.addHostPlayer(aliceInfo);
+    lobby.addPlayer(bobInfo, "", errorTxt);
+
     std::vector<PlayerServerInfo> playerOrder = {aliceInfo, bobInfo};
     Game game(&lobby, playerOrder, nullptr);
 
-    // Set up the game state for the final move.
+    // Call start() to set the current player and create the initial snapshot.
+    // NOTE: start() clears table and racks, so we must set them AFTER this call
+    game.start();
+    ASSERT_EQ(game.currentPlayerId, aliceInfo.getPlayerId());
+
+    // Set up the game state for the final move (AFTER start() to avoid clearing).
     // Alice has one tile left, which she can play on the existing set.
     game.playerOrders.at(0).rack = { createTile("R12", 12, TileColor::RED) };
     
@@ -256,27 +267,45 @@ TEST_F(SystemTest, GameEnd_PointsCalculation) {
     // Set that both players have already made their initial meld.
     game.playerOrders.at(0).hasMadeInitialMeld = true;
     game.playerOrders.at(1).hasMadeInitialMeld = true;
+    game.first_meld_done[aliceInfo.getPlayerId()] = true;
+    game.first_meld_done[bobInfo.getPlayerId()] = true;
+    
+    // Create snapshot with current state (needed for endTurn validation)
+    game.history.clear();
+    game.history.push_back(game.snapshot());
 
-    // Call start() to set the current player and create the initial snapshot.
-    game.start();
-    ASSERT_EQ(game.currentPlayerId, aliceInfo.getPlayerId());
+    //std::cout << "=== Finished ARRANGE phase ===" << std::endl;
 
     // --- ACT ---
+    //std::cout << "=== Starting ACT phase ===" << std::endl;
     // Alice plays her last tile to win the game.
     std::vector<TableSet> proposedTable = game.table;
+    //std::cout << "Created Proposed Table..." << std::endl;
+    std::cout << proposedTable.size() << " sets in proposed table." << std::endl;
+    //std::cout << "Pushing back tile R12 to existing run..." << std::endl;
     proposedTable.at(0).tiles.push_back(createTile("R12", 12, TileColor::RED));
+    //std::cout << "Successfully pushed back tile R12 to existing run." << std::endl;
+
+
     std::vector<Tile> proposedRack; // Empty rack
 
-    std::string errorTxt;
+    //std::cout << "Empty rack prepared..." << std::endl;
+
+    //std::string errorTxt;
     game.applyClientState(aliceInfo.getPlayerId(), proposedTable, proposedRack, errorTxt);
 
     // Ending the turn triggers the win condition and score calculation.
     game.endTurn(aliceInfo.getPlayerId());
 
+    //std::cout << "=== Finished ACT phase ===" << std::endl;
+
     // --- ASSERT ---
+    //std::cout << "=== Starting ASSERT phase ===" << std::endl;
     // The lobby should now be in the WAITING state, ready for the next round or game.
+    //std::cout << "Fetching lobby state..." << std::endl;
     EXPECT_EQ(lobby.getState(), Lobby::State::WAITING);
 
+    //std::cout << "Lobby state is WAITING." << std::endl;
     // A leaderboard message should have been captured.
     ASSERT_TRUE(capturedLeaderboardMsg.has_value());
 
@@ -290,6 +319,8 @@ TEST_F(SystemTest, GameEnd_PointsCalculation) {
     // Alice (winner) gets +18 points. Bob (loser) gets -18 points.
     EXPECT_EQ(aliceEntry["totalScore"].get<int>(), 18);
     EXPECT_EQ(bobEntry["totalScore"].get<int>(), -18);
+    std::cout << "Scores verified: Alice +18, Bob -18." << std::endl;
+    //std::cout << "=== Finished ASSERT phase ===" << std::endl;
 }
 
 // ============================================================================
@@ -300,7 +331,7 @@ TEST_F(SystemTest, GameEnd_PointsCalculation) {
 // ST-A1 - Complete Game Flow from Lobby to Game End
 // ============================================================================
 
-TEST_F(SystemTest, CompleteGameFlow_FromLobbyToGameEnd) {
+TEST_F(SystemTest, ST_A1_CompleteGameFlow_FromLobbyToGameEnd) {
     // Test Objective: Verify a complete game can be played from start to finish
     // This simulates: Lobby creation -> Game start -> Turns -> Initial meld -> Win condition
     
@@ -391,7 +422,7 @@ TEST_F(SystemTest, CompleteGameFlow_FromLobbyToGameEnd) {
 // ST-A2: Invalid Move Recovery (Error Handling & Undo)
 // ============================================================================
 
-TEST_F(SystemTest, InvalidMoveRecovery_WithUndoFunctionality) {
+TEST_F(SystemTest, ST_A2_InvalidMoveRecovery_WithUndoFunctionality) {
     // Test Objective: Verify the system correctly rejects invalid moves and
     // can restore to previous valid state using snapshot mechanism
     
@@ -478,7 +509,7 @@ TEST_F(SystemTest, InvalidMoveRecovery_WithUndoFunctionality) {
 // ST-A3: Multi-Player State Synchronization
 // ============================================================================
 
-TEST_F(SystemTest, MultiPlayerConcurrency_StateSynchronization) {
+TEST_F(SystemTest, ST_A3_MultiPlayerConcurrency_StateSynchronization) {
     // Test Objective: Verify that game state remains consistent across multiple
     // players, turn order is enforced, and state updates are synchronized
     
@@ -619,7 +650,7 @@ TEST_F(SystemTest, MultiPlayerConcurrency_StateSynchronization) {
 // ST-A4: Initial Meld Validation
 // ============================================================================
 
-TEST_F(SystemTest, InitialMeldValidation_FirstTurnRules) {
+TEST_F(SystemTest, ST_A4_InitialMeldValidation_FirstTurnRules) {
     // Test Objective: Verify that players must play min. 30 points on their first meld
     
     // Player has not made initial meld yet
@@ -683,7 +714,7 @@ TEST_F(SystemTest, InitialMeldValidation_FirstTurnRules) {
 // ST-A5: Joker Substitution Rules
 // ============================================================================
 
-TEST_F(SystemTest, JokerSubstitution_SystemBehavior) {
+TEST_F(SystemTest, ST_A5_JokerSubstitution_SystemBehavior) {
     // Test Objective: Verify joker can substitute in groups/runs and has correct value
     
     // Scenario 1: Joker in a group (represents missing color)
