@@ -135,7 +135,7 @@ Usage:\
 ## Generate Documentation:
 
 To generate the documentation of this project, execute `doxygen generate-documentation.txt` in your command prompt.
-Alternatively, you can view a version of the documentation [here (Version: December 14th 2025)](documentation/html/index.html).
+You can then open `index.html` (which is usually found in the html folder of the documentation).
 
 ---
 
