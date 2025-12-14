@@ -5,6 +5,10 @@
 
 using namespace rummikub::common;
 
+// ============================================================================
+// ST01 - Message Serialization and Parsing
+// ============================================================================
+
 int main() {
   std::cout << "Testing basic message serialization and parsing:" << std::endl;
 
