@@ -373,9 +373,23 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
         computeRackDimensions();
         computeRackPos();
 
-        startRackAnimation();      // cascade animation
-        rackAnimationEnded = true; // mark that we've done the initial animation
+        startRackAnimation();
+        rackAnimationEnded = true;
         return;
+    }
+
+    std::unordered_set<std::string> incomingIds;
+    incomingIds.reserve(tiles.size());
+    for (const auto& t : tiles) incomingIds.insert(t.id);
+
+    bool removedAny = false;
+    for (int r = 0; r < rackRows; r++) {
+        for (auto& c : rackTiles[r]) {
+            if (c.has_value() && !incomingIds.contains(c->id)) {
+                c.reset();
+                removedAny = true;
+            }
+        }
     }
 
     std::unordered_set<std::string> oldIds;
@@ -398,6 +412,10 @@ void GamePanel::setRackFromTiles(const std::vector<rummikub::common::Tile>& tile
     }
 
     if (newTiles.empty()) {
+        if (removedAny) {
+            computeRackDimensions();
+            computeRackPos();
+        }
         return;
     }
 
