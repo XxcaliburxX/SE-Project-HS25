@@ -12,7 +12,7 @@ This project is a C++ implementation of the game *Rummikub* and was developed as
 * [`src`](src): Source code of the project, including the unit tests (.cpp and .hpp files).
 
 * **Root Files**:
-    * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file
+    * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file.
     * [`.gitlab-ci.yml`](.gitlab-ci.yml): GitLab CI/CD Pipeline configuration. It consists of four stages (build, test, coverage and deploy).
     * [`.gitignore`](.gitignore): Lists all files and folders to exclude from version control.
     * [`RunClient.sh`](RunClient.sh): Shell script that builds and runs a client instance.
@@ -49,6 +49,7 @@ If a player finishes playing all their tiles, the remaining player's tile values
 
 The game ends after a pre-determined number of rounds. The player with the highest score wins the game.
 
+---
 
 ## Setting up the Environment on your local device:
 
