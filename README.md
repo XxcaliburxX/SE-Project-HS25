@@ -21,6 +21,33 @@ This project is a C++ implementation of the game *Rummikub* and was developed as
 
 ---
 
+## Game Rules:
+
+The whole rulebook for *Rummikub* can be found in the official [Rulebook](https://rummikub.com/rules/)
+
+The game consists of tiles with values ranging from 1 to 13 in four colors (blue, red, orange and black) and includes two jokers. On each turn, players can either:
+
+* Play a tile from their rack
+* Draw a tile from the pile
+* Quit the game
+
+To start playing, the first meld the players play has to have a numerical value *larger or equal to 30*. If Jokers are used, they assume the value of the tile they are replacing.
+
+The tiles may be played in runs or groups. The distinction is as follows:
+
+* A **run** consists of *tiles of the same color in ascending order*. A run does not have to start with the smallest tile value. A run can never be longer than 13 tiles.
+* A **group** consists of *tiles of different colors but the same value*. A group can never be longer than 4 tiles.
+
+The round ends when either:
+
+* One player has played all their tiles from their rack to the table.
+* There is only one player left in the game.
+
+If a player finishes playing all their tiles, the remaining player's tile values are added and awarded to the winner of the round. Each of the losing players is assigned their individual tiles' sum as a negative score.
+
+The game ends after a pre-determined number of rounds. The player with the highest score wins the game.
+
+
 ## Setting up the Environment on your local device:
 
 ### Linux:
