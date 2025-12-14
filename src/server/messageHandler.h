@@ -6,6 +6,7 @@
 #include <functional>
 #include <condition_variable>
 #include <chrono>
+#include <unordered_set>
 
 #include "common/message.h"
 

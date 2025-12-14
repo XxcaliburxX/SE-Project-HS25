@@ -264,32 +264,23 @@ bool RuleEngine::isValidGroup(const rummikub::common::TableSet& set) const {
         return false;
     }
 
-    // All tiles must have same number (excluding jokers)
     int number = -1;
-    int num_tiles = 0;
-    // Find first non-joker tile to get the number
+    bool hasNonJoker = false;
+
+    // All non-jokers must have the same number
     for (const auto& tile : tiles) {
         if (!tile.isJoker) {
-            number = tile.number;
-            num_tiles++;
+            hasNonJoker = true;
+            if (number == -1) {
+                number = tile.number;
+            } else if (tile.number != number) {
+                return false;
+            }
         }
     }
-    
-    // Number doesn't change --> only Joker
-    if (number == -1) {
-        return false;
-    }
 
-    
-    // At least two non-joker tiles needed to form a valid group.. else we count it as a run
-    if(num_tiles <= 1){
+    if (!hasNonJoker) {
         return false;
-    }
-
-    for (const auto& tile : tiles) {
-        if (!tile.isJoker && tile.number != number) {
-            return false;
-        }
     }
 
     // All tiles must have different colors (excluding jokers)

@@ -688,12 +688,26 @@ void MessageHandler::handleMessages() {
                     errorMsg.payload["text"] = "Server error: Lobby not found";
                     sendToClients(errorMsg, std::vector<int>{msg.sender});
                 } else {
-                    std::string errorTxt;
-                    std::string botname = "Bot_" + std::to_string(difficulty);
+                    std::unordered_set<std::string> usedNames;
+
+                    {
+                        auto players = l->getPlayers();
+                        for (const auto& [pid, info] : players) {
+                            usedNames.insert(info.getPlayerName());
+                        }
+                    }
+
+                    // Find the next available bot name
+                    int idx = 0;
+                    std::string botname;
+                    do {
+                        botname = "Bot_" + std::to_string(idx++);
+                    } while (usedNames.count(botname) > 0);
+
                     PlayerServerInfo botInfo(lobbyManager->serverApp->getConnectionManager()->get_new_playerid(), botname , false, true, false, true);
                     botInfo.setAvatar("avatar_bot.jpg");
-                    std::string s;
-                    bool success = l->addPlayer(botInfo, l->getPassword(), s);
+                    std::string errorTxt;
+                    bool success = l->addPlayer(botInfo, l->getPassword(), errorTxt);
 
                     if (!success) {
                         Message errorMsg;
