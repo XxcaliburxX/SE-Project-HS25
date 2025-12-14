@@ -1,8 +1,23 @@
 # Rummikub Extreme!
 
-## MISSING TESTCASES:
+This project is a C++ implementation of the game *Rummikub* and was developed as part of the *Software Engineering* Lecture at ETH Zürich.
 
-* Validate points distribution after game has finished (e.g. 4 players, 1 winner, check if joker tiles count 30, rest count normal)
+---
+
+## Project Structure:
+
+* [`Docs`](Docs): Contains all Documents used in the scope of this project (i.e. SDS, SRS, Testing Schedule, Progress Slides).
+* [`assets`](assets): Includes all relevant UI stuff (i.e. Sounds, Frames, Images).
+* [`src`](src): Source code of the project, including the unit tests (.cpp and .hpp files).
+
+* **Root Files**:
+    * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file
+    * [`.gitlab-ci.yml`](.gitlab-ci.yml): GitLab CI/CD Pipeline configuration. It consists of four stages (build, test, coverage and deploy).
+    * [`.gitignore`](.gitignore): Lists all files and folders to exclude from version control.
+    * [`RunClient.sh`](RunClient.sh): Shell script that builds and runs a client instance.
+    * [`RunServer.sh`](RunServer.sh): Shell script that builds and runs a server instance (with default values for address and port).
+    * [`TestGame.sh`](TestGame.sh): Shell script that builds and launches four client instances (three muted, one unmuted).
+    * [`run_tests.sh`](run_test.sh): Shell script that builds and runs all unit tests. It displays a short summary of the results.
 
 ## Setting up the Environment on your local device:
 
