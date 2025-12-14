@@ -30,17 +30,21 @@ protected:
 // TURNSNAPSHOT CONSTRUCTION TESTS
 // ============================================================================
 
+// ============================================================================
+// MT39 - TurnSnapshot Default Constructor
+// ============================================================================
 TEST_F(SnapshotTest, DefaultConstructor) {
     TurnSnapshot snapshot;
     
-    // Default constructor uses = default, so primitive types are uninitialized
-    // We can only test that containers are properly default-constructed
     EXPECT_EQ(snapshot.snapshotId, "");
     EXPECT_TRUE(snapshot.tableCopy.empty());
     EXPECT_TRUE(snapshot.playerRacksCopy.empty());
-    // Note: timestamp, currentPlayerId, turnNumber, roundNumber are uninitialized
+    // timestamp, currentPlayerId, turnNumber, roundNumber are uninitialized
 }
 
+// ============================================================================
+// MT40 - TurnSnapshot Parameterized Constructor
+// ============================================================================
 TEST_F(SnapshotTest, ParameterizedConstructor) {
     // Create a simple table state
     std::vector<Tile> tiles = {
@@ -75,6 +79,9 @@ TEST_F(SnapshotTest, ParameterizedConstructor) {
 // TABLE STATE SNAPSHOT TESTS
 // ============================================================================
 
+// ============================================================================
+// MT41 - Capture Empty Table
+// ============================================================================
 TEST_F(SnapshotTest, CaptureEmptyTable) {
     std::vector<TableSet> emptyTable;
     std::map<int, std::vector<Tile>> racks;
@@ -86,8 +93,10 @@ TEST_F(SnapshotTest, CaptureEmptyTable) {
     EXPECT_EQ(snapshot.playerRacksCopy.size(), 1);
 }
 
+// ============================================================================
+// MT42 - Capture Multiple Sets
+// ============================================================================
 TEST_F(SnapshotTest, CaptureMultipleSets) {
-    // Create multiple sets on the table
     std::vector<Tile> group1 = {
         createTile("R7", 7, TileColor::RED),
         createTile("B7", 7, TileColor::BLUE),
@@ -117,6 +126,9 @@ TEST_F(SnapshotTest, CaptureMultipleSets) {
     EXPECT_EQ(snapshot.tableCopy[1].tiles.size(), 3);
 }
 
+// ============================================================================
+// MT43 - Capture Set with Joker
+// ============================================================================
 TEST_F(SnapshotTest, CaptureSetWithJoker) {
     std::vector<Tile> tiles = {
         createTile("R10", 10, TileColor::RED),
@@ -142,6 +154,9 @@ TEST_F(SnapshotTest, CaptureSetWithJoker) {
 // PLAYER RACK SNAPSHOT TESTS
 // ============================================================================
 
+// ============================================================================
+// MT44 - Capture Multiple Player Racks
+// ============================================================================
 TEST_F(SnapshotTest, CaptureMultiplePlayerRacks) {
     std::vector<TableSet> table;
     std::map<int, std::vector<Tile>> racks;
@@ -173,6 +188,9 @@ TEST_F(SnapshotTest, CaptureMultiplePlayerRacks) {
     EXPECT_TRUE(snapshot.playerRacksCopy[3][0].isJoker);
 }
 
+// ============================================================================
+// MT45 - Capture Empty Rack
+// ============================================================================
 TEST_F(SnapshotTest, CaptureEmptyPlayerRack) {
     std::vector<TableSet> table;
     std::map<int, std::vector<Tile>> racks;
@@ -190,6 +208,9 @@ TEST_F(SnapshotTest, CaptureEmptyPlayerRack) {
 // SNAPSHOT RESTORE/RESET SIMULATION TESTS
 // ============================================================================
 
+// ============================================================================
+// MT46 - Restore Table State
+// ============================================================================
 TEST_F(SnapshotTest, RestoreTableState) {
     // Create initial table state
     std::vector<Tile> initialGroup = {
@@ -235,6 +256,9 @@ TEST_F(SnapshotTest, RestoreTableState) {
     EXPECT_EQ(restoredTable[0].id, "INIT_SET");
 }
 
+// ============================================================================
+// MT47 - Restore Player Racks
+// ============================================================================
 TEST_F(SnapshotTest, RestorePlayerRacks) {
     std::vector<TableSet> table;
     
@@ -275,6 +299,9 @@ TEST_F(SnapshotTest, RestorePlayerRacks) {
     EXPECT_EQ(restoredRacks[1][2].number, 3);
 }
 
+// ============================================================================
+// MT48 - Restore Complete Game State
+// ============================================================================
 TEST_F(SnapshotTest, RestoreCompleteGameState) {
     // Create comprehensive initial state
     std::vector<Tile> group1 = {
@@ -350,6 +377,9 @@ TEST_F(SnapshotTest, RestoreCompleteGameState) {
 // EDGE CASE TESTS
 // ============================================================================
 
+// ============================================================================
+// MT49 - Snapshot including Special Effects
+// ============================================================================
 TEST_F(SnapshotTest, SnapshotWithSpecialEffects) {
     std::vector<Tile> tiles = {
         createTile("R5", 5, TileColor::RED),
@@ -373,6 +403,9 @@ TEST_F(SnapshotTest, SnapshotWithSpecialEffects) {
     EXPECT_EQ(snapshot.tableCopy[1].position, 200);
 }
 
+// ============================================================================
+// MT50 - Sequential Snapshots Maintain Independence
+// ============================================================================
 TEST_F(SnapshotTest, SequentialSnapshots) {
     std::vector<TableSet> table;
     std::map<int, std::vector<Tile>> racks;

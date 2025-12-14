@@ -12,7 +12,9 @@ protected:
     }
 };
 
-// Test default constructor
+// ============================================================================
+// MT29 - Tile Default Constructor
+// ============================================================================
 TEST_F(TileTest, DefaultConstructor) {
     Tile tile;
     EXPECT_EQ(tile.id, "");
@@ -24,7 +26,9 @@ TEST_F(TileTest, DefaultConstructor) {
     EXPECT_EQ(tile.value, 0);
 }
 
-// Test parameterized constructor
+// ============================================================================
+// MT30 - Tile Parameterized Constructor
+// ============================================================================
 TEST_F(TileTest, ParameterizedConstructor) {
     Tile tile("R5", 5, TileColor::RED, true, false, SpecialType::NONE, 5);
     
@@ -37,7 +41,9 @@ TEST_F(TileTest, ParameterizedConstructor) {
     EXPECT_EQ(tile.value, 5);
 }
 
-// Test joker tile
+// ============================================================================
+// MT31 - Joker Tile Behaviour
+// ============================================================================
 TEST_F(TileTest, JokerTile) {
     Tile joker("joker_black", 0, TileColor::BLACK, false, true, SpecialType::NONE, 30);
     
@@ -47,7 +53,9 @@ TEST_F(TileTest, JokerTile) {
     EXPECT_EQ(joker.value, 30);
 }
 
-// Test JSON serialization
+// ============================================================================
+// MT32 - Tile JSON Serialization
+// ============================================================================
 TEST_F(TileTest, JsonSerialization) {
     Tile original("B7", 7, TileColor::BLUE, false, false, SpecialType::NONE, 7);
     
@@ -62,7 +70,9 @@ TEST_F(TileTest, JsonSerialization) {
     EXPECT_EQ(j["value"], 7);
 }
 
-// Test JSON deserialization
+// ============================================================================
+// MT33 - Tile JSON Deserialization
+// ============================================================================
 TEST_F(TileTest, JsonDeserialization) {
     nlohmann::json j = {
         {"id", "Y10"},
@@ -84,7 +94,9 @@ TEST_F(TileTest, JsonDeserialization) {
     EXPECT_EQ(tile.value, 10);
 }
 
-// Test tile equality operator
+// ============================================================================
+// MT34 - Tile Equality Operator
+// ============================================================================
 TEST_F(TileTest, EqualityOperator) {
     Tile tile1("R5", 5, TileColor::RED);
     Tile tile2("R5", 5, TileColor::RED);
@@ -94,7 +106,9 @@ TEST_F(TileTest, EqualityOperator) {
     EXPECT_FALSE(tile1 == tile3);
 }
 
-// Test tile comparison operator (for sorting)
+// ============================================================================
+// MT35 - Tile Comparison Operator
+// ============================================================================
 TEST_F(TileTest, ComparisonOperator) {
     Tile tile1("R5", 5, TileColor::RED);
     Tile tile2("B7", 7, TileColor::BLUE);
@@ -102,7 +116,9 @@ TEST_F(TileTest, ComparisonOperator) {
     EXPECT_TRUE(tile2 < tile1); // "B7" < "R5" lexicographically
 }
 
-// Test all tile colors
+// ============================================================================
+// MT36 - All Tile Colors
+// ============================================================================
 TEST_F(TileTest, AllColors) {
     Tile red("R1", 1, TileColor::RED);
     Tile blue("B1", 1, TileColor::BLUE);
@@ -115,7 +131,9 @@ TEST_F(TileTest, AllColors) {
     EXPECT_EQ(black.color, TileColor::BLACK);
 }
 
-// Test special tile types
+// ============================================================================
+// MT37 - Special Tile Types
+// ============================================================================
 TEST_F(TileTest, SpecialTiles) {
     Tile lock("LOCK1", 0, TileColor::NONE, false, false, SpecialType::LOCK, 15);
     Tile bomb("BOMB1", 0, TileColor::NONE, false, false, SpecialType::BOMB, 15);
@@ -127,7 +145,9 @@ TEST_F(TileTest, SpecialTiles) {
     EXPECT_EQ(lock.value, 15);
 }
 
-// Test round-trip JSON conversion
+// ============================================================================
+// MT38 - Tile JSON Round-Trip
+// ============================================================================
 TEST_F(TileTest, JsonRoundTrip) {
     Tile original("joker_red", 0, TileColor::RED, true, true, SpecialType::NONE, 30);
     
@@ -143,6 +163,9 @@ TEST_F(TileTest, JsonRoundTrip) {
     EXPECT_EQ(original.value, restored.value);
 }
 
+// ============================================================================
+// MT52 - Tile Sorting by Number
+// ============================================================================
 TEST_F(TileTest, NumberSort){
     Tile tile1("R3", 3, TileColor::RED);
     Tile tile2("B5", 5, TileColor::BLUE);
@@ -161,6 +184,9 @@ TEST_F(TileTest, NumberSort){
     EXPECT_EQ(tiles[2].number, 5);
 }
 
+// ============================================================================
+// MT53 - Tile Sorting by Color
+// ============================================================================
 TEST_F(TileTest, ColorSort){
     Tile tile1("R3", 3, TileColor::RED);
     Tile tile2("B5", 5, TileColor::BLUE);
