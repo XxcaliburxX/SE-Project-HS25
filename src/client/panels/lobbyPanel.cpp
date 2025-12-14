@@ -407,11 +407,11 @@ void LobbyPanel::draw(sf::RenderWindow& window) {
         chatButton->draw(window);
     }
 
+    uiController.getChatOverlay().draw(window, 382, 880);
+
     if(showLeaderboard) {
         drawLeaderboardOverlay(window);
     }
-
-    uiController.getChatOverlay().draw(window, 382, 880);
 }
 
 /**
