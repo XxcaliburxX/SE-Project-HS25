@@ -127,8 +127,23 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
     Lobby* lobby = lobbyManager->getLobby(p.lobbyId);
     if (!lobby) return;
 
+    lobby->playerExit(p.playerId, "disconnected and did not reconnect");
+
+    if (lobby->getPlayers().empty() || lobby->hasOnlyAI()) {
+        lobbyManager->closeLobby(p.lobbyId);
+        return;
+    }
+
     if (p.inGame) {
-        lobby->playerExit(p.playerId, "disconnected and did not reconnect");
+        bool anyPending = false;
+        {
+            std::lock_guard<std::mutex> lock(reconnectMutex);
+            anyPending = !pending.empty();
+        }
+
+        if (anyPending) {
+            return;
+        }
 
         if (Game* g = lobby->getGame()) {
             g->resumeGame();
@@ -144,10 +159,7 @@ void ReconnectManager::handleExpired(const PendingPlayer& p) {
 
         lobby->broadcastPlayers();
     } else {
-        lobby->playerExit(p.playerId, "disconnected and did not reconnect");
-
         lobby->setReconnectWindowOpen(false, 0);
-
         lobby->broadcastServerMessage("Player " + std::to_string(p.playerId) + " failed to reconnect", -1);
     }
 }
@@ -194,4 +206,91 @@ bool ReconnectManager::canRejoinPlayer(int playerId, const std::string& lobbyId)
     }
 
     return it->second.lobbyId == lobbyId;
+}
+
+bool ReconnectManager::applyReconnect(int playerId, const std::string& lobbyId) {
+    if (!lobbyManager) return false;
+
+    if (!canRejoinPlayer(playerId, lobbyId)) return false;
+
+    Lobby* lobby = lobbyManager->getLobby(lobbyId);
+    if (!lobby) {
+        clearPending(playerId);
+        return false;
+    }
+
+    lobby->markPlayerConnected(playerId, true);
+    clearPending(playerId);
+
+    lobby->setReconnectWindowOpen(false, 0);
+
+    const bool inGame = lobby->getState() == Lobby::State::RUNNING;
+
+    if (inGame) {
+        if (Game* g = lobby->getGame()) {
+            if (pending.empty()) {
+                g->resumeGame();
+
+                if (broadcaster) {
+                    Message resume;
+                    resume.type = rummikub::common::MessageType::BROADCASTRESUMEGAME;
+                    resume.payload = nlohmann::json::object();
+                    resume.payload["lobbyId"] = lobby->getId();
+                    broadcaster(resume, lobby->getPlayerIdsExcept(-1));
+                }
+            }
+        }
+    }
+
+    nlohmann::json payload = nlohmann::json::object();
+    payload["pId"] = playerId;
+    payload["lobbyId"] = lobby->getId();
+    payload["lobbyName"] = lobby->getName();
+    payload["inGame"] = inGame;
+    payload["targetPanel"] = inGame ? "game" : "lobby";
+
+
+    auto [rounds, timer, extreme] = lobby->getSettings();
+    payload["settings"] = {
+        {"settingsRound", rounds},
+        {"settingsTimer", timer},
+        {"settingsExtreme", extreme},
+    };
+
+    payload["players"] = nlohmann::json::array(); {
+        auto players = lobby->getPlayers();
+
+        for (const auto& [pid, info] : players) {
+            payload["players"].push_back({
+                {"playerId", info.getPlayerId()},
+                {"playerName", info.getPlayerName()},
+                {"isHost", info.isHost},
+                {"isReady", info.isReady},
+                {"isConnected", info.isConnected},
+                {"isAI", info.isAI},
+                {"avatar", info.getAvatar()},
+            });
+        }
+    }
+
+    if (inGame) {
+        if (Game* g = lobby->getGame()) {
+            Message gs = g->create_gamestate_message();
+            payload["gameState"] = gs.payload["gameState"];
+
+            Message ps = g->create_private_gamestate_message(playerId);
+            payload["privateState"] = ps.payload;
+        }
+    }
+
+    if (broadcaster) {
+        Message msg;
+        msg.type = rummikub::common::MessageType::SUCCESSFULRECONNECT;
+        msg.payload = payload;
+        broadcaster(msg, std::vector<int>{playerId});
+    }
+
+    lobby->broadcastPlayers();
+
+    return true;
 }

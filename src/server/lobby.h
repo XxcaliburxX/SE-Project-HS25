@@ -232,6 +232,8 @@ public:
 
     void checkAIPlayers();
 
+    bool hasOnlyAI() const;
+
     void tick();
 
 private:

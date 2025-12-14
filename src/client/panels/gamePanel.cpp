@@ -59,12 +59,12 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
             sortRackByColor();
         }, uiController);
 
-    endTurnButton = std::make_unique<Button>(1753, 610, 0, 0, sf::Vector2f(0.20,0.20),
+    endTurnButton = std::make_unique<Button>(1753, 685, 0, 0, sf::Vector2f(0.20,0.20),
         "checkmark.png", "ui-click.mp3", "", [&]() {
             this->onEndTurn();
         }, uiController);
 
-    resetTableButton = std::make_unique<Button>(1753, 400, 0, 0, sf::Vector2f(0.20,0.20),
+    resetTableButton = std::make_unique<Button>(1753, 475, 0, 0, sf::Vector2f(0.20,0.20),
         "return.png", "ui-click.mp3", "", [&]() {
             this->onResetTable();
         }, uiController);
@@ -119,6 +119,11 @@ GamePanel::GamePanel(UiController& ui): Panel(ui) {
     sf::Vector2f timeIndicatorCenter(1753, 200);
     timerIndicator.position.x = timeIndicatorCenter.x - timerIndicator.size.x * 0.5f;
     timerIndicator.position.y = timeIndicatorCenter.y - timerIndicator.size.y * 0.5f;
+
+    meldIndicator.size = {280, 80};
+    sf::Vector2f meldIndicatorCenter(1753, 320);
+    meldIndicator.position.x = meldIndicatorCenter.x - meldIndicator.size.x * 0.5f;
+    meldIndicator.position.y = meldIndicatorCenter.y - meldIndicator.size.y * 0.5f;
 
     avatars.clear();
 }
@@ -185,6 +190,8 @@ void GamePanel::on_enter() {
     timerRunning = true;
     sentTimerEnded = false;
 
+    initialMeldDone = false;
+
     {
         NetworkClient* nc = uiController.getNetworkClient();
         if (nc && nc->isConnected()) {
@@ -239,6 +246,10 @@ void GamePanel::setTimerRemaining(float seconds) {
     sentTimerEnded = false;
 
     changeMusicVolumeTimer();
+}
+
+void GamePanel::setInitialMeldDone(bool done) {
+    initialMeldDone = done;
 }
 
 /**
@@ -933,7 +944,7 @@ void GamePanel::onResetTable() {
         bool success = nc->sendMessage(msg);
 
         if (success) {
-            uiController.setNotificationColor(sf::Color::Magenta);
+            uiController.setNotificationColor(sf::Color::Yellow);
             uiController.displayNotification("Skill issue... Table reset!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
@@ -1852,6 +1863,60 @@ void GamePanel::drawTimerIndicator(sf::RenderWindow& window) {
     window.draw(txt);
 }
 
+void GamePanel::drawMeldIndicator(sf::RenderWindow& window) {
+    auto roundedRectangle = [&](const sf::FloatRect& rec, sf::Color fillColor, bool focused) {
+        sf::Vector2f position = rec.position;
+        sf::Vector2f size = rec.size;
+        float x = position.x;
+        float y = position.y;
+        float w = size.x;
+        float h = size.y;
+        float radius = h / 2.f;
+
+        sf::CircleShape tl(radius); tl.setFillColor(fillColor); tl.setPosition({x, y}); window.draw(tl);
+        sf::CircleShape tr(radius); tr.setFillColor(fillColor); tr.setPosition({x + w - 2 * radius, y}); window.draw(tr);
+        sf::CircleShape bl(radius); bl.setFillColor(fillColor); bl.setPosition({x, y + h - 2 * radius}); window.draw(bl);
+        sf::CircleShape br(radius); br.setFillColor(fillColor); br.setPosition({x + w - 2 * radius, y + h - 2 * radius}); window.draw(br);
+
+        sf::RectangleShape topRect({w - 2 * radius, 2 * radius}); topRect.setFillColor(fillColor); topRect.setPosition({x + radius, y}); window.draw(topRect);
+        sf::RectangleShape bottomRect({w - 2 * radius, 2 * radius}); bottomRect.setFillColor(fillColor); bottomRect.setPosition({x + radius, y + h - 2 * radius}); window.draw(bottomRect);
+        sf::RectangleShape leftRect({2 * radius, h - 2 * radius}); leftRect.setFillColor(fillColor); leftRect.setPosition({x, y + radius}); window.draw(leftRect);
+        sf::RectangleShape rightRect({2 * radius, h - 2 * radius}); rightRect.setFillColor(fillColor); rightRect.setPosition({x + w - 2 * radius, y + radius}); window.draw(rightRect);
+    };
+
+    sf::Vector2f position = meldIndicator.position;
+    sf::Vector2f size = meldIndicator.size;
+    float x = position.x;
+    float y = position.y;
+    float w = size.x;
+    float h = size.y;
+
+    float padding = 6.f;
+
+    roundedRectangle(sf::FloatRect({x, y}, {w, h}), sf::Color(74, 36, 22), false);
+    roundedRectangle(sf::FloatRect({x + padding, y + padding}, {w - 2 * padding, h - 2 * padding}), sf::Color(254, 189, 59), false);
+    roundedRectangle(sf::FloatRect({x + 2 * padding, y + 2 * padding}, {w - 4 * padding, h - 4 * padding}), sf::Color(254, 233, 198), false);
+
+    sf::Font const* font = uiController.fontManager.getFont(
+        uiController.fontManager.getIdFromFilename("PassionOne-Regular.ttf"));
+    if (!font) return;
+
+    sf::Text txt(*font);
+    txt.setString("Meld");
+    txt.setCharacterSize(50);
+
+    sf::FloatRect textBounds = txt.getLocalBounds();
+    txt.setOrigin({textBounds.position.x + textBounds.size.x / 2.f,
+                   textBounds.position.y + textBounds.size.y / 2.f});
+    txt.setPosition({x + w / 2.f, y + h / 2.f});
+
+    txt.setFillColor(initialMeldDone ? sf::Color::Green : sf::Color::Red);
+    txt.setOutlineColor(sf::Color::Black);
+    txt.setOutlineThickness(5.f);
+
+    window.draw(txt);
+}
+
 /**
 * @brief Draws the player avatars
 * @param window Reference to the RenderWindow where the avatars will be drawn
@@ -2039,6 +2104,21 @@ void GamePanel::drawServerPausedGame(sf::RenderWindow& window) {
     txt.setOutlineColor(sf::Color::White);
     txt.setOutlineThickness(8.f);
     window.draw(txt);
+
+    int secs = static_cast<int>(std::ceil(std::max(0.f, serverPauseCountdown)));
+
+    sf::Text cd(*font);
+    cd.setCharacterSize(60);
+    cd.setString("Waiting for reconnect... " + std::to_string(secs) + "s");
+
+    sf::FloatRect cdBounds = cd.getLocalBounds();
+    cd.setOrigin({cdBounds.position.x + cdBounds.size.x / 2.f,
+                  cdBounds.position.y + cdBounds.size.y / 2.f});
+    cd.setPosition({960.f, 630.f});
+    cd.setFillColor(sf::Color::Yellow);
+    cd.setOutlineColor(sf::Color::Black);
+    cd.setOutlineThickness(6.f);
+    window.draw(cd);
 }
 
 /**
@@ -2216,6 +2296,8 @@ void GamePanel::draw(sf::RenderWindow& window) {
     drawTurnIndicator(window);
 
     drawTimerIndicator(window);
+
+    drawMeldIndicator(window);
 
     drawAvatars(window);
 

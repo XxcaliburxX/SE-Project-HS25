@@ -156,6 +156,12 @@ class GamePanel : public Panel {
         */
         void triggerTableFlash(bool valid);
 
+        /**
+        * @brief Sets the flag of the meld indicator
+        * @param done True if initial meld has been played successfully
+        */
+        void setInitialMeldDone(bool done);
+
     private:
         /// @brief UI Buttons
         std::unique_ptr<Button> returnButton;
@@ -624,4 +630,12 @@ class GamePanel : public Panel {
         * @param tileSprite The sprite of the tile to draw the shine on
         */
         void drawTileShine(sf::RenderWindow& window, const sf::Sprite& tileSprite, const std::string& tileId);
+
+        bool initialMeldDone = false;
+
+        /// @brief Meld indicator properties
+        sf::FloatRect meldIndicator;
+
+        /// @brief Draws the meld indicator
+        void drawMeldIndicator(sf::RenderWindow& window);
 };

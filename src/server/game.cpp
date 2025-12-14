@@ -279,6 +279,14 @@ Message Game::create_gamestate_message() {
     });
   }
 
+  nlohmann::json firstMeldDone = nlohmann::json::array();
+  for (const auto& [pid, done] : first_meld_done) {
+    firstMeldDone.push_back({
+      {"playerId", pid},
+      {"done", done}
+    });
+  }
+
   auto [rounds, timer, extreme] = lobby->getSettings();
 
   int timerRemaining;
@@ -298,7 +306,8 @@ Message Game::create_gamestate_message() {
       {"turnNumber", turnNumber},
       {"roundNumber", rounds},
       {"rackCounts", rackCounts},
-      {"players", players}
+      {"players", players},
+      {"firstMeldDone", firstMeldDone}
     }}
   };
 
@@ -608,6 +617,7 @@ void Game::resetTable(int playerId){
   }
   reset_game_to(history.back());
   broadcastState_to_all_players();
+  lobby->sendPrivateState(playerId);
 }
 
 /// @brief Applies a client's proposed game state changes.

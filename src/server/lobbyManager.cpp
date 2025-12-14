@@ -234,7 +234,7 @@ void LobbyManager::handlePlayerDisconnect(int playerId) {
     if (!lobby) return;
 
     bool emptyNow = lobby->playerExit(playerId, "disconnected");
-    if (emptyNow) {
+    if (emptyNow || lobby->hasOnlyAI()) {
         closeLobby(lobbyId);
     }
 }

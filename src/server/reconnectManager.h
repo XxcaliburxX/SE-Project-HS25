@@ -88,6 +88,14 @@ class ReconnectManager {
         */
         bool canRejoinPlayer(int playerId, const std::string& lobbyId);
 
+        /**
+        * @brief Applies the logic upon a succesful reconnect
+        * @param playerId The ID of the player
+        * @param lobbyId The ID of the lobby
+        * @return True if executed successfully
+        */
+        bool applyReconnect(int playerId, const std::string& lobbyId);
+
         /// @brief Sets the broadcaster function for sending messages to players.
         /// @param fn The broadcaster function to set.
         void setBroadcaster(BroadcasterFn fn);

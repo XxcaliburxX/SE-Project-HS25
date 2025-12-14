@@ -121,6 +121,7 @@ namespace rummikub::common {
     inline constexpr char BROADCASTDISCONNECT[] = "BROADCASTDISCONNECT";
     inline constexpr char BROADCASTPAUSEGAME[] = "BROADCASTPAUSEGAME";
     inline constexpr char REJOINLOBBYREQUEST[] = "REJOINLOBBYREQUEST";
+    inline constexpr char SUCCESSFULRECONNECT[] = "SUCCESSFULRECONNECT";
     inline constexpr char BROADCASTFAILEDRECONNECT[] = "BROADCASTFAILEDRECONNECT";
     inline constexpr char BROADCASTRESUMEGAME[] = "BROADCASTRESUMEGAME";
     inline constexpr char BROADCASTSHUTDOWN[] = "BROADCASTSHUTDOWN";
