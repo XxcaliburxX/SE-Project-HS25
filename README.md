@@ -8,6 +8,7 @@ This project is a C++ implementation of the game *Rummikub* and was developed as
 
 * [`Docs`](Docs): Contains all Documents used in the scope of this project (i.e. SDS, SRS, Testing Schedule, Progress Slides).
 * [`assets`](assets): Includes all relevant UI stuff (i.e. Sounds, Frames, Images).
+* [`documentation`](documentation): Includes all documentation files.
 * [`src`](src): Source code of the project, including the unit tests (.cpp and .hpp files).
 
 * **Root Files**:
@@ -18,6 +19,7 @@ This project is a C++ implementation of the game *Rummikub* and was developed as
     * [`RunServer.sh`](RunServer.sh): Shell script that builds and runs a server instance (with default values for address and port).
     * [`TestGame.sh`](TestGame.sh): Shell script that builds and launches four client instances (three muted, one unmuted) and one server instance.
     * [`run_tests.sh`](run_test.sh): Shell script that builds and runs all unit tests. It displays a short summary of the results.
+    * [`generate-documentation.txt`](generate-documentation.txt): Doxygen template used to generate the Documentation.
 
 ---
 
@@ -127,6 +129,13 @@ To execute all testing suites, one may call the run_tests.sh script. This script
 
 Usage:\
 ```bash run_tests.sh```
+
+---
+
+## Generate Documentation:
+
+To generate the documentation of this project, execute `doxygen generate-documentation.txt` in your command prompt.
+Alternatively, you can view a version of the documentation [here (Version: December 14th 2025)](documentation/html/index.html).
 
 ---
 
