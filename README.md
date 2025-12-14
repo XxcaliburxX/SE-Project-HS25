@@ -5,6 +5,19 @@
 * Validate points distribution after game has finished (e.g. 4 players, 1 winner, check if joker tiles count 30, rest count normal)
 
 ## Setting up the Environment on your local device:
+
+### Linux:
+
+Clone the gitlab repository to your folder:
+
+```
+git clone https://gitlab.inf.ethz.ch/course-secse-2025/heap-heap-hurray.git
+```
+
+Any script `RunClient.sh`, `RunServer.sh` or `TestGame.sh` should build the project and execute the build.
+
+A successful clean install was tested on a device running Arch Linux.
+
 ### Windows:
 
 Make sure you have installed the Ubuntu Subsystem for Windows. 
@@ -35,6 +48,7 @@ The following packages need to be installed supplementally after the correct ver
 * Udev Library: ```sudo apt install libudev-dev```
 * Vorbis: ```sudo apt-get install libvorbis-dev```
 * FLAC: ```sudo apt install libsndfile1-dev```
+* X11: ```sudo apt install xorg libx11-dev```
 
 
 Clone the gitlab repository to your folder:
@@ -65,36 +79,8 @@ To execute all testing suites, one may call the run_tests.sh script. This script
 Usage:\
 ```bash run_tests.sh```
 
-## Deadlines
+## During the Game:
 
-* ~SDS Submission: Friday, October 24th at 23:59 --> Final version by Wednesday Evening! (pdf by Mail to Nicolas Klose)~
-* Testing Schedule: Friday, December 05th at 23:59 (pdf by Mail to Nicolas Klose)
-* Full Version of Game: Sunday, December 14th at 23:59 (final git push to main branch)
+### Reconnections
 
-
-## Git Must-Knows
-
-### Start at proxy branch
-* git add *
-* git commit -m "message"
-* ⁠git push origin proxy
-
-### If it’s ready to merge with main
-* git checkout main
-* git pull⁠
-* git merge proxy
-* ⁠git push origin main
-* ⁠git checkout proxy
-
-### If proxy branch behind main
-* git fetch origin
-* ⁠git rebase origin/main
-* ⁠git push origin proxy
-
-### If main was updated but proxy not
-* git checkout main
-* ⁠git pull
-* ⁠git checkout proxy
-* ⁠git fetch origin
-* ⁠git rebase origin/main
-* ⁠git push proxy
+If a client crashes, on e may create a new client instance and connect to the lobby using the same credentials (meaning server address, port and username) to rejoin the game.
