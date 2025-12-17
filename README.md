@@ -63,7 +63,14 @@ git clone https://gitlab.inf.ethz.ch/course-secse-2025/heap-heap-hurray.git
 
 Any script `RunClient.sh`, `RunServer.sh` or `TestGame.sh` should build the project and execute the build.
 
-A successful clean install was tested on a device running Arch Linux.
+A successful clean install was tested on a device running Arch Linux. If the build fails at first, the following troubleshooting steps should help:
+
+* If the cmake-step fails, install the official CMake (Version 3.28) and build the CMake version 3.29 locally (see the setup manual for Windows below).
+* If there are missing packages, the following installations should be checked:
+  * X11: `sudo apt install xorg-dev pkg-config`
+  * Udev: `sudo apt install libudev-dev`
+  * Vorbis: `sudo apt install libvorbis-dev`
+  * FLAC: `sudo apt install libsndfile1-dev`
 
 ### Windows:
 
