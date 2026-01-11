@@ -58,8 +58,8 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
         "avatar_3_100.png",
         "avatar_4_100.png",
         "avatar_5_100.png",
-        "avatar_6_100.png",
-        "avatar_7_100.png"
+        //"avatar_6_100.png",
+        //"avatar_7_100.png"
     };
 
     // 2x4 avatar grid layout
@@ -69,7 +69,7 @@ ConnectionPanel::ConnectionPanel(UiController& uiController) : Panel(uiControlle
     const float gapX   = 40.f;
     const float gapY   = 40.f;
 
-    for (int row = 0; row < 4; row++) {
+    for (int row = 0; row < 3; row++) {
         for (int col = 0; col < 2; col++) {
             int idx = row * 2 + col;
             float x = startX + col * (size + gapX);

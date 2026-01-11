@@ -154,7 +154,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
     quitButton->draw(window);
 
     //draw filip
-    long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
+    /*long current_time = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
 
@@ -169,7 +169,7 @@ void TitlePanel::draw(sf::RenderWindow& window) {
             sprite.setScale({scale, scale});
             window.draw(sprite);
         }
-    }
+    }*/
 }
 
 /**
