@@ -596,7 +596,7 @@ void DebugGamePanel::appendChatMessage(const std::string& sender, const std::str
 void DebugGamePanel::onEndTurn() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        uiController.displayNotification("Not your turn");
         return;
     }
 
@@ -673,7 +673,7 @@ void DebugGamePanel::onEndTurn() {
 void DebugGamePanel::onResetTable() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        uiController.displayNotification("Not your turn");
         return;
     }
 
@@ -715,7 +715,7 @@ void DebugGamePanel::onResetTable() {
 void DebugGamePanel::onTimerEnded() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        uiController.displayNotification("Not your turn");
         return;
     }
 
@@ -757,7 +757,7 @@ void DebugGamePanel::onTimerEnded() {
 void DebugGamePanel::sendTableState() {
     if (!isPlayerTurn()) {
         uiController.setNotificationColor(sf::Color::Red);
-        uiController.displayNotification("Not your turn dumbass");
+        uiController.displayNotification("Not your turn");
         return;
     }
 
@@ -3214,7 +3214,7 @@ void DebugGamePanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
 
                             if (currSlot.contains(mousePos)) {
                                 uiController.setNotificationColor(sf::Color::Red);
-                                uiController.displayNotification("Not your turn dumbass");
+                                uiController.displayNotification("Not your turn");
                                 picked = true;
                                 break;
                             }
@@ -3291,7 +3291,7 @@ void DebugGamePanel::handle_event(const sf::Event& event, sf::RenderWindow& wind
                 if (gridSquare.contains(spriteCenter)) {
                     if (!isPlayerTurn()) {
                         uiController.setNotificationColor(sf::Color::Red);
-                        uiController.displayNotification("Not your turn dumbass");
+                        uiController.displayNotification("Not your turn");
 
                         // return tile to origin
                         if (movingFromTable && movingPrevRow >= 0 && movingPrevCol >= 0) {

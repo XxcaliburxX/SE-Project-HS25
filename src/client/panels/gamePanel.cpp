@@ -963,7 +963,7 @@ void GamePanel::onResetTable() {
 
         if (success) {
             uiController.setNotificationColor(sf::Color::Yellow);
-            uiController.displayNotification("Skill issue... Table reset!");
+            uiController.displayNotification("Table reset!");
         } else {
             uiController.setNotificationColor(sf::Color::Red);
             uiController.displayNotification("Failed to reset table");
